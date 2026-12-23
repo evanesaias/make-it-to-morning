@@ -1,0 +1,4 @@
+studio/audio/
+studio/out/
+__pycache__/
+*.mp4

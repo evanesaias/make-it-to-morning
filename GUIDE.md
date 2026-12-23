@@ -1,0 +1,29 @@
+# Make It To Morning: how to make a night
+
+Faceless YouTube Shorts channel (@MakeItToMorningYT, UCmERwEGLALfPauUm8IlOj6A). One person, one bad night, a clock that runs to sunrise, A-or-B choices, real survival facts, and a last line that changes the story.
+
+## Hero and brand (do not change)
+A small guy with a cratered MOON for a head, orange ball cap with a sunrise badge, teal turtleneck jacket, yellow pack, orange mittens. His head turns gold after sunrise (`SUNNY[0]` in rig.py). Never a beanie: that is another channel's character (Beanie Survives). Never copy another channel's character, story or lines.
+
+## Story rules
+- 60 to 75 seconds, about 180 to 205 spoken words, second person, present tense.
+- First sentence = the danger. By second 4 give an order that raises a question ("Do not walk to it."). The answer comes only at the end.
+- Night clock, then "Can you make it to morning?", then two A/B choices with a 3-2-1 timer.
+- End on a twist or eerie question that makes people comment, and that loops into the first line.
+- A cut every 2 to 4 seconds. New setting, new set pieces and new twist every time: YouTube refuses to monetize repetitive, template-style channels. Do not reuse a setting from log.md.
+- Keep it PG: no gore, no self-harm, no real people, no real disasters with victims, not aimed at small children.
+- Every survival claim must come from an official source opened that day (NWS, CDC, Ready.gov, Red Cross, NPS, Coast Guard and similar). If sources disagree, leave the claim out. A wrong tip can hurt someone.
+
+## Make it
+1. `sh studio/setup.sh`
+2. Write `script_epNN.py` (see script_ep01.py; `{shown|spoken}` for numbers), then `python3 voice.py epNN`.
+3. Write `epNN.py` from ep01.py: PLAN, KEYS (clock), shot functions `f(c,t,u,d)`, SHOTS cued to words with `line.at(i)`. engine.py has captions, night_clock, choice, snow, stills, render. assets.py has skies, car, cabin, bust, people. Draw new set pieces for each story.
+4. `python3 epNN.py sheet 0` (then 1, 2, 3) and look at every still: nothing cut off, captions readable, picture matches words. Fix before rendering.
+5. Write `audio_epNN.py` from audio_ep01.py with effects that fit. It prints voice clarity: aim for 6 dB or more in the speech band on every line. Wind and effects should be clearly audible.
+6. `sh studio/finish.sh epNN "Night N - Short Name"`, then look at a contact sheet of the final file.
+
+## Hand over
+Public file: `outbox` branch, one commit, force-pushed (keeps the repo small). Import into vidIQ with `vidiq_video_upload` and the raw.githubusercontent.com URL that uses the commit SHA.
+Title: under 100 characters, the danger first, then #scarystories #survival #animation (swap one for the topic if it scores better). Test 2 or 3 with vidiq_score_title and use 90 or higher.
+Description: two-line story hook, the tips, sources with links, "Written, drawn and voiced with AI. In a real emergency, call 911.", then 5 hashtags. Entertainment (24). Realistic-AI question: No (cartoon), as the owner chose.
+Nothing goes public until the owner has seen the draft and said yes.

@@ -1,0 +1,58 @@
+"""Speak each script line in its character's voice and time every word for captions and cues."""
+import sys, json, re, importlib, os
+import numpy as np, soundfile as sf
+from scipy.signal import resample_poly, butter, sosfilt
+from kokoro_onnx import Kokoro
+from pocketsphinx import Decoder, Config, get_model_path
+
+CAST = {'narrator': ('am_michael', 1.10, 1.0), 'dispatcher': ('af_sarah', 1.12, 1.0), 'driver': ('am_onyx', 0.98, 0.95)}
+ep = sys.argv[1]; only = set(sys.argv[2:])
+LINES = importlib.import_module(f'script_{ep}').LINES
+out = f'audio/{ep}'; os.makedirs(out, exist_ok=True)
+old = {r['key']: r for r in json.load(open(f'{out}/lines.json'))} if only and os.path.exists(f'{out}/lines.json') else {}
+k = Kokoro('/home/claude/models/kokoro/kokoro-v1.0.onnx', '/home/claude/models/kokoro/voices-v1.0.bin')
+mp = get_model_path() + '/en-us'
+def clean(w): return re.sub(r"[^a-z']", '', w.lower())
+def parse(t):
+    toks = []
+    for m in re.finditer(r'\{([^|]*)\|([^}]*)\}|(\S+)', t):
+        toks.append((m[1], m[2]) if m[1] is not None else (m[3], m[3]))
+    return toks
+def trim(x, sr, th=0.006):
+    n = int(sr * .01); e = np.convolve(np.abs(x), np.ones(n) / n, 'same'); i = np.where(e > th)[0]
+    return x[max(0, i[0] - int(.02 * sr)): i[-1] + int(.07 * sr)]
+rows = []
+for key, who, txt in LINES:
+    if only and key not in only and key in old:
+        rows.append(old[key]); continue
+    toks = parse(txt); spoken = ' '.join(s for _, s in toks)
+    voice, speed, pitch = CAST[who]
+    a, sr = k.create(spoken, voice=voice, speed=speed, lang='en-us'); a = trim(a, sr)
+    if pitch != 1.0:
+        a = resample_poly(a, 100, int(100 * pitch))
+    a = a / max(1e-6, np.abs(a).max()) * 0.9
+    pcm = (resample_poly(a, 2, 3) * 32767).clip(-32767, 32767).astype(np.int16)
+    if who == 'dispatcher':
+        a = sosfilt(butter(4, [380, 3200], 'band', fs=sr, output='sos'), a); a = np.tanh(a * 2.6) * 0.55
+        a = a + np.random.default_rng(1).normal(0, 0.004, len(a))
+    sf.write(f'{out}/{key}.wav', a.astype(np.float32), sr)
+    words = [clean(w) for _, s in toks for w in s.split()]; owner = [i for i, (_, s) in enumerate(toks) for _ in s.split()]
+    d = Decoder(Config(hmm=mp + '/en-us', dict=mp + '/cmudict-en-us.dict', lm=None, loglevel='FATAL'))
+    miss = [w for w in words if d.lookup_word(w) is None]; ok = False
+    if not miss:
+        d.set_align_text(' '.join(words)); d.start_utt(); d.process_raw(pcm.tobytes(), full_utt=True); d.end_utt()
+        segs = [(s.start_frame / 100, (s.end_frame + 1) / 100) for s in d.seg() if s.word[0] not in '<[(']
+        got = [re.sub(r'[^a-z\']', '', re.sub(r'\(\d+\)', '', s.word)) for s in d.seg() if s.word[0] not in '<[(']
+        if 0 < len(words) - len(segs) <= 2 and got == words[:len(got)]:  # last word swallowed by the tail: share what is left
+            a0 = segs[-1][0]; rest = len(words) - len(segs) + 1; step = (len(a) / sr - a0) / rest
+            segs = segs[:-1] + [(a0 + i * step, a0 + (i + 1) * step) for i in range(rest)]
+        ok = len(segs) == len(words)
+    if not ok:
+        L = np.cumsum([len(w) + 1.5 for w in words]); L = L / L[-1] * len(a) / sr; segs = [(L[i - 1] if i else 0, L[i]) for i in range(len(words))]
+    spans = []
+    for i, (disp, _) in enumerate(toks):
+        idx = [j for j, o in enumerate(owner) if o == i]; spans.append([disp, round(segs[idx[0]][0], 3), round(segs[idx[-1]][1], 3)])
+    rows.append(dict(key=key, who=who, dur=round(len(a) / sr, 3), words=spans, aligned=ok))
+    print(f"{key:7s} {who:10s} {len(a)/sr:5.2f}s {'timed' if ok else 'ESTIMATED ' + ','.join(miss)}")
+json.dump(rows, open(f'{out}/lines.json', 'w'), indent=1)
+print('speech', round(sum(r['dur'] for r in rows), 1), 's')
