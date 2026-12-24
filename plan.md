@@ -19,7 +19,7 @@ The run that finishes a week sends Evan all of its videos with titles and times 
 
 | No. | Sunday | Story | Status |
 |---|---|---|---|
-| L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | todo |
+| L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | building 2026-12-24 07:03 UTC |
 | L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | todo |
 | L3 | Jan 10 | Life raft: 6 nights on the open ocean | todo |
 | L4 | Jan 17 | A city with no power: 7 winter nights | todo |
