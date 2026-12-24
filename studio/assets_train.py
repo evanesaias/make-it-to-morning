@@ -69,7 +69,7 @@ def rockface(c, x0, y0, w, h, k, dx=0.0, seed=2, news=True):
         px, py = x0 + (R.uniform(0, w * 1.6) + dx) % (w * 1.6) - w * .3, y0 + R.uniform(0, h); a = R.uniform(50, 150); n = 6; poly(c, [(px + a * math.cos(j * 6.283 / n + i) * R.uniform(.6, 1.1), py + a * .62 * math.sin(j * 6.283 / n + i) * R.uniform(.6, 1.1)) for j in range(n)]); c.set_source_rgb(*lt(mix(rgb('5A4F5E'), rgb('8A7C86'), R.random()), k * .55)); c.fill_preserve(); c.set_source_rgba(*inkk(k), .55); c.set_line_width(5); c.stroke()
     if news:
         c.save(); c.translate(x0 + (w * .72 + dx) % (w * 1.6) - w * .3, y0 + h * .30); c.rotate(.22); poly(c, [(-120, -70), (-40, -86), (60, -74), (130, -40), (112, 60), (20, 88), (-90, 70)]); c.set_source_rgb(*lt('D9D0BE', k * .60)); c.fill(); c.set_source_rgba(*inkk(k), .75); [(c.rectangle(-86, -40 + 20 * i, 80, 6), c.fill(), c.rectangle(8, -40 + 20 * i, 86, 6), c.fill()) for i in range(5)]; text(c, 'TIMES', 4, -48, 32, lt('3A3440', .6)); c.restore()
-WINX = (150, 392, 780, 470)
+WINX = (150, 396, 780, 466)
 def carriage(c, t, k=1.0, out=None, lamp=1.0, glass=.10, amber=0.0, sway=0.0, cups=True, ripple=0.0, sign=True, morning=0.0, clock_=True):
     """The dining car, looking across a table. The two seats have their heads at about (355, 830) and (735, 830); call table(...) after the people. out(c): what is behind the window."""
     q = lambda v: lt(v, k); ink = inkk(k); c.save(); c.translate(sway, 0); c.rectangle(-300, -300, W + 600, H + 600); lgrad(c, 0, 0, 0, 1300, ((0, q(mix(WOOD_, INK, .32))), (.5, q(WOOD_)), (1, q(mix(WOOD_, INK, .20))))); c.fill()
@@ -77,7 +77,7 @@ def carriage(c, t, k=1.0, out=None, lamp=1.0, glass=.10, amber=0.0, sway=0.0, cu
     rrect(c, -80, 318, W + 160, 26, 8, q(GOLD_), 9, ink)      # the rack and what is on it
     for x, w, h, col in ((60, 200, 120, 'B0483A'), (300, 150, 86, '3E7C8A'), (690, 230, 104, '8A5A3C'), (940, 130, 140, 'D8A23C')): rrect(c, x, 318 - h, w, h, 14, q(col), 11, ink); rr(c, x + w * .36, 318 - h - 20, w * .28, 22, 8); c.set_source_rgb(*ink); c.set_line_width(9); c.stroke(); [line(c, [(x + w * u, 318 - h + 6), (x + w * u, 312)], 9, mix(q(col), ink, .4)) for u in (.2, .8)]
     x, y, w, h = WINX; rr(c, x - 30, y - 30, w + 60, h + 60, 66); fill_stroke(c, q(mix(WOOD_D, GOLD_, .15)), 14, ink); c.save(); rr(c, x, y, w, h, 44); c.clip(); (out(c) if out else rockface(c, x, y, w, h, k)); g = cairo.LinearGradient(x, y, x + w, y + h); [g.add_color_stop_rgba(p, 1, 1, 1, a * (.4 + .6 * k)) for p, a in ((0, glass * 1.5), (.30, .01), (.45, glass), (.62, 0), (1, glass * .4))]; c.set_source(g); c.paint(); c.restore(); rr(c, x, y, w, h, 44); c.set_source_rgb(*ink); c.set_line_width(15); c.stroke()
-    if sign: rrect(c, 372, 352, 336, 46, 10, q('F6E8CC'), 7, ink); text(c, 'KEEP ALL SMALL PARTS INSIDE', 540, 384, 25, inkk(k))
+    if sign: rrect(c, 330, 344, 420, 54, 10, q('F6E8CC'), 7, ink); text(c, 'KEEP ALL SMALL PARTS INSIDE', 540, 381, 28.5, inkk(k))
     c.new_path(); c.move_to(-60, 2100); c.line_to(-60, 1000); c.curve_to(0, 884, 180, 868, 330, 872); c.curve_to(470, 872, 520, 900, 545, 940); c.curve_to(570, 900, 620, 872, 760, 872); c.curve_to(910, 868, 1080, 884, 1140, 1000); c.line_to(1140, 2100); c.close_path(); fill_stroke(c, q(GREEN_), 16, ink)
     for bx in (170, 355, 535, 735, 915): line(c, [(bx, 940), (bx, 1300)], 9, mix(q(GREEN_), ink, .35), .7); c.new_path(); c.arc(bx, 1010, 13, 0, 2 * math.pi); fill_stroke(c, q(GOLD_), 6, ink)
     c.restore()
@@ -90,11 +90,12 @@ def table(c, t, k=1.0, lamp=1.0, ripple=0.0, sway=0.0, cups=True, shake_=0.0):
             if who == 0 and ripple > .02: [(oval(c, 0, -74, 58 * ((t * 1.7 + i / 3) % 1), 13 * ((t * 1.7 + i / 3) % 1)), c.set_source_rgba(1, 1, 1, ripple * (1 - (t * 1.7 + i / 3) % 1)), c.set_line_width(5), c.stroke()) for i in range(3)]
             c.restore()
     lamp_shade(c, 548, y + 6, 210, lamp, k); c.restore()
-def him13(c, x=355, y=830, r=116, t=0, k=1.0, hands=None, **face):
+def him13(c, x=355, y=830, r=116, t=0, hands=None, dark=0.0, **face):
     """The one who does move."""
-    bust(c, x, y, r, t, hands=hands or ((-1.25, 3.1), (1.25, 3.1)), **face)
-    if k < .98: c.save(); c.rectangle(x - r * 3.4, y - r * 3.2, r * 6.8, r * 13); c.clip(); c.restore()
-def dusk_on(c, a, col=(.05, .03, .07)): wash(c, col, a)
+    shaded(c, lambda c: bust(c, x, y, r, t, hands=hands or ((-1.25, 3.1), (1.25, 3.1)), **face), dark)
+def shaded(c, fn, a, col=(.09, .05, .12)):
+    """Draw fn(c) and put the room's darkness on it, and on nothing else."""
+    c.push_group(); fn(c); g = c.pop_group(); c.set_source(g); c.paint(); c.set_source_rgba(*col, a); c.mask(g)
 def eyes_dark(c, x, y, r, look=(0, 0), blink=0.0, a=1.0, wide=1.0):
     """All that is left of somebody when the lights are out."""
     for m in (-1, 1):
@@ -103,31 +104,33 @@ def eyes_dark(c, x, y, r, look=(0, 0), blink=0.0, a=1.0, wide=1.0):
         else: oval(c, px, py, r * .215 * wide, r * .260 * wide); fillc(c, (.96, .97, 1), a); oval(c, px + look[0] * r * .10, py + look[1] * r * .11, r * .10, r * .125); fillc(c, (.03, .02, .06), a)
 
 # ---------- down the aisle ----------
-def p3(X, Y, Z): return 540 + 1000 * X / Z, 690 + 1000 * Y / Z
-ROWS = ((6.1, 'kid', 'painter'), (5.0, 'granny', 'gent'), (4.1, 'post', 'farmer'), (3.3, 'tourist', 'chef'), (2.55, None, 'lady'))      # far to near; the empty seat is his
-def wallclock(c, x, y, r, k=1.0, painted=1.0):
+def a3(X, up, f): return 540 + 333 * X * f, 96 + 1344 * f - 392 * up * f      # seen from high up, so that nobody hides behind a seat. X: 0 is the middle of the aisle; up: over the floor; f: 1 is the first row
+ROWS = ((.40, 'kid', 'painter'), (.49, 'granny', 'gent'), (.60, 'post', 'farmer'), (.76, 'tourist', 'chef'), (1.0, None, 'lady'))      # far to near; the empty seat is his
+def wallclock(c, x, y, r, k=1.0, nums=False):
     """Nine o'clock. Always."""
-    c.new_path(); c.arc(x, y, r, 0, 2 * math.pi); fill_stroke(c, lt('FBF3E2', k), r * .16, inkk(k)); [line(c, [(x + math.cos(i * math.pi / 6) * r * .72, y + math.sin(i * math.pi / 6) * r * .72), (x + math.cos(i * math.pi / 6) * r * .84, y + math.sin(i * math.pi / 6) * r * .84)], r * (.10 if i % 3 == 0 else .05), inkk(k)) for i in range(12)]; line(c, [(x, y), (x, y - r * .64)], r * .085, inkk(k)); line(c, [(x, y), (x - r * .44, y)], r * .11, inkk(k)); c.new_path(); c.arc(x, y, r * .09, 0, 2 * math.pi); fillc(c, lt('C2374A', k))
+    c.new_path(); c.arc(x, y, r, 0, 2 * math.pi); fill_stroke(c, lt('FBF3E2', k), r * .16, inkk(k)); [line(c, [(x + math.cos(i * math.pi / 6) * r * .72, y + math.sin(i * math.pi / 6) * r * .72), (x + math.cos(i * math.pi / 6) * r * .84, y + math.sin(i * math.pi / 6) * r * .84)], r * (.10 if i % 3 == 0 else .05), inkk(k)) for i in range(12) if not (nums and i % 3 == 0)]; [text(c, str(q), x + r * .74 * math.sin(q * math.pi / 6), y - r * .74 * math.cos(q * math.pi / 6) + r * .088, r * .25, inkk(k)) for q in (12, 3, 6, 9)] if nums else None; line(c, [(x, y), (x, y - r * .56)], r * .085, inkk(k)); line(c, [(x, y), (x - r * .44, y)], r * .11, inkk(k)); c.new_path(); c.arc(x, y, r * .09, 0, 2 * math.pi); fillc(c, lt('C2374A', k))
 def aisle(c, t, k=.5, lamps=0.0, who=True, him=None, num=0, tilt=0.0, bright=0.0):
-    """Everybody at once. num: how many of them are counted; him(c): somebody in the empty seat."""
-    q = lambda v: lt(v, k); ink = inkk(k); c.save(); c.translate(540, 690); c.rotate(tilt); c.translate(-540, -690); c.rectangle(-900, -900, W + 1800, H + 1800); c.set_source_rgb(*q(mix(WOOD_, INK, .25))); c.fill(); Z0, Z1 = .75, 8.0
-    quad = lambda A, col, lw=0: (poly(c, [p3(*a) for a in A]), fill_stroke(c, col, lw, ink) if lw else (c.set_source_rgb(*col), c.fill()))
-    quad([(-1.45, -1.05, Z0), (1.45, -1.05, Z0), (1.45, -1.05, Z1), (-1.45, -1.05, Z1)], q('E9D6B4')); quad([(-1.45, 1.25, Z0), (1.45, 1.25, Z0), (1.45, 1.25, Z1), (-1.45, 1.25, Z1)], q('5A3A3A')); quad([(-.30, 1.24, Z0), (.30, 1.24, Z0), (.30, 1.24, Z1), (-.30, 1.24, Z1)], q(WINE))
-    for m in (-1, 1): quad([(m * 1.45, -1.05, Z0), (m * 1.45, 1.25, Z0), (m * 1.45, 1.25, Z1), (m * 1.45, -1.05, Z1)], q(mix(WOOD_, INK, .10))); [line(c, [p3(m * 1.45, yy, Z0), p3(m * 1.45, yy, Z1)], 6, ink, .6) for yy in (-.70, .12)]; [quad([(m * 1.45, -.60, z), (m * 1.45, .02, z), (m * 1.45, .02, z + .62), (m * 1.45, -.60, z + .62)], mix(lt('2A2A3E', k), (1, .93, .74), bright), 8) for z in (6.5, 5.45, 4.5, 3.6, 2.8, 2.0)]
-    quad([(-1.45, -1.05, Z1), (1.45, -1.05, Z1), (1.45, 1.25, Z1), (-1.45, 1.25, Z1)], q(WOOD_), 6); x0, y0 = p3(-.34, -.62, Z1); x1, y1 = p3(.34, 1.25, Z1); rrect(c, x0, y0, x1 - x0, y1 - y0, 6, q(WINE), 6, ink); rrect(c, x0 + 16, y0 + 14, x1 - x0 - 32, 78, 8, mix(lt('1A1A28', k), (1, .93, .74), bright), 5, ink); wallclock(c, 540, p3(0, -.82, Z1)[1], 17, k)
-    for z in (6.6, 5.0, 3.6, 2.5): x, y = p3(0, -1.03, z); s = 230 / z; oval(c, x, y, s, s * .30); fill_stroke(c, mix(q('F6E8CC'), rgb('FFF3C4'), lamps), 5, ink); (glow(c, x, y + s * .2, s * 3.4, SUN_L, .55 * lamps) if lamps > .02 else None)
-    n = 0; order = []
-    for Z, L_, R_ in ROWS:
+    """Everybody at once. num: how many of them are counted; him(c, x, y, r): somebody in the empty seat. bright: daylight in the windows."""
+    q = lambda v: lt(v, k); ink = inkk(k); c.save(); c.translate(540, 760); c.rotate(tilt); c.translate(-540, -760); c.rectangle(-900, -900, W + 1800, H + 1800); c.set_source_rgb(*q('D9C4A0')); c.fill(); F0, F1 = .33, 1.62
+    quad = lambda A, col, lw=0: (poly(c, [a3(*a) for a in A]), fill_stroke(c, col, lw, ink) if lw else (c.set_source_rgb(*col), c.fill()))
+    quad([(-1.55, 0, F0), (1.55, 0, F0), (1.55, 0, F1), (-1.55, 0, F1)], q('6A4444')); quad([(-.34, 0, F0), (.34, 0, F0), (.34, 0, F1), (-.34, 0, F1)], q(WINE)); [quad([(m * .34, 0, F0), (m * .30, 0, F0), (m * .30, 0, F1), (m * .34, 0, F1)], q(GOLD_)) for m in (-1, 1)]
+    for m in (-1, 1): quad([(m * 1.55, 0, F0), (m * 1.55, 0, F1), (m * 1.55, 2.6, F1), (m * 1.55, 2.6, F0)], q(mix(WOOD_, INK, .10)), 9); [line(c, [a3(m * 1.55, u, F0), a3(m * 1.55, u, F1)], 7, q(GOLD_)) for u in (1.05, 2.2)]; [quad([(m * 1.55, 1.22, f), (m * 1.55, 2.08, f), (m * 1.55, 2.08, f * 1.17), (m * 1.55, 1.22, f * 1.17)], mix(lt('2A2A3E', k), (1, .93, .74), bright), 9) for f in (.355, .435, .53, .655, .82, 1.04, 1.32)]
+    quad([(-1.55, 0, F0), (1.55, 0, F0), (1.55, 2.6, F0), (-1.55, 2.6, F0)], q(WOOD_), 7); x0, y1 = a3(-.44, 0, F0); x1, y0 = a3(.44, 1.72, F0); rrect(c, x0, y0, x1 - x0, y1 - y0, 6, q(WINE), 6, ink); rrect(c, x0 + 18, y0 + 16, x1 - x0 - 36, 74, 8, mix(lt('1A1A28', k), (1, .93, .74), bright), 5, ink); wallclock(c, 640, 336, 20, k)
+    if bright > .02: lgrad(c, 0, 0, 0, 900, ((0, (1, .90, .66), .55 * bright), (1, (1, .90, .66), 0))); c.rectangle(-200, -200, W + 400, 1200); c.fill()
+    order = []
+    for f, L_, R_ in ROWS:
+        s = 392 * f
         for m, kd in ((-1, L_), (1, R_)):
-            x0, y0 = p3(m * .90 - .47, -.34, Z); x1, y1 = p3(m * .90 + .47, 1.25, Z); s = 1000 / Z; rrect(c, x0, y0, x1 - x0, y1 - y0, s * .10, q(GREEN_), max(4, s * .020), ink); rrect(c, x0 + s * .12, y0 - s * .02, x1 - x0 - s * .24, s * .17, s * .05, q('FBF3E2'), max(3, s * .013), ink)
-            hx, hy = p3(m * .90, -.26, Z)
-            if kd and who: c.save(); c.rectangle(-900, -900, W + 1800, 900 + p3(0, .62, Z)[1]); c.clip(); fig(c, hx, hy, s * .205, kd, k, 5.2, hands=True); c.restore(); order.append((hx, hy, s))
-            elif him and not kd: c.save(); c.rectangle(-900, -900, W + 1800, 900 + p3(0, .62, Z)[1]); c.clip(); him(c, hx, hy, s * .205); c.restore()
-            rrect(c, x0 + s * .03, p3(0, .56, Z)[1], x1 - x0 - s * .06, s * .22, s * .07, mix(q(GREEN_), ink, .18), max(4, s * .018), ink)
-            if kd and who: [(rrect(c, hx + d * s - s * .075, p3(0, .70, Z)[1], s * .15, s * .46, s * .05, mix(q(DRESS[kd]), ink, .25), max(3, s * .016), ink), rrect(c, hx + d * s - s * .095, p3(0, 1.10, Z)[1], s * .20, s * .10, s * .04, q('3A2A2A'), max(3, s * .014), ink)) for d in (-.15, .15)]
+            cx = a3(m * .92, 0, f)[0]; w = s * .84; yb = a3(0, 0, f)[1]; yt = a3(0, 1.66, f)[1]; rrect(c, cx - w / 2, yt, w, yb - yt, s * .11, q(GREEN_), max(4, s * .022), ink); rrect(c, cx - w * .36, yt - s * .015, w * .72, s * .20, s * .05, q('FBF3E2'), max(3, s * .014), ink); hy = a3(0, 1.46, f)[1]; r = s * .200
+            cut = a3(0, .66, f)[1]
+            if (kd and who) or (him and not kd):
+                c.save(); c.rectangle(-900, -900, W + 1800, 900 + cut + s * .04); c.clip(); fig(c, cx, hy, r, kd, k, 5.2) if kd else him(c, cx, hy, r); c.restore()
+                if kd: order.append((cx, hy, r, s))
+            rrect(c, cx - w * .48, cut, w * .96, s * .20, s * .07, mix(q(GREEN_), ink, .18), max(4, s * .02), ink)
+            if kd and who: [(rrect(c, cx + d * s - s * .07, cut + s * .10, s * .14, s * .42, s * .05, mix(q(DRESS[kd]), ink, .28), max(3, s * .016), ink), rrect(c, cx + d * s - s * .09, cut + s * .48, s * .18, s * .09, s * .04, q('3A2A2A'), max(3, s * .014), ink)) for d in (-.13, .13)]
     c.restore()
-    for i, (hx, hy, s) in enumerate(sorted(order, key=lambda p: -p[2])[:int(num)]):
-        zz = out_back((num - i) / .8, 1.6) if num - i < .8 else 1; y = hy - s * .56; c.new_path(); c.arc(hx, y, s * .115 * zz, 0, 2 * math.pi); fill_stroke(c, SUN, max(4, s * .02)); text(c, str(i + 1), hx, y + s * .062 * zz, s * .17 * zz, INK)
+    for i, (hx, hy, r, s) in enumerate(sorted(order, key=lambda p: -p[3] + (p[0] > 540) * .1)):
+        if i < num: zz = out_back((num - i) / .8, 1.6) if num - i < .8 else 1; y = hy - r * 2.05; c.new_path(); c.arc(hx + r * .9, y + r * .5, r * .62 * zz, 0, 2 * math.pi); fill_stroke(c, SUN, max(4, s * .02)); text(c, str(i + 1), hx + r * .9, y + r * .5 + r * .33 * zz, r * .92 * zz, INK)
 
 # ---------- small things ----------
 def callpanel(c, x, y, s, k=1.0, press=0.0, smear=0.0, sh=0.0):
@@ -145,7 +148,7 @@ def bolt(c, x0, y0, x1, y1, seed, w=12, col=rgb('BFE6FF')):
     R = random.Random(seed); n = 7; P = [(lerp(x0, x1, i / n) + (R.uniform(-34, 34) if 0 < i < n else 0), lerp(y0, y1, i / n) + (R.uniform(-22, 22) if 0 < i < n else 0)) for i in range(n + 1)]; line(c, P, w * 2.4, rgb('5AA8FF'), .45); line(c, P, w, col); line(c, P, w * .4, (1, 1, 1))
 def rails(c, t, k=.55, live=0.0, ask=None, hzy=560):
     """Three rails from above the step. live: the third one hums."""
-    q = lambda v: lt(v, k); ink = inkk(k); vx = 420; c.rectangle(-200, -200, W + 400, H + 400); lgrad(c, 0, hzy - 60, 0, 1500, ((0, q('1B1620')), (.3, q('4A3F4A')), (1, q('776A70')))); c.fill(); f = lambda X, v: (vx + (X - .0) * (40 + 900 * v), hzy + 1500 * v)
+    q = lambda v: lt(v, k); ink = inkk(k); vx = 330; c.rectangle(-200, -200, W + 400, H + 400); lgrad(c, 0, hzy - 60, 0, 1500, ((0, q('1B1620')), (.3, q('4A3F4A')), (1, q('776A70')))); c.fill(); f = lambda X, v: (vx + X * (40 + 700 * v), hzy + 1500 * v)
     R = random.Random(3); [(oval(c, *f(R.uniform(-1.3, 1.6), v), 6 + 40 * v, 4 + 24 * v, R.uniform(-.4, .4)), c.set_source_rgba(*q(('8A7D84', '5E525C', 'A39AA0')[i % 3]), .9), c.fill()) for i, v in enumerate(sorted(R.random() ** 1.5 for _ in range(330)))]
     for i in range(11): v0 = ((i + .5) / 11) ** 2.1; v1 = v0 + .010 + .060 * v0; a, b, d, e = f(-.78, v0), f(.92, v0), f(.92, v1), f(-.78, v1); poly(c, [a, b, d, e]); fill_stroke(c, q('7A4E36'), 3 + 12 * v0, ink)
     for X, w in ((-.52, .055), (.52, .055)): poly(c, [f(X - w, 0), f(X + w, 0), f(X + w, 1), f(X - w, 1)]); fill_stroke(c, q('9AA2BA'), 13, ink); line(c, [f(X - w * .2, .02), f(X - w * .2, 1)], 16, (1, 1, 1), .5 * k)
@@ -234,10 +237,15 @@ def paw(c, x, y, s, rot=0.0, k=.7, claws=.0, leg=2.6):
     if claws > .02: [(poly(c, [(px - .035, -.10), (px + .035, -.10), (px + .01, .06 + .10 * claws)]), fill_stroke(c, q('EDE6D6'), lw * .6, ink)) for px in (-.34, -.12, .12, .34)]
     c.new_path(); c.move_to(-.36, -.62); c.curve_to(-.62, -.52, -.64, -.06, -.40, -.02); c.curve_to(-.2, .04, .2, .04, .40, -.02); c.curve_to(.64, -.06, .62, -.52, .36, -.62); c.curve_to(.15, -.72, -.15, -.72, -.36, -.62); c.close_path(); fill_stroke(c, q(WHT), lw, ink); [line(c, [(px, -.04), (px * .92, -.26)], lw * .85, ink) for px in (-.22, 0, .22)]; c.restore()
 def furwall(c, x0, y0, w, h, t, k=.6, br=0.0, seed=7):
-    """Nothing but fur in the window, going up and down."""
-    c.save(); c.rectangle(x0, y0, w, h); c.clip(); c.rectangle(x0, y0, w, h); fillc(c, lt(FURB, k)); R = random.Random(seed); s = 1 + .035 * br
-    for i in range(330): px, py = R.uniform(-.1, 1.1), R.uniform(-.1, 1.1); x = x0 + w * (.5 + (px - .5) * s); y = y0 + h * (.5 + (py - .5) * s) + 10 * br; a = -.9 + 1.4 * px + R.uniform(-.2, .2); L_ = R.uniform(38, 92); c.new_path(); c.move_to(x, y); c.curve_to(x + math.sin(a) * L_ * .4, y + L_ * .4, x + math.sin(a) * L_ * .8, y + L_ * .7, x + math.sin(a) * L_ * 1.1 + 6, y + L_); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgba(*lt(FURL if i % 3 else FURD, k), .85); c.set_line_width(R.uniform(5, 11)); c.stroke()
-    lgrad(c, x0, 0, x0 + w, 0, ((0, (0, 0, .03), .45), (.3, (0, 0, .03), 0), (.7, (0, 0, .03), 0), (1, (0, 0, .03), .45))); c.rectangle(x0, y0, w, h); c.fill(); c.restore()
+    """Nothing but fur in the window, going up and down: long soft locks, each row lying over the one below."""
+    c.save(); c.rectangle(x0, y0, w, h); c.clip(); c.rectangle(x0, y0, w, h); fillc(c, lt(FURD, k)); R = random.Random(seed); st = 74 * (1 + .05 * br); n = int(h / 74) + 3
+    for r_ in range(n - 1, -1, -1):
+        y = y0 - 110 + r_ * st + 12 * br; x = x0 - 90 - R.uniform(0, 60)
+        while x < x0 + w + 90:
+            b, L_ = R.uniform(70, 118), R.uniform(120, 176); lean = 30 + 34 * math.sin(x * .006 + r_ * .55) + R.uniform(-10, 10) + 3 * math.sin(t * 1.7 + x * .02); tip = (x + b * .5 + lean, y + L_); c.new_path(); c.move_to(x - 8, y - 30); c.curve_to(x - 4, y + L_ * .45, tip[0] - b * .36, tip[1] - L_ * .22, *tip); c.curve_to(tip[0] + b * .10, tip[1] - L_ * .30, x + b + 10, y + L_ * .40, x + b + 8, y - 30); c.close_path(); v = .14 + .34 * R.random() + .10 * (r_ % 2); lgrad(c, 0, y - 20, 0, tip[1], ((0, lt(FURD, k)), (.55, lt(mix(FURB, FURL, v), k)), (1, lt(mix(FURB, FURL, min(1, v + .30)), k)))); c.fill_preserve(); c.set_source_rgba(*inkk(k * .6), .75); c.set_line_width(4.5); c.stroke()
+            for f_ in (.26, .52, .76): q = R.uniform(.70, .94); c.new_path(); c.move_to(x + b * f_, y + L_ * .22); c.curve_to(x + b * f_, y + L_ * .5, lerp(x + b * f_, tip[0], .5), y + L_ * .66, lerp(x + b * f_, tip[0], q), y + L_ * q); c.set_source_rgba(*lt(rgb('86849E'), k), .20 + .30 * R.random()); c.set_line_width(R.uniform(2.5, 5)); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+            x += b * R.uniform(.62, .84)
+    soft(c, x0 + w * .62, y0 + h * .30 + 10 * br, w * .50, h * .26, rgb('8E8CB0'), .20 * k); lgrad(c, x0, 0, x0 + w, 0, ((0, (0, 0, .03), .50), (.3, (0, 0, .03), 0), (.7, (0, 0, .03), 0), (1, (0, 0, .03), .50))); c.rectangle(x0, y0, w, h); c.fill(); c.restore()
 def cat_curl(c, x, y, s, t=0, k=1.0, ear=0.0, eye=0.0):
     """Asleep, curled up, nose to the right. x, y: under its middle; s: width."""
     q = lambda v: lt(v, k); ink = inkk(k); br = .012 * math.sin(t * 2.1); c.save(); c.translate(x, y); c.scale(s, s); lw = .014; c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND); soft(c, 0, .0, .56, .07, (0, 0, .04), .45)
@@ -262,7 +270,7 @@ def beadchain(c, x, y, L_, b, sw=0.0, ink=INK, col=GOLD_):
     for p in P: c.new_path(); c.arc(*p, b, 0, 2 * math.pi); fill_stroke(c, col, b * .7, ink)
     c.new_path(); c.arc(P[-1][0], P[-1][1] + b * 2.4, b * 2.3, 0, 2 * math.pi); fill_stroke(c, EMBER, b * .9, ink)
 SKIN_, CARD = rgb('EDB58E'), rgb('C98A3A')
-def maker(c, x, y, r, t=0, look=(0, 0), talk=0.0, blink=0.0, hands=None, smile=1.0, tilt=0.0, lens=None, wide=0.0):
+def maker(c, x, y, r, t=0, look=(0, 0), talk=0.0, blink=0.0, hands=None, smile=1.0, tilt=0.0, lens=None, wide=0.0, bends=(1, -1)):
     """The old man: striped cap, round glasses, white moustache, a cardigan with paint on it."""
     lw = r * .10; ink = INK; c.save(); c.new_path(); c.move_to(x - r * 1.75, y + r * 7); c.curve_to(x - r * 1.85, y + r * 1.9, x - r * 1.35, y + r * 1.22, x, y + r * 1.05); c.curve_to(x + r * 1.35, y + r * 1.22, x + r * 1.85, y + r * 1.9, x + r * 1.75, y + r * 7); c.close_path(); fill_stroke(c, CARD, lw, ink); poly(c, [(x - r * .46, y + r * 1.0), (x + r * .46, y + r * 1.0), (x, y + r * 2.7)]); fill_stroke(c, rgb('F4EFE4'), lw * .8, ink); [line(c, [(x + m * r * .50, y + r * 1.08), (x + m * r * .06, y + r * 2.8)], r * .20, mix(CARD, INK, .35)) for m in (-1, 1)]; [(c.new_path(), c.arc(x + r * .02, y + r * (3.1 + .7 * i), r * .10, 0, 2 * math.pi), fill_stroke(c, WOOD_D, lw * .6, ink)) for i in range(4)]; [(c.new_path(), c.arc(x + px * r, y + py * r, r * pr, 0, 2 * math.pi), fillc(c, v)) for px, py, pr, v in ((-1.0, 2.3, .10, 'E8503A'), (-.8, 2.6, .07, '3E8AD0'), (1.05, 2.1, .08, '4FAE6A'))]
     c.save(); c.translate(x, y); c.rotate(tilt); c.translate(-x, -y)
@@ -279,8 +287,8 @@ def maker(c, x, y, r, t=0, look=(0, 0), talk=0.0, blink=0.0, hands=None, smile=1
         c.new_path(); c.arc(ex, ey, r * .29, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, .22); c.fill_preserve(); c.set_source_rgb(*GOLD_); c.set_line_width(lw * 1.3); c.stroke_preserve(); c.set_source_rgb(*ink); c.set_line_width(lw * .35); c.stroke(); line(c, [(ex - r * .20, y - r * (.42 + .10 * wide) - m * 0), (ex + r * .20, y - r * (.42 + .10 * wide))], r * .17, ink); line(c, [(ex - r * .20, y - r * (.42 + .10 * wide)), (ex + r * .20, y - r * (.42 + .10 * wide))], r * .09, rgb('FAFAFC'))
     line(c, [(x - r * .09, y - r * .06), (x + r * .09, y - r * .06)], lw * .8, GOLD_)
     c.new_path(); c.move_to(x - r * .98, y - r * .52); c.curve_to(x - r * 1.15, y - r * 1.55, x + r * 1.15, y - r * 1.55, x + r * .98, y - r * .52); c.close_path(); fill_stroke(c, rgb('E8ECF6'), lw, ink); c.save(); c.new_path(); c.move_to(x - r * .98, y - r * .52); c.curve_to(x - r * 1.15, y - r * 1.55, x + r * 1.15, y - r * 1.55, x + r * .98, y - r * .52); c.close_path(); c.clip(); [line(c, [(x + r * (-.95 + .24 * i), y - r * 1.5), (x + r * (-1.02 + .255 * i), y - r * .4)], r * .085, rgb('4A6FB8')) for i in range(9)]; c.restore(); c.new_path(); c.move_to(x - r * 1.08, y - r * .50); c.curve_to(x - r * .5, y - r * .80, x + r * .5, y - r * .80, x + r * 1.08, y - r * .50); c.curve_to(x + r * .62, y - r * .36, x - r * .62, y - r * .36, x - r * 1.08, y - r * .50); c.close_path(); fill_stroke(c, rgb('4A6FB8'), lw * .9, ink); c.restore()
-    for h, m in zip(hands or (), (-1, 1)):
-        if h: a = (x + m * r * 1.45, y + r * 2.1); hh = (x + h[0] * r, y + h[1] * r); e = joint(*a, *hh, r * 1.9, r * 1.8, 1 if m < 0 else -1); line(c, [a, e, hh], r * .82, ink); line(c, [a, e, hh], r * .62, CARD); c.new_path(); c.arc(*hh, r * .34, 0, 2 * math.pi); fill_stroke(c, SKIN_, lw, ink)
+    for h, m, bd in zip(hands or (), (-1, 1), bends):
+        if h: a = (x + m * r * 1.45, y + r * 2.1); hh = (x + h[0] * r, y + h[1] * r); e = joint(*a, *hh, r * 1.9, r * 1.8, bd); line(c, [a, e, hh], r * .82, ink); line(c, [a, e, hh], r * .62, CARD); c.new_path(); c.arc(*hh, r * .34, 0, 2 * math.pi); fill_stroke(c, SKIN_, lw, ink)
     c.restore()
 def magnifier(c, x, y, R0, inside=None, rot=.75, hand=True, a=.12):
     """His lens. inside(c): what one sees in it."""
