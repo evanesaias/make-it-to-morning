@@ -115,9 +115,9 @@ def sleeve(c, a, h, r, bend=1, col=TEAL, mit=EMBER):
 def bust(c, x, y, r, t=0, hands=None, shiver=0.0, bends=(1, -1), front=(True, True), blue=0.0, **face):
     """Waist-up hero. hands: offsets from the head centre in units of r."""
     sx = shiver * r * .022 * math.sin(t * 58); sy = shiver * r * .012 * math.sin(t * 47 + 1); x += sx; y += sy
-    lw = r * .115; jac = mix(TEAL, rgb('3E6FD0'), blue * .7); a = ((x - r * .82, y + r * 1.75), (x + r * .82, y + r * 1.75)); hands = hands or ((-1.0, 3.2), (1.0, 3.2)); H_ = [(x + hx * r, y + hy * r) for hx, hy in hands]
+    lw = r * .115; jac = mix(TEAL, rgb('3E6FD0'), blue * .7); a = ((x - r * .82, y + r * 1.75), (x + r * .82, y + r * 1.75)); hands = hands or ((-1.0, 3.2), (1.0, 3.2)); H_ = [(x + h[0] * r, y + h[1] * r) if h else None for h in hands]      # None: no arm on that side (the scene draws its own)
     for i in (0, 1):
-        if not front[i]: sleeve(c, a[i], H_[i], r, bends[i], jac)
+        if H_[i] and not front[i]: sleeve(c, a[i], H_[i], r, bends[i], jac)
     c.move_to(x - r * 1.18, y + r * 9); c.curve_to(x - r * 1.22, y + r * 1.9, x - r * 1.02, y + r * 1.16, x, y + r * 1.02); c.curve_to(x + r * 1.02, y + r * 1.16, x + r * 1.22, y + r * 1.9, x + r * 1.18, y + r * 9); c.close_path(); fill_stroke(c, jac, lw)
     for s in (-1, 1):
         for w, q in ((r * .30, INK), (r * .15, SUN)):
@@ -127,7 +127,7 @@ def bust(c, x, y, r, t=0, hands=None, shiver=0.0, bends=(1, -1), front=(True, Tr
     if blue > .01:
         c.save(); c.arc(x, y, r * .95, 0, 2 * math.pi); c.clip(); c.rectangle(x - r, y - r * .06, 2 * r, r * 1.1); c.set_source_rgba(.35, .6, 1, .42 * blue); c.fill(); c.restore()
     for i in (0, 1):
-        if front[i]: sleeve(c, a[i], H_[i], r, bends[i], jac)
+        if H_[i] and front[i]: sleeve(c, a[i], H_[i], r, bends[i], jac)
 
 def breath(c, x, y, r, t, period=1.5, a=.5):
     u = (t % period) / period

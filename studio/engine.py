@@ -121,9 +121,9 @@ def caption_chunks(L, big=()):
         ch['t1'] = min(out[i + 1]['words'][0][1] - 0.03 if i + 1 < len(out) else 1e9, ch['words'][-1][2] + 0.42)
     return out
 
-def join_caption(chunks, key, n=2, until=None):
-    """Show the last n pieces of a line as one caption, for a line whose pieces say something else on their own ("I never said" / "it was your house"). `until` keeps it on screen up to that second."""
-    own = [ch for ch in chunks if ch['key'] == key][-n:]
+def join_caption(chunks, key, n=2, until=None, start=None):
+    """Show the last n pieces of a line as one caption, for a line whose pieces say something else on their own ("I never said" / "it was your house"). `start`: join the n pieces from that one on instead (0 is the first). `until` keeps it on screen up to that second."""
+    own = [ch for ch in chunks if ch['key'] == key]; own = own[-n:] if start is None else own[start:start + n]
     for ch in own[1:]: chunks.remove(ch)
     own[0]['words'] = [w for ch in own for w in ch['words']]; own[0]['t1'] = until or own[-1]['t1']
     return chunks

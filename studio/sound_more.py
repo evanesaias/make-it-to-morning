@@ -344,3 +344,43 @@ def smear(d=.42, seed=6):
     """A mitten drags wet paint over metal."""
     r = np.random.default_rng(seed); t = T(d); n = len(t); g = np.interp(np.arange(n), np.linspace(0, n, 24), r.uniform(.2, 1, 24)); return (filt(r.normal(0, 1, n), [350, 2600], 'band') * g * 1.1 + np.sin(2 * np.pi * np.cumsum(520 + 260 * np.sin(np.pi * t / d) + 60 * g) / SR) * g * .35) * adsr(d, .03, .12)
 def bigsniff(d=.24, seed=1): r = np.random.default_rng(seed); t = T(d); w = r.normal(0, 1, len(t)); return (filt(w, [240, 900], 'band') * 1.2 + filt(w, [900, 3000], 'band') * .75) * np.clip(t / (d * .7), 0, 1) ** 1.3 * np.clip((d - t) / (d * .18), 0, 1) * (.8 + .2 * np.sin(2 * np.pi * 41 * t))
+
+# ---------- a moose, snow, and 1991 (night 14) ----------
+def moose_grunt(d=.55, f=92, seed=1, bend=0.0, nose=1.0):
+    """Short and deep, through a very long nose. bend: .5 ends higher, like a question; -.3 falls, like a sigh."""
+    r = np.random.default_rng(seed); n = int(d * SR); u = np.linspace(0, 1, n); fr = f * (1 + .10 * np.sin(np.pi * u) + bend * u ** 2.2) * (1 + .02 * np.interp(u, np.linspace(0, 1, 14), r.normal(0, 1, 14))); ph = 2 * np.pi * np.cumsum(fr) / SR; src = np.clip(np.sin(ph), 0, 1) ** 2.2 - .3 + .10 * r.normal(0, 1, n); y = filt(src, [260, 420], 'band') * 3.0 + filt(src, [720, 980], 'band') * 1.1 * nose + filt(src, 190) * .8; return np.tanh(y * 1.6) * adsr(d, .05, d * .35, 1.2)
+def scrape_snow(d=.34, seed=2): r = np.random.default_rng(seed); n = int(d * SR); g = np.interp(np.arange(n), np.linspace(0, n, 26), r.uniform(.15, 1, 26) ** 1.5); return filt(r.normal(0, 1, n), [380, 3400], 'band') * g * adsr(d, .03, .12)
+def snow_gallop(d, bpm=400): return under(hooves(d, bpm), 700) * 1.1 + np.concatenate([np.concatenate([crunch(.10) * .5, np.zeros(max(1, int((60 / bpm - .10) * SR)))]) for _ in range(int(d * bpm / 60) + 2)])[:int(d * SR)] * .55
+def snow_thud(size=1.0): x = np.zeros(int(.7 * SR)); a = thump(58) * 1.1 * size; b = snowslide(.5) * .35; k = knock(330, .16) * .5; x[:len(a)] += a; x[:len(b)] += b; x[:len(k)] += k; return x
+def pip_pip(f=3950, n=2): return np.concatenate([np.concatenate([tone(f, .055, (1, .10)) * adsr(.055, .002, .006), np.zeros(int(.075 * SR))]) for _ in range(n)])      # a digital watch
+def bones(n=6, seed=4): r = np.random.default_rng(seed); return np.concatenate([np.concatenate([(click(r.uniform(700, 1500)) * 1.5 + knock(r.uniform(300, 620), .03)[:int(.03 * SR)] * .7) * r.uniform(.5, 1), np.zeros(int(r.uniform(.02, .075) * SR))]) for _ in range(n)])      # somebody stretches after a long time
+def poof(d=.6): return filt(white(d), [220, 3600], 'band') * decay(d, .13, .006) * 1.3 + np.pad(pop(300) * .9, (0, int(d * SR) - int(.09 * SR)))
+def shimmer(notes, step_=.045, d=1.4, up=True): x = np.zeros(int((len(notes) * step_ + d + .1) * SR)); [x.__setitem__(slice(int(i * step_ * SR), int(i * step_ * SR) + int(d * SR)), x[int(i * step_ * SR):int(i * step_ * SR) + int(d * SR)] + mbox(f, d)) for i, f in enumerate(notes if up else notes[::-1])]; return x
+PLOD = ((196.0, 1), (233.1, 1), (220.0, 1), (196.0, 1), (293.7, 2), (261.6, 1), (233.1, 1), (220.0, 2), (185.0, 2), (196.0, 3), (146.8, 1))      # our own: something heavy walks through deep snow, G minor
+PLODB = (98.0, 73.4, 98.0, 146.8 / 2, 116.5, 87.3, 73.4, 92.5, 98.0, 73.4, 98.0, 73.4, 98.0, 73.4, 98.0, 73.4)
+def plod(beat=.36, k=99, voice='reed', low=True, shift=1.0, pos0=0, major=False):
+    """The moose theme from beat pos0 on, k beats long. voice: reed (its own), pluck, mbox or tuba."""
+    n = min(k, 16 - pos0); x = np.zeros(int((n * beat + 1.5) * SR)); pos = 0
+    def put(y, t): i = int(t * SR); m = min(len(y), len(x) - i); x[i:i + m] += y[:m] if m > 0 else 0
+    for f, b in PLOD:
+        p = pos - pos0; pos += b
+        if 0 <= p < n: f = f * shift * (1.0595 if major and f == 233.1 else 1); d = b * beat; put({'reed': lambda: reed(f, d * .86) * .9, 'pluck': lambda: pluck(f * 2, .5, 2600), 'mbox': lambda: mbox(f * 4, 1.2) * .7, 'tuba': lambda: tuba(f / 2, d * .8)}[voice](), p * beat)
+    if low: [put(tuba(PLODB[(pos0 + i) % 16] * shift / (1 if PLODB[(pos0 + i) % 16] < 80 else 2) * 1.0, beat * .55) * .85, i * beat) for i in range(n)]
+    return x
+def gated(d=.17): x = reverb(filt(white(.12), [180, 6500], 'band') * decay(.12, .05) + np.pad(sweep(240, 150, .10) * decay(.10, .04), (0, int(.02 * SR))), .5, .5, 7000, 1.1, 41)[:int(d * SR)]; return x * np.clip((d - T(d)) / .012, 0, 1)[:, None]      # the snare everybody had
+def fm(f, d, idx=2.2, ratio=1.0, tau=.35): t = T(d); return np.sin(2 * np.pi * f * t + idx * np.exp(-t / tau) * np.sin(2 * np.pi * f * ratio * t))
+def orch_hit(root=196.0, d=.42): x = sum(np.sign(np.sin(2 * np.pi * root * m * (1 + e) * T(d))) * a for m, a in ((1, 1), (1.189, .8), (1.498, .9), (2, .8), (2.378, .5), (3, .4)) for e in (-.004, .004)); return filt(x, 3400) * decay(d, .12, .003) * .16 + filt(white(d), [500, 5000], 'band') * decay(d, .03) * .5
+def ninetyone(bars=2, beat=.262, lead=True, seed=9):
+    """Two bars of a radio hit that never was: drum machine, rubber bass, glass piano. beat: an eighth is half of it. Stereo."""
+    N = bars * 4; x = np.zeros((int((N * beat + .9) * SR), 2)); e8 = beat / 2
+    def put(y, t, g=1.0, pan=0.0): y = np.stack([y * min(1, 1 - pan), y * min(1, 1 + pan)], 1) if y.ndim == 1 else y; i = int(t * SR); m = min(len(y), len(x) - i); x[i:i + m] += y[:m] * g if m > 0 else 0
+    for b in range(bars):
+        o = b * 4 * beat; root = (98.0, 77.8, 87.3, 116.5)[b % 4]
+        for s_ in (0, 3, 5): put(drum(56, .30), o + s_ * e8 * (1 if s_ != 3 else 1.0), .85)
+        for s_ in (2, 6): put(gated(), o + s_ * e8, .40)
+        for i in range(8): put(filt(white(.04), 7000, 'high') * decay(.04, .010), o + i * e8 + (.022 if i % 2 else 0), .22 if i % 2 else .34, .3)
+        for s_, m in ((0, 1), (1.5, 1), (3, 1.189), (4, 1), (5, 1.498), (7, 1.782)): put(np.tanh(fm(root / 1 * m, .16, 3.2, 1.0, .07) * 1.3) * adsr(.16, .003, .04), o + s_ * e8, .42)
+        ch = [root * 2 * m for m in ((1, 1.189, 1.498, 1.782) if b % 4 in (0,) else (1, 1.26, 1.498, 1.888))]
+        for s_ in (0, 3, 6): [put(fm(f, .5, 1.4, 14.0, .05) * decay(.5, .20, .002) + fm(f, .5, 1.0, 1.0, .3) * decay(.5, .22, .002) * .8, o + s_ * e8, .085, -.4 + .27 * j) for j, f in enumerate(ch)]
+        if lead: [put(fm(f, .22, 1.8, 2.0, .10) * adsr(.22, .004, .06), o + s_ * e8, .10, .25) for s_, f in (((1, 784.0), (2, 932.3), (3, 880.0), (5, 784.0), (7, 587.3)) if b % 2 == 0 else ((0, 698.5), (2, 784.0), (4, 932.3), (5, 880.0), (6, 784.0)))]
+    return x
