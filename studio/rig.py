@@ -76,7 +76,7 @@ def cap(c, r, lw, face=True, col=EMBER):
 
 def head(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, lw=None, shade=True, face=True, spark=None, sun=None, halo=True, **_):
     """The hero: a small moon for a head. It warms to gold when the sun comes up.
-    mood: calm, tired, woozy, scared, smug, cold, happy, laugh (talk opens the mouth further), shock, sad."""
+    mood: calm, tired, woozy, scared, smug, cold, happy, laugh (talk opens the mouth further), shock, sad, cross."""
     k = SUNNY[0] if sun is None else sun
     lw = lw or r * 0.115; skin = mix(MOON, GOLD, k); dark = mix(MOON_S, GOLD_S, k)
     c.save(); c.translate(x, y); c.rotate(tilt)
@@ -121,6 +121,7 @@ def head(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, lw
             c.set_source_rgb(*mix(rgb('8C7BD0'), EMBER, k * .6)); c.set_line_width(lw * .5); c.arc(px, py + ry * .62, rx * 1.2, math.pi * .2, math.pi * .8); c.stroke(); c.set_source_rgb(*INK)
         if mood in ('scared', 'cold', 'sad', 'shock'):
             c.set_line_width(lw * .7); d = .36 if wide else .27; c.move_to(px - s * r * .16, py - r * (d + .07)); c.line_to(px + s * r * .15, py - r * (d - .06)); c.stroke()
+        if mood == 'cross': c.set_line_width(lw * 1.0); c.move_to(px - s * r * .20, py - r * .17); c.line_to(px + s * r * .20, py - r * .35); c.stroke()
         if mood == 'smug':
             c.set_line_width(lw * .7); c.move_to(px - s * r * .15, py - r * .27); c.line_to(px + s * r * .15, py - r * .36); c.stroke()
     my = r * .50 + ly; c.set_source_rgb(*INK); c.set_line_width(lw * .78)
@@ -133,7 +134,7 @@ def head(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, lw
         for i in range(1, 7): c.line_to(lx - w + 2 * w * i / 6, my + (r * .07 if i % 2 else -r * .02))
         c.stroke()
     elif mood == 'shock': oval(lx, my + r * .04, r * .10, r * .14); c.fill()
-    elif mood == 'sad': c.arc(lx, my + r * .18, r * .18, math.pi * 1.2, math.pi * 1.8); c.stroke()
+    elif mood in ('sad', 'cross'): c.arc(lx, my + r * .18, r * .18, math.pi * 1.2, math.pi * 1.8); c.stroke()
     elif mood == 'woozy': c.move_to(lx - r * .2, my + r * .05); c.curve_to(lx - r * .08, my - r * .04, lx + r * .06, my + r * .14, lx + r * .2, my + r * .04); c.stroke()
     elif mood in ('smug', 'tired'): c.move_to(lx - r * .17, my + r * .02); c.curve_to(lx, my + r * .10, lx + r * .15, my + r * .05, lx + r * .24, my - r * .08); c.stroke()
     else: c.arc(lx, my - r * .12, r * .18, math.pi * .2, math.pi * .8); c.stroke()
