@@ -1,0 +1,135 @@
+# Plan: Dec 25, 2026 to Jan 31, 2027
+
+Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, built a week at a time. He approves a whole week at once, then it is scheduled. Every Short also goes on TikTok: everyone can watch, comments on, AI label on, music terms accepted. YouTube: public at its time, not made for kids, Entertainment, realistic-AI answer No.
+
+## How a building run works
+1. Pull `main`. Take the two lowest nights with status `todo` (or `building` for more than 3 hours). Set them to `building <UTC time>` and push at once. If the push is refused, pull and pick again: another run may be working.
+2. Never build past the week that is open. A week opens on the Thursday eight days before it starts (week 1 and week 2: Dec 24; week 3: Dec 31; week 4: Jan 7; week 5: Jan 14; week 6: Jan 21). If nothing in an open week is left, stop.
+3. Settings are a plan, not a promise. From week 2 on, look at the results in log.md and swap a setting if something else is clearly holding viewers better. Write the swap here. If a setting has no good official source, swap it.
+4. Follow GUIDE.md. Stories must not feel like one template: change the structure as well as the scenery (no A/B cards some nights, a different narrator problem, a choice where both are wrong, a story told backwards from sunrise). Read the last ten rows of log.md for twists already used.
+5. Push the finished mp4 (under 95 MB) to branch `outbox-w<week>` as `night-004.mp4`, adding to the branch and keeping what is there. Import it into vidIQ with `vidiq_video_upload`.
+6. Write `posts/night-004.md`: title (score 90 or more), description with sources, tags, vidIQ uploadId, raw URL with commit SHA, length. Set status `ready`. Add the row to log.md with status `Ready, not approved`.
+7. Do not create public posts, do not schedule, do not message Evan about single videos.
+8. When every video of a week has been public for two days, delete that week's outbox branch.
+
+## Approval
+The run that finishes a week sends Evan all of its videos with titles and times and asks for one yes for the week (week 1 is handled in the chat where he planned this). After his yes: post exactly as "Posting" in log.md says. If YouTube or TikTok refuses more uploads that day, do the earliest videos first and finish the next day: his yes covers those exact videos. Anything changed after his yes needs a new yes.
+
+## Sunday long videos (16:9, 8 to 10 minutes, noon Pacific, YouTube only)
+
+| No. | Sunday | Story | Status |
+|---|---|---|---|
+| L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | todo |
+| L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | todo |
+| L3 | Jan 10 | Life raft: 6 nights on the open ocean | todo |
+| L4 | Jan 17 | A city with no power: 7 winter nights | todo |
+| L5 | Jan 24 | Lost in the desert: 4 nights to the highway | todo |
+| L6 | Jan 31 | The light in the blizzard: the whole story behind Night 1 | todo |
+
+Long videos are new stories, never Shorts glued together: several nights with rising trouble, chapters, shots of 4 to 8 seconds, a real ending. Under 95 MB.
+
+## Week 1: Dec 25 to Dec 31
+
+| Night | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 4 | Dec 25, 5:00 AM | 3 AM carbon monoxide alarm on Christmas night | todo |
+| 5 | Dec 25, 5:00 PM | A bear standing outside your tent | todo |
+| 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | todo |
+| 7 | Dec 26, 5:00 PM | You fall through lake ice | todo |
+| 8 | Dec 27, 5:00 AM | Wolves around the cabin | todo |
+| 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | todo |
+| 10 | Dec 28, 5:00 AM | Boat capsized on a night sea | todo |
+| 11 | Dec 28, 5:00 PM | Lost on a desert hike with no water | todo |
+| 12 | Dec 29, 5:00 AM | A shark circling your kayak at dusk | todo |
+| 13 | Dec 29, 5:00 PM | Train dead in a tunnel | todo |
+| 14 | Dec 30, 5:00 AM | Moose blocking the trail | todo |
+| 15 | Dec 30, 5:00 PM | Flashlight dies deep in a cave | todo |
+| 16 | Dec 31, 5:00 AM | New Year's Eve firework that did not go off | todo |
+| 17 | Dec 31, 5:00 PM | Car stalled on the railroad tracks after midnight | todo |
+
+## Week 2: Jan 1 to Jan 7
+
+| Night | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 18 | Jan 1, 5:00 AM | Avalanche buries the trail | todo |
+| 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | todo |
+| 20 | Jan 2, 5:00 AM | Alligator by the canal | todo |
+| 21 | Jan 2, 5:00 PM | Flooded road at night | todo |
+| 22 | Jan 3, 5:00 AM | Gas smell in the basement | todo |
+| 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | todo |
+| 24 | Jan 4, 5:00 AM | Rip current at sunset | todo |
+| 25 | Jan 4, 5:00 PM | Tornado siren in the dark | todo |
+| 26 | Jan 5, 5:00 AM | Power line down on your car | todo |
+| 27 | Jan 5, 5:00 PM | Swallowed by a grain bin | todo |
+| 28 | Jan 6, 5:00 AM | Canoe flips on a cold river | todo |
+| 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats | todo |
+| 30 | Jan 7, 5:00 AM | Tent collapsing under snow | todo |
+| 31 | Jan 7, 5:00 PM | Lightning on an open ridge | todo |
+
+## Week 3: Jan 8 to Jan 14
+
+| Night | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 32 | Jan 8, 5:00 AM | Tsunami siren at a beach motel | todo |
+| 33 | Jan 8, 5:00 PM | Earthquake while you sleep | todo |
+| 34 | Jan 9, 5:00 AM | Eye of the hurricane | todo |
+| 35 | Jan 9, 5:00 PM | Snakebite far from the road | todo |
+| 36 | Jan 10, 5:00 AM | Cut off by the tide in a sea cave | todo |
+| 37 | Jan 10, 5:00 PM | Car sinking in a lake | todo |
+| 38 | Jan 11, 5:00 AM | Bison in the campground | todo |
+| 39 | Jan 11, 5:00 PM | Volcano ash falling at night | todo |
+| 40 | Jan 12, 5:00 AM | Heat wave with the power out | todo |
+| 41 | Jan 12, 5:00 PM | Whiteout on a summit | todo |
+| 42 | Jan 13, 5:00 AM | Bee swarm on the trail | todo |
+| 43 | Jan 13, 5:00 PM | Locked out on a roof in January | todo |
+| 44 | Jan 14, 5:00 AM | Small boat in thick fog | todo |
+| 45 | Jan 14, 5:00 PM | Flash flood in a slot canyon | todo |
+
+## Week 4: Jan 15 to Jan 21
+
+| Night | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 46 | Jan 15, 5:00 AM | Wildfire crossing the only road out | todo |
+| 47 | Jan 15, 5:00 PM | Mudslide after the rain stops | todo |
+| 48 | Jan 16, 5:00 AM | Life raft, first night | todo |
+| 49 | Jan 16, 5:00 PM | Frostbite on the walk home | todo |
+| 50 | Jan 17, 5:00 AM | Black ice on a bridge | todo |
+| 51 | Jan 17, 5:00 PM | A bat in your bedroom | todo |
+| 52 | Jan 18, 5:00 AM | Your friend stops shivering | todo |
+| 53 | Jan 18, 5:00 PM | Upside down in a tree well | todo |
+| 54 | Jan 19, 5:00 AM | Night swim among jellyfish | todo |
+| 55 | Jan 19, 5:00 PM | Trapped in a parking garage | todo |
+| 56 | Jan 20, 5:00 AM | Plane evacuation slide in the dark | todo |
+| 57 | Jan 20, 5:00 PM | Dust storm on the highway | todo |
+| 58 | Jan 21, 5:00 AM | Lost in a corn maze after closing | todo |
+| 59 | Jan 21, 5:00 PM | Fallen tree blocks the way out in an ice storm | todo |
+
+## Week 5: Jan 22 to Jan 28
+
+| Night | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 60 | Jan 22, 5:00 AM | Headache and stumbling at high altitude | todo |
+| 61 | Jan 22, 5:00 PM | Locked in a walk-in freezer | todo |
+| 62 | Jan 23, 5:00 AM | Ferris wheel stuck at the top | todo |
+| 63 | Jan 23, 5:00 PM | Shut in a shopping mall overnight | todo |
+| 64 | Jan 24, 5:00 AM | Lighthouse in a storm | todo |
+| 65 | Jan 24, 5:00 PM | Wild hogs around the truck | todo |
+| 66 | Jan 25, 5:00 AM | Crocodile river crossing | todo |
+| 67 | Jan 25, 5:00 PM | Left behind by the dive boat | todo |
+| 68 | Jan 26, 5:00 AM | Old mine shaft in a ghost town | todo |
+| 69 | Jan 26, 5:00 PM | Shelter-in-place alert on every phone | todo |
+| 70 | Jan 27, 5:00 AM | Off the boardwalk at the hot springs | todo |
+| 71 | Jan 27, 5:00 PM | Snowmobile dead miles from camp | todo |
+| 72 | Jan 28, 5:00 AM | Hot air balloon down in the trees | todo |
+| 73 | Jan 28, 5:00 PM | Stuck in a storm drain when it rains | todo |
+
+## Week 6: Jan 29 to Jan 31
+
+| Night | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 74 | Jan 29, 5:00 AM | Sinkhole opens in the street | todo |
+| 75 | Jan 29, 5:00 PM | Airboat dead in the swamp | todo |
+| 76 | Jan 30, 5:00 AM | Cable car swinging in the wind | todo |
+| 77 | Jan 30, 5:00 PM | Swinging bridge with broken planks | todo |
+| 78 | Jan 31, 5:00 AM | A week-long blackout, first night | todo |
+| 79 | Jan 31, 5:00 PM | Back to the blizzard: who was carrying the light (sequel to Night 1) | todo |

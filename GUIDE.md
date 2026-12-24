@@ -1,5 +1,7 @@
 # Make It To Morning: how to make a night
 
+The calendar and the building rules are in plan.md. Read it after this file.
+
 Faceless YouTube Shorts channel (@MakeItToMorningYT, UCmERwEGLALfPauUm8IlOj6A). One person, one bad night, a clock that runs to sunrise, A-or-B choices, real survival facts, and a last line that changes the story.
 
 ## Hero and brand (do not change)
@@ -23,7 +25,7 @@ A small guy with a cratered MOON for a head, orange ball cap with a sunrise badg
 6. `sh studio/finish.sh epNN "Night N - Short Name"`, then look at a contact sheet of the final file.
 
 ## Hand over
-Public file: `outbox` branch, one commit, force-pushed (keeps the repo small). Import into vidIQ with `vidiq_video_upload` and the raw.githubusercontent.com URL that uses the commit SHA.
+Public file: branch `outbox-w<week>`, see plan.md. Import into vidIQ with `vidiq_video_upload` and the raw.githubusercontent.com URL that uses the commit SHA.
 Title: under 100 characters, the danger first, then #scarystories #survival #animation (swap one for the topic if it scores better). Test 2 or 3 with vidiq_score_title and use 90 or higher.
 Description: two-line story hook, the tips, sources with links, "Written, drawn and voiced with AI. In a real emergency, call 911.", then 5 hashtags. Entertainment (24). Realistic-AI question: No (cartoon), as the owner chose.
 Nothing goes public until the owner has seen the draft and said yes.
