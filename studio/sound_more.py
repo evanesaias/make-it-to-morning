@@ -346,10 +346,18 @@ def smear(d=.42, seed=6):
 def bigsniff(d=.24, seed=1): r = np.random.default_rng(seed); t = T(d); w = r.normal(0, 1, len(t)); return (filt(w, [240, 900], 'band') * 1.2 + filt(w, [900, 3000], 'band') * .75) * np.clip(t / (d * .7), 0, 1) ** 1.3 * np.clip((d - t) / (d * .18), 0, 1) * (.8 + .2 * np.sin(2 * np.pi * 41 * t))
 
 # ---------- a moose, snow, and 1991 (night 14) ----------
-def moose_grunt(d=.55, f=92, seed=1, bend=0.0, nose=1.0):
-    """Short and deep, through a very long nose. bend: .5 ends higher, like a question; -.3 falls, like a sigh."""
-    r = np.random.default_rng(seed); n = int(d * SR); u = np.linspace(0, 1, n); fr = f * (1 + .10 * np.sin(np.pi * u) + bend * u ** 2.2) * (1 + .02 * np.interp(u, np.linspace(0, 1, 14), r.normal(0, 1, 14))); ph = 2 * np.pi * np.cumsum(fr) / SR; src = np.clip(np.sin(ph), 0, 1) ** 2.2 - .3 + .10 * r.normal(0, 1, n); y = filt(src, [260, 420], 'band') * 3.0 + filt(src, [720, 980], 'band') * 1.1 * nose + filt(src, 190) * .8; return np.tanh(y * 1.6) * adsr(d, .05, d * .35, 1.2)
-def scrape_snow(d=.34, seed=2): r = np.random.default_rng(seed); n = int(d * SR); g = np.interp(np.arange(n), np.linspace(0, n, 26), r.uniform(.15, 1, 26) ** 1.5); return filt(r.normal(0, 1, n), [380, 3400], 'band') * g * adsr(d, .03, .12)
+def moose_grunt(d=.55, f=92, seed=1, bend=0.0, mouth=.385):
+    """Short, deep and not impressed, through a very long nose. bend: .5 ends higher, like a question; -.3 falls, like a sigh. Found by a search with whatis.py: it hears a grunt here, where the first version was a car."""
+    r = np.random.default_rng(seed); n = int(d * SR); u = np.arange(n) / n; w = np.interp(np.arange(n), np.linspace(0, n, 14), r.normal(0, 1, 14)); ph = np.cumsum(f * 1.1026 * (1 + bend * (u - .35) + .45 * np.sin(np.pi * u)) * (1 + .0736 * w)) / SR; pul = np.exp(-(ph % 1) * 13.9); src = np.diff(np.concatenate([[0], pul])) * 3 * (1 - .79 * (np.floor(ph) % 2)) + r.normal(0, 1, n) * .142 * (.25 + .75 * pul); op = np.sin(np.pi * np.clip(u * 1.1, 0, 1)) ** 1.2
+    y = reson(src, 301, 45) * (1 - op) + reson(src, 301 * (1 + mouth), 45) * op + (reson(src, 1150, 65) * (1 - .5 * op) + reson(src, 1150 * (1 + .6 * mouth), 65) * .5 * op) * .62 + reson(src, 2316, 100) * .63; return np.tanh(y / np.abs(y).max() * 3.54) * np.clip(u / .139, 0, 1) ** 1.2 * np.clip((1 - u) / .10, 0, 1) ** 1.2
+def animal_breath(d=.34, out=True, seed=1, voice=.24):
+    """One breath of something with a big chest, in or out. Several in a row, .28 apart, are panting."""
+    r = np.random.default_rng(seed); n = int(d * (1 if out else .92) * SR); u = np.arange(n) / n; w = r.normal(0, 1, n); k = 1 if out else 1.23; y = reson(w, 430 * k, 152) + reson(w, 1009 * k, 120) * .55 + reson(w, 3671 * k, 232) * 1.09; y = y / np.abs(y).max()
+    if out: y = y + reson(np.diff(np.concatenate([[0], np.exp(-(np.cumsum(110 * (1 - .2 * u)) / SR % 1) * 6)])) * 3, 430, 200) * voice
+    return y * np.sin(np.pi * u ** .72) ** 2.2 * (1 if out else .5)
+def scrape_snow(d=.28, seed=2):
+    """A hoof drags through the snow: it starts low, ends bright, and has no beat in it that could pass for clapping."""
+    r = np.random.default_rng(seed); n = int(d * SR); u = np.arange(n) / n; w = r.normal(0, 1, n); m = int(d * 60) + 3; g = .25 + .75 * np.interp(np.arange(n), np.linspace(0, n, m), r.uniform(0, 1, m) ** 1.3); y = (filt(w, [700, 5000], 'band') * (1 - u) + filt(w, [1260, 9000], 'band') * u) * g; return y / np.abs(y).max() * np.sin(np.pi * u ** 1.2) ** 1.3
 def snow_gallop(d, bpm=400): return under(hooves(d, bpm), 700) * 1.1 + np.concatenate([np.concatenate([crunch(.10) * .5, np.zeros(max(1, int((60 / bpm - .10) * SR)))]) for _ in range(int(d * bpm / 60) + 2)])[:int(d * SR)] * .55
 def snow_thud(size=1.0): x = np.zeros(int(.7 * SR)); a = thump(58) * 1.1 * size; b = snowslide(.5) * .35; k = knock(330, .16) * .5; x[:len(a)] += a; x[:len(b)] += b; x[:len(k)] += k; return x
 def pip_pip(f=3950, n=2): return np.concatenate([np.concatenate([tone(f, .055, (1, .10)) * adsr(.055, .002, .006), np.zeros(int(.075 * SR))]) for _ in range(n)])      # a digital watch

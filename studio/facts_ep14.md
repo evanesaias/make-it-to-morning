@@ -18,13 +18,13 @@ Only in the pictures
 
 Only in the description
 - More people in Alaska are hurt by moose than by bears: Kenai Fjords: "in Alaska more people each year are injured by moose than by bears."
-- Talk softly and back away while it is calm: Kenai Fjords: "If it knows you're there, talk to it softly and move away slowly."
+- Knocked down: curl up, protect your head and keep still: Alaska Department of Fish and Game, the page on aggressive moose. Right and important, but the story has no room for it and is not that kind of story.
 
 The other numbers in the video
 - 4:54 PM and 7:56 AM are sunset and sunrise in Moose, Wyoming, in Grand Teton National Park, on Dec 30, 2026 (worked out with NOAA's formulas for the sun, not read from a page).
 
 Left out on purpose
-- What to do when a moose has knocked you down (curl up, protect your head, keep still): right and important, but this story has no room for it and it is not that kind of story. The first page has it.
+- Talking softly and backing away while the moose is calm: Kenai Fjords: "If it knows you're there, talk to it softly and move away slowly."
 - Cows with calves and dogs on a leash: other seasons, other story.
 - "Try to find an alternative route": the video shows why there is none here.
 
