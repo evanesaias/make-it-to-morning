@@ -76,7 +76,7 @@ def cap(c, r, lw, face=True, col=EMBER):
 
 def head(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, lw=None, shade=True, face=True, spark=None, sun=None, halo=True, **_):
     """The hero: a small moon for a head. It warms to gold when the sun comes up.
-    mood: calm, tired, woozy, scared, smug, cold, happy, shock, sad."""
+    mood: calm, tired, woozy, scared, smug, cold, happy, laugh (talk opens the mouth further), shock, sad."""
     k = SUNNY[0] if sun is None else sun
     lw = lw or r * 0.115; skin = mix(MOON, GOLD, k); dark = mix(MOON_S, GOLD_S, k)
     c.save(); c.translate(x, y); c.rotate(tilt)
@@ -102,9 +102,9 @@ def head(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, lw
     wide = mood in ('scared', 'shock')
     for s in (-1, 1):
         px, py = s * ex + lx, ey + ly; c.set_source_rgb(*INK)
-        if blink > .6 or mood == 'happy':
+        if blink > .6 or mood in ('happy', 'laugh'):
             c.set_line_width(lw * .85)
-            if mood == 'happy': c.arc(px, py + r * .06, rx * 1.25, math.pi * 1.1, math.pi * 1.9)
+            if mood in ('happy', 'laugh'): c.arc(px, py + r * .06, rx * 1.25, math.pi * 1.1, math.pi * 1.9)
             else: c.move_to(px - rx * 1.1, py + r * .03); c.line_to(px + rx * 1.1, py + r * .03)
             c.stroke()
         elif wide:
@@ -124,7 +124,9 @@ def head(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, lw
         if mood == 'smug':
             c.set_line_width(lw * .7); c.move_to(px - s * r * .15, py - r * .27); c.line_to(px + s * r * .15, py - r * .36); c.stroke()
     my = r * .50 + ly; c.set_source_rgb(*INK); c.set_line_width(lw * .78)
-    if talk > .08:
+    if mood == 'laugh':      # wide open, with the upper teeth
+        o = r * (.17 + .20 * min(1, talk)); w = r * .27; c.new_path(); c.move_to(lx - w, my - r * .10); c.curve_to(lx - w * .84, my + o, lx + w * .84, my + o, lx + w, my - r * .10); c.close_path(); c.set_source_rgb(*rgb('5A1C2C')); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw * .6); c.stroke(); c.move_to(lx - w * .82, my - r * .072); c.line_to(lx + w * .82, my - r * .072); c.line_to(lx + w * .68, my + r * .005); c.line_to(lx - w * .68, my + r * .005); c.close_path(); c.set_source_rgb(1, 1, 1); c.fill()
+    elif talk > .08:
         oval(lx, my, r * .14, r * (.04 + .12 * min(1, talk))); c.set_source_rgb(*mix(INK, EMBER, .25)); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw * .5); c.stroke()
     elif mood in ('scared', 'cold'):
         w = r * .24; c.move_to(lx - w, my)

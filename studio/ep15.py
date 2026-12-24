@@ -215,7 +215,7 @@ def s_sound(c, t, u, d):
 BEAT1 = [quiet.at(12) - .02 + .92 * i for i in range(4)]; BEAT2 = [q + .38 for q in BEAT1]
 def s_neither(c, t, u, d):
     """Two hearts."""
-    hb = lambda B, x, y, col, p: [ring(x, y, q + e, col, p * (1 if e == 0 else .7), 520, .85) for q in B for e in (0, .17)]; wide(c, t, hb(BEAT1, HX, HY - 150, HIS, .85) + hb(BEAT2, 1190, HY - 150, HERS, .95), True, .055, look=(0, 0), z=1.0 + .05 * ease(u / d), zx=700, zy=1080, dy=-70, mood='shock', blink=1 if 1.25 < u < 1.35 else 0); vignette(c, .6)
+    hb = lambda B, x, y, col, p: [ring(x, y, q + e, col, p * (1 if e == 0 else .7), 520, .85) for q in B for e in (0, .21)]; wide(c, t, hb(BEAT1, HX, HY - 150, HIS, .85) + hb(BEAT2, 1190, HY - 150, HERS, .95), True, .055, look=(0, 0), z=1.0 + .05 * ease(u / d), zx=700, zy=1080, dy=-70, mood='shock', blink=1 if 1.25 < u < 1.35 else 0); vignette(c, .6)
 
 # ---------------- a little light ----------------
 def s_crack(c, t, u, d):
@@ -245,30 +245,31 @@ def s_boots2(c, t, u, d):
     vignette(c, .45)
 def pair(c, t, cx=510.0, dark=.62, his=None, hers=None, holes=(), k=1.0, front=None):
     """Both of them, one column apart."""
-    X = 1478 - cx; chamber(c, cx); shaft_of(c, X, 500, 560, FLOOR + 20, 70, 620, .85 * k, t, floor=FLOOR + 20); a = bagged(c, HIM15 - cx, HY, 430, 'him', t, face=-1, **(his or {})); b = bagged(c, HER15 - cx, HY, 430, 'her', t, face=1, **(hers or {})); gloom(c, dark * .82, [(540, 1090, 760, 520, .98 * k, 0), (820, 700, 230, 660, .62 * k, .30)] + list(holes)); shaft_of(c, X, 500, 560, FLOOR + 20, 70, 620, .20 * k, t, floor=FLOOR + 20); soft(c, 560, FLOOR + 14, 430, 60, rgb('FFE9B0'), .45 * k); wash(c, rgb('FFC46A'), .07 * k); glow(c, X, 500, 260, rgb('FFF0C0'), .9 * k); front(c) if front else None; return a, b
+    X = 1478 - cx; chamber(c, cx); shaft_of(c, X, 500, 560, FLOOR + 20, 70, 620, .85 * k, t, floor=FLOOR + 20); his, hers = dict(his or {}), dict(hers or {}); y1, y2 = HY - his.pop('up', 0), HY - hers.pop('up', 0); a = bagged(c, HIM15 - cx, y1, 430, 'him', t, face=-1, **his); b = bagged(c, HER15 - cx, y2, 430, 'her', t, face=1, **hers); gloom(c, dark * .82, [(540, 1090, 760, 520, .98 * k, 0), (820, 700, 230, 660, .62 * k, .30)] + list(holes)); shaft_of(c, X, 500, 560, FLOOR + 20, 70, 620, .20 * k, t, floor=FLOOR + 20); soft(c, 560, FLOOR + 14, 430, 60, rgb('FFE9B0'), .45 * k); wash(c, rgb('FFC46A'), .07 * k); glow(c, X, 500, 260, rgb('FFF0C0'), .9 * k); front(c) if front else None; return a, b
 def s_she(c, t, u, d):
     """Hello."""
     a = she.at(0); b = she.at(1); tk = talk_amt(she, t); ln_ = ease(ramp(u, .0, .30))
     with Cam(c, 1.36 + .06 * ease(u / d), 540, 1010, 0, -40): pair(c, t, 510, .60, dict(lean=.15 * ln_, look=(1.3, 0), mood='shock', blink=1 if .9 < u < 1.0 else 0), dict(lean=-.15 * ln_, look=(-1.3, 0), talk=tk, mood='shock' if t < b - .1 else 'calm'))
     vignette(c, .36)
-HA1 = [laugh.at(1) + .02 + .185 * i for i in range(40) if laugh.at(1) + .02 + .185 * i < laugh.at(12) + .02]; HA2 = [laugh.at(1) + .20 + .205 * i for i in range(40) if laugh.at(1) + .20 + .205 * i < laugh.at(15) + .04]; HA3 = [laugh.at(5) + .06 + .31 * i for i in range(60) if laugh.at(5) + .06 + .31 * i < TOTAL - .12]
+HA0 = laugh.t0 - .22; HA1 = [HA0 + .185 * i for i in range(40) if HA0 + .185 * i < laugh.at(12) + .02]; HA2 = [HA0 + .17 + .205 * i for i in range(40) if HA0 + .17 + .205 * i < laugh.at(15) + .04]; HA3 = [laugh.at(5) + .06 + .31 * i for i in range(60) if laugh.at(5) + .06 + .31 * i < TOTAL - .12]
+def ha_(H_, t): return max([math.exp(-((t - q - .05) / .055) ** 2) for q in H_] + [0])      # how far a mouth is open and a belly is up
 def has(c, t, H_, x, y, col, size=84, way=1, up=1.0, life=.80, a=1.0):
     """Laughter one can read. Every HA has its own lane, so they never pile up."""
     for i, q in enumerate(H_): soundword(c, 'HA', x + (i % 3 - 1) * size * 1.42 * (1 if way >= 0 else -1), y - (i % 2) * size * .42, size * (.86 + .24 * (i * 7 % 5) / 4), col, t - q, life, 0, -150 * up, .16 * math.sin(i * 1.7), .22, a=a)
 def s_laugh(c, t, u, d):
     """The whole cave."""
-    j1, j2 = abs(math.sin(t * 17)), abs(math.sin(t * 15.4 + 1))
-    with Cam(c, 1.16 + .05 * ease(u / d), 540, 1010, 0, -40): pair(c, t, 510, .56, dict(lean=.05 + .06 * math.sin(t * 8), look=(.4, -.3), mood='happy', talk=0, crinkle=1.2), dict(lean=-.05 + .06 * math.sin(t * 7.3), look=(-.4, -.3), mood='happy', crinkle=1.2)); has(c, t, HA1, 285, 720, HIS, 92, -1); has(c, t, HA2, 800, 720, HERS, 92, 1); has(c, t, HA3, 110, 900, ITS, 46, 1, .3, .9, .8)
+    j1, j2 = ha_(HA1, t), ha_(HA2, t)
+    with Cam(c, 1.16 + .05 * ease(u / d), 540, 1010, 0, -40): pair(c, t, 510, .56, dict(lean=.05 + .06 * math.sin(t * 8), look=(.4, -.3), mood='laugh', talk=j1, up=12 * j1, crinkle=1.2), dict(lean=-.05 + .06 * math.sin(t * 7.3), look=(-.4, -.3), mood='happy', up=12 * j2, crinkle=1.2)); has(c, t, HA1, 285, 720, HIS, 92, -1); has(c, t, HA2, 800, 720, HERS, 92, 1); has(c, t, HA3, 110, 900, ITS, 46, 1, .3, .9, .8)
     vignette(c, .34)
 def s_youstop(c, t, u, d):
     """He is the first to hear it."""
     a = laugh.at(12) + .02; st_ = t > a; lk = ease(ramp(t, a + .16, a + .42))
-    with Cam(c, 1.70 + .06 * ease(u / d), 330, 980, 180, -60): pair(c, t, 510, .66, dict(look=(-1.3 * lk, 0) if st_ else (.3, -.3), mood='shock' if t > a + .10 else ('calm' if st_ else 'happy'), crinkle=0 if st_ else 1.2), dict(mood='happy', crinkle=1.0, lean=.04 * math.sin(t * 7.3)), k=.9)
+    with Cam(c, 1.70 + .06 * ease(u / d), 330, 980, 180, -60): pair(c, t, 510, .66, dict(look=(-1.3 * lk, 0) if st_ else (.3, -.3), mood='shock' if t > a + .10 else ('calm' if st_ else 'laugh'), talk=0 if st_ else ha_(HA1, t), up=0 if st_ else 12 * ha_(HA1, t), crinkle=0 if st_ else 1.2), dict(mood='happy', crinkle=1.0, up=12 * ha_(HA2, t), lean=.04 * math.sin(t * 7.3)), k=.9)
     has(c, t, HA1, 480, 640, HIS, 108, 1); has(c, t, HA2, 890, 600, HERS, 84, 1, .7); has(c, t, HA3, 150, 900, ITS, 70, 1, .4, .95); vignette(c, .42)
 def s_shestops(c, t, u, d):
     """And then she does."""
     a = laugh.at(15) + .04; st_ = t > a; lk = ease(ramp(t, a + .14, a + .40)); dim_ = ease(ramp(t, a + .1, TOTAL - 2.4))
-    with Cam(c, lerp(1.70, 1.36, ease(ramp(t, a + .05, a + .5))), lerp(790, 540, ease(ramp(t, a + .05, a + .5))), 1000, lerp(-220, 0, ease(ramp(t, a + .05, a + .5))), -50): pair(c, t, 510, lerp(.60, .82, dim_), dict(look=(-1.3, 0), mood='shock'), dict(look=(-1.35 * lk, 0) if st_ else (-.3, -.3), mood='shock' if t > a + .08 else ('calm' if st_ else 'happy'), crinkle=0 if st_ else 1.2), k=1 - .45 * dim_)
+    with Cam(c, lerp(1.70, 1.36, ease(ramp(t, a + .05, a + .5))), lerp(790, 540, ease(ramp(t, a + .05, a + .5))), 1000, lerp(-220, 0, ease(ramp(t, a + .05, a + .5))), -50): pair(c, t, 510, lerp(.60, .82, dim_), dict(look=(-1.3, 0), mood='shock'), dict(look=(-1.35 * lk, 0) if st_ else (-.3, -.3), mood='shock' if t > a + .08 else ('calm' if st_ else 'happy'), up=0 if st_ else 12 * ha_(HA2, t), crinkle=0 if st_ else 1.2), k=1 - .45 * dim_)
     has(c, t, HA2, 700, 620, HERS, 108, 1); has(c, t, HA3, 170, 850 - 120 * lk, ITS, 82, 1, .3, .95); vignette(c, .45 + .15 * dim_)
 def s_end(c, t, u, d):
     """Look at it again. It is the first picture."""
@@ -278,7 +279,7 @@ def s_end(c, t, u, d):
 
 SHOTS = [(0, s_beam), (DEAD, s_deep), (hook.at(7) - .10, s_echo), (call.t0 - .08, s_phone), (call.at(2) - .06, s_hand), (call.at(11) - .10, s_idea), (call.at(15) - .10, s_brain), (title.t0 - .06, s_title)]
 SHOTS += [(stay.t0 - .08, s_feel), (stay.at(8) - .10, s_sit), (stay.t1 + .04, s_pit), (yell.t0 - .08, s_yell), (e1.t0 - .06, s_e1), (just.t0 - .04, s_nice), (wh.t0 - .08, s_wh), (wh.at(7) - .10, s_blow), (B4[0] - .14, s_count), (four.t0 - .04, s_only), (bag.t0 - .08, s_cold), (bag.at(4) - .10, s_bag), (bag.at(11) - .10, s_true),
-          (three.t0 - .10, s_three), (e2.t0 - .05, s_hello), (didnt.t0 - .05, s_didnt), (quiet.t0 - .06, s_move), (quiet.at(4) - .08, s_breathe), (quiet.at(7) - .08, s_sound), (quiet.at(12) - .10, s_neither), (sun.t0 - .10, s_crack), (sun.at(8) - .10, s_fall), (sun.at(16) - .10, s_boots), (sun.at(20) - .12, s_boots2), (she.t0 - .08, s_she), (laugh.t0 - .08, s_laugh), (laugh.at(10) - .10, s_youstop), (laugh.at(13) - .10, s_shestops), (end.t0 - .08, s_end)]
+          (three.t0 - .10, s_three), (e2.t0 - .05, s_hello), (didnt.t0 - .05, s_didnt), (quiet.t0 - .06, s_move), (quiet.at(4) - .08, s_breathe), (quiet.at(7) - .08, s_sound), (quiet.at(12) - .10, s_neither), (sun.t0 - .10, s_crack), (sun.at(8) - .10, s_fall), (sun.at(16) - .10, s_boots), (sun.at(20) - .12, s_boots2), (she.t0 - .08, s_she), (laugh.t0 - .27, s_laugh), (laugh.at(10) - .10, s_youstop), (laugh.at(13) - .10, s_shestops), (end.t0 - .08, s_end)]
 START = {f.__name__: a for a, f in SHOTS}
 STARTS = [a for a, _ in SHOTS] + [TOTAL]
 

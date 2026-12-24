@@ -384,3 +384,100 @@ def ninetyone(bars=2, beat=.262, lead=True, seed=9):
         for s_ in (0, 3, 6): [put(fm(f, .5, 1.4, 14.0, .05) * decay(.5, .20, .002) + fm(f, .5, 1.0, 1.0, .3) * decay(.5, .22, .002) * .8, o + s_ * e8, .085, -.4 + .27 * j) for j, f in enumerate(ch)]
         if lead: [put(fm(f, .22, 1.8, 2.0, .10) * adsr(.22, .004, .06), o + s_ * e8, .10, .25) for s_, f in (((1, 784.0), (2, 932.3), (3, 880.0), (5, 784.0), (7, 587.3)) if b % 2 == 0 else ((0, 698.5), (2, 784.0), (4, 932.3), (5, 880.0), (6, 784.0)))]
     return x
+
+# ---------- a cave that answers (night 15) ----------
+def reson(x, f, bw): r = np.exp(-np.pi * bw / SR); return lfilter([1 - r], [1, -2 * r * np.cos(2 * np.pi * f / SR), r * r], x) * 2 * np.sin(np.pi * f / SR) ** .3      # one resonance of a throat, a pipe or a box
+def cave(x, d=3.0, tau=.80, lo=3600, seed=41, pre=.045):
+    """Only what a big dark room gives back: not the sound itself, and a little late."""
+    w = reverb(x, d, tau, lo, 1.0, seed); w[:len(x)] -= x[:, None] if x.ndim == 1 else x; return np.concatenate([np.zeros((int(pre * SR), 2)), w])
+def in_cave(x, wet=.6, **k): w = cave(x, **k) * wet; w[:len(x)] += x[:, None] if x.ndim == 1 else x; return w
+def cavedrip(f=1190.0, wet=.40, d=2.2, tau=.66, seed=1):
+    """A drop falls into a puddle a long way off: the tap, and 30 ms later the bubble that sings upward."""
+    r = np.random.default_rng(seed); t = T(.05); y = np.zeros(int(.085 * SR)); y[:len(t)] += filt(r.normal(0, 1, len(t)) * np.exp(-t / .0032), [900, 7000], 'band') * 1.5; k = int(.030 * SR); ph = 2 * np.pi * np.cumsum(f * (1 + 1.15 * (1 - np.exp(-t / .041)))) / SR; y[k:k + len(t)] += np.sin(ph) * np.exp(-t / .0101) * np.clip(t / .001, 0, 1); return in_cave(y, wet, d=d, tau=tau, lo=6600, seed=43)
+def stone(f=620.0, d=.12, seed=1):
+    """A pebble hits rock: a short dry tap with no note in it."""
+    r = np.random.default_rng(seed); t = T(d); y = sum(a * np.sin(2 * np.pi * f * m * r.uniform(.97, 1.03) * t + r.uniform(0, 6)) * np.exp(-t / q) for m, a, q in ((1, 1, .011), (1.83, .8, .008), (2.76, .7, .006), (4.31, .5, .004), (6.12, .35, .003))); return (y + filt(r.normal(0, 1, len(t)), [f * .8, min(9500, f * 9)], 'band') * np.exp(-t / .0045) * 1.6) * np.clip(t / .0004, 0, 1) * .7
+def peawhistle(d=.25, f=3360.0, trill=37.8, seed=1, breath=.09, glide=.21, fm=.0375, two=.16):
+    """A whistle with a pea in it. Lower, slower and with more breath it is somebody else's."""
+    r = np.random.default_rng(seed); t = T(d); m = np.sin(2 * np.pi * trill * (1 + .06 * r.normal()) * t + r.uniform(0, 6)); ph = 2 * np.pi * np.cumsum(f * (1 - glide * np.exp(-t / .018)) * (1 + fm * m)) / SR
+    return (np.sin(ph) + two * np.sin(2 * ph) + filt(r.normal(0, 1, len(t)), [f * .6, min(9500, f * 2.2)], 'band') * breath) * np.clip(t / .012, 0, 1) * np.clip((d - t) / .03, 0, 1) * .75
+def crinkle(d=.16, seed=1, rest=.19):
+    """A plastic bag that only wanted to help: bursts of very short ticks, few of them loud, and the film hissing under them."""
+    r = np.random.default_rng(seed); n = int(d * SR); x = np.zeros(n); t = 0.0
+    while t < d - .03:
+        L_ = .199 * r.uniform(.4, 1.6); g = r.uniform(.25, 1) ** 1.5
+        for q in np.sort(r.random(int(56 * r.uniform(.4, 1.6)) + 2)) ** .87:
+            j = int((t + q * L_) * SR); m = int(r.uniform(.4, 1.6) * .0047 * SR) + 4; f = np.exp(r.uniform(6.64, 8.464)); w = r.normal(0, 1, m) * 1.5 + np.sin(2 * np.pi * f * np.arange(m) / SR + r.uniform(0, 6))
+            if j + m < n: x[j:j + m] += w * np.exp(-np.arange(m) / (m * .28)) * g * min(6, r.pareto(3.6))
+        t += L_ + r.exponential(rest)
+    y = filt(filt(x, 1140, 'high'), 14000); k = max(3, int(d * 14)); e = np.interp(np.arange(n), np.linspace(0, n, k), r.uniform(0, 1, k) ** 2); return (y / (np.abs(y).max() + 1e-9) + filt(r.normal(0, 1, n), [765, 14000], 'band') * e * .109) * adsr(d, .008, .05)
+def heartbeat(hi=1.0, seed=1, top=.12, low=320):
+    """Lub-dub from the inside. The upper half (top) is there for phones, which have no bass."""
+    r = np.random.default_rng(seed); th = lambda f, d, g: (np.sin(2 * np.pi * np.cumsum(f * (1 + .59 * np.exp(-T(d) / .02))) / SR) * np.exp(-T(d) / .022) + filt(r.normal(0, 1, int(d * SR)), [60, 190], 'band') * np.exp(-T(d) / .057) * 1.03 + top * (np.sin(2 * np.pi * np.cumsum(f * 2.6 * (1 + .5 * np.exp(-T(d) / .015))) / SR) * np.exp(-T(d) / .026) + filt(r.normal(0, 1, int(d * SR)), [180, 620], 'band') * np.exp(-T(d) / .030) * .8)) * np.clip(T(d) / .010, 0, 1) * g
+    x = np.zeros(int(.55 * SR)); a, b = th(71 * hi, .30, 1.0), th(87 * hi, .25, .62); x[:len(a)] += a; k = int(.21 * SR); x[k:k + len(b)] += b; return filt(np.tanh(x * 1.5), low) * .9
+def chatter(n, gap=.085, seed=1): r = np.random.default_rng(seed); x = np.zeros(int((n * gap + .1) * SR)); [x.__setitem__(slice(int(i * gap * SR), int(i * gap * SR) + int(.05 * SR)), knock(r.uniform(900, 1300), .05) * r.uniform(.6, 1)) for i in range(n)]; return x      # teeth
+def spoken(ep, name, text, voice, speed=1.0):
+    """One extra word from the voice model, for a laugh or a shout that is not a line of the script. Made once, then kept in audio/epNN."""
+    import os; f = f'audio/{ep}/{name}.wav'
+    if not os.path.exists(f): from kokoro_onnx import Kokoro; a, sr = Kokoro('/home/claude/models/kokoro/kokoro-v1.0.onnx', '/home/claude/models/kokoro/voices-v1.0.bin').create(text, voice=voice, speed=speed, lang='en-us'); sf.write(f, a, sr)
+    a, sr = sf.read(f); return resample_poly(a, SR, sr)
+def snoring(d=.61, seed=1, f0=80.6):
+    """Somebody who can sleep anywhere."""
+    r = np.random.default_rng(seed); n = int(d * SR); u = np.arange(n) / n; ph = np.cumsum(f0 * (1 + .26 * np.sin(np.pi * u)) * (1 + .05 * np.interp(np.arange(n), np.linspace(0, n, 20), r.normal(0, 1, 20)))) / SR % 1; pul = np.exp(-ph * 5.66); src = np.diff(np.concatenate([[0], pul])) * 2 + r.normal(0, 1, n) * (.11 + 1.1 * pul); y = reson(src, 664, 120) + reson(src, 1166, 187) * .7 + reson(src, 2952, 294) * .4; y = y / np.abs(y).max() * np.clip(u / .33, 0, 1) ** 1.2 * np.clip((1 - u) / .10, 0, 1) ** 1.2
+    m = int(.244 * SR); w = r.normal(0, 1, m); out_ = (reson(w, 996, 300) + reson(w, 1700, 500) * .5) * np.sin(np.pi * (np.arange(m) / m) ** .6) ** 1.5 * .05; return np.concatenate([y, np.zeros(int(.04 * SR)), out_])      # and the air comes out again
+def gasp(d=.42, seed=1, voice=.13):
+    """Air in, fast."""
+    r = np.random.default_rng(seed); n = int(d * SR); u = np.arange(n) / n; w = r.normal(0, 1, n); y = reson(w, 1300, 120) + reson(w, 2119, 150) * 1.16 + reson(w, 4364, 300) * .56; v = reson(np.diff(np.concatenate([[0], np.sin(2 * np.pi * np.cumsum(259 * (1 + .5 * u)) / SR) ** 3])) * 9, 1300, 160) * voice; return (y / np.abs(y).max() + v) * np.sin(np.pi * u ** .82) ** 1.8
+def chirps(seed=1, f=3620.0, n=6):
+    """A real bird this time: every note bends, no two are alike."""
+    r = np.random.default_rng(seed); x = np.zeros(int((n * .11 + .1) * SR)); q = 0.0
+    for _ in range(n): d = .0502 * r.uniform(.7, 1.3); t = T(d); u = t / d; ph = 2 * np.pi * np.cumsum(f * r.uniform(.85, 1.2) * (1 + .72 * r.choice((-1, 1)) * (u - .5) + .5 * np.sin(np.pi * u)) * (1 + .018 * np.sin(2 * np.pi * 86 * t))) / SR; y = (np.sin(ph) + .15 * np.sin(2 * ph)) * np.sin(np.pi * u) ** .9; k = int(q * SR); m = min(len(y), len(x) - k); x[k:k + m] += y[:m]; q += d + .052 * r.uniform(.6, 1.5)
+    return x
+def repitch(x, want, d=None, lo=85, hi=420):
+    """The same voice on another note, without turning into a mouse (PSOLA). want(u): the pitch at u = 0..1; d: the new length."""
+    y = filt(x, 900); w = int(.030 * SR); hop = int(.005 * SR); f = []
+    for i in range(0, len(x), hop):
+        s = y[max(0, i - w // 2):i + w // 2]; s = s - s.mean(); r = np.correlate(s, s, 'full')[len(s) - 1:]; a, b = int(SR / hi), min(len(s) - 2, int(SR / lo)); k = a + int(np.argmax(r[a:b])) if b > a else a; f.append(SR / k if b > a and r[0] > 1e-2 and r[k] > .35 * r[0] else 0)
+    f = np.array(f); on = np.where(f > 0)[0]
+    if len(on) < 3: return x
+    i0, i1 = on[0] * hop, min(len(x) - 1, on[-1] * hop); med = np.median(f[on]); per = lambda i: SR / (lambda q: q if q > 0 and .6 < q / med < 1.6 else med)(f[min(len(f) - 1, int(i / hop))]); m = [i0 + int(np.argmax(y[i0:i0 + int(per(i0))]))]
+    while m[-1] + 1.3 * per(m[-1]) < i1: p = per(m[-1]); a = int(m[-1] + .78 * p); m.append(a + int(np.argmax(y[a:a + max(2, int(.44 * p))])))
+    m = np.array(m); d_ = (m[-1] - m[0]) / SR if d is None else d; out_ = np.zeros(int((m[0] / SR + d_ + .05) * SR)); on_ = x[:m[0]] * np.clip((m[0] - np.arange(m[0])) / (.006 * SR), 0, 1); out_[:len(on_)] += on_; t = 0.0
+    while t < d_:
+        u = t / d_; j = m[int(np.argmin(np.abs(m - (m[0] + u * (m[-1] - m[0])))))]; p = int(per(j)); g = x[max(0, j - p):j + p]; g = g * np.hanning(len(g)); k = int(m[0] + t * SR) - min(j, p); q = max(0, -k); e = min(len(g), len(out_) - k); out_[k + q:k + e] += g[q:e]; t += 1 / want(u)
+    return out_
+# The settings were found by a search: whatis.py had to call the result a laugh. Man, woman, and something large.
+LAUGH = {'him': dict(run=8, fall=.94, d=.098, jit_t=.008, jit_p=.048, soft=.031, rise=.321, drop=.6, att=.203, rel=.328, breathy=.38, h=.05, h_d=.096, gasp=.12, bw=1.154, f1=621, f2=1665, a2=1.2, p0=257.6, size=.946),
+         'her': dict(run=8, fall=.939, d=.103, jit_t=.014, jit_p=.037, soft=.039, rise=.257, drop=.285, att=.433, rel=.426, breathy=.732, h=.05, h_d=.102, gasp=.194, bw=.905, f1=563, f2=1507, a2=1.223, p0=304, size=1.15),
+         'deep': dict(run=7, fall=1.0, d=.083, jit_t=.018, jit_p=.08, soft=.052, rise=.344, drop=.05, att=.362, rel=.578, breathy=.091, h=.05, h_d=.06, gasp=.094, bw=.7, f1=608, f2=1792, a2=.649, p0=131.9, size=.886)}
+def laughter(times, who='him', seed=1, **k):
+    """Somebody laughs: one 'ha' per time, each a little lower than the last, then up again. Add it at times[0] - .16. who: a name from LAUGH; single settings can be changed, such as p0=300 (pitch) or size=.8 (a longer throat)."""
+    P = {**LAUGH[who], **k}; r = np.random.default_rng(seed); n = int((times[-1] - times[0] + .96) * SR); src, nz = np.zeros(n), np.zeros(n)
+    def put(b, y, j): a = max(0, -j); e = min(len(y), n - j); b[j + a:j + e] += y[a:e] if e > a else 0
+    for i, q in enumerate(times):
+        c = i % P['run']; q = q - times[0] + .16 + r.normal(0, P['jit_t']); m = int(P['d'] * r.uniform(.85, 1.15) * (1.25 if c == 0 else 1) * SR); p = P['p0'] * P['fall'] ** c * r.uniform(1 - P['jit_p'], 1 + P['jit_p']); g = (1 - P['soft'] * c) * r.uniform(.8, 1); u = np.arange(m) / m; ph = np.cumsum(p * (1 + P['rise'] * np.sin(np.pi * np.clip(u * 1.6, 0, 1)) - P['drop'] * u)) / SR % 1
+        pul = np.diff(np.concatenate([[0], np.where(ph < .55, np.sin(np.pi * ph / .55) ** 2, 0)])) * 14 * (200 / p) ** .5; env = np.clip(u / P['att'], 0, 1) ** 1.2 * np.clip((1 - u) / P['rel'], 0, 1) ** 1.1; j = int(q * SR); put(src, pul * env * g, j); put(nz, r.normal(0, 1, m) * env * P['breathy'] * (.4 + .6 * np.sin(np.pi * ph)) * g, j)
+        mh = int(P['h_d'] * r.uniform(.8, 1.2) * SR); put(nz, r.normal(0, 1, mh) * np.sin(np.pi * (np.arange(mh) / mh) ** .8) ** 1.2 * P['h'] * g, j - int(mh * .82))
+        if c == P['run'] - 1 and P['gasp']: mg = int(.20 * SR); put(nz, r.normal(0, 1, mg) * np.sin(np.pi * (np.arange(mg) / mg) ** 1.4) ** 1.5 * P['gasp'], j + m + int(.02 * SR))
+    y = sum(reson(src + nz, f * P['size'], bw * P['bw']) * a for f, bw, a in ((P['f1'], 110, 1.0), (P['f2'], 130, P['a2']), (2650, 190, .42), (3650, 260, .25))) + nz * .02; y = filt(y, 5200, 'low', 1); return y / np.abs(y).max()
+ASK = (((370.0, 1), (493.9, 1), (587.3, 2)), ((392.0, 1), (493.9, 1), (659.3, 2)), ((370.0, 1), (466.2, 1), (554.4, 2)), ((293.7, 1), (370.0, 1), (493.9, 2)))      # our own, B minor: three notes, and the cave says them again
+ASK_D = (((220.0, 1), (293.7, 1), (370.0, 2)), ((246.9, 1), (293.7, 1), (392.0, 2)), ((220.0, 1), (277.2, 1), (329.6, 2)), ((293.7, 1), (370.0, 1), (440.0, 2)))      # the same in D major
+def tune_(voice, f, d): return {'pluck': lambda: pluck(f, max(.35, d), 2300), 'mbox': lambda: mbox(f * 2, 1.1) * .55, 'reed': lambda: reed(f, d * .92), 'flute': lambda: flute(f, d * 1.1) * .6, 'string': lambda: string(f, .9, .7, .994, 3) * .7}[voice]()
+def callback(beat=.2, bars=1, bar0=0, voice='pluck', back='mbox', major=False, low=True, far=.75, gap=0.0):
+    """The tune of the cave. Left: three notes. Right, an octave up and far away: the same three."""
+    S_ = ASK_D if major else ASK; bar = 8 * beat + gap; x = np.zeros((int((bars * bar + 3.2) * SR), 2)); z = np.zeros((len(x), 2))
+    def put(b_, y, t, p): k = int(t * SR); m = min(len(y), len(b_) - k); b_[k:k + m, 0] += y[:m] * min(1, 1 - p); b_[k:k + m, 1] += y[:m] * min(1, 1 + p)
+    for b in range(bars):
+        pos = 0; S = S_[(b + bar0) % 4]
+        for f, l in S: put(x, tune_(voice, f * (2 if major else 1), l * beat), b * bar + pos * beat, -.35); put(z, tune_(back, f * (2 if major else 1) * (1 if back == 'mbox' else 2), l * beat), b * bar + gap / 2 + (pos + 4) * beat, .45) if back else None; pos += l
+        if low: put(x, bass(S[0][0] / (2 if major else 4) * 1.0, beat * 3.4), b * bar, 0); put(x, bass(S[1][0] / (2 if major else 4), beat * 3.4), b * bar + 4 * beat + gap / 2, 0)
+    return x + z * .8 + cave(z, d=2.2, tau=.6, lo=6000)[:len(x)] * far
+def together(beat=.16, bars=4, shift=1.0):
+    """The same tune when there are two of them: both at once, in thirds, over a small band."""
+    x = np.zeros((int((bars * 4 * beat + 1.0) * SR), 2)); T3 = {220.0: 293.7, 246.9: 293.7, 277.2: 329.6, 293.7: 370.0, 329.6: 392.0, 370.0: 440.0, 392.0: 493.9, 440.0: 587.3}
+    def put(y, t, p=0.0): k = int(t * SR); m = min(len(y), len(x) - k); x[k:k + m, 0] += y[:m] * min(1, 1 - p); x[k:k + m, 1] += y[:m] * min(1, 1 + p)
+    for b in range(bars):
+        S = ASK_D[b % 4]; pos = 0; t0 = b * 4 * beat
+        for f, l in S: put(reed(f * 2 * shift, l * beat * .9) * .75, t0 + pos * beat, -.4); put(reed(T3[f] * 2 * shift, l * beat * .9) * .55, t0 + pos * beat, .4); put(mbox(f * 4 * shift, .5) * .22, t0 + pos * beat, .4); pos += l
+        for h in (0, 1): put(bass(S[h][0] / 2 * shift, beat * 1.4) * .9, t0 + 2 * h * beat); put(np.tanh(sum(tone(q[0] * shift, beat * .5, (1, .5, .2)) for q in S) * .5) * adsr(beat * .5, .004, .03) * .34, t0 + (2 * h + 1) * beat); put(filt(white(.05), 5000, 'high') * decay(.05, .012) * .16, t0 + (2 * h + 1) * beat, .2)
+    return x
