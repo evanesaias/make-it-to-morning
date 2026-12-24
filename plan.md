@@ -41,8 +41,8 @@ Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built t
 | 5 | Dec 25, 5:00 PM | A bear standing outside your tent | scheduled |
 | 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | ready |
 | 7 | Dec 26, 5:00 PM | You fall through lake ice | ready |
-| 8 | Dec 27, 5:00 AM | Wolves around the cabin | building 2026-12-24 10:24 UTC |
-| 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | building 2026-12-24 10:24 UTC |
+| 8 | Dec 27, 5:00 AM | Wolves around the cabin | ready |
+| 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | ready |
 | 10 | Dec 28, 5:00 AM | Boat capsized on a night sea | todo |
 | 11 | Dec 28, 5:00 PM | Lost on a desert hike with no water | todo |
 | 12 | Dec 29, 5:00 AM | A shark circling your kayak at dusk | todo |

@@ -7,7 +7,7 @@ from assets_camp import bubble
 SAY['man'] = rgb('9CC8FF')
 PLAN = [('hook', 0, .18), ('call', .12, .18), ('live', .46, .10), ('sure', .10, .22), ('title', .06, .34), ('q1', .10, 1.0), ('a1', .06, .18), ('nine', .08, .14), ('disp', .10, .24), ('light', .12, .22), ('lamp', .10, .26), ('mid', .18, .10), ('cat', .12, .62), ('ring', .14, .14), ('empty', .12, .18), ('couch', .18, .95), ('sun', .16, .60), ('end', .12, 1.80)]
 L, TOTAL = timeline('ep09', PLAN)
-CH = caption_chunks(L)
+CH = join_caption(caption_chunks(L), 'end', 2, TOTAL)   # "it was your house" must never stand alone
 hook, call, live, sure, title, q1, a1, nine, disp, light, lamp_, mid_, cat_, ring, empty, couch, sun, end = [L[k] for k, _, _ in PLAN]
 for ch in CH:
     if ch['key'] == 'hook' and ch['t0'] > hook.at(10) - .10 or ch['key'] == 'a1' and ch['words'][0][0] == 'NEVER': ch['col'] = EMBER
@@ -342,7 +342,7 @@ def s_end(c, t, u, d):
         rowhouse(c, 265, 1130, 520, t, 0, 1, '14', p14, .95, inside=lambda c: (c.set_source_rgb(*rgb('3A2A48')), c.paint())); rowhouse(c, 811, 1130, 520, t, 0, 1, '16', p16, 0, who)
         for x0, pp in ((265, p14), (811, p16)):
             if 0 < pp < 1: [puff(c, x0 + (i - 2) * 14, 790 + 330 * pp + 10 * i, 12, (1, 1, 1), .8 * (1 - pp)) for i in range(5)]
-        police_car(c, 262, 1420, 470, t); officer(c, lerp(300, 486, ease(ramp(u, .35, d - 1.0))), 1236, 292, t, look=(.6, 0), face=1, arm=(.12, .17))
+        police_car(c, 300, 1672, 470, t); officer(c, lerp(300, 486, ease(ramp(u, .35, d - 1.0))), 1236, 292, t, look=(.6, 0), face=1, arm=(.12, .17))
         man(c, mx, 1184, 262, None, t, arm=(.20 + .03 * fist(t), -.13 - .02 * fist(t)) if there else (.06, .20), arml=(-.05, .24), mood='mad' if there else 'calm', step=t * 11 if not there else None, look=(1.2, -.3), lit=1, facing=1 if there else 0)
         if k and there: [line(c, [(704 + math.cos(q) * 30, 966 + math.sin(q) * 30), (704 + math.cos(q) * 58, 966 + math.sin(q) * 58)], 9, INK, fist(t)) for q in (-2.2, -1.57, -.9)]
     vignette(c, .26)
