@@ -33,6 +33,8 @@ Christmas in every shot: tree lights, stockings, snow on the roof, cookies and m
 
 ## Week 1: Dec 25 to Dec 31
 
+Asked Dec 24, 2026, 08:06 UTC: week 1 starts in under 36 hours and is not complete, so the run that built nights 4 and 5 sent Evan those two videos and asked for a yes for them only (not the whole week). No answer yet. Before anyone posts them, check log.md and `vidiq_social_post_list`: the planning chat may have done it already, and nothing may go out twice.
+
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
 | 4 | Dec 25, 5:00 AM | CHRISTMAS SPECIAL (Evan asked for this one): 3 AM on Christmas, thumps on the roof, then the carbon monoxide alarm | ready |
