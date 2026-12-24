@@ -77,11 +77,13 @@ def reverse_swell(x, d=1.0, tau=.35):  # a ghost of the line that rises into it.
 # ---- voices in, everything out ----
 ROOM = {'narrator': (.5, .09, 4500, .05), 'book': (1.2, .30, 3800, .16), 'ruth': (.35, .06, 5000, .04), 'speaker': (.4, .06, 4200, .10), 'mechanic': (1.1, .24, 3600, .15)}
 GAIN = {'book': 1.0, 'ruth': 1.05, 'driver': 1.05, 'dispatcher': .82, 'speaker': .92, 'mechanic': 1.05}
+EFFECT = {}      # who -> function(samples): what happens to a voice on its way to us, e.g. EFFECT['man'] = behind_door
 def put_voices(E, V):
     out = {}
     for o in E.L.values():
         x, sr = sf.read(o.wav); x = resample_poly(x, SR, sr); act = np.abs(x) > .02; x = x / np.sqrt((x[act] ** 2).mean()) * .15
         if o.who == 'narrator': x = x + .35 * filt(x, 3200, 'high') - .15 * filt(x, 160)
+        if o.who in EFFECT: r0 = np.sqrt((x[act] ** 2).mean()); x = EFFECT[o.who](x); x = x * r0 / np.sqrt((x[act] ** 2).mean())
         x = x * GAIN.get(o.who, 1.0); pk = np.tanh(x * 1.7) / 1.7 * 1.08; out[o.key] = pk; V.add(reverb(pk, *ROOM[o.who]) if o.who in ROOM else pk, o.t0)
     return out
 def smooth(x, s=.06): return filt(np.concatenate([np.full(SR, x[0]), x]), 1 / (2 * np.pi * s), 'low', 1)[SR:]

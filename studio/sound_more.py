@@ -87,3 +87,65 @@ def honk(f=520, d=.16, seed=1):
 def knock(f=240, d=.18): return (tone(f, d, (1, .5, .3)) * decay(d, .030) + filt(white(d), [500, 2600], 'band') * decay(d, .010)) * .9      # wood on wood
 def snore(d=1.0): t = T(d); return filt(white(d), [120, 900], 'band') * (.35 + .65 * np.clip(np.sin(2 * np.pi * np.linspace(24, 31, len(t)) * t), 0, 1) ** 2) * adsr(d, d * .5, d * .25) * 1.5
 def squeak(d=.5, f=900): t = T(d); return np.sin(2 * np.pi * np.cumsum(f * (1 + .30 * np.sin(np.pi * t / d)) * (1 + .02 * np.sin(2 * np.pi * 60 * t))) / SR) * (.6 + .4 * np.sin(2 * np.pi * 47 * t)) * adsr(d, .08, .2)
+
+# ---------- wolves (night 8) ----------
+def ease_(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
+def howl(f=440, d=1.5, seed=1, fall=.30, breath=.10):
+    """One wolf: the voice slides up into the note, holds it with a slow waver, and sinks at the end."""
+    r = np.random.default_rng(seed); t = T(d); x = t / d; a = r.uniform(.16, .26); g = .58 + .42 * ease_(t / a); dr = 1 + .022 * np.sin(2 * np.pi * r.uniform(.45, .8) * t + r.uniform(0, 6)) + .006 * np.sin(2 * np.pi * r.uniform(4.8, 5.8) * t) * np.clip(t / .5, 0, 1); fr = f * g * dr * (1 - fall * np.clip((x - .72) / .28, 0, 1) ** 1.5); ph = 2 * np.pi * np.cumsum(fr) / SR
+    s = np.sin(ph) + .46 * np.sin(2 * ph + .4) + .24 * np.sin(3 * ph + 1.1) + .11 * np.sin(4 * ph) + .05 * np.sin(5 * ph + .7); y = np.tanh(s * .85) + breath * filt(white(d), [f * .9, min(f * 3.2, 9000)], 'band', 1); return filt(y, 3000, 'low', 1) * np.clip(t / .09, 0, 1) * np.clip((d - t) / (d * .22), 0, 1) ** .8 * .8
+CHORD = (329.6, 392.0, 493.9, 440.0, 587.3, 247.0)      # E minor, so a pack is a choir
+def pack_howl(d=1.4, stop=None, seed=1, wet=.40, small=True, spread=.20, chord=CHORD, tail=1.8):
+    """The whole pack, each a little late. stop: second at which they all shut up at once (the echo goes on)."""
+    r = np.random.default_rng(seed); x = np.zeros((int((d + .1) * SR), 2)); V_ = list(chord) + ([880.0] if small else [])
+    for i, f in enumerate(V_):
+        dl = (0, .05, .11, .16, .08, .20, .26)[i % 7] * spread / .20; y = howl(f * r.uniform(.992, 1.008), max(.3, d - dl), seed * 10 + i, breath=.09) * (.50 if i < 5 else .34) * (.55 if f > 800 else 1); p = (-.7, .6, -.25, .35, .8, -.5, .1)[i % 7]; k = int(dl * SR); m = min(len(y), len(x) - k); x[k:k + m, 0] += y[:m] * (1 - p) * .7; x[k:k + m, 1] += y[:m] * (1 + p) * .7
+    if stop is not None: t = np.arange(len(x)) / SR; x *= np.clip((stop - t) / .045, 0, 1)[:, None]
+    return reverb(x, tail, .60, 3600, wet, 21) * .42
+def aroo(f=760, d=.52):
+    """The smallest one, late, and it sounds like a question."""
+    t = T(d); x = t / d; fr = f * (.72 + .34 * ease_(x * 2.2) - .20 * ease_((x - .42) * 6) * (x < .72) + .30 * ease_((x - .66) * 3.4)) * (1 + .012 * np.sin(2 * np.pi * 9 * t)); ph = 2 * np.pi * np.cumsum(fr) / SR; y = np.sin(ph) + .42 * np.sin(2 * ph) + .24 * np.sin(3 * ph) + .10 * np.sin(4 * ph) + filt(white(d), [900, 4200], 'band') * .16; return np.tanh(y * .9) * adsr(d, .03, .12) * .55
+def big_yawn(d=.9, f=300, seed=1):
+    """A dog's yawn: air in, a thin whine that climbs, and a snap at the end."""
+    t = T(d) / d; fr = f * (1 + .9 * np.sin(np.pi * np.clip(t * 1.05, 0, 1)) ** 1.4); ph = 2 * np.pi * np.cumsum(fr) / SR; w = np.sin(np.pi * np.clip((t - .1) / .85, 0, 1)); y = (sum(np.sin(ph * k) / k ** 1.3 for k in range(1, 8)) * .30 + filt(white(d), [700, 3600], 'band') * .38) * w; k = filt(white(.05), [300, 2400], 'band') * decay(.05, .012) * 1.4; y[-len(k):] += k; return y
+def rings(d=.32, n=9, seed=4):
+    """Curtain rings run along a rod."""
+    r = np.random.default_rng(seed); x = filt(white(d + .1), [900, 6000], 'band') * adsr(d + .1, .03, .12) * .35
+    for i in range(n): y = sum(tone(f, .12) * r.uniform(.3, 1) for f in r.uniform(2600, 6200, 4)) * decay(.12, .018, .001) / 3; k = int((i + r.uniform(0, .6)) * d / n * SR); m = min(len(y), len(x) - k); x[k:k + m] += y[:m] * r.uniform(.4, 1)
+    return x
+def clap(): return filt(white(.10), [500, 3800], 'band') * decay(.10, .016) * 1.6
+def flutter(d, rate=15): return filt(white(d), [1200, 6500], 'band') * (.25 + .75 * np.abs(np.sin(np.pi * rate * T(d))) ** 2) * adsr(d, .05, .12)      # paper in the wind
+def stamp_(): x = np.zeros(int(.3 * SR)); a, b = thump(74) * 1.1, clap() * .8; x[:len(a)] += a; x[:len(b)] += b; return x      # a rubber stamp on wood
+def slide_whistle(f0, f1, d): t = T(d); fr = f0 * (f1 / f0) ** (t / d); ph = 2 * np.pi * np.cumsum(fr * (1 + .012 * np.sin(2 * np.pi * 7 * t))) / SR; return (np.sin(ph) + .18 * np.sin(3 * ph) + filt(white(d), [f0, 5000], 'band') * .06) * adsr(d, .02, .05)
+
+# ---------- a house without power (night 9) ----------
+def behind_door(x): return filt(filt(x, 1500, 'low', 2), 140, 'high') + .16 * filt(x, [1500, 3000], 'band')      # a voice through two inches of wood: dull, but every word can be followed
+def fist_on_door(g=1.0, seed=1):
+    """One knock with the side of a fist, heard from the hall: the panel booms, the chain jumps."""
+    r = np.random.default_rng(seed); d = .5; x = np.zeros(int(d * SR)); k = thump(88) * 1.25; x[:len(k)] += k; x += (tone(168, d, (1, .4)) * decay(d, .045) + tone(247, d) * decay(d, .032) * .6) * .9; x += filt(white(d), [300, 2200], 'band') * decay(d, .010) * 1.3; j = int(.02 * SR); c = sum(tone(f, .2) * r.uniform(.3, 1) for f in r.uniform(3000, 6500, 5)) * decay(.2, .03) / 5; x[j:j + len(c)] += c * .30; return reverb(x * g, .8, .20, 2600, .35, 31)
+def chain(d=.4, seed=2, n=9):
+    """A door chain sliding into its plate."""
+    r = np.random.default_rng(seed); x = np.zeros(int((d + .3) * SR))
+    for i in range(n): y = sum(tone(f, .16) * r.uniform(.2, 1) for f in r.uniform(2400, 7000, 5)) * decay(.16, .014, .001) / 4; k = int((i + r.uniform(0, .7)) * d / n * SR); x[k:k + len(y)] += y * r.uniform(.5, 1)
+    y = clunk(520, .25) * .5; k = int(d * SR); x[k:k + len(y)] += y; return x
+def power_down(d=.55, f=118, seed=1):
+    """A house going dark: a relay drops, the hum of everything in it sinks away."""
+    x = np.tanh(sum(sweep(f * h, f * h * .28, d, .7) / h for h in (1, 2, 3, 5))) * decay(d, .20) * .55; k = clunk(150 + 20 * seed, .4) * .75; x[:min(len(x), len(k))] += k[:len(x)]; q = static(.07, 700) * .5; x[:len(q)] += q; return x
+def power_up(d=.9): t = T(d); x = np.tanh(sum(np.sin(2 * np.pi * 60 * h * t + h) / h for h in (1, 2, 3, 4, 6))) * np.clip(t / .5, 0, 1) * np.clip((d - t) / .25, 0, 1) * .35; k = click(1700) * 1.2; x[:len(k)] += k; return x
+def meow(f=560, d=.62, seed=1, up=.35):
+    """'Mrr-ow': closed, open, closed."""
+    t = T(d); x = t / d; fr = f * (1 + up * np.sin(np.pi * np.clip(x * 1.25, 0, 1)) - .22 * np.clip((x - .6) / .4, 0, 1)) * (1 + .010 * np.sin(2 * np.pi * 26 * t) * (x < .25) + .006 * np.sin(2 * np.pi * 6 * t)); ph = 2 * np.pi * np.cumsum(fr) / SR; s = sum(np.sin(ph * k + k) / k ** .85 for k in range(1, 16)); w = np.sin(np.pi * np.clip((x - .08) / .86, 0, 1)) ** 1.3
+    return (filt(s, 850) * (1 - .75 * w) + filt(s, [900, 2300], 'band') * w * 1.2 + filt(s, [2300, 5200], 'band') * w * .35 + filt(white(d), [1500, 6000], 'band') * .05 * w) * adsr(d, .05, .16) * .42
+def purr(d): t = T(d); return filt(white(d), [60, 520], 'band') * (.25 + .75 * np.clip(np.sin(2 * np.pi * 25 * t), 0, 1) ** 1.5) * (.65 + .35 * np.sin(2 * np.pi * .75 * t)) * adsr(d, .2, .3) * 1.5
+def ringtone(n=2, gap=.95):
+    """A phone nobody expected: a small marimba figure and the buzz of the case on wood."""
+    x = np.zeros(int((n * gap + .6) * SR))
+    for r_ in range(n):
+        for i, f in enumerate((987.8, 784.0, 987.8, 1174.7)): y = tone(f, .28, (1, .0, .12)) * decay(.28, .07) * .8; k = int((r_ * gap + i * .115) * SR); x[k:k + len(y)] += y
+        y = np.tanh(tone(172, .46, (1, .6, .4)) * 1.6) * (np.sin(2 * np.pi * 26 * T(.46)) > -.2) * adsr(.46, .01, .04) * .16; k = int(r_ * gap * SR); x[k:k + len(y)] += y
+    return x
+def toy_squeak(): a = squeak(.13, 1150) * 1.2; b = squeak(.18, 860); return np.concatenate([a, np.zeros(int(.03 * SR)), b])
+def whoof(d=.7): t = T(d); return filt(white(d), [90, 900], 'band') * np.clip(t / .12, 0, 1) * np.exp(-t / .28) * 1.6      # a flame jumps up
+def rewind(x, d=1.2, speed=2.6):
+    """Any sound played backwards and fast, through a thin speaker: tape going back."""
+    y = np.interp(np.arange(0, len(x) - 1, speed), np.arange(len(x)), x)[::-1]; y = y[:int(d * SR)]; return np.tanh(filt(y, [500, 3200], 'band') * 2.5) * .5
