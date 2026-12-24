@@ -49,8 +49,8 @@ Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built t
 | 13 | Dec 29, 5:00 PM | Train dead in a tunnel | ready |
 | 14 | Dec 30, 5:00 AM | Moose blocking the trail | ready |
 | 15 | Dec 30, 5:00 PM | Flashlight dies deep in a cave | ready |
-| 16 | Dec 31, 5:00 AM | New Year's Eve firework that did not go off | building 2026-12-24 18:25 UTC |
-| 17 | Dec 31, 5:00 PM | Car stalled on the railroad tracks after midnight | building 2026-12-24 18:25 UTC |
+| 16 | Dec 31, 5:00 AM | New Year's Eve firework that did not go off | ready |
+| 17 | Dec 31, 5:00 PM | Car stalled on the railroad tracks after midnight | ready |
 
 ## Week 2: Jan 1 to Jan 7
 
