@@ -75,8 +75,8 @@ def tape_stop(x, d):  # the last d seconds slow down to nothing
 def reverse_swell(x, d=1.0, tau=.35):  # a ghost of the line that rises into it. Add it at t0 - d
     y = x[::-1]; w = reverb(y, d, tau, 4200, 1.0, 11); w[:len(y)] -= y[:, None]; return w[::-1]
 # ---- voices in, everything out ----
-ROOM = {'narrator': (.5, .09, 4500, .05), 'speaker': (.4, .06, 4200, .10), 'mechanic': (1.1, .24, 3600, .15)}
-GAIN = {'driver': 1.05, 'dispatcher': .82, 'speaker': .92, 'mechanic': 1.05}
+ROOM = {'narrator': (.5, .09, 4500, .05), 'book': (1.2, .30, 3800, .16), 'ruth': (.35, .06, 5000, .04), 'speaker': (.4, .06, 4200, .10), 'mechanic': (1.1, .24, 3600, .15)}
+GAIN = {'book': 1.0, 'ruth': 1.05, 'driver': 1.05, 'dispatcher': .82, 'speaker': .92, 'mechanic': 1.05}
 def put_voices(E, V):
     out = {}
     for o in E.L.values():
@@ -176,3 +176,31 @@ def hooves(d, bpm=430):  # three beats and a gap
     return x[:int(d * SR)]
 def crowd(d, seed=6): r = np.random.default_rng(seed); n = int(d * SR); e = np.interp(np.arange(n), np.linspace(0, n, 16), r.uniform(.6, 1, 16)); return sum(filt(r.normal(0, 1, n), [f, f * 1.7], 'band') * a for f, a in ((420, 1), (800, .8), (1500, .45))) * e * adsr(d, .10, .25)
 def brush(d, rate=8.3): return filt(white(d), [1500, 6200], 'band') * np.abs(np.sin(np.pi * rate * T(d))) ** 1.5 * adsr(d, .05, .1)
+
+
+# ---- long videos: the same mix in pieces, so nine minutes fit in memory ----
+class LongMix(Mix):
+    def __init__(s, d): s.n = int(d * SR); s.b = np.zeros((s.n, 2), np.float32)
+def mixdown_long(E, ep, V, M, X, B, music=.62, fx=1.0, bed=1.0, piece=30, want=9.0, most=9.0):
+    """Like mixdown, a piece at a time. A line that is less than `want` dB over the rest in the speech band gets the rest turned down under its words (at most `most` dB)."""
+    n = V.n; e = np.sqrt(np.maximum(1e-9, filt((V.b.astype(np.float64) ** 2).sum(1), 6, 'low', 1))); duck = (1 / (1 + (e / .05) ** 1.3 * .95)).astype(np.float32); duck = np.minimum(duck, np.roll(duck, -int(.05 * SR))); rest = np.zeros((n, 2), np.float32); pk = 0; del e
+    for a in range(0, n, piece * SR):
+        s = slice(a, min(n, a + piece * SR)); d = duck[s][:, None]; rest[s] = M.b[s] * music * (.40 + .60 * d) + X.b[s] * fx * (.52 + .48 * d) + B.b[s] * bed * (.30 + .70 * d)
+    sp = lambda q: filt(q[:, 0].astype(np.float64), [300, 4000], 'band'); db = lambda a, b: 20 * np.log10(np.sqrt((a ** 2).mean()) / (np.sqrt((b ** 2).mean()) + 1e-9))
+    def score(o):
+        i, j = int(o.t0 * SR), int(o.t1 * SR); on = np.zeros(j - i, bool)
+        for _, a, b in o.words: on[int(a * SR) - i:int(b * SR) - i] = True
+        return db(sp(V.b[i:j])[on], sp(rest[i:j])[on])
+    dip = np.zeros(n, np.float32)
+    for o in E.L.values():
+        q = score(o)
+        if q < want:
+            g = min(most, want - q); print(f"{o.key:7s} was {q:5.1f} dB, music and effects {g:.1f} dB lower under its words")
+            for _, a, b in o.words: i, j = max(0, int((a - .05) * SR)), min(n, int((b + .06) * SR)); dip[i:j] = np.maximum(dip[i:j], g)
+    dip = np.maximum(smooth(dip, .035), 0).astype(np.float32); rest *= (10 ** (-dip / 20))[:, None]
+    with sf.SoundFile(f'audio/{ep}/mix_raw.wav', 'w', SR, 2, 'FLOAT') as f:
+        for a in range(0, n, piece * SR):
+            s = slice(a, min(n, a + piece * SR)); m = V.b[s] + rest[s]; pk = max(pk, float(np.abs(m).max())); f.write((np.tanh(m * 1.5) / 1.5).astype(np.float32))
+    print('peak before limiting', round(pk, 2)); peaks(V.b + rest, 12); low = 99
+    for o in E.L.values(): q = score(o); low = min(low, q); print(f"{o.key:7s} speech band {q:5.1f} dB" + ('   <-- too close' if q < 6 else '')) if q < 7.5 else None
+    print('closest line', round(low, 1), 'dB'); r = lambda x: round(20 * np.log10(np.sqrt((x.astype(np.float64) ** 2).mean()) + 1e-9), 1); print('rms dB  voice', r(V.b), ' music', r(M.b * music), ' effects', r(X.b * fx), ' bed', r(B.b * bed))

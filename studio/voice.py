@@ -9,7 +9,7 @@ CAST = {'narrator': ('am_michael', 1.10, 1.0), 'dispatcher': ('af_sarah', 1.12, 
         'speaker': ('af_heart', 1.0, 1.0), 'mechanic': ('am_fenrir', 1.02, 0.97),
         'captain': ('af_bella', 1.04, 0.95), 'tag': ('bm_lewis+am_onyx', 0.86, 0.90)}   # 'a+b' is the two voices blended
 ep = sys.argv[1]; only = set(sys.argv[2:])
-LINES = importlib.import_module(f'script_{ep}').LINES
+_script = importlib.import_module(f'script_{ep}'); LINES = _script.LINES; CAST.update(getattr(_script, 'CAST', {}))   # a script can bring its own cast
 out = f'audio/{ep}'; os.makedirs(out, exist_ok=True)
 old = {r['key']: r for r in json.load(open(f'{out}/lines.json'))} if only and os.path.exists(f'{out}/lines.json') else {}
 k = Kokoro('/home/claude/models/kokoro/kokoro-v1.0.onnx', '/home/claude/models/kokoro/voices-v1.0.bin')

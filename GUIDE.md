@@ -24,6 +24,18 @@ A small guy with a cratered MOON for a head, orange ball cap with a sunrise badg
 5. Write `audio_epNN.py` from audio_ep01.py with effects that fit. It prints voice clarity: aim for 6 dB or more in the speech band on every line. Wind and effects should be clearly audible.
 6. `sh studio/finish.sh epNN "Night N - Short Name"`, then look at a contact sheet of the final file.
 
+## Make a long video (16:9, 8 to 10 minutes)
+L1 shows the files and the pace, not a template: every long video needs its own structure, set pieces, tune and kind of ending. What held L1 together was one story over all nights, one object that runs through it (the guest book), a count that goes down (the wood) and one that goes up (seven moons turning gold).
+1. `import widescreen` must be the first import of the timeline file. It switches the whole kit to 1920x1080 with one-row captions; without it everything stays vertical, frame for frame (checked against ep03 on Dec 24, 2026).
+2. `script_LN.py` can carry its own `CAST` for new voices; add their caption color to `SAY` in engine.py and their room to `ROOM` and `GAIN` in sound.py. `python3 voice.py LN key1 key2` records only those lines again.
+3. Files: `LN_base.py` (timeline, `A(line, word)`, card times), `LN_a.py`, `LN_b.py`, `LN_c.py` (shots), `LN.py` (clock, week bar, chapters). `python3 LN.py info` prints shots and chapter times, `sheet 0..`, `shots <file> 12,13 .1,.5,.9` and `at <file> 61.5 80` draw stills.
+4. Set pieces: longform.py (week bar with clock and supplies, night cards, fact tags, chapters) and mountain.py (cabin outside, inside and cut open, stove, kitchen, open book with handwriting, mountain pass with avalanche, road gate, fox, driver, snow blower). Every long video needs new ones too.
+5. Before drawing: `python3 cover.py LN .01,.25,.5,.75,.99` finds every place a shot leaves unpainted (it would show the frame before). `Look(..., box=ROOM_BOX)` keeps the camera inside the picture. It works for vertical nights too: `python3 cover.py ep05`. Then look at a frame every second (`every.py`), not only one still per shot: that is how overlapping handwriting on the last page was found.
+6. Sound: `LongMix` and `mixdown_long` in sound.py keep nine minutes in memory and turn music and effects down under any line that is less than 9 dB clear. Give each story its own tune: audio_L1.py has seven rising notes, one per morning, and a music box tune for the guest book.
+7. `python3 finish_long.py LN "Long N - Name"` draws in parts (about 20 minutes on two cores), mixes, and presses to about 89 MB in two passes. After a fix, `finish_long.py LN "Long N - Name" 243.5 301` draws again only the parts that hold those seconds; `sound` mixes only the sound.
+8. Thumbnail: `thumb_L1.py` (1280x720, a face, one clear picture, at most four words, strong colors, readable at 168 pixels wide). The title must not repeat its words. vidIQ's thumbnail score needs a video ID, so give it any public video of the channel plus the `imageId` and the planned title: pale colors scored 62, the same picture with strong colors and one red word 69.
+9. Hand over: `long-LN.mp4` and `long-LN.jpg` in the week's outbox branch, `posts/long-LN.md` with chapter times in the description.
+
 ## Hand over
 Public file: branch `outbox-w<week>`, see plan.md. Import into vidIQ with `vidiq_video_upload` and the raw.githubusercontent.com URL that uses the commit SHA.
 Title: under 100 characters, the danger first, then #scarystories #survival #animation (swap one for the topic if it scores better). Test 2 or 3 with vidiq_score_title and use 90 or higher.

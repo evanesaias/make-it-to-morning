@@ -1,10 +1,12 @@
-"""Frame loop, captions, night clock, choice cards and snow for every episode (1080x1920, 30 fps)."""
+"""Frame loop, captions, night clock, choice cards and snow for every episode.
+Shorts are 1080x1920. A long video starts with `import widescreen`, before anything else from the kit, and everything here becomes 1920x1080."""
 import json, math, os, random, subprocess, sys
 import numpy as np, cv2
 import cairocffi as cairo
 from rig import *
 
-W, H, FPS = 1080, 1920, 30
+WIDE = os.environ.get('MITM_FORMAT') == 'wide'
+W, H, FPS = (1920, 1080, 30) if WIDE else (1080, 1920, 30)
 CX = W / 2
 
 def clamp(v, a=0.0, b=1.0): return max(a, min(b, v))
@@ -62,7 +64,9 @@ _vig = {}
 def vignette(c, a=0.55, col=(0.02, 0.02, 0.08)):
     key = (round(a, 2), col)
     if key not in _vig:
-        s, x = surface(alpha=True); g = cairo.RadialGradient(CX, H * .47, H * .28, CX, H * .47, H * .66)
+        s, x = surface(alpha=True)
+        if WIDE: x.translate(CX, H * .5); x.scale(W / H, 1); g = cairo.RadialGradient(0, 0, H * .36, 0, 0, H * .74)
+        else: g = cairo.RadialGradient(CX, H * .47, H * .28, CX, H * .47, H * .66)
         g.add_color_stop_rgba(0, *col, 0); g.add_color_stop_rgba(1, *col, a); x.set_source(g); x.paint(); _vig[key] = s
     c.set_source_surface(_vig[key]); c.paint()
 
@@ -92,14 +96,15 @@ def timeline(ep, plan, t0=0.08):
     return L, t
 
 # ---------- captions ----------
-SAY = {'narrator': SUN, 'dispatcher': rgb('6FE7D8'), 'driver': rgb('9CC8FF'), 'speaker': rgb('8DF59A'), 'mechanic': rgb('9CC8FF'), 'captain': rgb('9CC8FF'), 'tag': rgb('FF8A7A')}
-CAP_SIZE, CAP_MAX, CAP_Y = 92, 800, 1330
+SAY = {'narrator': SUN, 'dispatcher': rgb('6FE7D8'), 'driver': rgb('9CC8FF'), 'speaker': rgb('8DF59A'), 'mechanic': rgb('9CC8FF'), 'captain': rgb('9CC8FF'), 'tag': rgb('FF8A7A'), 'book': rgb('CDB8FF'), 'ruth': rgb('CDB8FF')}
+CAP_SIZE, CAP_MAX, CAP_Y = (60, 1220, 978) if WIDE else (92, 800, 1330)
 _m, _mc = surface(8, 8);
 def tw(s, size=CAP_SIZE):
     _mc.select_font_face('Lilita One'); _mc.set_font_size(size); return _mc.text_extents(s)[4]
 
 def caption_chunks(L, big=()):
     out = []
+    if WIDE: return wide_chunks(L)
     for o in L.values():
         cur = []; quote = o.who != 'narrator'
         def flush():
@@ -116,7 +121,28 @@ def caption_chunks(L, big=()):
         ch['t1'] = min(out[i + 1]['words'][0][1] - 0.03 if i + 1 < len(out) else 1e9, ch['words'][-1][2] + 0.42)
     return out
 
+def wide_chunks(L):
+    """Phrases of up to one row, broken at punctuation and at pauses first."""
+    out = []
+    for o in L.values():
+        cur = []
+        for i, (w, a, b) in enumerate(o.words):
+            cur.append((w.upper(), a, b)); last = i + 1 == len(o.words); gap = 0 if last else o.words[i + 1][1] - b
+            rest = []; k = i + 1                                  # the words up to the next punctuation mark
+            while k < len(o.words): rest.append(o.words[k][0].upper()); k += 1
+            line = ' '.join(x[0] for x in cur)
+            nxt = []
+            for q in rest:
+                nxt.append(q)
+                if q[-1] in '.?!,:': break
+            if last or w[-1] in '.?!:' or gap > .22 or (w[-1] == ',' and (len(cur) > 2 or tw(line + ' ' + ' '.join(nxt)) > CAP_MAX)) or (nxt and tw(line + ' ' + nxt[0]) > CAP_MAX) or (len(cur) >= 5 and len(nxt) >= 3 and tw(line + ' ' + ' '.join(nxt)) > CAP_MAX):
+                out.append(dict(words=cur, who=o.who, key=o.key)); cur = []
+    for i, ch in enumerate(out):
+        ch['t0'] = ch['words'][0][1] - 0.03; ch['t1'] = min(out[i + 1]['words'][0][1] - 0.03 if i + 1 < len(out) else 1e9, ch['words'][-1][2] + 0.55)
+    return out
+
 def draw_caption(c, chunks, t, y=CAP_Y, hide=()):
+    if WIDE: return wide_caption(c, chunks, t, y, hide)
     for ch in chunks:
         if ch['t0'] <= t < ch['t1'] and ch['key'] not in hide:
             ws = ch['words']; sp = tw(' '); item = [(w, tw(w[0])) for w in ws]
@@ -134,6 +160,18 @@ def draw_caption(c, chunks, t, y=CAP_Y, hide=()):
                     for (w, a, b), ww in r:
                         on = a - 0.02 <= t; col = (ch.get('col') or SAY[ch['who']]) if on and t < b + 0.10 else PAPER
                         text(c, w, x, yy + 34, CAP_SIZE, col, align='l'); x += ww + sp
+            return
+
+def wide_caption(c, chunks, t, y=CAP_Y, hide=()):
+    for ch in chunks:
+        if ch['t0'] <= t < ch['t1'] and ch['key'] not in hide:
+            ws = ch['words']; sp = tw(' '); wd = [tw(w[0]) for w in ws]; full = sum(wd) + sp * (len(ws) - 1); z = .92 + .08 * out_back((t - ch['t0']) / .13, 1.2)
+            with Cam(c, z, CX, y):
+                for ink in (1, 0):
+                    x = CX - full / 2
+                    for (w, a, b), ww in zip(ws, wd):
+                        on = a - .02 <= t < b + .10; col = (ch.get('col') or SAY[ch['who']]) if on or (ch.get('col') and t >= a - .02) else PAPER
+                        text(c, w, x, y, CAP_SIZE, col, stroke=10 if ink else 0, align='l'); x += ww + sp
             return
 
 # ---------- the night clock (channel signature) ----------
