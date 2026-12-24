@@ -18,7 +18,7 @@ def clean(w): return re.sub(r"[^a-z']", '', w.lower())
 def parse(t):
     toks = []
     for m in re.finditer(r'\{([^|]*)\|([^}]*)\}|(\S+)', t):
-        toks.append((m[1], re.sub(r'\b([aApP]) m\b', lambda q: q[1].upper() + 'M', m[2])) if m[1] is not None else (m[3], m[3]))   # "three a m" becomes "three AM"
+        toks.append((m[1], re.sub(r'\b([aApP]) m\b\.?', lambda q: q[1].upper() + '.M.', m[2])) if m[1] is not None else (m[3], m[3]))   # "three a m" becomes "three A.M."
     return toks
 def trim(x, sr, th=0.006):
     n = int(sr * .01); e = np.convolve(np.abs(x), np.ones(n) / n, 'same'); i = np.where(e > th)[0]
@@ -31,7 +31,7 @@ def say(txt, who):
     if pitch != 1.0: a = resample_poly(a, 100, int(100 * pitch))
     a = a / max(1e-6, np.abs(a).max()) * 0.9
     pcm = (resample_poly(a, 2, 3) * 32767).clip(-32767, 32767).astype(np.int16)
-    # "AM" is read letter by letter ("ay em"); written "a m" the voice says "uh em". The aligner wants the two letters apart.
+    # "AM" and "A.M." are read letter by letter ("ay em"); written "a m" the voice says "uh em". The aligner wants the two letters apart.
     both = [(clean(p), i) for i, (_, s) in enumerate(toks) for w in s.split() for p in ({'AM': 'a m', 'PM': 'p m'}.get(re.sub(r'[^A-Za-z]', '', w), w)).split()]; words = [w for w, _ in both]; owner = [i for _, i in both]
     d = Decoder(Config(hmm=mp + '/en-us', dict=mp + '/cmudict-en-us.dict', lm=None, loglevel='FATAL'))
     miss = [w for w in words if d.lookup_word(w) is None]; ok = False
