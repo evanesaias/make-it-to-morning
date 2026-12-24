@@ -28,11 +28,14 @@ The run that finishes a week sends Evan all of its videos with titles and times 
 
 Long videos are new stories, never Shorts glued together: several nights with rising trouble, chapters, shots of 4 to 8 seconds, a real ending. Under 95 MB.
 
+## Christmas special, Night 4 (Evan's request, Dec 24)
+Christmas in every shot: tree lights, stockings, snow on the roof, cookies and milk, sleigh bells in the score (own music, no known carols). Story idea: 3 AM, thumps on the roof, then the alarm goes off. The order: do NOT go check the chimney, get outside to fresh air and call for help from there (check every step with CPSC, CDC or USFA that day). At sunrise the crew finds what blocked the chimney, and that is the twist. Keep it playful and PG, and never say whether Santa is real. Title starts with Christmas danger; use #christmas as one of the title hashtags.
+
 ## Week 1: Dec 25 to Dec 31
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 4 | Dec 25, 5:00 AM | 3 AM carbon monoxide alarm on Christmas night | todo |
+| 4 | Dec 25, 5:00 AM | CHRISTMAS SPECIAL (Evan asked for this one): 3 AM on Christmas, thumps on the roof, then the carbon monoxide alarm | todo |
 | 5 | Dec 25, 5:00 PM | A bear standing outside your tent | todo |
 | 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | todo |
 | 7 | Dec 26, 5:00 PM | You fall through lake ice | todo |
