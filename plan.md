@@ -33,12 +33,12 @@ Christmas in every shot: tree lights, stockings, snow on the roof, cookies and m
 
 ## Week 1: Dec 25 to Dec 31
 
-Approval for week 1 happens in the chat where Evan planned it, not in the building runs. The run that built nights 4 and 5 sent him those two videos and a question on Dec 24, 2026 (about 08:10 UTC) before it saw that, so do not send them or ask again. Before anyone posts, check log.md and `vidiq_social_post_list`: nothing may go out twice.
+Nights 4 and 5 were approved by Evan in the chat of the run that built them, Dec 24 08:17 UTC, after he got both videos there. That chat is scheduling them: nobody else may post them. The rest of week 1 is approved in the chat where he planned it. Before posting anything, check log.md and `vidiq_social_post_list`: nothing may go out twice.
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 4 | Dec 25, 5:00 AM | CHRISTMAS SPECIAL (Evan asked for this one): 3 AM on Christmas, thumps on the roof, then the carbon monoxide alarm | ready |
-| 5 | Dec 25, 5:00 PM | A bear standing outside your tent | ready |
+| 4 | Dec 25, 5:00 AM | CHRISTMAS SPECIAL (Evan asked for this one): 3 AM on Christmas, thumps on the roof, then the carbon monoxide alarm | approved, being scheduled Dec 24 08:17 UTC |
+| 5 | Dec 25, 5:00 PM | A bear standing outside your tent | approved, being scheduled Dec 24 08:17 UTC |
 | 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | todo |
 | 7 | Dec 26, 5:00 PM | You fall through lake ice | todo |
 | 8 | Dec 27, 5:00 AM | Wolves around the cabin | todo |
