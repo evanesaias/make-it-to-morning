@@ -22,7 +22,7 @@ Now a deputy wants to know why, and she writes everything down.
 If your car stalls on the tracks:
 - Get everybody out right away, even if you see no train. Leave your things in the car.
 - Get away from the tracks. If a train is coming, go toward it and away from the tracks, at a 45-degree angle. The pieces fly the way the train is going.
-- Call the number on the blue sign at the crossing and read them the crossing number. They will try to stop the trains.
+- Call the number on the blue sign at the crossing, and they will try to stop the trains. The crossing's own number is on the sign too.
 - No blue sign? Call 911.
 - A freight train can need a mile or more to stop. That is about 18 football fields.
 - Never stop on the tracks in the first place.
