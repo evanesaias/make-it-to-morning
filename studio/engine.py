@@ -92,7 +92,7 @@ def timeline(ep, plan, t0=0.08):
     return L, t
 
 # ---------- captions ----------
-SAY = {'narrator': SUN, 'dispatcher': rgb('6FE7D8'), 'driver': rgb('9CC8FF')}
+SAY = {'narrator': SUN, 'dispatcher': rgb('6FE7D8'), 'driver': rgb('9CC8FF'), 'speaker': rgb('8DF59A'), 'mechanic': rgb('9CC8FF')}
 CAP_SIZE, CAP_MAX, CAP_Y = 92, 800, 1330
 _m, _mc = surface(8, 8);
 def tw(s, size=CAP_SIZE):
@@ -204,7 +204,7 @@ def choice(c, t, d_in, t_answer, right, cards, timer=(0, 1), y=770):
 def render(draw, total, out, t0=0.0, t1=None, crf=18, preset='veryfast'):
     t1 = total if t1 is None else t1
     s, c = surface(); n0, n1 = round(t0 * FPS), round(t1 * FPS); tmp = out.replace('.mp4', '.part.mp4')
-    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264',
+    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int', '-c:v', 'libx264',
                           '-crf', str(crf), '-preset', preset, '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-video_track_timescale', '30000', tmp], stdin=subprocess.PIPE)
     for n in range(n0, n1):
         c.save(); draw(c, n / FPS); c.restore(); s.flush()

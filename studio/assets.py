@@ -232,3 +232,212 @@ def plow_front(c, x, y, s, t, light=1.0, beacon=True):
     for d in (-1, 1) if light > .01 else ():
         glow(c, d * 228, -370, 520, rgb('FFF1B0'), .95 * light); glow(c, d * 228, -370, 150, (1, 1, 1), light)
     c.restore()
+
+# ---------- helpers every episode uses ----------
+def punch(u, k=.05): return 1 + k * (1 - out_cubic(u / .35))
+def talk_amt(o, t):
+    for w, a, b in o.words:
+        if a <= t < b: return abs(math.sin((t - a) * 19)) * .9 + .1
+    return 0
+def puff(c, x, y, r, col, a): c.arc(x, y, r, 0, 2 * math.pi); c.set_source_rgba(*col, a); c.fill()
+def poly(c, pts, close=True):
+    c.new_path(); c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]
+    if close: c.close_path()
+def oval(c, x, y, a, b, rot=0): c.new_path(); c.save(); c.translate(x, y); c.rotate(rot); c.scale(max(.01, a), max(.01, b)); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+def line(c, pts, w, col, a=1.0): poly(c, pts, False); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_width(w); c.set_source_rgba(*col, a); c.stroke()
+def fillc(c, col, a=1.0): c.set_source_rgba(*(rgb(col) if isinstance(col, str) else col), a); c.fill()
+def clock(keys):
+    """keys: (video second, minute of the night). Returns minute(t) with a soft jump on big leaps."""
+    def minute(t):
+        for (a, x), (b, y) in zip(keys, keys[1:]):
+            if t <= b: return lerp(x, y, ease(ramp(t, a, b)) if y - x > 40 else ramp(t, a, b))
+        return keys[-1][1]
+    return minute
+def moon(c, x, y, r):
+    glow(c, x, y, r * 3.6, rgb('BFC7FF'), .4); c.arc(x, y, r, 0, 2 * math.pi); fillc(c, 'EEF0FF')
+    for dx, dy, q in ((-.32, -.2, .2), (.27, .24, .27), (.2, -.46, .12), (-.3, .43, .13)): c.arc(x + dx * r, y + dy * r, q * r, 0, 2 * math.pi); fillc(c, 'CDD2F4')
+def title_words(c, u, y=780):
+    """CAN YOU / MAKE IT TO / MORNING? in the channel lettering, popping in. y is the middle of the block."""
+    k = out_back(u / .24, 1.7); g = cairo.LinearGradient(0, y - 20, 0, y + 180)
+    for q, col in ((0, 'FFE79A'), (.45, 'FFC23D'), (1, 'FF6438')): g.add_color_stop_rgb(q, *rgb(col))
+    with Cam(c, max(.02, k), CX, y, rot=-.03 * (1 - ease(u / .3))):
+        text(c, 'CAN YOU', CX, y - 220, 96, PAPER, stroke=14); text(c, 'MAKE IT TO', CX, y - 60, 158, PAPER, stroke=20, track=2); text(c, 'MORNING?', CX, y + 125, 188, source=g, stroke=21, track=1)
+
+def arm3(c, a, e, h, r, col=TEAL, mit=EMBER):
+    """Sleeve through a chosen elbow: shoulder a, elbow e, mitten h."""
+    for w, q in ((r * .60, INK), (r * .40, col)): line(c, [a, e, h], w, q)
+    d = math.atan2(h[1] - e[1], h[0] - e[0]); c.save(); c.translate(*h); c.rotate(d); rr(c, -r * .30, -r * .29, r * .2, r * .58, r * .08); fill_stroke(c, PAPER, r * .09)
+    c.save(); c.scale(1.12, 1); c.arc(r * .12, 0, r * .27, 0, 2 * math.pi); c.restore(); fill_stroke(c, mit, r * .10); c.restore()
+
+def sit(c, x, y, s, t=0, hug=1.0, rock=0.0, cross=False, lift=0.0, **face):
+    """Hero sitting on the floor facing us. x,y: floor under him; s: sitting height. hug: arms round the knees; cross: legs crossed, mittens on knees."""
+    r = s * .27; x += rock * s * .02 * math.sin(t * 2.1); lw = r * .115; hy = y - s + r * 1.34 - lift; br = .5 + .5 * math.sin(t * 2.2)
+    top = hy + r * 1.0; c.new_path(); c.move_to(x - s * .23, y - s * .02); c.curve_to(x - s * .30, y - s * .22, x - s * .27, top + r * .1, x, top - r * .02); c.curve_to(x + s * .27, top + r * .1, x + s * .30, y - s * .22, x + s * .23, y - s * .02); c.close_path(); fill_stroke(c, TEAL, lw)
+    for k in (-1, 1): line(c, [(x + k * r * .50, top + r * .22), (x + k * r * .56, y - s * .16)], r * .28, INK); line(c, [(x + k * r * .50, top + r * .22), (x + k * r * .56, y - s * .16)], r * .14, SUN)
+    if cross:
+        for k in (1, -1):
+            a, b, d = (x + k * s * .10, y - s * .08), (x + k * s * .43, y - s * .10), (x - k * s * .10, y - s * .015)
+            line(c, [a, b, d], s * .145, INK); line(c, [a, b, d], s * .10, rgb('3A3F70')); c.save(); c.translate(d[0] - k * s * .03, d[1]); rr(c, -s * .10, -s * .045, s * .20, s * .09, s * .04); fill_stroke(c, EMBER, lw * .8); c.restore()
+        for k in (-1, 1): arm3(c, (x + k * s * .21, top + r * .62), (x + k * s * .36, y - s * .34), (x + k * s * .37, y - s * .17), r * .86)
+    else:
+        for k in (-1, 1):
+            a, b, d = (x + k * s * .13, y - s * .06), (x + k * s * .20, y - s * .33), (x + k * s * .25, y - s * .02)
+            line(c, [a, b, d], s * .15, INK); line(c, [a, b, d], s * .105, rgb('3A3F70')); c.save(); c.translate(d[0] + k * s * .02, d[1]); rr(c, -s * .095, -s * .05, s * .19, s * .10, s * .04); fill_stroke(c, EMBER, lw * .8); c.restore()
+        for k in (-1, 1): arm3(c, (x + k * s * .225, top + r * .60), (x + k * s * lerp(.38, .335, hug), y - s * lerp(.22, .235, hug)), (x + k * s * lerp(.38, .10, hug), y - s * lerp(.05, .215, hug)), r * .80)
+    rr(c, x - r * .62, hy + r * .84, r * 1.24, r * .40, r * .2); fill_stroke(c, mix(TEAL, INK, .22), lw * .9); face.setdefault('halo', False); head(c, x, hy, r, lw=lw, **face)
+    return dict(head=(x, hy), r=r)
+
+def xtree(c, x, y, s, on=1.0, t=0.0, seed=4, dark=0.0):
+    """Christmas tree, base at x,y, height s. on: 0..1 brightness of the bulbs."""
+    BUL = [rgb(q) for q in ('FF4D5E', 'FFC23D', '4DB8FF', '5CF08A', 'FF7AD0')]; R = random.Random(seed)
+    if on > .02:
+        for i, (dx, dy) in enumerate(((-.2, -.35), (.2, -.3), (0, -.62), (-.1, -.12), (.14, -.55))): glow(c, x + dx * s, y + dy * s, s * .62, BUL[i], .30 * on)
+    rr(c, x - s * .07, y - s * .12, s * .14, s * .13, s * .02); fill_stroke(c, mix(rgb('8A4B3A'), INK, dark), s * .02); G = mix(mix(rgb('1C5A4C'), rgb('2F8F63'), on), INK, dark)
+    for i in range(4):
+        w = s * (.37 - i * .075); yy = y - s * (.10 + i * .185); h = s * .32; c.new_path(); c.move_to(x, yy - h); c.line_to(x + w, yy)
+        for j in range(5): a = x + w - (j + 1) * 2 * w / 5; c.curve_to(a + 2 * w / 5 * .7, yy + s * .035, a + 2 * w / 5 * .3, yy + s * .035, a, yy)
+        c.close_path(); fill_stroke(c, G, s * .022)
+    for i in range(26):
+        v = R.random(); w = s * .33 * (1 - v) * .92; bx = x + R.uniform(-w, w); by = y - s * (.14 + .74 * v); col = BUL[i % 5]; c.arc(bx, by, s * .017, 0, 2 * math.pi); fillc(c, mix(mix(col, INK, .72), col, on))
+        if on > .02: glow(c, bx, by, s * .07, col, .8 * on)
+    c.save(); c.translate(x, y - s * .99); c.new_path()
+    for i in range(10): a = -math.pi / 2 + i * math.pi / 5; q = s * (.065 if i % 2 == 0 else .028); c.line_to(math.cos(a) * q, math.sin(a) * q)
+    c.close_path(); fill_stroke(c, mix(rgb('6A5A3A'), SUN, on), s * .016); c.restore()
+    if on > .02: glow(c, x, y - s * .99, s * .22, SUN, .8 * on)
+
+# ---------- phone, forest, wild cat, deer ----------
+def phone(c, x, y, s, rot, screen, on=1.0):
+    """Phone held upright. screen(c) draws inside a 552 x 1052 space centred on 0,0."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); rr(c, -310, -560, 620, 1120, 92); fill_stroke(c, rgb('2B2F5C'), 24)
+    c.save(); rr(c, -276, -526, 552, 1052, 66); c.clip(); c.set_source_rgb(*mix(rgb('0B0C22'), rgb('F3F5FF'), on)); c.paint()
+    if on > .02: screen(c)
+    c.restore(); rr(c, -276, -526, 552, 1052, 66); c.set_source_rgb(*INK); c.set_line_width(12); c.stroke(); c.restore()
+def two_hands(c, y=1390):
+    for s, x in ((-1, 196), (1, 880)):
+        c.save(); c.translate(x, y); c.rotate(s * .25); c.save(); c.scale(.8, 1); c.arc(0, 0, 150, 0, 2 * math.pi); c.restore(); fill_stroke(c, EMBER, 22); rr(c, -110, 120, 220, 90, 40); fill_stroke(c, PAPER, 20); rr(c, -130, 180, 260, 700, 60); fill_stroke(c, TEAL, 22); c.restore()
+
+WOOD = {
+ 'night': dict(sky=['06101F', '10294F', '2C6590'], far='1D4A68', mid='123450', near='081B2D', g=('235070', '0B2136'), tr=('8FAAB8', '3D5A6E')),
+ 'deep':  dict(sky=['030913', '081D35', '17445A'], far='11364B', mid='0B2638', near='051421', g=('163A50', '07182A'), tr=('5C7686', '26404F')),
+ 'dawn':  dict(sky=['34347E', 'B8518E', 'FF8F5E', 'FFDC94'], far='C2687F', mid='7C3F6B', near='38234E', g=('D88C70', '6A3F60'), tr=('FFE6BC', 'DD9C7C')),
+}
+def pine(c, x, y, s, col, seed=0):
+    R = random.Random(seed); n = 7; tw = s * .024; c.set_source_rgb(*col); c.new_path(); c.move_to(x, y - s); side = []
+    for sd in (1, -1):
+        P = []
+        for i in range(1, n + 1): w = s * (.035 + .205 * (i / n) ** .9) * R.uniform(.88, 1.12); yy = y - s + s * .86 * i / n; P += [(x + sd * w, yy + s * .030), (x + sd * w * (.50 if i < n else .30), yy - s * .010)]
+        side.append(P)
+    [c.line_to(*p) for p in side[0]]; c.line_to(x + tw, y - s * .10); c.line_to(x + tw * 1.5, y + s * .02); c.line_to(x - tw * 1.5, y + s * .02); c.line_to(x - tw, y - s * .10); [c.line_to(*p) for p in side[1][::-1]]; c.close_path(); c.fill()
+_wood = {}
+def woods(tod='night', seed=3, hz=940, trail=True, gap=1.0, w=1300, h=H, sky=True):
+    """Forest with a trail running away from us, centre x = 650 (blit at -110). gap: how open the middle is. sky=False leaves the sky clear, to put a sun behind the trees."""
+    key = (tod, seed, hz, trail, gap, sky)
+    if key in _wood: return _wood[key]
+    P = WOOD[tod]; s, c = surface(w, h, not sky); R = random.Random(seed); n = len(P['sky'])
+    if sky: vgrad(c, [(i / (n - 1), q) for i, q in enumerate(P['sky'])], 0, hz + 20, w, h)
+    if tod != 'dawn':
+        for _ in range(150): c.arc(R.uniform(0, w), R.uniform(0, hz - 200), R.uniform(1, 2.7), 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, R.uniform(.2, .85)); c.fill()
+    c.move_to(-10, hz + 40); ph = [R.uniform(0, 6) for _ in range(3)]
+    for x in range(-10, w + 31, 20): u = x / w; c.line_to(x, hz - 150 - 70 * math.sin(u * 5 + ph[0]) - 34 * math.sin(u * 13 + ph[1]))
+    c.line_to(w + 20, hz + 40); c.close_path(); fillc(c, mix(rgb(P['sky'][-1]), rgb(P['far']), .45))
+    for i in range(52): x = i * w / 50 + R.uniform(-14, 14); pine(c, x, hz + 14, R.uniform(110, 210), mix(rgb(P['far']), rgb(P['sky'][-1]), R.uniform(0, .22)), i)
+    g = cairo.LinearGradient(0, hz, 0, h); g.add_color_stop_rgb(0, *rgb(P['g'][0])); g.add_color_stop_rgb(1, *rgb(P['g'][1])); c.rectangle(0, hz, w, h - hz); c.set_source(g); c.fill()
+    if trail:
+        c.new_path(); c.move_to(650 - 14, hz + 4); c.curve_to(650 - 90, hz + 120, 650 + 40, hz + 200, 650 - 150, hz + 420); c.curve_to(650 - 260, hz + 600, 650 - 330, hz + 800, 650 - 380, h + 40); c.line_to(650 + 400, h + 40); c.curve_to(650 + 340, hz + 760, 650 + 260, hz + 560, 650 + 190, hz + 420); c.curve_to(650 + 130, hz + 230, 650 + 20, hz + 130, 650 + 14, hz + 4); c.close_path()
+        g = cairo.LinearGradient(0, hz, 0, h); g.add_color_stop_rgb(0, *rgb(P['tr'][0])); g.add_color_stop_rgb(1, *rgb(P['tr'][1])); c.set_source(g); c.fill()
+        for _ in range(46): v = R.random() ** 1.4; y = hz + 30 + (h - hz) * v; q = 20 + 330 * v; oval(c, 650 + R.uniform(-q, q) * .8, y, 3 + 16 * v * R.uniform(.5, 1), 2 + 5 * v); fillc(c, INK, .16)
+    for i in range(30):
+        x = R.uniform(-30, w + 30); d = abs(x - 650) / 650
+        if d < .30 * gap: continue
+        pine(c, x, hz + 20 + 60 * R.random() + 70 * d, R.uniform(330, 560) * (.7 + .5 * d), mix(rgb(P['mid']), rgb(P['far']), R.uniform(0, .35)), 100 + i)
+    for i in range(130):
+        v = R.random() ** 1.3; y = hz + 40 + (h - hz) * v; x = R.uniform(0, w); q = 60 + 400 * v
+        if abs(x - 650) < q: continue
+        k = 10 + 30 * v; line(c, [(x - k * .4, y - k), (x, y), (x + k * .35, y - k * 1.1)], 2 + 4 * v, mix(rgb(P['g'][0]), rgb(P['g'][1]), v * .8 + .3 if v < .9 else 1), .9)
+    for sd in (0, 1):
+        for i in range(4): x = (R.uniform(-60, 150) if sd == 0 else R.uniform(w - 150, w + 60)); pine(c, x, hz + 210 + 130 * i, R.uniform(760, 980), mix(rgb(P['near']), rgb(P['mid']), .22 - .06 * i), 200 + sd * 10 + i)
+    _wood[key] = s; return s
+def spot(c, x, y, r, dark=.72, soft=.35, col=(.01, .02, .06), warm=.20):
+    """Night everywhere except a soft round pool of torch light."""
+    c.push_group(); c.set_source_rgba(*col, dark); c.paint(); c.set_operator(cairo.OPERATOR_DEST_OUT); g = cairo.RadialGradient(x, y, r * (1 - soft), x, y, r); g.add_color_stop_rgba(0, 0, 0, 0, 1); g.add_color_stop_rgba(1, 0, 0, 0, 0); c.set_source(g); c.arc(x, y, r, 0, 2 * math.pi); c.fill(); c.set_operator(cairo.OPERATOR_OVER); m = c.pop_group(); c.set_source(m); c.paint(); glow(c, x, y, r, (1, .95, .78), warm)
+
+FUR, FUR_D, FUR_L, CATEYE = rgb('D89B5E'), rgb('A96C3F'), rgb('F8E6CB'), rgb('DDF56E')
+def lion_head(c, x, y, r, look=(0, 0), ear=0.0, mouth=0.0, wide=0.0, lit=1.0, eyes=.7, pupil=.5, tilt=0.0, blink=0.0):
+    """Mountain lion face to face. ear: 0 up, 1 flat; mouth: 0 shut, 1 snarl; wide: startled eyes; lit: how much light is on the fur."""
+    q = lambda col: mix((.03, .06, .12), rgb(col) if isinstance(col, str) else col, .16 + .84 * lit); lw = .085; ink = mix((.01, .02, .05), INK, lit)
+    fs = lambda col, k=1.0: fill_stroke(c, col, lw * k, ink)
+    if eyes > .02: glow(c, x, y - r * .1, r * 1.9, CATEYE, .16 * eyes)
+    c.save(); c.translate(x, y); c.rotate(tilt); c.scale(r, r)
+    for k in (-1, 1):
+        c.save(); c.translate(k * lerp(.64, .92, ear), lerp(-.72, -.36, ear)); c.rotate(k * lerp(.22, 1.30, ear)); c.scale(1, lerp(1, .82, ear))
+        c.new_path(); c.move_to(-.31, .26); c.curve_to(-.36, -.26, -.17, -.48, 0, -.48); c.curve_to(.17, -.48, .36, -.26, .31, .26); c.close_path(); fs(q('8A5640')); c.new_path(); c.move_to(-.17, .22); c.curve_to(-.20, -.12, -.09, -.29, 0, -.29); c.curve_to(.09, -.29, .20, -.12, .17, .22); c.close_path(); fillc(c, q('F0BFA0')); c.restore()
+    def skull():
+        c.new_path(); c.move_to(0, -.93); c.curve_to(.44, -.95, .82, -.66, .90, -.22); c.curve_to(.98, .02, 1.12, .20, 1.00, .36); c.curve_to(.92, .62, .74, .70, .58, .84); c.curve_to(.40, 1.0, .20, 1.06, 0, 1.06); c.curve_to(-.20, 1.06, -.40, 1.0, -.58, .84); c.curve_to(-.74, .70, -.92, .62, -1.00, .36); c.curve_to(-1.12, .20, -.98, .02, -.90, -.22); c.curve_to(-.82, -.66, -.44, -.95, 0, -.93); c.close_path()
+    skull(); fs(q(FUR)); c.save(); skull(); c.clip()
+    for k in (-1, 1): oval(c, k * .98, .30, .34, .80); fillc(c, q(FUR_D), .55)
+    oval(c, 0, -.98, .52, .36); fillc(c, q(FUR_D), .45); poly(c, [(-.13, -.40), (.13, -.40), (.19, .30), (-.19, .30)]); fillc(c, q(mix(FUR, FUR_L, .30)))
+    for k in (-1, 1): oval(c, k * .36, -.37, .20, .105, k * .22); fillc(c, q(FUR_L), .95); oval(c, k * .43, .10, .25, .13, k * .5); fillc(c, q(FUR_L), .75)
+    c.restore()
+    # jaw, then the two muzzle pads with their dark corners
+    m = mouth; oval(c, 0, .80 + .16 * m, .33, .21 + .06 * m); fs(q(FUR_L), .8)
+    if m > .05:
+        c.new_path(); c.move_to(-.36, .58); c.curve_to(-.30, .60 + .62 * m, .30, .60 + .62 * m, .36, .58); c.close_path(); fs(q('5A1C2C'), .7); oval(c, 0, .66 + .34 * m, .16, .10 * m); fillc(c, q('E98C8C'))
+        for k in (-1, 1): poly(c, [(k * .29, .58), (k * .17, .58), (k * .225, .58 + .30 * m)]); fs((1, 1, .94), .45); poly(c, [(k * .20, .60 + .44 * m), (k * .12, .60 + .47 * m), (k * .16, .60 + .27 * m)]); fs((1, 1, .94), .4)
+    for k in (-1, 1): oval(c, k * .47, .38, .17, .22, k * .35); fillc(c, q('4A2F33'), .92); oval(c, k * .235, .50, .295, .225, k * .10); fs(q(FUR_L), .85)
+    for k in (-1, 1): [(c.arc(k * (.20 + .11 * i), .50 + .05 * (i % 2), .021, 0, 2 * math.pi), fillc(c, ink)) for i in range(3)]
+    c.new_path(); c.move_to(-.19, .19); c.curve_to(-.10, .12, .10, .12, .19, .19); c.curve_to(.17, .33, .06, .40, 0, .42); c.curve_to(-.06, .40, -.17, .33, -.19, .19); c.close_path(); fs(q('E08484'), .75); oval(c, -.05, .20, .07, .03); fillc(c, (1, 1, 1), .5 * lit)
+    c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgb(*ink); c.set_line_width(lw * .62); c.move_to(0, .42); c.line_to(0, .55); c.stroke()
+    for k in (-1, 1):
+        for i in range(3): c.new_path(); c.move_to(k * .40, .48 + .05 * i); c.curve_to(k * .8, .40 + .10 * i, k * 1.1, .38 + .15 * i, k * 1.36, .34 + .21 * i); c.set_source_rgba(1, 1, 1, .20 + .60 * lit); c.set_line_width(.020); c.stroke()
+    h = 1 + .55 * wide
+    for k in (-1, 1):
+        c.save(); c.translate(k * .435, -.11); c.scale(k, 1)
+        def lid(): c.new_path(); c.move_to(-.27, .12); c.curve_to(-.14, -.17 * h, .13, -.25 * h, .29, -.10); c.curve_to(.21, .13 * h, -.04, .20 * h, -.27, .12); c.close_path()
+        if blink > .5: c.new_path(); c.move_to(-.27, .10); c.curve_to(-.1, .16, .14, .10, .29, -.06); c.set_source_rgb(*ink); c.set_line_width(lw); c.stroke()
+        else:
+            lid(); c.set_source_rgb(*ink); c.set_line_width(lw * 2.1); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke(); c.save(); lid(); c.clip(); lid(); fillc(c, mix(mix(CATEYE, INK, .40 * (1 - lit)), CATEYE, eyes)); oval(c, .02, .16, .30, .12); fillc(c, (1, 1, .85), .35)
+            px, py = .015 + k * look[0] * .10, -.035 + look[1] * .075; p = lerp(.045, .125, pupil) * (1 - .25 * wide); oval(c, px, py, p, p * 1.12 + .03); fillc(c, ink); c.arc(px + .05 * k, py - .055, .030, 0, 2 * math.pi); fillc(c, (1, 1, 1)); c.restore()
+        c.new_path(); c.move_to(-.29, .10); c.line_to(-.36, .22); c.set_source_rgb(*ink); c.set_line_width(lw * .9); c.stroke(); c.restore()
+        if eyes > .02: glow(c, k * .435, -.11, .42, CATEYE, .75 * eyes)
+    c.restore()
+
+def lion_front(c, x, y, s, t=0, low=0.0, step=0.0, tuck=0.0, lit=1.0, **hd):
+    """The whole cat facing us. x,y: ground between the front paws; s: height at the shoulders; low: how far it crouches."""
+    q = lambda col: mix((.03, .06, .12), rgb(col) if isinstance(col, str) else col, .16 + .84 * lit); lw = .042; ink = mix((.01, .02, .05), INK, lit); fs = lambda col, k=1.0: fill_stroke(c, col, lw * k, ink); d = .20 * low; br = .012 * math.sin(t * 2.2)
+    c.save(); c.translate(x, y); c.scale(1, .20); glow(c, 0, 0, s * .72, (0, 0, .02), .75); c.restore(); c.save(); c.translate(x, y); c.scale(s, s); sw = .10 * math.sin(t * 1.9)
+    if tuck < .5:
+        for w, col in ((.135, ink), (.075, q(FUR_D))): c.new_path(); c.move_to(.28, -.40); c.curve_to(.72, -.34, .86 + sw * .4, -.74, .70 + sw, -1.06); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_width(w); c.set_source_rgb(*col); c.stroke()
+        line(c, [(.725 + sw * .9, -1.00), (.70 + sw, -1.07)], .085, q('4A2F33'))
+    oval(c, 0, -.50 + d * .5, .41, .40 - d * .4); fs(q(mix(FUR, FUR_D, .55)))
+    for k in (-1, 1): oval(c, k * .37, -.06, .13, .075); fs(q(mix(FUR, FUR_D, .45)))
+    for k in (-1, 1):
+        lift = .10 * max(0, k * math.sin(step)); a, b = (k * .245, -.60 + d), (k * .215, -.07 - lift); line(c, [a, b], .285, ink); line(c, [a, b], .205, q(mix(FUR, FUR_D, .12)))
+    for k in (-1, 1): oval(c, k * .265, -.80 + d * .8 + br, .165, .165); fs(q(mix(FUR, FUR_D, .25)))
+    oval(c, 0, -.62 + d + br, .385, .345 - .3 * d); fs(q(FUR)); oval(c, 0, -.44 + d, .19, .22); fillc(c, q(FUR_L), .85)
+    for k in (-1, 1):
+        lift = .10 * max(0, k * math.sin(step)); oval(c, k * .215, -.055 - lift, .165, .092); fs(q(mix(FUR, FUR_L, .35)))
+        for i in (-1, 0, 1): line(c, [(k * .215 + i * .062, -.035 - lift), (k * .215 + i * .066, .012 - lift)], lw * .55, ink)
+    c.restore(); lion_head(c, x, y - s * (.80 - .30 * low) + s * br, s * .335, lit=lit, **hd)
+
+def lion_side(c, x, y, s, ph=0.0, stride=.17, lit=1.0, gallop=0.0, low=0.0, col=None, tail=0.0, eyes=1.0):
+    """Walking or running cat, facing right. x,y: ground under its middle; s: nose to rump."""
+    q = lambda v: mix((.03, .06, .12), rgb(v) if isinstance(v, str) else v, .16 + .84 * lit); ink = col or mix((.01, .02, .05), INK, lit); fur = lambda v: col or q(v); c.save(); c.translate(x, y); c.scale(s, s); lw = .022; bob = .02 * math.sin(ph * 2) * (1 + 2 * gallop); st = gallop * .07 * math.sin(ph); c.translate(0, bob + .06 * low)
+    for w, v in ((.062, ink), (.036, fur(FUR_D))): c.new_path(); c.move_to(-.42, -.46); c.curve_to(-.62, -.44, -.74, -.24 + tail * .1, -.86, -.34 - .10 * gallop); c.curve_to(-.94, -.40, -.95, -.50, -.90 , -.55); c.set_line_width(w); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgb(*v); c.stroke()
+    def leg(hx, hy, p, far, bend):
+        a = ph + p; fx = hx + stride * (1 + .9 * gallop) * math.cos(a); fy = -bob - .06 * low - (.07 + .10 * gallop) * max(0, math.sin(a)); k = joint(hx, hy, fx, fy, .23, .21, bend); v = fur(mix(FUR, FUR_D, .75 if far else .12)); line(c, [(hx, hy), k, (fx, fy)], .105, ink); line(c, [(hx, hy), k, (fx, fy)], .068, v); rr(c, fx - .045, fy - .045, .115, .062, .030); fill_stroke(c, v, lw, ink)
+    leg(.27, -.33, math.pi * (1 - .8 * gallop), True, 1); leg(-.35, -.34, 0 + math.pi * .1 * gallop, True, -1)
+    c.new_path(); c.move_to(.40, -.60); c.curve_to(.26, -.58, .14, -.50 - st, -.04, -.50 - st); c.curve_to(-.20, -.50 - st, -.32, -.56, -.44, -.48); c.curve_to(-.54, -.40, -.50, -.26, -.38, -.22); c.curve_to(-.22, -.26, -.02, -.20, .12, -.19); c.curve_to(.28, -.18, .40, -.28, .45, -.40); c.close_path(); fill_stroke(c, fur(FUR), lw, ink)
+    leg(-.33, -.33, math.pi * (1 - .85 * gallop), False, -1); leg(.29, -.32, 0, False, 1)
+    c.save(); c.translate(.50, -.60); c.rotate(.08); oval(c, -.045, -.10, .045, .060, -.3); fill_stroke(c, fur('8A5640'), lw, ink); c.arc(0, 0, .115, 0, 2 * math.pi); fill_stroke(c, fur(FUR), lw, ink); oval(c, .100, .035, .070, .052); fill_stroke(c, fur(FUR_L), lw, ink); oval(c, .155, .012, .022, .018); fillc(c, fur('E08484')); oval(c, .02, -.105, .042, .055, .15); fill_stroke(c, fur('8A5640'), lw, ink)
+    c.restore(); c.restore()
+    if eyes > .02: ex, ey = x + s * .545, y + s * (-.625 + bob + .06 * low); glow(c, ex, ey, s * .13, CATEYE, .9 * eyes); oval(c, ex, ey, s * .024, s * .018); fillc(c, mix(CATEYE, (1, 1, 1), .3))
+
+def deer(c, x, y, s, col, antlers=True):
+    """Side silhouette facing right. x,y: ground; s: height at the shoulder."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    for a, b, d in ((-.44, -.50, -.40), (-.36, -.50, -.30), (.24, -.50, .22), (.32, -.50, .33)): line(c, [(a, b), (a - .035 if a < 0 else a + .01, -.26), (d, 0)], .062, col)
+    c.new_path(); c.move_to(-.52, -.74); c.curve_to(-.40, -.92, .10, -.84, .28, -.92); c.curve_to(.36, -1.04, .40, -1.18, .46, -1.28); c.line_to(.60, -1.16); c.curve_to(.52, -1.0, .50, -.74, .40, -.58); c.curve_to(.30, -.44, -.10, -.50, -.30, -.46); c.curve_to(-.46, -.44, -.58, -.56, -.52, -.74); c.close_path(); fillc(c, col)
+    oval(c, .60, -1.27, .155, .078, .32); fillc(c, col); poly(c, [(.44, -1.32), (.30, -1.44), (.48, -1.40)]); fillc(c, col); oval(c, -.54, -.76, .05, .09, .5); fillc(c, col)
+    if antlers:
+        for dx in (0, .055): line(c, [(.50 + dx, -1.33), (.46 + dx, -1.52), (.52 + dx, -1.72)], .030, col); line(c, [(.47 + dx, -1.50), (.36 + dx, -1.64)], .026, col); line(c, [(.49 + dx, -1.60), (.61 + dx, -1.70)], .026, col)
+    c.restore()

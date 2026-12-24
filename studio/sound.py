@@ -54,3 +54,67 @@ def pad(freqs, d, a=1.0, r=1.2, cut=900, det=.004):
     e = np.clip(t / a, 0, 1) * np.clip((d - t) / r, 0, 1); return np.stack([filt(L_, cut) * e, filt(R_, cut) * e], 1) / len(freqs)
 def pluck(f, d=.5, cut=1800): return filt(tone(f, d, (1, .6, .45, .3, .2, .12)), cut) * decay(d, .13)
 def bass(f, d=.24): return np.tanh(filt(tone(f, d, (1, .5, .33, .25)), 420) * 1.5) * decay(d, .10, .004)
+# ---- metal, machines, bells ----
+def clunk(f=170, d=1.2):  # something heavy and metal stops
+    return sum(a * tone(f * m, d) * decay(d, q) for m, a, q in ((1, 1, .16), (2.41, .6, .11), (4.13, .45, .07), (6.7, .25, .04))) + filt(white(d), [200, 2400], 'band') * decay(d, .035) * 1.6
+def creak(d=1.2, f0=180, f1=240, seed=2):  # cable or hinge under load
+    r = np.random.default_rng(seed); n = int(d * SR); g = np.interp(np.arange(n), np.linspace(0, n, 9), r.uniform(.75, 1.25, 9)) * np.linspace(f0, f1, n); ph = 2 * np.pi * np.cumsum(g) / SR
+    x = np.sign(np.sin(ph)) * (.5 + .5 * np.sin(ph * .13)) + filt(white(d), [600, 2600], 'band') * .5; return filt(x, [260, 2600], 'band') * adsr(d, .15, .35)
+def slide(d=.6):  # lift doors
+    n = int(d * SR); return (filt(white(d), [300, 2600], 'band') * (.6 + .4 * np.sin(2 * np.pi * 23 * T(d))) + motor(d, 34, 30, .8) * .8) * adsr(d, .05, .08)
+def static(d=.4, dens=220): return (filt(white(d), [900, 5000], 'band') * .5 + crackle(d, dens) * .6) * adsr(d, .01, .06)
+def mbox(f, d=1.3):  # one tine of a music box
+    return sum(a * tone(f * m, d) * decay(d, q, .001) for m, a, q in ((1, 1, .42), (2.0, .28, .22), (3.98, .22, .09), (6.6, .10, .04)))
+def jingle(d=.35, seed=5): r = np.random.default_rng(seed); return filt(sum(tone(f, d) * r.uniform(.4, 1) for f in r.uniform(5200, 9800, 9)) * decay(d, .07), 4000, 'high') / 4
+def steps(n, gap, f=900):  # boots on a hard floor
+    x = np.zeros(int((n * gap + .5) * SR)); s = filt(white(.12), f) * decay(.12, .022) * 2 + np.pad(sweep(110, 55, .10) * decay(.10, .03), (0, int(.12 * SR) - int(.10 * SR)))
+    for i in range(n): j = int(i * gap * SR); x[j:j + len(s)] += s * (1 if i % 2 else .8)
+    return x
+def tape_stop(x, d):  # the last d seconds slow down to nothing
+    n = int(d * SR); k = len(x) - n; u = np.linspace(0, 1, n); pos = k + np.cumsum((1 - u) ** 1.3) ; tail = np.interp(pos, np.arange(len(x)), x) * (1 - u) ** .4; return np.concatenate([x[:k], tail])
+def reverse_swell(x, d=1.0, tau=.35):  # a ghost of the line that rises into it. Add it at t0 - d
+    y = x[::-1]; w = reverb(y, d, tau, 4200, 1.0, 11); w[:len(y)] -= y[:, None]; return w[::-1]
+# ---- voices in, everything out ----
+ROOM = {'narrator': (.5, .09, 4500, .05), 'speaker': (.4, .06, 4200, .10), 'mechanic': (1.1, .24, 3600, .15)}
+GAIN = {'driver': 1.05, 'dispatcher': .82, 'speaker': .92, 'mechanic': 1.05}
+def put_voices(E, V):
+    out = {}
+    for o in E.L.values():
+        x, sr = sf.read(o.wav); x = resample_poly(x, SR, sr); act = np.abs(x) > .02; x = x / np.sqrt((x[act] ** 2).mean()) * .15
+        if o.who == 'narrator': x = x + .35 * filt(x, 3200, 'high') - .15 * filt(x, 160)
+        x = x * GAIN.get(o.who, 1.0); pk = np.tanh(x * 1.7) / 1.7 * 1.08; out[o.key] = pk; V.add(reverb(pk, *ROOM[o.who]) if o.who in ROOM else pk, o.t0)
+    return out
+def smooth(x, s=.06): return filt(np.concatenate([np.full(SR, x[0]), x]), 1 / (2 * np.pi * s), 'low', 1)[SR:]
+def by_shot(E, levels, default=0.0):  # a level per shot, as one curve
+    n = int(E.TOTAL * SR); e = np.zeros(n)
+    for (a, f), b in zip(E.SHOTS, E.STARTS[1:]): e[int(a * SR):int(b * SR)] = levels.get(f.__name__, default)
+    return smooth(e)
+def mixdown(E, ep, V, M, X, B, music=.62, fx=1.02):
+    n = V.n; vo = V.b; e = np.sqrt(np.maximum(1e-9, filt((vo ** 2).sum(1), 6, 'low', 1))); duck = 1 / (1 + (e / .05) ** 1.3 * .95); duck = np.minimum(duck, np.roll(duck, -int(.05 * SR)))[:, None]
+    rest = M.b * music * (.40 + .60 * duck) + X.b * fx * (.52 + .48 * duck) + B.b * (.30 + .70 * duck); mix = vo + rest
+    print('peak before limiting', round(np.abs(mix).max(), 2)); mix = np.tanh(mix * 1.5) / 1.5; k = int((E.TOTAL - .025) * SR); mix[k:] *= np.linspace(1, 0, n - k)[:, None]
+    sf.write(f'audio/{ep}/mix_raw.wav', mix.astype(np.float32), SR); sp = lambda q: filt(q[:, 0], [300, 4000], 'band'); db = lambda a, b: 20 * np.log10(np.sqrt((a ** 2).mean()) / np.sqrt((b ** 2).mean()))
+    for o in E.L.values():
+        i, j = int(o.t0 * SR), int(o.t1 * SR); on = np.zeros(j - i, bool)     # judged only while somebody is speaking, not in the pauses
+        for _, a, b in o.words: on[int(a * SR) - i:int(b * SR) - i] = True
+        print(f"{o.key:7s} voice over everything else: {db(vo[i:j][on], rest[i:j][on]):5.1f} dB   in the speech band: {db(sp(vo[i:j])[on], sp(rest[i:j])[on]):5.1f} dB")
+    r = lambda x: round(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9), 1); print('rms dB  voice', r(vo), ' music', r(M.b * music), ' effects', r(X.b * fx), ' bed', r(B.b))
+# ---- night outdoors ----
+def crickets(d, seed=4, n=5):
+    r = np.random.default_rng(seed); out_ = np.zeros((int(d * SR), 2))
+    for k in range(n):
+        f = r.uniform(3900, 5200); per = r.uniform(.38, .62); pan = r.uniform(-.9, .9); g = r.uniform(.4, 1); p = tone(f, .018) * adsr(.018, .004, .008); ch = np.concatenate([np.concatenate([p, np.zeros(int(.014 * SR))]) for _ in range(3 + k % 2)]); t = r.uniform(0, per)
+        while t < d - .2:
+            i = int(t * SR); a = g * r.uniform(.7, 1); out_[i:i + len(ch), 0] += ch * a * min(1, 1 - pan); out_[i:i + len(ch), 1] += ch * a * min(1, 1 + pan); t += per * r.uniform(.96, 1.05)
+    return out_ / 2
+def owl(f=392): h = lambda f, d: (sweep(f, f * .9, d) + .25 * sweep(2 * f, 1.8 * f, d) + filt(white(d), [f * .8, f * 1.3], 'band', 1) * .4) * adsr(d, .06, .12); return np.concatenate([h(f, .20), np.zeros(int(.10 * SR)), h(f * .94, .55)])
+def growl(d=1.2, f0=34, f1=46, bite=.5, seed=3):
+    r = np.random.default_rng(seed); n = int(d * SR); f = np.linspace(f0, f1, n) * (1 + .06 * np.interp(np.arange(n), np.linspace(0, n, 24), r.normal(0, 1, 24))); ph = 2 * np.pi * np.cumsum(f) / SR; pulse_ = np.clip(np.sin(ph), 0, 1) ** 3
+    x = (filt(white(d), [90, 700], 'band') * 2.2 + filt(white(d), [700, 2600], 'band') * bite) * (.12 + pulse_) + np.tanh(sum(np.sin(ph * k) / k for k in (2, 3, 4, 5)) * 1.4) * .22; return filt(np.tanh(x * 1.3), [70, 3200], 'band') * adsr(d, .12, .3)
+def hiss(d=.6): return filt(white(d), [1500, 7000], 'band') * adsr(d, .06, .35) * (.7 + .3 * np.sin(2 * np.pi * 31 * T(d)))
+def snap(): return reverb(np.concatenate([click(1900) * 1.4, np.zeros(int(.018 * SR)), click(900), filt(white(.05), [600, 3000], 'band') * decay(.05, .012)]), 1.2, .32, 3800, .55, 9)
+def drum(f=78, d=.55): return sweep(f * 1.9, f, d, .35) * decay(d, .13) + filt(white(d), 900) * decay(d, .018) * .9
+def flute(f, d=1.4): v = 1 + .006 * np.sin(2 * np.pi * 4.8 * T(d)) * np.clip(T(d) / .5, 0, 1); ph = 2 * np.pi * np.cumsum(f * v) / SR; return (np.sin(ph) + .22 * np.sin(2 * ph) + .08 * np.sin(3 * ph) + filt(white(d), [f * .9, f * 2.4], 'band', 1) * .35) * adsr(d, .14, .45)
+def bird(f=3200, seed=1):
+    r = np.random.default_rng(seed); return np.concatenate([np.concatenate([sweep(f * r.uniform(.8, 1.3), f * r.uniform(.8, 1.3), .07) * adsr(.07, .01, .03), np.zeros(int(r.uniform(.02, .07) * SR))]) for _ in range(int(r.integers(3, 7)))])
+def thump(f=60): return sweep(f * 1.7, f, .22) * decay(.22, .055) + filt(white(.22), 420) * decay(.22, .03) * .8
