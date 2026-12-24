@@ -155,16 +155,24 @@ def piece17(c, kind, x, y, s, rot=0.0, lit=1.0):
     elif kind == 'pipe': path(c, ('M', -.5, .05), ('C', -.3, .05, -.3, -.12, -.1, -.12), ('L', .3, -.12), ('C', .46, -.12, .46, .12, .3, .12), ('L', -.1, .12), 'Z'); fill_stroke(c, q('8E97B8'), lw, ink)
     elif kind == 'light': c.new_path(); c.arc(0, 0, .26, 0, 2 * math.pi); fill_stroke(c, q('FFF3B8'), lw, ink)
     elif kind == 'seat': rrect_(c, -.26, -.52, .50, .72, .14, q('544CA6'), lw, ink); rrect_(c, -.30, .08, .66, .28, .10, q('4A4396'), lw, ink)
+    elif kind == 'bear': bear17(c, 0, 0, 1.0, lit)
+    elif kind == 'pack': rrect_(c, -.36, -.42, .72, .88, .20, q(SUN), lw, ink); rrect_(c, -.25, .02, .50, .30, .08, q(mix(SUN, INK, .15)), lw * .8, ink); rrect_(c, -.12, -.54, .24, .14, .06, q(mix(SUN, INK, .15)), lw * .7, ink)
     elif kind == 'box': rrect_(c, -.46, -.46, .92, .92, .06, q('E9C79A'), lw, ink); c.new_path(); c.arc(0, 0, .30, 0, 2 * math.pi); fill_stroke(c, q('D8353B'), .04, ink); text(c, 'PIZZA', 0, .065, .19, q(PAPER))
     c.restore()
 PARTS17 = [('tire', -.36, -.08, .20, -1.15, -.30, -5), ('tire', .32, -.08, .20, 1.10, -.62, 6), ('door', -.05, -.24, .26, -.62, -.95, 3), ('door', .10, -.24, .26, .66, -1.05, -4), ('hood', .38, -.30, .30, 1.02, -.12, 5), ('wheel', .05, -.36, .20, .20, -1.22, 7), ('bumper', .48, -.14, .34, .92, .26, 4), ('bumper', -.48, -.14, .34, -.98, .22, -4), ('seat', -.12, -.32, .24, -.36, -1.20, -3), ('plate', -.49, -.20, .17, -.95, -.72, 6), ('pipe', -.44, -.08, .22, -.70, .40, -6), ('light', .47, -.22, .11, 1.18, -.46, 3), ('box', .02, -.30, .22, .02, -.62, 2), ('slice', .02, -.32, .15, -.28, -.70, -8), ('slice', .02, -.30, .15, .42, -.62, 7), ('slice', .04, -.30, .15, -.90, -1.10, 9), ('slice', .0, -.30, .15, .84, -.86, -7)]
+PARTS17 += [('bear', -.20, -.34, .25, -.62, -.30, -3), ('pack', .20, -.30, .26, -.42, -1.35, 4)]
+def bear17(c, x, y, s, lit=1.0, sit=False):
+    """His bear. x, y: the middle of its head. sit: with a body and two feet."""
+    q = lambda v: mt(v, lit); ink = mink(lit); c.save(); c.translate(x, y); c.scale(s, s)
+    if sit: oval(c, 0, .62, .34, .40); fill_stroke(c, q('B07A48'), .075, ink); oval(c, 0, .66, .18, .22); fillc(c, q('E2B98A')); [(oval(c, k * .30, .94, .16, .12), fill_stroke(c, q('B07A48'), .07, ink), oval(c, k * .40, .52, .12, .22, k * -.5), fill_stroke(c, q('B07A48'), .07, ink)) for k in (-1, 1)]
+    [(c.new_path(), c.arc(k * .31, -.30, .155, 0, 2 * math.pi), fill_stroke(c, q('B07A48'), .07, ink), c.new_path(), c.arc(k * .31, -.30, .07, 0, 2 * math.pi), fillc(c, q('E2B98A'))) for k in (-1, 1)]; c.new_path(); c.arc(0, 0, .42, 0, 2 * math.pi); fill_stroke(c, q('B07A48'), .075, ink); oval(c, 0, .13, .20, .155); fillc(c, q('E2B98A')); [(c.new_path(), c.arc(k * .16, -.06, .052, 0, 2 * math.pi), fillc(c, ink)) for k in (-1, 1)]; oval(c, 0, .07, .065, .045); fillc(c, ink); c.new_path(); c.move_to(-.07, .19); c.curve_to(-.03, .23, .03, .23, .07, .19); c.set_source_rgb(*ink); c.set_line_width(.032); c.stroke(); c.restore()
 def burst17(c, x, y, s, u, lit=1.0, toward=1.0, t=0.0):
     """The car comes apart towards us. x, y: ground under it; s: its length; u: seconds since (may run backwards)."""
     k = 1 - math.exp(-max(0, u) * 2.6)
     for kind, px, py, sz, vx, vy, w in PARTS17: g = .42 * max(0, u) ** 2 * .6; piece17(c, kind, x + (px + vx * 1.35 * k) * s, y + (py + vy * 1.15 * k + g) * s, sz * s * (1 + 1.15 * toward * k), w * k * 1.2 + .05, lit)
-def spray17(c, x, y, s, u, lit=1.0, way=1):
-    """The car comes apart sideways, in the direction the train runs. Same parts."""
-    for i, (kind, px, py, sz, vx, vy, w) in enumerate(PARTS17): vx_ = way * (.75 + 1.5 * abs(math.sin(i * 1.9 + 1))); vy_ = -(.25 + 1.05 * abs(math.sin(i * 2.7 + .4))); q = max(0, u); fl = min(q, (-vy_ + math.sqrt(vy_ ** 2 + 4 * 1.05 * .28)) / (2 * 1.05)); piece17(c, kind, x + (px * .4 + vx_ * (fl + .25 * (q - fl) * math.exp(-(q - fl) * 3))) * s, y + min(-.05, py + vy_ * fl + 1.05 * fl * fl) * s, sz * s, w * fl * way, lit)
+def spray17(c, x, y, s, u, lit=1.0, way=1, wide=1.0):
+    """The car comes apart sideways, in the direction the train runs. Same parts. wide: how far apart they are."""
+    for i, (kind, px, py, sz, vx, vy, w) in enumerate(PARTS17): vx_ = wide * way * (.75 + 1.5 * abs(math.sin(i * 1.9 + 1))); vy_ = -wide * (.25 + 1.05 * abs(math.sin(i * 2.7 + .4))); q = max(0, u); fl = min(q, (-vy_ + math.sqrt(vy_ ** 2 + 4 * 1.05 * .28)) / (2 * 1.05)); piece17(c, kind, x + (px * .4 + vx_ * (fl + .25 * (q - fl) * math.exp(-(q - fl) * 3))) * s, y + min(-.05, py + vy_ * fl + 1.05 * fl * fl) * s, sz * s, w * fl * way, lit)
 def flash17(c, x, y, r, u):
     """Impact."""
     if not 0 <= u < .35: return
@@ -229,28 +237,37 @@ def cup17(c, x, y, s, t=0.0, steam=1.0):
     [(c.new_path(), c.move_to(x + dx * s, y - s * 1.1), c.curve_to(x + (dx + .16) * s, y - s * 1.35, x + (dx - .16) * s, y - s * 1.55, x + (dx + .05 * math.sin(t * 3 + dx * 9)) * s, y - s * 1.85), c.set_source_rgba(1, 1, 1, .55 * steam), c.set_line_width(s * .07), c.set_line_cap(cairo.LINE_CAP_ROUND), c.stroke()) for dx in (-.16, .12)]
 
 # ---------------- her notebook ----------------
-def sketch17(c, t, a=1.0, b=1.0, ans=None, title=1.0, u=None):
-    """What she has drawn. Seen by us. a, b: how far the two arrows are in; ans: seconds since the answer or None; u: 0..1 for the 3-2-1."""
-    ink = rgb('2A3F8A'); wob = lambda P, sd=0: [(x + 2.6 * math.sin(i * 2.3 + sd), y + 2.6 * math.cos(i * 1.7 + sd)) for i, (x, y) in enumerate(P)]; L_ = lambda P, w=9, col=ink, al=1.0, sd=0: line(c, wob(P, sd), w, col, al)
+def sketch17(c, t, a=1.0, b=1.0, ans=None, title=1.0):
+    """What she has drawn. Seen by us. a, b: how far the two arrows are in; ans: seconds since the answer or None. Both arrows leave the track at 45 degrees. Returns where on the picture he stands and where B is."""
+    ink = rgb('2A3F8A'); wob = lambda P, sd=0: [(x + 2.6 * math.sin(i * 2.3 + sd), y + 2.6 * math.cos(i * 1.7 + sd)) for i, (x, y) in enumerate(P)]; L_ = lambda P, w=9, col=ink, al=1.0, sd=0: line(c, wob(P, sd), w, col, al); T = -120      # the middle of the track
     c.save(); c.translate(540, 800); c.rotate(-.018); rr(c, -462, -466, 940, 1010, 30); fillc(c, (0, 0, 0), .35); rrect_(c, -472, -486, 944, 1012, 30, rgb('FFFBEF'), 17); [line(c, [(-440, -330 + 74 * i), (440, -330 + 74 * i)], 3, rgb('9CC0F0'), .55) for i in range(11)]; line(c, [(-372, -470), (-372, 508)], 3, rgb('FF8FA3'), .7); [(c.new_path(), c.arc(-410 + 91 * i, -486, 19, 0, 2 * math.pi), fillc(c, INK), line(c, [(-410 + 91 * i, -486), (-410 + 91 * i, -532)], 15, INK), line(c, [(-410 + 91 * i, -486), (-410 + 91 * i, -530)], 7, rgb('C9D0EE'))) for i in range(10)]
-    if title > .02: text(c, 'WHICH WAY?', 20, -372, 92 * max(.02, title), ink, font='Patrick Hand', bold=True)
-    for k in (-1, 1): L_([(k * 62, -318 + 70 * i) for i in range(12)], 10, sd=k)
-    [L_([(-92, -288 + 62 * i), (92, -290 + 62 * i)], 8, sd=i) for i in range(13)]
-    c.save(); rr(c, -76, -326, 152, 214, 24); fillc(c, 'FFFBEF'); L_([(-76, -320), (-76, -140), (-40, -112), (40, -112), (76, -140), (76, -320)], 11); L_([(-44, -196), (44, -196)], 8); [(c.new_path(), c.arc(k * 38, -140, 13, 0, 2 * math.pi), fillc(c, 'FFC23D'), c.new_path(), c.arc(k * 38, -140, 13, 0, 2 * math.pi), c.set_source_rgb(*ink), c.set_line_width(5), c.stroke()) for k in (-1, 1)]; text(c, 'TRAIN', 0, -240, 52, ink, font='Patrick Hand', bold=True); [L_([(k * 60, -92), (k * 74, -52 + 8 * math.sin(t * 9))], 6) for k in (-1, 0, 1)]; c.restore()
-    c.save(); c.translate(0, 96); rr(c, -112, -50, 224, 100, 26); fillc(c, 'FFFBEF'); L_([(-108, 30), (-104, -14), (-62, -22), (-34, -52), (34, -52), (64, -20), (106, -10), (108, 30), (-108, 30)], 10); [(c.new_path(), c.arc(k * 58, 34, 20, 0, 2 * math.pi), fillc(c, 'FFFBEF'), c.new_path(), c.arc(k * 58, 34, 20, 0, 2 * math.pi), c.set_source_rgb(*ink), c.set_line_width(9), c.stroke()) for k in (-1, 1)]; text(c, 'CAR', 0, 10, 40, ink, font='Patrick Hand', bold=True); c.restore()
-    c.save(); c.translate(178, 84); c.new_path(); c.arc(0, -46, 22, 0, 2 * math.pi); c.set_source_rgb(*ink); c.set_line_width(8); c.stroke(); L_([(0, -22), (0, 26)], 8); L_([(-26, -2), (26, -8)], 8); L_([(-20, 60), (0, 26), (22, 60)], 8); L_([(-24, -62), (30, -58)], 9); c.restore()
-    good = ease(ramp(ans, 0, .24)) if ans is not None else 0; pulse_ = .5 + .5 * math.sin(t * 7)
-    for k, (P, col, bx, by, lab, side) in zip((a, b), ((((214, 142), (252, 218), (296, 300)), EMBER, 366, 356, 'A', 0), (((214, 14), (258, -74), (306, -170)), TEAL, 372, -226, 'B', 1))):
+    if title > .02: text(c, 'WHICH WAY?', 40, -372, 92 * max(.02, title), ink, font='Patrick Hand', bold=True)
+    c.save(); c.translate(T, 0); [L_([(k * 62, -318 + 70 * i) for i in range(12)], 10, sd=k) for k in (-1, 1)]; [L_([(-92, -288 + 62 * i), (92, -290 + 62 * i)], 8, sd=i) for i in range(13)]
+    rr(c, -76, -326, 152, 214, 24); fillc(c, 'FFFBEF'); L_([(-76, -320), (-76, -140), (-40, -112), (40, -112), (76, -140), (76, -320)], 11); L_([(-44, -196), (44, -196)], 8); [(c.new_path(), c.arc(k * 38, -140, 13, 0, 2 * math.pi), fillc(c, 'FFC23D'), c.new_path(), c.arc(k * 38, -140, 13, 0, 2 * math.pi), c.set_source_rgb(*ink), c.set_line_width(5), c.stroke()) for k in (-1, 1)]; text(c, 'TRAIN', 0, -240, 52, ink, font='Patrick Hand', bold=True); [L_([(k * 60, -92), (k * 74, -52 + 8 * math.sin(t * 9))], 6) for k in (-1, 0, 1)]
+    c.translate(0, 96); rr(c, -112, -50, 224, 100, 26); fillc(c, 'FFFBEF'); L_([(-108, 30), (-104, -14), (-62, -22), (-34, -52), (34, -52), (64, -20), (106, -10), (108, 30), (-108, 30)], 10); [(c.new_path(), c.arc(k * 58, 34, 20, 0, 2 * math.pi), fillc(c, 'FFFBEF'), c.new_path(), c.arc(k * 58, 34, 20, 0, 2 * math.pi), c.set_source_rgb(*ink), c.set_line_width(9), c.stroke()) for k in (-1, 1)]; text(c, 'CAR', 0, 10, 40, ink, font='Patrick Hand', bold=True); c.restore()
+    mx, my = T + 178, 84; good = ease(ramp(ans, 0, .24)) if ans is not None else 0
+    if good < .5: c.save(); c.translate(mx, my); c.new_path(); c.arc(0, -46, 22, 0, 2 * math.pi); c.set_source_rgb(*ink); c.set_line_width(8); c.stroke(); L_([(0, -22), (0, 26)], 8); L_([(-26, -2), (26, -8)], 8); L_([(-20, 60), (0, 26), (22, 60)], 8); L_([(-24, -62), (30, -58)], 9); c.restore()
+    for k, sy, col, lab in ((a, 1, EMBER, 'A'), (b, -1, TEAL, 'B')):      # A with the train, B towards it
         if k > .02:
-            n = clamp(k); p1 = (lerp(P[0][0], P[2][0], n), lerp(P[0][1], P[2][1], n)); dim_ = 1 - .6 * good if side == 0 else 1; line(c, wob([P[0], ((P[0][0] + p1[0]) / 2 + 8, (P[0][1] + p1[1]) / 2), p1], 3), 26 if side and good > .5 else 20, col, dim_); an = math.atan2(P[2][1] - P[0][1], P[2][0] - P[0][0]); [line(c, [p1, (p1[0] - 52 * math.cos(an + e), p1[1] - 52 * math.sin(an + e))], 20, col, dim_) for e in (-.55, .55)]
-            z = max(.02, out_back(clamp(k * 1.2), 1.8)) * (1 + (.10 * good if side else -.12 * good)); c.new_path(); c.arc(bx, by, 60 * z, 0, 2 * math.pi); fill_stroke(c, mix(col, rgb('A8A8B8'), .6 * good * (1 - side)), 13); text(c, lab, bx, by + 27 * z, 76 * z, PAPER)
-    if ans is not None: cross_(c, 262, 232, 92, ans); tick_(c, 262, -84, 60, ans - .06)
-    c.restore()
+            n = clamp(k); p0, pe = (mx + 48, my + (76 if sy > 0 else -62)), (mx + 236, my + (264 if sy > 0 else -250)); p1 = (lerp(p0[0], pe[0], n), lerp(p0[1], pe[1], n)); al = 1 - .6 * good if sy > 0 else 1; line(c, wob([p0, ((p0[0] + p1[0]) / 2 + 5, (p0[1] + p1[1]) / 2), p1], 3), 28 if sy < 0 and good > .5 else 20, col, al); an = math.atan2(pe[1] - p0[1], pe[0] - p0[0]); [line(c, [p1, (p1[0] - 52 * math.cos(an + e), p1[1] - 52 * math.sin(an + e))], 20, col, al) for e in (-.55, .55)]
+            z = max(.02, out_back(clamp(k * 1.2), 1.8)) * (1 + (.14 * good if sy < 0 else -.12 * good)); bx, by = mx + 290, my + (318 if sy > 0 else -304); c.new_path(); c.arc(bx, by, 60 * z, 0, 2 * math.pi); fill_stroke(c, mix(col, rgb('A8A8B8'), .6 * good * (sy > 0)), 13); text(c, lab, bx, by + 27 * z, 76 * z, PAPER)
+    if ans is not None:
+        cross_(c, mx + 142, my + 170, 88, ans); tick_(c, mx + 344, my - 246, 46, ans - .06); g = ease(ramp(ans, .75, 1.05))
+        if g > .02: [line(c, [(mx + 48, my - 62 - 34 * i), (mx + 48, my - 62 - 34 * i - 18)], 7, ink) for i in range(int(7 * g))]; c.new_path(); c.arc(mx + 48, my - 62, 128, -math.pi / 2, -math.pi / 2 + math.pi / 4 * g); c.set_source_rgb(*ink); c.set_line_width(8); c.stroke(); text(c, '45\u00b0', mx + 116, my - 212, 66 * g, ink, font='Patrick Hand', bold=True)
+    c.restore(); cs, sn = math.cos(-.018), math.sin(-.018); R_ = lambda X, Y: (540 + X * cs - Y * sn, 800 + X * sn + Y * cs); return R_(mx, my), R_(mx + 206, my - 220)
+def tape17(c, x, y, s, way=1, a=1.0):
+    """Two little triangles: the story runs back (-1) or forward (1)."""
+    if a <= .02: return
+    for i in (-1, 0): u = i * s * .72 + s * .36; P = [(x + way * (u - s * .36), y - s * .46), (x + way * (u + s * .36), y), (x + way * (u - s * .36), y + s * .46)]; c.set_line_join(cairo.LINE_JOIN_ROUND); poly(c, P); c.set_source_rgba(*INK, .9 * a); c.set_line_width(s * .26); c.stroke()
+    for i in (-1, 0): u = i * s * .72 + s * .36; poly(c, [(x + way * (u - s * .36), y - s * .46), (x + way * (u + s * .36), y), (x + way * (u - s * .36), y + s * .46)]); fillc(c, PAPER, a)
+def topcar17(c, x, y, s, lit=1.0):
+    """His car from straight above, pointing right."""
+    q = lambda v: mt(v, lit); ink = mink(lit); lgrad(c, x + s * .45, 0, x + s * 1.6, 0, ((0, rgb('FFF3C4'), .5), (1, rgb('FFF3C4'), 0))); poly(c, [(x + s * .46, y - s * .16), (x + s * 1.6, y - s * .40), (x + s * 1.6, y + s * .40), (x + s * .46, y + s * .16)]); c.fill(); rrect_(c, x - s * .5, y - s * .24, s, s * .48, s * .12, q(TEAL), s * .055, ink); rrect_(c, x - s * .28, y - s * .19, s * .46, s * .38, s * .07, q('1B2154'), s * .04, ink); rrect_(c, x - s * .20, y - s * .17, s * .27, s * .34, s * .05, q(mix(TEAL, INK, .16)), s * .03, ink)
 
 # ---------------- signs ----------------
 def ens17(c, x, y, s, lit=1.0):
     """The blue sign. x, y: its middle; s: width."""
-    q = lambda v: mt(v, lit); ink = mink(lit); h = s * .74; rrect_(c, x - s / 2, y - h / 2, s, h, s * .035, q('2E62D9'), s * .022, ink); rr(c, x - s * .475, y - h * .465, s * .95, h * .93, s * .025); c.set_source_rgb(*q('FFFFFF')); c.set_line_width(s * .012); c.stroke(); text(c, 'STUCK? CALL', x, y - s * .215, s * .125, q('FFFFFF')); text(c, '1-800-555-0199', x, y - s * .050, s * .114, q('FFE08A')); c.rectangle(x - s * .42, y + s * .010, s * .84, s * .010); fillc(c, q('FFFFFF'), .8); text(c, 'TELL THEM YOU ARE AT', x, y + s * .105, s * .072, q('FFFFFF')); rrect_(c, x - s * .37, y + s * .145, s * .74, s * .155, s * .02, q('FFFFFF'), s * .012, ink); text(c, 'CROSSING 555 017 M', x, y + s * .246, s * .070, ink)
+    q = lambda v: mt(v, lit); ink = mink(lit); h = s * .74; rrect_(c, x - s / 2, y - h / 2, s, h, s * .035, q('2E62D9'), s * .022, ink); rr(c, x - s * .475, y - h * .465, s * .95, h * .93, s * .025); c.set_source_rgb(*q('FFFFFF')); c.set_line_width(s * .012); c.stroke(); text(c, 'REPORT EMERGENCY', x, y - s * .245, s * .092, q('FFFFFF')); text(c, 'OR PROBLEM', x, y - s * .145, s * .092, q('FFFFFF')); text(c, '1-800-555-0199', x, y + s * .010, s * .118, q('FFE08A')); c.rectangle(x - s * .42, y + s * .062, s * .84, s * .010); fillc(c, q('FFFFFF'), .8); rrect_(c, x - s * .39, y + s * .125, s * .78, s * .165, s * .02, q('FFFFFF'), s * .012, ink); text(c, 'CROSSING 555 017 M', x, y + s * .233, s * .074, ink)
 def stopsign17(c, x, y, s, lit=1.0, post=True, small=1.0, glow_=0.0):
     """The sign. x, y: ground; s: width of the board. Under it there is a second, much smaller one."""
     q = lambda v: mt(v, lit); ink = mink(lit); h = s * 1.26; top = y - s * 2.62

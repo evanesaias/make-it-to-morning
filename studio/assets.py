@@ -112,16 +112,17 @@ def sleeve(c, a, h, r, bend=1, col=TEAL, mit=EMBER):
     c.arc(r * .16, -r * .20, r * .13, 0, 2 * math.pi); fill_stroke(c, mit, r * .09)
     c.save(); c.scale(1.12, 1); c.arc(r * .12, 0, r * .27, 0, 2 * math.pi); c.restore(); fill_stroke(c, mit, r * .10); c.restore()
 
-def bust(c, x, y, r, t=0, hands=None, shiver=0.0, bends=(1, -1), front=(True, True), blue=0.0, **face):
-    """Waist-up hero. hands: offsets from the head centre in units of r."""
+def bust(c, x, y, r, t=0, hands=None, shiver=0.0, bends=(1, -1), front=(True, True), blue=0.0, pack=True, **face):
+    """Waist-up hero. hands: offsets from the head centre in units of r. pack: the yellow straps of his backpack (without it a zip)."""
     sx = shiver * r * .022 * math.sin(t * 58); sy = shiver * r * .012 * math.sin(t * 47 + 1); x += sx; y += sy
     lw = r * .115; jac = mix(TEAL, rgb('3E6FD0'), blue * .7); a = ((x - r * .82, y + r * 1.75), (x + r * .82, y + r * 1.75)); hands = hands or ((-1.0, 3.2), (1.0, 3.2)); H_ = [(x + h[0] * r, y + h[1] * r) if h else None for h in hands]      # None: no arm on that side (the scene draws its own)
     for i in (0, 1):
         if H_[i] and not front[i]: sleeve(c, a[i], H_[i], r, bends[i], jac)
     c.move_to(x - r * 1.18, y + r * 9); c.curve_to(x - r * 1.22, y + r * 1.9, x - r * 1.02, y + r * 1.16, x, y + r * 1.02); c.curve_to(x + r * 1.02, y + r * 1.16, x + r * 1.22, y + r * 1.9, x + r * 1.18, y + r * 9); c.close_path(); fill_stroke(c, jac, lw)
-    for s in (-1, 1):
+    for s in (-1, 1) if pack else ():
         for w, q in ((r * .30, INK), (r * .15, SUN)):
             c.set_source_rgb(*q); c.set_line_width(w); c.move_to(x + s * r * .50, y + r * 1.2); c.line_to(x + s * r * .58, y + r * 9); c.stroke()
+    if not pack: line(c, [(x, y + r * 1.2), (x, y + r * 9)], r * .075, mix(jac, INK, .62)); rr(c, x - r * .07, y + r * 1.50, r * .14, r * .30, r * .06); fill_stroke(c, SUN, r * .055)
     rr(c, x - r * .62, y + r * .86, r * 1.24, r * .42, r * .2); fill_stroke(c, mix(jac, INK, .22), lw * .9)
     head(c, x, y, r, **face)
     if blue > .01:

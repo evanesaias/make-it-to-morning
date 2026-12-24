@@ -536,3 +536,53 @@ def moontune(beat=.2, k=99, voice='pluck', low=True, shift=1.0, minor=False, top
         if low and pos % 2 < .5: y = bass((73.4, 110.0)[int(pos / 2) % 2] * shift, beat * 1.7) * .8; m = min(len(y), len(x) - i); x[i:i + m] += y[:m]
         pos += b
     return x
+
+# ---------- a freight train and a deputy (night 17) ----------
+def trainhorn(d=1.0, chord=(311.1, 392.0, 440.0, 523.3, 622.3), seed=74, wet=.5, far=0.0):
+    """Five trumpets on a locomotive. The chord is C minor with a sixth, so that it fits the music of the deputy. far: 0..1 a long way off."""
+    r = np.random.default_rng(seed); t = T(d); n = len(t); y = 0
+    for f in chord: ph = 2 * np.pi * np.cumsum(f * r.uniform(.994, 1.006) * (1 - .046 * np.exp(-t / .07))) / SR; y = y + sum(np.sin(k * ph + r.uniform(0, 6)) / k ** .55 for k in range(1, 18)) * r.uniform(.8, 1.1)
+    y = filt(np.tanh(y / len(chord) * 3.2), [300, 4400], 'band') + filt(r.normal(0, 1, n), [700, 6000], 'band') * .06; y = peak1(y * adsr(d, .06, min(.3, d * .3))); return reverb(filt(filt(y, 4400 - 3300 * far), 4400 - 3300 * far) if far else y, 1.6, .45 + .4 * far, 4200, wet + 1.4 * far, 17)
+def rails(d, v=1.0, seed=2):
+    """Four thousand tons on two strips of steel: diesel, wind and weight. v: speed, a number or a curve."""
+    n = int(d * SR); r = np.random.default_rng(seed); v = np.interp(np.arange(n), np.linspace(0, n, len(v)), v) if np.ndim(v) else np.full(n, float(v)); w = r.normal(0, 1, n); dies = motor(d, 24, 24, .4); return peak1(filt(w, [50, 260], 'band') * 2.4 * v + filt(w, [260, 1500], 'band') * .60 * v ** 1.5 + dies * .28) * adsr(d, .02, .05)
+def blow(d=.7, seed=3, lo=60, hi=1800, tau=.09):
+    """A very heavy thing meets a light one: a thud made of noise. A boom() with its falling note turns a crash into dance music (the tagger said Dubstep)."""
+    r = np.random.default_rng(seed); t = T(d); return peak1(np.tanh((filt(r.normal(0, 1, len(t)), [lo, 240], 'band') * 2.6 * np.exp(-t / (tau * 1.8)) + filt(r.normal(0, 1, len(t)), [200, hi], 'band') * np.exp(-t / tau)) * 2.0))
+def carcrash(d=1.8, seed=11, glass_=1.6, bang=.2):
+    """A car stops being a car: a blow, sheet metal folding, and the windows raining down after it. Even in a mix the tagger hears Smash, Breaking and Explosion."""
+    r = np.random.default_rng(seed); n = int(d * SR); x = np.zeros(n)
+    def put(y, t, g=1.0):
+        i = int(t * SR); m = min(len(y), n - i)
+        if m > 0: x[i:i + m] += y[:m] * g
+    put(blow(.8, seed), 0, 1.5); put(filt(r.normal(0, 1, int(.6 * SR)), [140, 5200], 'band') * decay(.6, .10, .001), 0, 1.2); put(boom(.6, 50), 0, bang)
+    for i in range(60): q = r.random() ** 1.7 * .8; f = r.uniform(260, 3300); L_ = r.uniform(.05, .20); m_ = T(L_); put(filt(r.normal(0, 1, len(m_)), [f, min(11000, f * r.uniform(1.15, 1.8))], 'band', 2) * decay(L_, L_ * .26, .001) * 2.2 + .22 * sum(np.sin(2 * np.pi * f * m * m_ + m) * a for m, a in ((1, 1), (1.47, .7), (2.09, .5), (2.94, .4))) * decay(L_, L_ * .2, .001), q, .36 * (1 - q))
+    for i in range(int(90 * glass_)): q = .03 + r.random() ** 1.3 * (d - .25); f = r.uniform(2800, 11000); L_ = r.uniform(.015, .07); put((np.sin(2 * np.pi * f * T(L_)) + .6 * np.sin(2 * np.pi * f * 1.37 * T(L_))) * decay(L_, L_ * .3, .0005), q, .15 * (1 - q / d) ** 1.2)
+    return peak1(np.tanh(x * 1.1)) * np.clip((d - T(d)) / .1, 0, 1)
+def squeal(d=2.0, seed=83, f=1060.0, bw=.083, wob=.087, noise=.22):
+    """Steel wheels that hold still on steel rails: a howl that cannot keep its note, with a lot of grit in it. Over rails() the tagger hears a heavy engine and vibration; add a little brakes() for the scream."""
+    r = np.random.default_rng(seed); n = int(d * SR); w = r.normal(0, 1, n); dr = np.cumsum(filt(r.normal(0, 1, n), 9)); dr = dr / (np.abs(dr).max() + 1e-9); ph = 2 * np.pi * np.cumsum(f * (1 + wob * dr)) / SR; jit = filt(w, f * bw * 2); jit = jit / jit.std(); y = np.zeros(n)
+    for m, a in ((1, 1), (1.503, .7), (2.01, .8), (2.99, .4), (4.1, .2)): y += a * (.35 + .65 * np.clip(filt(r.normal(0, 1, n), 14) * 16, 0, 1)) * np.sin(ph * m + 1.1 * jit * m)
+    g = filt(w, [700, 8000], 'band'); return peak1(np.tanh(y * .9) + noise * g / g.std()) * adsr(d, .05, .25)
+def hubcap(d=1.5, f=1275.0, seed=44):
+    """A hubcap that goes round and round on its rim, faster and flatter, until it lies still."""
+    r = np.random.default_rng(seed); x = np.zeros(int((d + .2) * SR)); t = 0.0; m_ = T(.085)
+    while t < d - .012: u = t / d; g = (.5 + .5 * (1 - u) ** .8) * r.uniform(.6, 1); ff = f * r.uniform(.97, 1.03); y = .645 * sum(np.sin(2 * np.pi * ff * m * m_ + m) * a * np.exp(-m_ / z) for m, a, z in ((1, .5, .041), (1.62, 1, .037), (2.71, .9, .029), (4.3, .7, .016), (6.1, .5, .012))) + filt(r.normal(0, 1, len(m_)), [f, 9000], 'band') * np.exp(-m_ / .006) * 1.6; k = int(t * SR); x[k:k + len(y)] += y * g; t += .221 * (1 - u) ** .913 + .011
+    return peak1(filt(x, 400, 'high')) * .9
+def airbrake(d=.9, seed=98): r = np.random.default_rng(seed); t = T(d); x = filt(r.normal(0, 1, len(t)), [950, 9400], 'band') * np.clip(t / .049, 0, 1) * np.exp(-t / (d * .486)); i = int(.55 * d * SR); x[i:] += .34 * filt(r.normal(0, 1, len(t) - i), [1250, 9400], 'band') * np.exp(-t[:len(t) - i] / (d * .10)); return peak1(x * np.clip((d - t) / .1, 0, 1))
+def vibes(f, d=1.3, trem=5.6): t = T(d); return (np.sin(2 * np.pi * f * t) + .28 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t / .10) + .10 * np.sin(2 * np.pi * f * 9.9 * t) * np.exp(-t / .02)) * np.exp(-t / .5) * (.75 + .25 * np.sin(2 * np.pi * trem * t)) * np.clip(t / .002, 0, 1) * np.clip((d - t) / .05, 0, 1)
+def upright(f, d=.5, seed=1): r = np.random.default_rng(int(f) + seed); y = pluck(f, d, 1100) + .45 * pluck(f * 2, d, 1500) * np.exp(-T(d) / .20) + .16 * pluck(f * 3.01, d, 2200) * np.exp(-T(d) / .10); k = filt(r.normal(0, 1, int(.02 * SR)), [700, 2600], 'band') * decay(.02, .005); y[:len(k)] += k * .5; return y      # one finger on a double bass, still there on a phone
+WALK = (65.4, 77.8, 87.3, 92.5, 98.0, 116.5, 130.8, 98.0, 87.3, 103.8, 130.8, 123.5, 116.5, 98.0, 92.5, 73.4)
+def walking(pos, n, beat=.32, cool=True):
+    """The deputy's bass, n notes from place pos on: a slow walk around the car with a notebook. cool: somebody snaps the fingers on two and four, and there is a brush. Returns the samples and the next place."""
+    x = np.zeros((int((n * beat + 1.4) * SR), 2))
+    def put(y, t, g=1.0): y = np.stack([y, y], 1) if y.ndim == 1 else y; i = int(t * SR); m = min(len(y), len(x) - i); x[i:i + m] += y[:m] * g
+    for i in range(n):
+        q = pos + i; put(upright(WALK[q % 16]), i * beat, 1.0)
+        if q % 4 == 3: put(upright(WALK[q % 16], .2), i * beat + beat * .66, .5)
+        if cool and q % 2: put(snap(), i * beat, .20); put(filt(white(.10), [2400, 8000], 'band') * decay(.10, .03), i * beat, .22)
+        elif cool: put(filt(white(.16), [2000, 7000], 'band') * adsr(.16, .06, .08), i * beat + .02, .07)
+    return x, pos + n
+def tapejump(x, d=.20, way=-1, speed=3.4):
+    """What was just said, run back (-1) or on (1) through a tape head. x: some mono sound of the last second."""
+    y = np.interp(np.arange(0, len(x) - 1, speed), np.arange(len(x)), x); y = (y[::-1] if way < 0 else y)[-int(d * SR):]; y = np.tanh(filt(y, [600, 3600], 'band') * 3) * .5; t = T(len(y) / SR)[:len(y)]; y = y + .12 * np.sin(2 * np.pi * np.cumsum(np.linspace(900, 2400, len(y)) if way > 0 else np.linspace(2400, 900, len(y))) / SR); return y * np.clip(np.minimum(np.arange(len(y)), np.arange(len(y))[::-1]) / (.012 * SR), 0, 1)

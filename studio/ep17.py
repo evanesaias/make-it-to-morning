@@ -7,7 +7,7 @@ from assets_moose import from_behind
 from assets_cave import soundword
 from assets_desert import timer3
 
-PLAN = [('hook', .30, .26), ('made', .10, .40), ('d1', .10, .16), ('a1', .05, .42), ('d2', .05, .12), ('a2', .05, .34), ('d3', .05, .16), ('a3', .05, .22), ('d4', .05, 1.60), ('a4', 0, .36), ('d5', .05, .14), ('a5', .05, .36), ('d6', .05, .14), ('a6', .05, .46), ('d7', .05, .12), ('a7', .05, .34), ('d8', .05, .45), ('d9', .05, .16), ('a9', .05, .34), ('d10', .05, .22), ('a10', .05, 1.15), ('d11', .05, .42), ('a11', .05, .34), ('d12', .05, .50), ('end', .05, 2.40)]
+PLAN = [('hook', .44, .26), ('made', .10, .40), ('d1', .10, .16), ('a1', .05, .42), ('d2', .05, .12), ('a2', .05, .34), ('d3', .05, .16), ('a3', .05, .22), ('d4', .05, 1.60), ('a4', 0, .36), ('d5', .05, .14), ('a5', .05, .36), ('d6', .05, .14), ('a6', .05, .46), ('d7', .05, .12), ('a7', .05, .34), ('d8', .05, .45), ('d9', .05, .16), ('a9', .05, .34), ('d10', .05, .22), ('a10', .05, 1.38), ('d11', .05, .42), ('a11', .05, .34), ('d12', .05, .50), ('end', .05, 2.62)]
 L, TOTAL = timeline('ep17', PLAN)
 CH = caption_chunks(L); SAY['deputy'] = rgb('8FE6FF')
 hook, made, d1, a1, d2, a2, d3, a3, d4, a4, d5, a5, d6, a6, d7, a7, d8, d9, a9, d10, a10, d11, a11, d12, end = [L[k] for k, _, _ in PLAN]
@@ -18,19 +18,19 @@ HIT = .30                                      # the first thing one sees
 BANG = a4.at(10) + .02                         # and the same moment from the side
 FALL = a10.t1 + .18; LAND = FALL + .42         # the oak has had enough
 LAST = end.t1                                  # after the last word
-DIE, HORN = LAST + 1.32, LAST + 1.56
+DIE, FFWD = LAST + 1.32, LAST + 1.72                 # the car dies; and ten minutes in a second
 M0, M1 = 31, 446      # 12:31 AM; 7:26 AM, sunrise in Galesburg, Illinois, on Dec 31
-def dawn17(c, t, dx=-210, sx=250, tree=540, th=640, tb=1012, train=True, car_=True, zoom=1.0):
+def dawn17(c, t, dx=-210, sx=250, tree=540, th=640, tb=1012, train=True, car_=True, sun=84):
     """Sunrise over the scene of the accident: the train still stands there, and so does the oak."""
-    field17(c, 'dawn', t, dx, sun=(sx, 700, 84, 1))
+    field17(c, 'dawn', t, dx, sun=(sx, 700, sun, 1))
     if train: c.rectangle(-300, 846, W + 600, 12); fillc(c, '7A4A5E'); side17(c, 1010, 848, 300, t, v=0, n=9, lit=.95, beam=0)
     if tree is not None:
-        soft(c, tree, tb + 6, 210, 26, (.25, .10, .25), .45); oak17(c, tree, tb, th)
+        soft(c, tree, tb + 6, 210, 26, (.25, .10, .25), .45); oak17(c, tree, tb, th); k = th / 640; bear17(c, tree + 236 * k, tb - 470 * k, 62 * k, .95, True); c.save(); c.translate(tree - 212 * k, tb - 372 * k); c.rotate(.12 * math.sin(t * 1.9)); piece17(c, 'pack', 0, 40 * k, 80 * k); c.restore()
         if car_: fallen17(c, t, tree, th, tb)
 def fallen17(c, t, x, th, tb):
     k = th / 640
     if t < FALL: j = .02 * math.sin(t * 2.3) + (.05 * math.sin(t * 60) if t > FALL - .20 else 0); wreck17(c, x + 6, tb - 437 * k, 330 * k, -.33 + j, t); return
-    v = ramp(t, FALL, LAND); y = lerp(tb - 437 * k, tb - 34 * k, v * v); q = t - LAND; b = 22 * k * math.exp(-q * 7) * abs(math.sin(q * 17)) if q > 0 else 0; wreck17(c, x + 6 + 40 * k * v, y - b, 330 * k, lerp(-.33, .16, v), t, blink_=1 if q < .5 else 0); dust17(c, x + 40 * k, tb, q, 1.2 * k)
+    v = ramp(t, FALL, LAND); y = lerp(tb - 437 * k, tb - 34 * k, v * v); q = t - LAND; b = 22 * k * math.exp(-q * 7) * abs(math.sin(q * 17)) if q > 0 else 0; dust17(c, x + 40 * k, tb - 14 * k, q, 1.35 * k, 'FFE2B4', 4, 20); wreck17(c, x + 6 + 40 * k * v, y - b, 330 * k, lerp(-.33, .10, v) + (.10 * math.exp(-q * 6) * math.sin(q * 26) if q > 0 else 0), t, blink_=1 if q < .5 else 0); dust17(c, x + 40 * k, tb + 34 * k, q, .62 * k, 'FFE9C8', 9, 9)
 def him17(c, x, y, r, t, cup=None, arm=None, bend=1, tilt=0.0, side=1, **f):
     """Him in a foil blanket. arm: one hand that comes out of it, from the head in r; cup: the hand with the coffee."""
     f.setdefault('halo', False); bust(c, x, y, r, t, hands=(None, None), tilt=tilt, **f); foil17(c, x, y, r, t)
@@ -51,7 +51,8 @@ def s_hit(c, t, u, d):
         track17(c, t, 'night', 1.0, signs=u < HIT + .02); loco17(c, 540, 1300, s, t, face=.2 + .8 * ramp(u, .08, HIT), sway=1)
         if q < 0: nightcar(c, driver=None)
         else: burst17(c, 540, 1300, 520, sm); flash17(c, 540, 1130, 520, q)
-        j = ease(ramp(u, .0, .55)); hero(c, lerp(880, 1010, j), 1300 - 130 * math.sin(math.pi * ramp(u, 0, 1.1)), 300, feet=((-.16, -.02), (-.24, -.12)), hands=((.16, -.20), (.24, -.12)), lean=.62, mood='shock', look=(-1, 0))
+        j, w = ramp(u, 0, .62), u * 26 + .6
+        if j < 1: hero(c, lerp(884, 1190, j ** 1.15), lerp(1238, 1050, j), lerp(300, 236, j), feet=((.20 * math.sin(w) - .04, -.13 * max(0, math.cos(w))), (-.20 * math.sin(w) - .04, -.13 * max(0, -math.cos(w)))), hands=((.20 * math.cos(w), -.02), (.22, -.14)), lean=.34, pack=False, mood='shock', look=(-1, .1))      # up and to the right: towards the train, away from the tracks
     wash(c, (1, 1, .94), .85 * math.exp(-((u - HIT - .02) / .06) ** 2)); vignette(c, .40)
 def s_her(c, t, u, d):
     """She clicks her pencil."""
@@ -87,6 +88,7 @@ def s_undo(c, t, u, d):
     with Cam(c, 1.04 - .04 * ease(u / d), 540, 1000, 0, 8 * v * math.sin(t * 70)):
         track17(c, t, 'night', lerp(1.0, .5, far)); loco17(c, 540, lerp(1300, 800, ease(ramp(u, .42, 1.18))), s, t, face=1 - ramp(u, .3, .6)) if s > 150 else dots17(c, 540, 786, 60 * (1 - .4 * far)); burst17(c, 540, 1300, 520, v ** 1.4 * 1.25) if v > .02 else nightcar(c); flash17(c, 540, 1130, 420, .30 - (u - .52)) if .52 < u < .82 else None
         for i in range(7): yy = (i * 311 + t * 2600) % 2000 - 60; line(c, [(-20, yy), (W + 20, yy)], 4 + 3 * (i % 3), (1, 1, 1), .16 * v)
+    tape17(c, 176, 384, 92, -1, ramp(u, 0, .08) * (1 - ramp(u, 1.05, 1.25)) * (.55 + .45 * (math.sin(t * 16) > -.3)))
     vignette(c, .42)
 def s_d2(c, t, u, d):
     """She writes it down."""
@@ -101,6 +103,11 @@ def s_mile(c, t, u, d):
     k = ramp(u, 0, d - .22); x = 4300 * (1 - (1 - k) ** 2.1); v = (1 - k) ** 1.1
     with Cam(c, 1.0, 540, 900, 5 * v * noise(t * 13), 4 * v * noise(t * 11, 2)):
         field17(c, 'night', t, -210 - .06 * x); [line(c, [(X - w * v, y), (X + 20, y)], h, (1, 1, 1), .13 * v) for i in range(14) for X, y, w, h in [((i * 397 - x * (1.0 + .05 * i)) % 1500 - 200, 900 + 66 * (i % 11), 330, 3 + i % 3)]]
+        c.rectangle(-60, 1232, W + 120, 800); fillc(c, '1F4F45'); fx = lambda X, y: 540 + (X - 540) * lerp(1.0, 1.75, (y - 1232) / 720)
+        for i in range(32):      # the first of the eighteen
+            X = 215 * i - x * 1.12 + 330
+            if -260 < X < W + 260: g = i % 10; poly(c, [(fx(X - 5, 1232), 1232), (fx(X + 5, 1232), 1232), (fx(X + 5, 1960), 1960), (fx(X - 5, 1960), 1960)]); fillc(c, 'E8F4E4', .55); text(c, ('G', '10', '20', '30', '40', '50', '40', '30', '20', '10')[g], fx(X, 1610), 1650, 118, rgb('E8F4E4'), a=.62) if False else (c.save(), c.translate(fx(X, 1600), 1650), text(c, ('GOAL', '10', '20', '30', '40', '50', '40', '30', '20', '10')[g], 0, 0, 120 if g else 84, mix(rgb('1F4F45'), rgb('E8F4E4'), .66)), c.restore())
+        line(c, [(-40, 1240), (W + 40, 1240)], 12, 'E8F4E4', .55) if False else (c.rectangle(-60, 1236, W + 120, 10), fillc(c, 'E8F4E4', .55))
         c.rectangle(-60, 1150, W + 120, 80); fillc(c, '2A3358'); [rrect_(c, (i * 96 - x) % 1344 - 120, 1146, 54, 26, 5, rgb('3A3450'), 6) for i in range(14)]; line(c, [(-40, 1140), (W + 40, 1140)], 18, INK); line(c, [(-40, 1138), (W + 40, 1138)], 9, rgb('AEB8DA'))
         for i, lab in enumerate(('1/4', '1/2', '3/4', '1 MILE')): X = 870 + (i + 1) * 1075 - x; milepost17(c, X, 1136, 420 if i == 3 else 330, lab, 1.0, i == 3) if -200 < X < W + 200 else None
         side17(c, 812, 1130, 900, t, v=1, n=2, sparks=.35 + .65 * v); soundword(c, 'SCREEE', 300, 520, 130, rgb('FFE08A'), u, 2.4, 0, -10, -.05, .2, a=.55 + .45 * v)
@@ -109,7 +116,7 @@ def s_18(c, t, u, d):
     """Count them."""
     k = ramp(u, .02, a2.at(13) - START['s_18'] + .15); pn = out_back((t - a2.at(12)) / .22, 1.8)
     c.set_source_rgb(*rgb('10204A')); c.paint(); soft(c, 540, 700, 800, 800, rgb('2F6B4A'), .5); c.rectangle(52, -20, 118, H + 40); fillc(c, '3C4668'); [rrect_(c, 58, -40 + 62 * i, 106, 26, 5, rgb('4A3A48'), 6) for i in range(33)]; [line(c, [(x, -20), (x, H + 20)], w, col) for x in (82, 140) for w, col in ((15, INK), (8, rgb('AEB8DA')))]
-    top17(c, 111, lerp(330, 1180, ease(clamp(u / (d - .2)))), 92, 3)
+    c.rectangle(-60, 1560, W + 120, 190); fillc(c, '2B3566'); [line(c, [(-60, y), (W + 60, y)], 9, rgb('E8ECFF'), .45) for y in (1572, 1738)]; [line(c, [(230 + 180 * i, 1655), (320 + 180 * i, 1655)], 10, rgb('FFC23D'), .75) for i in range(5)]; [line(c, [(x, 1540), (x, 1770)], w, col) for x in (82, 140) for w, col in ((15, INK), (8, rgb('AEB8DA')))]; topcar17(c, 111, 1655, 250); topman(c, 560, 1655, 104, math.pi, t); top17(c, 111, lerp(330, 1180, ease(clamp(u / (d - .2)))), 92, 3)
     with Cam(c, 1.0 + .04 * ease(u / d), 600, 760): n = tile18(c, k, t)
     vignette(c, .35)
 def s_d3(c, t, u, d):
@@ -123,29 +130,29 @@ def s_ran(c, t, u, d):
     with Cam(c, 1.0 + .22 * ease(u / d), 540, 860, 8 * math.sin(w * .5), 0):
         field17(c, 'night', t); glow(c, 80, 700, 900, rgb('FFF0C0'), .55 * glare_)
         for i in range(18): a = i * .349 + .1; r0 = 520 + 90 * math.sin(i * 2.7 + t * 30); line(c, [(540 + math.cos(a) * r0, 860 + math.sin(a) * r0 * 1.3), (540 + math.cos(a) * (r0 + 380), 860 + math.sin(a) * (r0 + 380) * 1.3)], 8, (1, 1, 1), .26)
-        bust(c, 540, 800 - b, 180, t, hands=((-1.35, 1.7 + 1.0 * math.sin(w)), (1.35, 1.7 - 1.0 * math.sin(w))), bends=(1, -1), mood='shock', look=(.5 * math.sin(t * 7), 0), tilt=.07 * math.sin(w), halo=False)
+        bust(c, 540, 800 - b, 180, t, hands=((-1.35, 1.7 + 1.0 * math.sin(w)), (1.35, 1.7 - 1.0 * math.sin(w))), bends=(1, -1), pack=False, mood='shock', look=(.5 * math.sin(t * 7), 0), tilt=.07 * math.sin(w), halo=False)
     vignette(c, .45)
 def s_which(c, t, u, d):
     """She has drawn it for him. After the answer the same page stays in the picture."""
     ka, kb = ease(ramp(t, d4.at(1) + .02, d4.at(1) + .24)), ease(ramp(t, d4.at(1) + .30, d4.at(1) + .52)); ans = t - a4.t0 if t >= a4.t0 else None; tm = (t - d4.t1) / (a4.t0 - d4.t1)
     with Cam(c, 1.0 + .05 * ease(u / d), 560, 760):
-        dawn17(c, t, sx=930, tree=None, train=False); wash(c, (.10, .05, .16), .28); arm17(c, (-120, 1900), (150, 1190), 300, 1); arm17(c, (1200, 1900), (950, 1190), 300, -1); sketch17(c, t, ka, kb, ans)
-        if ans is None and 0 <= tm < 1: timer3(c, 540, 1130, tm, 80)
-        if ans is not None:      # the little man goes where he should
-            k = ease(ramp(ans, .35, 1.75)); x, y = lerp(718, 846, k), lerp(884, 628, k); topman(c, x, y, 62, -1.11, t); g = ease(ramp(ans, .95, 1.2))
-            if g > .02: c.new_path(); c.arc(718, 860, 120, -math.pi / 2, -math.pi / 2 + .80 * g); c.set_source_rgba(*rgb('2A3F8A'), 1); c.set_line_width(8); c.stroke(); text(c, '45\u00b0', 770, 716, 60 * g, rgb('2A3F8A'), font='Patrick Hand', bold=True)
+        dawn17(c, t, sx=930, tree=None, train=False); wash(c, (.10, .05, .16), .28); arm17(c, (-120, 1900), (150, 1190), 300, 1); arm17(c, (1200, 1900), (950, 1190), 300, -1); (x0, y0), (x1, y1) = sketch17(c, t, ka, kb, ans)
+        if ans is None and 0 <= tm < 1: timer3(c, 422, 1130, tm, 80)
+        if ans is not None: k = ease(ramp(ans, .30, 1.70)); topman(c, lerp(x0, x1, k), lerp(y0, y1, k), 86, -math.pi / 4, t)      # the little man goes where he should
     vignette(c, .30)
 def topman(c, x, y, s, rot, t):
     from assets_ice import topdown; topdown(c, x, y, s, rot, t, .8, 1.0)
-def aside(c, t, dx=-210):
-    """Across the track, from his side of it."""
-    field17(c, 'night', t, dx); c.rectangle(-300, 1010, W + 600, 66); fillc(c, '2A3358'); [rrect_(c, i * 78 - 60, 1010, 44, 22, 4, rgb('3A3450'), 5) for i in range(17)]; line(c, [(-40, 1004), (W + 40, 1004)], 15, INK); line(c, [(-40, 1002), (W + 40, 1002)], 7, rgb('AEB8DA'))
+def aside(c, t, dx=-210, pan=0):
+    """Across the track, from his side of it. pan: how far we have gone along it."""
+    field17(c, 'night', t, dx - .25 * pan); c.rectangle(-300, 1010, W + 600, 66); fillc(c, '2A3358'); [rrect_(c, i * 78 - 60 - pan % 78, 1010, 44, 22, 4, rgb('3A3450'), 5) for i in range(18)]; line(c, [(-40, 1004), (W + 40, 1004)], 15, INK); line(c, [(-40, 1002), (W + 40, 1002)], 7, rgb('AEB8DA'))
 def s_fly(c, t, u, d):
-    """Physics."""
-    q = t - BANG; nose = lerp(-420, 560, ramp(t, BANG - .85, BANG)) if q < 0 else 560 + 230 * out_cubic(q / 1.6)
+    """Physics. Slowly, so that one can see it."""
+    q = t - BANG; go = a4.at(15) + .02; w_ = (q * .90 if q < .33 else .297 + (q - .33) * .07) if t < go else .297 + (go - BANG - .33) * .07 + (t - go) * .50; nose = lerp(-520, 440, ramp(t, BANG - .85, BANG)) if q < 0 else 440 + 40 * out_cubic(q / .3) + 24 * max(0, min(t, go) - BANG) + 230 * out_cubic((t - go) / 1.0)
     with Cam(c, 1.0 + .04 * ease(u / d), 600, 900, 0, shake(t, BANG, 26, 5, 40)):
-        aside(c, t); poly(c, [(560, 996), (720, 996), (980, 1960), (500, 1960)]); fillc(c, '2A3252'); back17(c, 640, 1016, 210, .95) if q < 0 else None; side17(c, nose, 1000, 760, t, v=1, n=5, sparks=.8); (spray17(c, 700, 1090, 420, q * .80), flash17(c, 660, 900, 260, q)) if q >= 0 else None
-        k = ease(ramp(u, 0, .8)); w = u * 19; run = 1 - ramp(u, .75, .95); hero(c, lerp(330, 150, k), lerp(1180, 1250, k), 330, feet=((.16 * math.sin(w) * run - .06, -.10 * max(0, math.cos(w)) * run), (-.16 * math.sin(w) * run + .06, -.10 * max(0, -math.cos(w)) * run)), hands=((-.17, -.16), (.17, -.16)) if run < .5 else ((-.15 * math.sin(w), .08), (.15 * math.sin(w), .08)), lean=-.20 * run, crouch=.5 * (1 - run), facing=-1, mood='scared' if q < 0 else 'shock', look=(-1, 0) if q < 0 else (1, -.2))
+        pan = 400 * ease(ramp(t, go + .04, go + .95)); aside(c, t, -210, pan); c.save(); c.translate(-pan, 0); poly(c, [(440, 996), (600, 996), (860, 1960), (380, 1960)]); fillc(c, '2A3252'); back17(c, 520, 1016, 210, .95) if q < 0 else None; side17(c, nose, 1000, 760, t, v=1, n=5, sparks=.8); (spray17(c, 520, 1080, 500, w_, wide=1.12), flash17(c, 540, 900, 260, q)) if q >= 0 else None
+        k = ease(ramp(u, 0, .95)); w = u * 19; run = 1 - ramp(u, .88, 1.08); hero(c, lerp(395, 112, k), lerp(1120, 1560, k), lerp(290, 400, k), feet=((.16 * math.sin(w) * run - .06, -.10 * max(0, math.cos(w)) * run), (-.16 * math.sin(w) * run + .06, -.10 * max(0, -math.cos(w)) * run)), hands=((-.17, -.16), (.17, -.16)) if run < .5 else ((-.15 * math.sin(w), .08), (.15 * math.sin(w), .08)), lean=-.20 * run, crouch=.5 * (1 - run), facing=-1 if run > .5 else 1, pack=False, mood='scared' if q < 0 else 'shock', look=(-1, 0) if q < 0 else (1, -.2))
+        if t > go: [line(c, [(560 + 90 * i + 420 * (t - go), y), (760 + 90 * i + 520 * (t - go), y)], 11, (1, 1, 1), .45 * ramp(t, go, go + .15) * (1 - ramp(t, go + .6, go + 1.0))) for i, y in enumerate((610, 700, 800))]
+        c.restore()
     vignette(c, .42)
 def s_other(c, t, u, d):
     """Not that way."""
@@ -153,10 +160,10 @@ def s_other(c, t, u, d):
     with Cam(c, 1.0 + .05 * ease(u / d), 560, 960, 0, shake(t, a, 16)):
         aside(c, t, -330); side17(c, 210 + 60 * u, 1000, 760, t, v=1, n=3, sparks=.5)
         for i, (kind, sz, sp, h, ph) in enumerate((('door', 150, 1.15, 260, .5), ('wheel', 96, 1.3, 330, 1.7), ('plate', 84, 1.45, 190, 2.4), ('slice', 90, 1.6, 300, 3.1), ('box', 120, 1.0, 220, 4.0))): v = (u * .62 * sp + ph * .21) % 1; piece17(c, kind, lerp(60, 1240, v), 1130 - h * math.sin(math.pi * v) * 1.7, sz, v * 9 + ph)
-        c.push_group(); hero(c, x, 1262 - (60 * math.sin(math.pi * clamp(q / .5)) if q > 0 else 0), 400, feet=((.17 * math.sin(w), -.12 * max(0, math.cos(w))), (-.17 * math.sin(w), -.12 * max(0, -math.cos(w)))) if run else ((-.12, -.10), (.20, -.14)), hands=((-.16 * math.sin(w), .08), (.16 * math.sin(w), .08)) if run else ((-.24, -.14), (.26, -.10)), lean=.20 if run else .55, mood='scared' if run else 'shock', look=(-1, 0)); c.pop_group_to_source(); c.paint_with_alpha(.92)
+        c.push_group(); hero(c, x, 1262 - (60 * math.sin(math.pi * clamp(q / .5)) if q > 0 else 0), 400, pack=False, feet=((.17 * math.sin(w), -.12 * max(0, math.cos(w))), (-.17 * math.sin(w), -.12 * max(0, -math.cos(w)))) if run else ((-.12, -.10), (.20, -.14)), hands=((-.16 * math.sin(w), .08), (.16 * math.sin(w), .08)) if run else ((-.24, -.14), (.26, -.10)), lean=.20 if run else .55, mood='scared' if run else 'shock', look=(-1, 0)); c.pop_group_to_source(); c.paint_with_alpha(.92)
         if q < 0: tire17(c, lerp(-60, x - 74, ramp(t, a - .75, a)), 1186 - 120 * abs(math.sin((t - a) * 8.4)), 62, t * 13)
-        else: tire17(c, x - 74 - 260 * q, 1100 - 420 * q + 1300 * q * q, 62, t * 9); sx, sy = x + 118 + 20 * 0, 1262 - 400 * .70; slice17(c, x + 100, 1262 - 262, 96, .9)
-        cross_(c, x + 20, 1080, 170, t - n + .10)
+        else: tire17(c, x - 74 - 260 * q, 1100 - 420 * q + 1300 * q * q, 62, t * 9); slice17(c, x + 100, 1262 - 262, 96, .9)
+        cross_(c, x + 268, 800, 88, t - n + .10)
     vignette(c, .42)
 
 # ---------------- 12:34 ----------------
@@ -167,7 +174,7 @@ def s_sign(c, t, u, d):
     """That one is a good sign to read."""
     k = ease(ramp(t, a5.at(9) - .1, a5.at(12) + .1)); p = out_back(ramp(t, a5.at(4) - .1, a5.at(4) + .15), 1.4); tk = .8 * abs(math.sin(t * 13)) if t > a5.at(9) else 0
     with Cam(c, lerp(1.0, 1.16, k), 420, 640):
-        field17(c, 'night', t, -60); line(c, [(400, 1960), (400, 500)], 40, INK); line(c, [(400, 1960), (400, 500)], 22, rgb('8E97B8')); soft(c, 420, 700, 620, 520, rgb('9CC8FF'), .22); ens17(c, 420, 690, 700 * lerp(.96, 1.0, p), lerp(.72, 1.0, p)); bust(c, 830, 1010, 132, t, hands=((-1.05, 3.3), (1.02, .42)), bends=(1, 1), mood='calm', look=(-1, -.7), talk=tk, halo=False); c.save(); c.translate(830 + 1.02 * 132, 1010 + .16 * 132); c.rotate(.12); rrect_(c, -24, -66, 48, 132, 12, rgb('2B2F5C'), 9); c.restore(); c.new_path(); c.arc(830 + 1.10 * 132, 1010 + .42 * 132, 36, 0, 2 * math.pi); fill_stroke(c, EMBER, 12)
+        field17(c, 'night', t, -60); line(c, [(400, 1960), (400, 500)], 40, INK); line(c, [(400, 1960), (400, 500)], 22, rgb('8E97B8')); soft(c, 420, 700, 620, 520, rgb('9CC8FF'), .22); ens17(c, 420, 690, 700 * lerp(.96, 1.0, p), lerp(.72, 1.0, p)); bust(c, 830, 1010, 132, t, hands=((-1.05, 3.3), (1.02, .42)), bends=(1, 1), pack=False, mood='calm', look=(-1, -.7), talk=tk, halo=False); c.save(); c.translate(830 + 1.02 * 132, 1010 + .16 * 132); c.rotate(.12); rrect_(c, -24, -66, 48, 132, 12, rgb('2B2F5C'), 9); c.restore(); c.new_path(); c.arc(830 + 1.10 * 132, 1010 + .42 * 132, 36, 0, 2 * math.pi); fill_stroke(c, EMBER, 12)
     vignette(c, .42)
 def s_board(c, t, u, d):
     """Somebody has a red button for this."""
@@ -186,18 +193,21 @@ def s_d6(c, t, u, d):
 def s_out(c, t, u, d):
     """Out."""
     k = ease(ramp(u, .06, .62)); w = u * 22
-    with Cam(c, 1.0 + .05 * ease(u / d), 600, 1050): track17(c, t, 'night', 0); nightcar(c, 470, 1300, 560, cabin=.7); (c.save(), c.translate(496, 1130), c.scale(lerp(.2, 1, ease(ramp(u, 0, .2))), 1), piece17(c, 'door', 60, 40, 170, 0, .95), c.restore()); hero(c, lerp(560, 900, k), 1306 - 70 * math.sin(math.pi * k), 350, feet=((.16 * math.sin(w), -.10 * max(0, math.cos(w))), (-.16 * math.sin(w), -.10 * max(0, -math.cos(w)))), hands=((-.18, .02), (.24, -.04)), lean=.22, mood='scared', look=(1, 0)); [line(c, [(lerp(560, 900, k) - 120 - 60 * i, 1090 + 60 * i), (lerp(560, 900, k) - 210 - 60 * i, 1090 + 60 * i)], 10, (1, 1, 1), .4 * (1 - k)) for i in range(3)]
+    with Cam(c, 1.0 + .05 * ease(u / d), 600, 1050): track17(c, t, 'night', 0); nightcar(c, 470, 1300, 560, cabin=.7); (c.save(), c.translate(496, 1130), c.scale(lerp(.2, 1, ease(ramp(u, 0, .2))), 1), piece17(c, 'door', 60, 40, 170, 0, .95), c.restore()); hero(c, lerp(560, 900, k), 1306 - 70 * math.sin(math.pi * k), 350, feet=((.16 * math.sin(w), -.10 * max(0, math.cos(w))), (-.16 * math.sin(w), -.10 * max(0, -math.cos(w)))), hands=((-.18, .02), (.24, -.04)), lean=.22, mood='scared', look=(1, 0), pack=False); [line(c, [(lerp(560, 900, k) - 120 - 60 * i, 1090 + 60 * i), (lerp(560, 900, k) - 210 - 60 * i, 1090 + 60 * i)], 10, (1, 1, 1), .4 * (1 - k)) for i in range(3)]
     vignette(c, .45)
 def s_sight(c, t, u, d):
     """Nothing. Nothing at all."""
     a = a6.at(6); k = ease(ramp(t, a + .35, a + .60)); lk = math.sin(u * 3.4)
-    with Cam(c, lerp(1.0, 1.10, ease(u / d)), 540, 800): track17(c, t, 'night', 0); nightcar(c, 400, 1300, 470, lights=.9); hero(c, 880, 1330, 470, hands=((-.18, .20), (.13, -.25)) if k < .5 else ((-.15, .19), (.15, .19)), mood='calm', look=(-1.0, -.5) if k < .5 else (0, .1), facing=-1, blink=1 if .55 < k < .62 else 0); [(c.new_path(), c.arc(486 + 54 * i, 690, 12, 0, 2 * math.pi), fillc(c, PAPER, .85 * ramp(u, .45 + .2 * i, .55 + .2 * i))) for i in range(3)]
+    with Cam(c, lerp(1.0, 1.10, ease(u / d)), 540, 800): track17(c, t, 'night', 0); nightcar(c, 400, 1300, 470, lights=.9); hero(c, 880, 1330, 470, hands=((-.18, .20), (.13, -.25)) if k < .5 else ((-.15, .19), (.15, .19)), mood='calm', look=(-1.0, -.5) if k < .5 else (0, .1), facing=-1, pack=False, blink=1 if .55 < k < .62 else 0); [(c.new_path(), c.arc(486 + 54 * i, 690, 12, 0, 2 * math.pi), fillc(c, PAPER, .85 * ramp(u, .45 + .2 * i, .55 + .2 * i))) for i in range(3)]
     vignette(c, .48)
 def s_left(c, t, u, d):
     """Goodbye, everything."""
-    k = ease(ramp(u, 0, d)); rc = ease(ramp(t, a6.at(12), a6.at(12) + .3))
-    with Cam(c, 1.03 + .06 * k, 400, 1080): track17(c, t, 'night', 0); nightcar(c, 380, 1310, 720, lights=.9, cabin=1.0); x0, y0 = 380 - 360, 1310; f = .72; c.save(); poly(c, [(x0 + v * f, y0 + w * f) for v, w in ((380, -322), (380, -434), (516, -436), (566, -424), (632, -322))]); c.clip(); c.save(); c.translate(x0 + 505 * f, y0 - 352 * f); c.scale(.62, 1); piece17(c, 'box', 0, 0, 92, -.05); c.restore(); c.restore(); c.save(); poly(c, [(x0 + v * f, y0 + w * f) for v, w in ((138, -322), (166, -424), (350, -434), (350, -322))]); c.clip(); c.new_path(); c.arc(x0 + 240 * f, y0 - 326 * f, 46, 0, 2 * math.pi); fill_stroke(c, rgb('C08A54'), 8); [(c.new_path(), c.arc(x0 + 240 * f + s_ * 36, y0 - 326 * f - 38, 17, 0, 2 * math.pi), fill_stroke(c, rgb('C08A54'), 7)) for s_ in (-1, 1)]; [(c.new_path(), c.arc(x0 + 240 * f + s_ * 16, y0 - 334 * f, 6, 0, 2 * math.pi), fillc(c, INK)) for s_ in (-1, 1)]; c.restore()
-    from_behind(c, 838, 1150, 128, t, 'him', .92, tilt=-.10 * k, hands=(None, (lerp(1.1, -1.35, rc), lerp(3.0, .55, rc))) if False else ((lerp(-1.1, -2.05, rc), lerp(3.2, .95, rc)), None), bends=(1, -1)); vignette(c, .46)
+    k = ease(ramp(u, 0, d)); wv = ease(ramp(t, a6.at(12) - .1, a6.at(12) + .2)); x0, y0, f = 20, 1310, .72; win = lambda P: (c.save(), poly(c, [(x0 + v * f, y0 + w * f) for v, w in P]), c.clip())
+    with Cam(c, 1.03 + .06 * k, 400, 1080):
+        track17(c, t, 'night', 0); nightcar(c, 380, 1310, 720, lights=.9, cabin=1.0)
+        win(((380, -322), (380, -434), (516, -436), (566, -424), (632, -322))); c.translate(x0 + 498 * f, y0 - 356 * f); c.scale(.80, 1); piece17(c, 'box', 0, 0, 86, -.05); c.restore()
+        win(((138, -322), (166, -424), (350, -434), (350, -322))); piece17(c, 'pack', x0 + 292 * f, y0 - 340 * f, 92, .06); bear17(c, x0 + 214 * f, y0 - 352 * f, 84); c.restore()
+    from_behind(c, 848, 1130, 132, t, 'him', .92, tilt=-.10 * k, hands=((lerp(-1.1, -1.75, wv) + .16 * wv * math.sin(t * 15), lerp(3.2, -.35, wv)), None), bends=(1, -1), pack=False); vignette(c, .46)
 def s_pizza(c, t, u, d):
     """It still had its seat belt on."""
     k = ease(ramp(u, .10, .5))
@@ -238,8 +248,8 @@ def s_look(c, t, u, d):
     """Nature is beautiful."""
     k = ease(ramp(u, .02, .24)); hs = shake(t, LAND, 26, 5, 38); sw = t > LAND
     with Cam(c, 1.0 + .04 * ease(u / d), 540, 820, 0, hs):
-        dawn17(c, t, sx=410, tree=600)
-        him17(c, 196, 850, 126, t, mood='happy' if not sw else 'shock', look=(1.0, -.5) if not sw else (1.2, .3), arm=(lerp(1.0, 1.18, k), lerp(2.4, -1.15, k)), bend=-1); doris(c, t, 878, 812, 126, look=(-1, .1), lids=.46, blink=1 if LAND + .30 < t < LAND + .42 else 0)
+        dawn17(c, t, sx=508, tree=640, sun=150)
+        q = t - LAND; (tire17(c, 560 - 520 * out_cubic(q / 1.1), 1000 - 60 * abs(math.sin(q * 8)) * math.exp(-q * 2.5), 34, -q * 11) if q > 0 else None); him17(c, 196, 850, 126, t, mood='happy' if not sw else 'shock', look=(1.0, -.5) if not sw else (1.2, .3), arm=(lerp(1.0, 1.52, k), lerp(2.4, -.62, k)), bend=-1); doris(c, t, 878, 812, 126, look=(-1, .1), lids=.46, blink=1 if LAND + .30 < t < LAND + .42 else 0)
     vignette(c, .32)
 def s_d11(c, t, u, d):
     with Cam(c, 1.0 + .05 * ease(u / d), 540, 780):
@@ -259,15 +269,20 @@ def s_d12(c, t, u, d):
 
 # ---------------- 12:31 ----------------
 def s_end(c, t, u, d):
-    """What it said."""
-    q = t - LAST; k = ease(ramp(q, .10, .42)) * (1 - ease(ramp(q, 1.12, 1.34))); z = lerp(1.04 + .06 * ease(ramp(u, 0, LAST - START['s_end'])), 4.3, k); sx, sy, sw = 800, 1310, 350; px, py = sx, sy - sw * 2.62 + sw * 1.26 + sw * .20
-    off = t > DIE; fl = 0 if off else (.3 if DIE - .22 < t < DIE - .12 else 1); g = ease(ramp(t, HORN - .05, TOTAL - .02)); lit = .60 + .40 * fl if not off else lerp(.40, 1.0, g); rd = u * 2.2
+    """What it said. Then the ten minutes until the train, in one second, and one is back at the beginning."""
+    q = t - LAST; k = ease(ramp(q, .10, .42)) * (1 - ease(ramp(q, 1.10, 1.32))); z = lerp(1.04 + .05 * ease(ramp(u, 0, LAST - START['s_end'])), 4.3, k); sx, sy, sw = 846, 1310, 350; px, py = sx, sy - sw * 2.62 + sw * 1.26 + sw * .20
+    off = t > DIE; fl = 0 if off else (.3 if DIE - .22 < t < DIE - .12 else 1); ff = ramp(t, FFWD, TOTAL - .03); g = ease(ramp(ff, .30, 1)); lit = .60 + .40 * fl if not off else lerp(.42, 1.0, g); rd = u * 2.2; gone = ff > .10; rn = ease(ramp(ff, .10, .52)); cx = 430
     fx, fy = lerp(600, px, k), lerp(880, py, k)
-    with Cam(c, z, fx, fy, lerp(0, 540 - px, k), lerp(0, 800 - py, k)):
-        track17(c, t, 'night', g, signs=False); [soft(c, 800, 900, 420, 520, rgb('FFF0C0'), .22 * fl)]; nightcar(c, 300, 1312, 600, lights=fl, beam=fl > .5, shade=.10 + .25 * off, cabin=0)
-        hx, hy = 300 + 20, 1312 - .385 * 600; look = (1.0, -.7 + .5 * ((rd * .5) % 1)) if q < 1.1 else (.3, 1.1) if t < HORN else (-.3, -1.0); mood = 'calm' if q < .15 else 'scared' if t < DIE else 'shock'; line(c, [(hx - 46, hy + 74), (hx + 40, hy + 78)], 52, INK); line(c, [(hx - 46, hy + 74), (hx + 40, hy + 78)], 34, mix(TEAL, INK, .3 * off)); head(c, hx + 14, hy - 6, 66, mood=mood, look=look, halo=False, talk=.5 * abs(math.sin(t * 12)) if u < LAST - START['s_end'] else 0); stopsign17(c, sx, sy, sw, lit, glow_=fl * .6 + g)
-        if g > .01: dots17(c, 540, 770, lerp(16, 150, g ** 2), 1); glow(c, 540, 740, 300 + 1100 * g, rgb('FFF6D8'), .85 * g)
-    wash(c, (1, .98, .90), .75 * g ** 3); vignette(c, .44 * (1 - .5 * g))
+    with Cam(c, z, fx, fy, lerp(0, 540 - px, k), lerp(0, 760 - py, k)):
+        track17(c, t, 'night', g, signs=False); soft(c, 840, 900, 420, 520, rgb('FFF0C0'), .22 * fl); ls = lerp(60, 430, ramp(ff, .55, 1) ** 2.2)
+        if ff > .55: loco17(c, 540, lerp(790, 1235, ramp(ff, .55, 1) ** 2.2), ls, t, face=0)
+        stopsign17(c, sx, sy, sw, lit, glow_=fl * .6 + g); nightcar(c, cx, 1312, 560, lights=fl, beam=fl > .5, shade=.10 + .25 * off, cabin=.7 * gone)
+        if not gone:
+            hx, hy = cx + 28, 1312 - .385 * 560; look = (1.0, -.7 + .5 * ((rd * .5) % 1)) if q < 1.1 else (.3, 1.1); mood = 'calm' if q < .15 else 'scared' if t < DIE else 'shock'; line(c, [(hx - 46, hy + 74), (hx + 40, hy + 78)], 50, INK); line(c, [(hx - 46, hy + 74), (hx + 40, hy + 78)], 33, mix(TEAL, INK, .3 * off)); head(c, hx + 14, hy - 4, 62, mood=mood, look=look, halo=False, talk=.5 * abs(math.sin(t * 12)) if u < LAST - START['s_end'] else 0)
+        else:      # out, away from the car, and when the light comes: towards it and away from the tracks
+            w = t * 34; go = ramp(ff, .70, 1); r_ = 1 if rn < 1 or go > 0 else 0; hero(c, lerp(lerp(cx + 60, 930, rn), 1010, go), lerp(1320, 1150, go), lerp(320, 262, go), feet=((.17 * math.sin(w) * r_ - .05, -.10 * max(0, math.cos(w)) * r_), (-.17 * math.sin(w) * r_ + .05, -.10 * max(0, -math.cos(w)) * r_)), hands=((-.16, .06), (.18, .02)) if r_ else ((-.17, .18), (.13, -.25)), lean=.2 * r_, pack=False, mood='scared' if r_ else 'calm', look=(1, 0) if rn < 1 else (-1, -.3))
+        dots17(c, 540, 770, lerp(16, 120, g ** 2), 1) if .01 < g and ff < .6 else None; glow(c, 540, lerp(740, 900, g ** 3), 300 + 1100 * g, rgb('FFF6D8'), .55 * g) if g > .01 else None
+    tape17(c, 176, 384, 92, 1, (ff > 0) * (.55 + .45 * (math.sin(t * 16) > -.3))); wash(c, (1, .98, .90), .16 * g ** 5); vignette(c, .44 * (1 - .3 * g))
 
 SHOTS = [(0, s_hit), (hook.at(6) - .10, s_her), (made.t0 - .06, s_made), (made.at(5) - .10, s_explain), (d1.t0 - .06, s_sir), (d1.at(1) - .08, s_tree), (a1.t0 - .04, s_undo), (d2.t0 - .04, s_d2), (a2.t0 - .04, s_brake), (a2.at(2) - .06, s_mile), (a2.at(11) - .06, s_18), (d3.t0 - .04, s_d3), (a3.t0 - .04, s_ran), (d4.t0 - .04, s_which),
          (a4.at(8) - .08, s_fly), (a4.at(17) - .06, s_other), (d5.t0 - .04, s_d5), (a5.t0 - .04, s_sign), (a5.at(13) - .08, s_board), (d6.t0 - .04, s_d6), (a6.t0 - .04, s_out), (a6.at(3) - .06, s_sight), (a6.at(9) - .08, s_left), (a6.at(16) - .08, s_pizza), (d7.t0 - .04, s_d7), (a7.t0 - .04, s_a7), (d8.t0 - .04, s_d8),
@@ -277,13 +292,14 @@ STARTS = [a for a, _ in SHOTS] + [TOTAL]
 NIGHT = {'s_hit': 41, 's_undo': 41, 's_brake': 40, 's_mile': 40, 's_18': 40, 's_ran': 40, 's_fly': 41, 's_other': 41, 's_sign': 34, 's_board': 35, 's_out': 32, 's_sight': 32, 's_left': 32, 's_pizza': 32, 's_end': 31}      # minutes after midnight
 def minute(t):
     """Morning in every question, and a little earlier in every answer."""
+    if t > FFWD: return 31 + 10 * ramp(t, FFWD, TOTAL - .06) ** 1.3
     i = max(j for j in range(len(SHOTS)) if STARTS[j] <= t + 1e-6); at = lambda j: float(NIGHT.get(SHOTS[j][1].__name__, 446 + STARTS[j] * 6 / TOTAL)); now = at(i)
     return now if i == 0 else lerp(at(i - 1), now, ease(ramp(t, STARTS[i], STARTS[i] + .24))) if abs(now - at(i - 1)) > 20 else now
 
 def draw(c, t):
     c.set_source_rgb(*rgb('0B0E2A')); c.paint(); i = max(j for j in range(len(SHOTS)) if STARTS[j] <= t + 1e-6); f = SHOTS[i][1]; SUNNY[0] = 0.0 if f.__name__ in NIGHT else 1.0
     c.save(); f(c, t, t - STARTS[i], STARTS[i + 1] - STARTS[i]); c.restore()
-    if f is not s_made: night_clock(c, minute(t), M0, M1, 1.0)
+    if f is not s_made: night_clock(c, minute(t), M0, M1, 1 - ramp(t, LAST + .10, LAST + .30) * (1 - ramp(t, LAST + 1.14, LAST + 1.30)))
     draw_caption(c, CH, t, CAP_Y)
 
 if __name__ == '__main__':
