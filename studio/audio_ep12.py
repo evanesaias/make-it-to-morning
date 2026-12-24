@@ -1,0 +1,75 @@
+from sound_more import *
+import ep12 as E
+TOT = E.TOTAL; n = int(TOT * SR); V, M, X, B = Mix(TOT), Mix(TOT), Mix(TOT), Mix(TOT)
+hook, call, lap, title, q1, a1, fish_, mid, dizzy, pig_, four, six, good, sun, end = [E.L[k] for k, _, _ in E.PLAN]
+st = {f.__name__: (a, b) for (a, f), b in zip(E.SHOTS, E.STARTS[1:])}; vox = put_voices(E, V); tt = np.arange(n) / SR; shot = lambda k: st[k]
+# ---- beds: small waves at dusk; from midnight on a roar that grows with every lap ----
+lapw = by_shot(E, dict(s_fin=1.0, s_ring=.7, s_first=.9, s_dusk=1.2, s_dinner=.25, s_lap=.5, s_hundred=1.1, s_never=1.1, s_title=.7, s_island=.6, s_paddle=1.0, s_hear=.2, s_trouble=.15, s_dinnerout=1.2, s_mid=1.0, s_thirty=1.0, s_closer=1.0, s_dizzy=.7, s_pig=.9, s_ocean=.7, s_ten=.5, s_pass1=.4, s_pass2=.4))
+roar = by_shot(E, dict(s_title=.10, s_mid=.16, s_thirty=.20, s_closer=.20, s_dizzy=.24, s_pig=.34, s_ocean=.44, s_ten=.60, s_pass1=.66, s_pass2=.66, s_three=.95, s_radar=.80, s_mako=.20, s_good=.60, s_sunup=.62, s_lr=.62, s_shark=.80, s_drain=1.15)); air = by_shot(E, dict(s_fin=.5, s_dusk=.6, s_hundred=.5, s_never=.5, s_island=.4, s_mid=.6, s_closer=.6, s_pig=.6, s_ocean=1.3, s_ten=.8, s_three=1.1, s_good=.8, s_sunup=.4)); deep = by_shot(E, dict(s_dinner=1.0, s_hear=1.0, s_trouble=1.0, s_shark=.5))
+B.b += lapping(TOT)[:n] * lapw[:, None] * .24 + maelstrom(TOT)[:n] * roar[:, None] * .30
+for ch in (0, 1): w = white(TOT)[:n]; B.b[:, ch] += air * (.6 + .4 * np.sin(tt * .6 + ch)) * filt(w, [200, 720], 'band') * .10 + deep * filt(filt(w, 150), 150) * .9
+def pad_(t0, t1, notes, g=.17, cut=760, a=.3, r=.3, det=.006): M.add(pad(notes, t1 - t0, a, r, cut, det), t0, g)
+def turn(t0, t1, s0, s1=None, voice='pluck', g=.13, bar0=0, wet=.22, **k): M.add(reverb(roundabout(t1 - t0, s0, s1, voice, bar0=bar0, **k), 1.2, .35, 5200, wet), t0, g)
+def pizz(t0, notes, step_=.12, g=.15, cut=1700): [M.add(pluck(f, .4, cut), t0 + i * step_, g, .25 * (-1) ** i) for i, f in enumerate(notes) if f]
+def ticks(t, k=8, step_=.040, g=.09): [X.add(tick(2600), t + i * step_, g) for i in range(k)]
+Dm, Gm, Bb, A7 = (73.4, 110, 146.8, 174.6), (98, 116.5, 146.8, 196), (58.3, 116.5, 146.8, 233.1), (55, 110, 138.6, 196)
+# ---- the fin ----
+a, b = shot('s_fin'); X.add(boom(1.6, 44), 0, .50); X.add(drum(62, .7), 0, .40); X.add(pass_by(1.25, 120, 1100, 1), -.08, .55); X.add(splashing(.9, .9, 3), .02, .20, -.4); pad_(0, b + .1, (36.7, 73.4, 77.8, 110), .30, 620, .03, .2, .010)
+a, b = shot('s_ring'); X.add(pass_by(.72, 120, 420, 2, 1), a - .02, .34); pad_(a, b + .1, (73.4, 110, 155.6), .22, 800, .05, .2, .010)
+a, b = shot('s_first'); q = hook.at(9) - .10; X.add(squeaky(.24, 1500), q, .34, -.1); X.add(thump(90), q, .22); X.add(whoosh(.28, False), q + .30, .10, .4); pad_(a, b, (73.4, 77.8, 146.8), .18, 700, .1, .3, .010); X.add(heart(), a + .30, .30)
+# ---- dusk: the tune starts, slowly ----
+a, b = shot('s_dusk'); pad_(a, b + .3, (146.8, 220, 293.7, 349.2), .15, 1100, .5, .5); turn(a + .16, b, .30, .29, 'pluck', .17, 0); [X.add(gull(f, k, i), a + s_, .050, p) for i, (f, k, s_, p) in enumerate(((1450, 3, .7, .6), (1280, 2, 2.0, -.5)))]; X.add(reverb(ding(932.3), 2.2, .8, 5200, .9, 5), a + 1.35, .035, .5)
+a, b = shot('s_dinner'); X.add(splashing(.5, .4, 5), a - .03, .22); k = call.at(8) + .22; X.add(pop(330), k, .24, -.3); X.add(pop(460), k + .09, .18, -.3); q = call.at(11) - .04; X.add(ding(1568), q, .070, .2); X.add(clunk(900, .2), q + .03, .12, .2); X.add(clunk(1200, .2), q + .16, .10, .2); X.add(sing(98, .34, 2, .7), q + .55, .05); X.add(sing(130.8, .42, 3, .7), q + .86, .05); pizz(a + .05, (146.8, 0, 174.6, 0, 146.8, 0, 138.6), .14, .15); X.add(bubbling(b - a, 14, 200, 620, 4), a, .20)
+# ---- a lap ----
+a, b = shot('s_lap'); t1 = lap.at(5) + .34; [X.add(tick(1900 if i % 3 else 2500), lap.t0 + (t1 - lap.t0) * E.clamp(i / 15), .15) for i in range(16)]; X.add(pass_by(t1 - a, 200, 1500, 5), a, .30); X.add(stamp_(), lap.at(4) - .04, .30); X.add(flaps(5, .04), lap.at(4) - .02, .22); X.add(ding(1174.7), t1, .075); turn(a, b, .27, .27, 'pluck', .14, 1)
+a, b = shot('s_hundred'); X.add(tape_zip(lap.at(9) - .05 - lap.at(7) + .1), lap.at(7) - .1, .16, .3); X.add(clunk(620, .3), lap.at(9) - .05, .24, .4); X.add(pop(470), lap.at(9) - .02, .20, .3); turn(a, b, .26, .26, 'pluck', .13, 2)
+a, b = shot('s_never'); X.add(pass_by(b - a + .2, 130, 900, 7), a, .42); [X.add(heart(), a + .25 + .72 * i, .34) for i in range(4)]; pad_(a, b, (73.4, 110, 116.5), .20, 560, .3, .3, .010); turn(a, b, .25, .25, 'pluck', .09, 3)
+X.add(whoosh(.3), title.t0 - .26, .14); X.add(boom(1.9, 44), title.t0 - .04, .66); pad_(title.t0 - .02, title.t0 + 1.9, (36.7, 73.4, 110, 146.8, 174.6), .27, 900, .04, .6); turn(title.t0 + .02, title.t0 + 1.72, .125, .125, 'mbox', .055, 0, .5); X.add(foghorn(1.2), title.t0 + .55, .020)
+# ---- the island ----
+a, b = shot('s_island'); [X.add(clunk(740 + 130 * i, .16), a + .02 + .075 * i, .20, .2) for i in range(3)]; X.add(whoosh(.18, True), a, .14); [X.add(whoosh(.18, False), a + q, .15, -.3) for q in (.62, 1.32)]; pad_(a, b, (146.8, 220, 293.7, 440), .15, 1300, .3, .3); turn(a + .1, b, .24, .24, 'mbox', .055, 0, .5)
+a, b = shot('s_paddle'); X.add(whoosh(.34, True), a, .22); X.add(creak(.35, 260, 380, 3), a + .02, .10); X.add(drip(1000), a + .4, .16, -.5); X.add(drip(1250), a + .55, .14, .5); X.add(pop(380), q1.at(7) - .06, .30, -.5); X.add(pop(480), q1.at(10) - .06, .30, .5); pizz(a + .30, (146.8, 0, 220, 0, 174.6, 0, 220), .12, .12)
+an = a1.at(0) - .02; L_ = (an - .02 - q1.t1) / 3; [(X.add(tick(1500 + 350 * i), q1.t1 + L_ * i, .34), X.add(pass_by(L_ * 1.1, 300, 2400, 11 + i), q1.t1 + L_ * i, .34), M.add(bass((73.4, 82.4, 92.5)[i], .3), q1.t1 + L_ * i, .28)) for i in range(3)]
+X.add(ding(1318.5), an, .13, .4); X.add(ding(1760), an + .08, .08, .4); X.add(buzz(), an + .02, .08, -.4); X.add(creak(.3, 300, 200, 6), an, .10); X.add(splashing(.6, .6, 21), an + .22, .24, -.6)
+# ---- what it hears ----
+a, b = shot('s_hear'); h1 = a1.at(6) - .06; X.add(under(splashing(1.0, 1.1, 23), 1400), h1, .55, .4); X.add(splashing(.9, .9, 24), h1, .26, .4); [X.add(ping(740 + 70 * i), h1 + .12 + .22 * i, .035, .4 - .3 * i) for i in range(5)]; X.add(bubbling(b - a, 18, 220, 760, 6), a, .24, .3); pad_(a, b, (55, 73.4, 77.8), .22, 380, .1, .2, .010)
+a, b = shot('s_trouble'); k = a1.at(8) + .06; X.add(pop(420), k, .26, .2); [X.add(squeak(.20, 1050 + 160 * i), k + .10 + .30 * i, .035, .3) for i in range(4)]; X.add(bubbling(b - a, 20, 240, 820, 8), a, .24); X.add(growl(.9, 38, 54, .3, 5), a1.at(13) - .10, .22, -.3); X.add(slide_whistle(300, 180, .2), a1.at(13) + .30, .020, -.2); pizz(a + .1, (146.8, 0, 155.6, 0, 164.8, 0, 174.6, 0, 185), .15, .14)
+a, b = shot('s_dinnerout'); X.add(splashing(.8, .7, 25), a + .10, .40, .4); X.add(creak(.5, 420, 560, 7), a + .15, .08, .4); [X.add(rub(.10, 300, 2600), a + .55 + .30 * i, .16, .4) or X.add(drip(900 + 140 * i), a + .72 + .26 * i, .20, .4) for i in range(4)]; [X.add(clap(), a + .68 + .33 * i, .10, .4) for i in range(3)]; pizz(a + .05, (220, 293.7, 349.2, 440, 0, 349.2, 440), .13, .15); X.add(foghorn(1.3), a + 1.0, .018, -.5)
+# ---- midnight ----
+ticks(mid.t0 - .36); a, b = shot('s_mid'); q = mid.at(1) + .10; w_ = q - mid.t0
+[X.add(flaps(2, .03, 900), mid.t0 - .02 + w_ * (i / 13) ** 1.5, .20) for i in range(14)]; X.add(stamp_(), q, .34); X.add(ding(987.8), q + .02, .06); X.add(reverb(bell(146.8, 3.0), 2.4, .8, 2600, .6, 9), mid.t0, .075); [X.add(squeaky(.13, 1600 + 90 * (i % 3), i), q + .25 + .24 * i, .10, .4) for i in range(5)]; pad_(a, b, Dm, .20, 620, .3, .3); turn(a, b, .185, .180, 'pluck', .12, 0)
+a, b = shot('s_thirty'); X.add(pass_by(1.5, 150, 1300, 13), a + .10, .50); X.add(stamp_(), mid.at(6) - .04, .34); X.add(pop(520), mid.at(6) - .04, .16); turn(a, b, .178, .172, 'pluck', .13, 2); pad_(a, b, Gm, .16, 620, .2, .2)
+a, b = shot('s_closer')
+for i in range(5):
+    t = a + (math_ := (i * np.pi + np.pi / 2 - (a * 4.2) % np.pi)) / 4.2
+    if t < b - .1: X.add(splashing(.42, .45, 30 + i), t, .26, .5 * (-1) ** i); X.add(whoosh(.26, False), t - .10, .10, .5 * (-1) ** i)
+X.add(pop(500), a + .25, .20); X.add(tuba(73.4, .34), mid.at(12) - .06, .16); X.add(tuba(69.3, .55), mid.at(12) + .24, .16); X.add(foghorn(1.4), a + .4, .022, .2); turn(a, b, .172, .165, 'pluck', .10, 3)
+a, b = shot('s_dizzy'); [X.add(slide_whistle(430 + 60 * (i % 2), 330 + 170 * (i % 2), .52), a + .10 + .56 * i, .020, .6 * (-1) ** i) for i in range(5)]; [X.add(reverb(mbox(f, .5), .9, .3, 7000, .5), a + .14 * i, .035, .8 * np.sin(i * .9)) for i, f in enumerate((1174.7, 1396.9, 1760, 1396.9) * 5)]; turn(a, b, .165, .150, 'mbox', .060, 0, .5); pizz(dizzy.at(6) + .10, (220, 207.7, 0, 146.8), .13, .15)
+# ---- two in the morning ----
+ticks(pig_.t0 - .32, 7); a, b = shot('s_pig')
+for i, (f, d_) in enumerate(((150, .34), (118, .42), (170, .26))): X.add(under(reverb(oink(f, d_, i + 1), 1.2, .4, 1800, .5, 41), 1300), a + .16 + .30 * i, .42, (-.4, .2, -.5)[i])
+X.add(pop(420), pig_.at(5) - .08, .24, .4); X.add(oink(235, .26, 7), pig_.at(5) + .10, .20, .4); X.add(snort(.22), pig_.at(5) + .42, .16, .4); pad_(a, b, (55, 73.4, 82.4), .22, 420, .3, .3, .010); turn(a + .1, b, .135, .13, 'mbox', .030, 1, .6)
+a, b = shot('s_ocean'); pad_(a, b + .1, (36.7, 73.4, 110, 164.8), .16, 420, .5, .5, .010); X.add(foghorn(1.6, 82.4), a + .55, .020, -.4); q = pig_.t1 + .42; X.add(under(reverb(oink(128, .40, 11), 2.4, .8, 1500, .9, 43), 1000), q, .15); X.add(reverb(snort(.20), 2.0, .7, 1600, .8, 44), q + .42, .05)
+# ---- ten seconds ----
+ticks(four.t0 - .28, 7); a, b = shot('s_ten'); X.add(flaps(7, .045), a + .02, .26); X.add(flaps(4, .045), four.at(3) - .06, .30); X.add(stamp_(), four.at(3) - .02, .26); X.add(pass_by(1.1, 150, 1700, 17), a + .10, .66); pad_(a, b, (55, 73.4, 110, 116.5), .22, 620, .1, .1, .010); turn(a, b, .115, .110, 'string', .15, 0)
+for nm, t0 in (('s_pass1', four.at(5) + .12), ('s_pass2', four.at(7) + .12)):
+    a, b = shot(nm); X.add(whoosh(.10, True), a - .04, .10); X.add(pass_by(.62, 160, 2300, 19), t0 - .31, .80); X.add(drum(70, .5), t0 - .06, .34); X.add(foghorn(.42, 110), t0 + .33, .055); X.add(ding(698.5), t0 + .39, .050); X.add(pass_by(.6, 300, 1500, 23), t0 + .12, .30); turn(a, b, .108, .102, 'string', .14, 1 if nm == 's_pass1' else 2)
+# ---- three ----
+ticks(six.t0 - .30, 7); a, b = shot('s_three'); X.add(flaps(12, .038), a, .26); X.add(flaps(4, .04), six.at(3) - .06, .30); X.add(buzz(), six.at(3), .14); X.add(buzz(), six.at(3) + .18, .12); [X.add(pass_by(.36, 220, 3000, 27 + i), a + q, .62) for i, q in enumerate((.10, 1.0))]; [X.add(pass_by(.30, 500, 3600, 31 + i), a + .3 * i, .20) for i in range(5)]; pad_(a, b, (55, 77.8, 110, 116.5), .24, 900, .05, .1, .014); turn(a, b, .086, .080, 'string', .16, 3)
+a, b = shot('s_radar'); q = six.at(7) + .24; X.add(pass_by(.40, 220, 3200, 35), six.at(9) - .18, .80); [X.add(blip(740 + 30 * i, .05), six.at(5) - .1 + .055 * i, .12) for i in range(int((q - six.at(5) + .1) / .055))]; [X.add(beeper(.09, 1480), q + .21 * i, .085) for i in range(6)]; X.add(static(.12, 300), q, .20); X.add(boom(1.0, 58), q, .30); [X.add(pass_by(.30, 500, 3600, 41 + i), a + .3 * i, .16) for i in range(8)]; turn(a, b, .080, .076, 'string', .13, 1); pad_(a, b, (55, 77.8, 110), .18, 760, .1, .2, .014)
+a, b = shot('s_mako'); X.add(motor(b - a, 62, 74, .2) * adsr(b - a, .15, .2), a, .10); [X.add(breath_out(.16) if i % 2 else breath_in(.15), a + .35 + .19 * i, .15, .2) for i in range(13)]; X.add(creak(.5, 300, 700, 9), a, .13); X.add(pop(560), six.at(13) + .50, .20); X.add(ding(1174.7), six.t1 + .04, .075); X.add(creak(.20, 600, 640, 12), six.at(17) + .02, .06); turn(a, b, .15, .15, 'pluck', .16, 0, major=True); X.add(slide_whistle(520, 260, .45), six.t1 + .02, .040)
+a, b = shot('s_good'); X.add(whoosh(.35, False), a - .05, .20); X.add(heart(), a + .35, .46); X.add(heart(), a + 1.02, .56); q = good.at(3) + .16; X.add(tick(900), q, .10); X.add(boom(1.0, 46), q, .32); pad_(q, b + .1, (73.4, 77.8, 155.6), .20, 700, .1, .1, .014)
+# ---- the sun ----
+ticks(sun.t0 - .36); a, b = shot('s_sunup'); X.add(boom(1.4, 58), a, .30); pad_(a, b + .2, (73.4, 146.8, 220, 293.7, 370, 440), .30, 2300, .06, .3); turn(a + .02, b, .115, .112, 'mbox', .070, 0, .5, major=True); turn(a + .02, b, .115, .112, 'string', .13, 0, major=True); [X.add(gull(1420 - 160 * i, 2, i + 3), a + .5 + .9 * i, .040, .6 * (-1) ** i) for i in range(2)]; X.add(pass_by(1.1, 200, 1800, 51), sun.at(1) - .05, .30)
+a, b = shot('s_lr'); c1, c2 = sun.at(9) - .10, sun.at(16) + .35
+def shimmer_(t0, g=1.0, down=0.0): [X.add(reverb(mbox(f * (1 - down), .9), 1.4, .5, 9000, .6), t0 + .085 * i, .055 * g, -.8 + .16 * i) for i, f in enumerate((587.3, 740.0, 880.0, 1174.7, 1480.0, 1760.0, 1480.0, 1174.7, 880.0, 740.0))]
+x = roundabout(c2 - a, .112, .098, 'string', 1.0, 1, True); pos = np.cumsum(1 - .055 * (np.sin(2 * np.pi * 1.7 * np.arange(len(x)) / SR) + .4) * np.clip((np.arange(len(x)) / SR - (c1 - a)) / 1.4, 0, 1)); x = np.interp(pos, np.arange(len(x)), x); M.add(reverb(tape_stop(x[:int((c2 - a) * SR)], .55), 1.0, .3, 5200, .22), a, .15)      # the tune begins to swim, and stops
+pad_(a, c1 + .4, (146.8, 220, 293.7, 370), .18, 1500, .05, .6); pad_(c1, b, (73.4, 110, 116.5, 155.6), .16, 620, .8, .1, .014); shimmer_(E.TL - .06); shimmer_(E.TL + 360 / E.RATE - .06, .9, .06); X.add(pass_by(1.2, 200, 1800, 53), E.TL - .1, .32); X.add(pass_by(.9, 160, 1500, 54), E.TL + 1.25, .40); X.add(pass_by(1.2, 200, 1800, 55), E.TL + 360 / E.RATE - .1, .32); X.add(heart(), sun.at(13) + .2, .40); X.add(heart(), sun.at(13) + .75, .44)
+# ---- it cannot get away either ----
+a, b = shot('s_shark'); [X.add(splashing(.24, .42, 60 + i), a + .125 * i, .30, .4 * (-1) ** i) for i in range(int((b - a) / .125))]; [X.add(breath_in(.13, .6) if i % 2 == 0 else breath_out(.13), a + .06 + .155 * i, .24, .3) for i in range(int((b - a - .1) / .155))]; turn(a, b, .070, .064, 'pluck', .17, 0); X.add(pass_by(b - a, 200, 1500, 57), a, .30); pad_(a, b, (73.4, 77.8, 110), .16, 700, .05, .1, .012)
+# ---- the drain ----
+a, b = shot('s_drain'); q = end.at(6) - .06; sn = TOT - .42; X.add(boom(2.2, 36), a, .50); X.add(boom(1.8, 42), end.at(8), .42); X.add(whoosh(1.0, True), a, .24)
+bt = .092; y = fairground(bt); L2 = int((sn + .30 - q) * SR); y = np.concatenate([y[:int(24 * bt * SR)], y])[:L2]; y = tape_stop(np.pad(y, (0, max(0, L2 - len(y)))), .55); lev = np.where(np.arange(len(y)) / SR < end.t1 - q, .62, 1.0); M.add(reverb(y * smooth(lev, .08), 1.2, .4, 5200, .25), q, .27); pad_(q, sn, (36.7, 73.4, 110, 146.8), .24, 760, .2, .1, .008)
+X.add(slurp(1.25), sn - .84, .34); X.add(sweep(420, 60, .45) * adsr(.45, .02, .05), sn - .02, .16); X.add(chomp() * .0, sn, 0)
+for Q in (M, X, B): f0 = np.ones(n); f0[int((TOT - .045) * SR):] = 0; Q.b *= smooth(f0, .006)[:, None]
+up = by_shot(E, dict(s_title=1.0, s_dusk=2.0, s_island=2.0, s_dinner=1.9, s_never=1.8, s_pig=1.5, s_ocean=1.5, s_good=1.3, s_sunup=1.4, s_drain=1.35), 1.7)[:, None]; M.b *= up; B.b *= np.minimum(up, 1.4)
+clear_words(E, V, M, X, B, more={'hook': 13, 'end': 11, 'pig': 10, 'title': 9, 'six': 9.5}); shot_levels(E, V, M, X, B); mixdown(E, 'ep12', V, M, X, B)

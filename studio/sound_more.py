@@ -225,3 +225,57 @@ def desert_tune(k=7, beat=.40, voice='string', shift=1.0):
     for i, (f, b) in enumerate(DESERT[:k]):
         f *= shift; y = twangy(f / 2, 1.5, i) if voice == 'string' else reverb(whistle(f * 1.0, b * beat * .94, i), 1.6, .5, 6000, .5, 13) if voice == 'whistle' else np.stack([string(f, .8, .8, .990, i)] * 2, 1); j = int(pos * beat * SR); m = min(len(y), len(x) - j); x[j:j + m] += y[:m]; pos += b
     return x
+
+# ---------- round and round (night 12) ----------
+ROUND = ((146.8, 220.0, 293.7, 349.2, 293.7, 220.0), (116.5, 174.6, 233.1, 293.7, 233.1, 174.6), (98.0, 146.8, 196.0, 233.1, 196.0, 146.8), (110.0, 164.8, 220.0, 277.2, 220.0, 164.8))      # D minor, B flat, G minor, A: six notes up and down again
+WHIRL = ((698.5, 1), (659.3, 1), (698.5, 1), (880.0, 2), (698.5, 1), (587.3, 1), (554.4, 1), (587.3, 1), (698.5, 2), (587.3, 1), (466.2, 1), (440.0, 1), (466.2, 1), (587.3, 2), (466.2, 1), (440.0, 1), (554.4, 1), (659.3, 1), (784.0, 2), (659.3, 1), (587.3, 6))      # our own: every bar turns on the spot one step lower
+def roundabout(d, step0=.25, step1=None, voice='pluck', shift=1.0, bar0=0, major=False, swing=.0):
+    """The six notes for d seconds. The time between two notes goes from step0 to step1, like a merry-go-round that will not stop."""
+    step1 = step1 or step0; x = np.zeros(int((d + 1.4) * SR)); t, i = 0.0, 0
+    while t < d - .02:
+        f = ROUND[(i // 6 + bar0) % 4][i % 6] * shift; f = f * 1.0595 if major and abs(f / shift - 349.2) < 1 else f; st = step0 * (step1 / step0) ** (t / d); g = (1.0, .55, .7, .85, .6, .5)[i % 6]
+        y = {'pluck': lambda: pluck(f, .6, 1900), 'mbox': lambda: mbox(f * 4, .9) * .55, 'string': lambda: string(f, .9, .75, .994, i % 5) * .8, 'reed': lambda: reed(f * 2, max(.06, st * .92)) * .7}[voice](); k = int((t + swing * st * (i % 2)) * SR); m = min(len(y), len(x) - k); x[k:k + m] += y[:m] * g; t += st; i += 1
+    return x
+def fairground(beat=.095, organ=1.0):
+    """The same turn at full speed: melody on two reeds, bass and pah-pah under it."""
+    x = np.zeros(int((sum(b for _, b in WHIRL) * beat + 1.0) * SR)); pos = 0
+    def put(y, t): k = int(t * SR); m = min(len(y), len(x) - k); x[k:k + m] += y[:m] if m > 0 else 0
+    for f, b in WHIRL: y = reed(f, b * beat * .96) + .5 * reed(f * 2, b * beat * .96); put(y * .8 * organ, pos * beat); put(mbox(f * 2, .5) * .20, pos * beat); pos += b
+    for bar in range(5):
+        c_ = ROUND[bar % 4]
+        for h in (0, 1): t = (bar * 6 + h * 3) * beat; put(bass(c_[0 if h == 0 else 1] * (1 if c_[0] > 100 else 2) / 1.0, beat * 2.2) * .8, t); [put(np.tanh((tone(c_[2], beat * .6, (1, .5, .2)) + tone(c_[3], beat * .6, (1, .5, .2))) * .8) * adsr(beat * .6, .004, .03) * .34, t + beat * q) for q in (1, 2)]
+    return x
+def oink(f=170, d=.30, seed=1, rough=44):
+    """One grunt: a rough low voice pushed through a nose."""
+    r = np.random.default_rng(seed); t = T(d); x = t / d; n = len(t); fr = f * (.80 + .55 * np.sin(np.pi * np.clip(x * 1.2, 0, 1)) ** 1.4) * (1 + .05 * np.interp(np.arange(n), np.linspace(0, n, 14), r.normal(0, 1, 14))); ph = 2 * np.pi * np.cumsum(fr) / SR; g = .35 + .65 * np.clip(np.sin(2 * np.pi * rough * t), 0, 1) ** .6; src = (sum(np.sin(ph * k + k) / k ** .65 for k in range(1, 15)) + r.normal(0, .9, n)) * g
+    return np.tanh((filt(src, [280, 620], 'band') * 1.1 + filt(src, [900, 1500], 'band') * .9 + filt(src, [2100, 2900], 'band') * .35) * .55) * adsr(d, .025, .09)
+def snort(d=.26, rate=30, seed=2): r = np.random.default_rng(seed); t = T(d); return filt(r.normal(0, 1, len(t)), [420, 2600], 'band') * (.15 + .85 * np.clip(np.sin(2 * np.pi * rate * t), 0, 1) ** 1.5) * adsr(d, .05, .08) * 1.5
+def maelstrom(d, seed=6):
+    """A lot of water going the wrong way: a low roar with gurgles in it, from both sides."""
+    r = np.random.default_rng(seed); n = int(d * SR); out_ = np.zeros((n, 2)); k = max(4, int(d * 3))
+    for ch in (0, 1):
+        w = r.normal(0, 1, n); y = filt(filt(w, 260), 260) * 2.6
+        for f in (210, 340, 520, 790): e = np.interp(np.arange(n), np.linspace(0, n, k), r.uniform(0, 1, k) ** 2); y += filt(w, [f * .86, f * 1.16], 'band') * e * 1.5
+        out_[:, ch] = y + filt(w, [1200, 4200], 'band') * .10
+    return out_
+def slurp(d=1.1):
+    """The last of the bath water."""
+    r = np.random.default_rng(9); n = int(d * SR); x = np.zeros(n); t = 0.0
+    while t < d - .10: u = t / d; L_ = .095 - .045 * u; y = sweep(210 + 160 * u, 95 + 60 * u, L_, .6) * adsr(L_, .006, .03) * (1 - .3 * u) + filt(r.normal(0, 1, int(L_ * SR)), [300 + 500 * u, 1300 + 1500 * u], 'band') * adsr(L_, .01, .04) * (.35 + .7 * u); k = int(t * SR); m = min(len(y), n - k); x[k:k + m] += y[:m]; t += L_ * r.uniform(.80, 1.02)
+    y = sweep(260, 1250, .22, 1.6) * adsr(.22, .03, .03) * .45 + filt(r.normal(0, 1, int(.22 * SR)), [700, 3600], 'band') * adsr(.22, .05, .02) * .9; x[-len(y):] += y; return np.tanh(x * 1.2)
+def foghorn(d=1.5, f=87.3): x = np.tanh(sum(np.sin(2 * np.pi * f * k * T(d) + k) / k ** .8 for k in range(1, 9)) * .9) * (1 - .06 * np.clip((T(d) - d * .8) / (d * .2), 0, 1)); return reverb(filt(x, 520) * adsr(d, .12, .35), 2.6, .8, 1500, .8, 29)
+def squeaky(d=.22, f=1700, seed=3):
+    """A felt pen on plastic."""
+    r = np.random.default_rng(seed); t = T(d); n = len(t); fr = f * (1 + .35 * np.sin(np.pi * t / d)) * (1 + .03 * np.interp(np.arange(n), np.linspace(0, n, 30), r.normal(0, 1, 30))); ph = 2 * np.pi * np.cumsum(fr) / SR; return (np.sin(ph) * .5 + .25 * np.sin(2 * ph) + filt(r.normal(0, 1, n), [2200, 7600], 'band') * .55) * (.5 + .5 * np.abs(np.sin(2 * np.pi * 21 * t))) * adsr(d, .02, .04)
+def flaps(n=8, gap=.045, f=950):
+    """The numbers on an old departure board turning over."""
+    x = np.zeros(int((n * gap + .15) * SR))
+    for i in range(n): y = np.concatenate([click(f * (1 + .15 * (i % 3))) * .9, np.zeros(200)]) + 0; k = int(i * gap * SR); x[k:k + len(y)] += y; z = filt(white(.03), [300, 1500], 'band') * decay(.03, .008) * .7; x[k:k + len(z)] += z
+    return x
+def tape_zip(d=.5):
+    """A steel tape measure pulled out."""
+    t = T(d); fr = np.linspace(120, 420, len(t)); ph = np.cumsum(fr) / SR; saw = 1 - 2 * (ph % 1); return (filt(saw, [700, 4200], 'band') * .7 + filt(white(d), [2500, 8000], 'band') * .35 * np.linspace(.3, 1, len(t))) * adsr(d, .02, .02)
+def pass_by(d=1.0, lo=150, hi=1300, seed=1, way=1):
+    """Something big goes past, from the left to the right (way -1: back)."""
+    r = np.random.default_rng(seed); t = T(d); x = t / d; w = r.normal(0, 1, len(t)); e = np.sin(np.pi * x) ** 2.2; y = filt(w, [lo, hi], 'band') * e * 1.2 + filt(w, 170) * e * 1.5; p = way * np.clip((x - .5) * 2.4, -1, 1); return np.stack([y * (1 - p) * .7, y * (1 + p) * .7], 1)
+def ping(f=880, d=.8): return under(reverb(tone(f, .10, (1, .3)) * adsr(.10, .004, .05), d, .22, 5200, .8, 27), 1500)      # sound under water
