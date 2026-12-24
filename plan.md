@@ -39,8 +39,8 @@ Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built t
 |---|---|---|---|
 | 4 | Dec 25, 5:00 AM | CHRISTMAS SPECIAL (Evan asked for this one): 3 AM on Christmas, thumps on the roof, then the carbon monoxide alarm | scheduled |
 | 5 | Dec 25, 5:00 PM | A bear standing outside your tent | scheduled |
-| 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | todo |
-| 7 | Dec 26, 5:00 PM | You fall through lake ice | todo |
+| 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | building 2026-12-24 08:24 UTC |
+| 7 | Dec 26, 5:00 PM | You fall through lake ice | building 2026-12-24 08:24 UTC |
 | 8 | Dec 27, 5:00 AM | Wolves around the cabin | todo |
 | 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | todo |
 | 10 | Dec 28, 5:00 AM | Boat capsized on a night sea | todo |
