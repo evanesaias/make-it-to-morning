@@ -489,3 +489,50 @@ def together(beat=.16, bars=4, shift=1.0):
         for f, l in S: put(reed(f * 2 * shift, l * beat * .9) * .75, t0 + pos * beat, -.4); put(reed(T3[f] * 2 * shift, l * beat * .9) * .55, t0 + pos * beat, .4); put(mbox(f * 4 * shift, .5) * .22, t0 + pos * beat, .4); pos += l
         for h in (0, 1): put(bass(S[h][0] / 2 * shift, beat * 1.4) * .9, t0 + 2 * h * beat); put(np.tanh(sum(tone(q[0] * shift, beat * .5, (1, .5, .2)) for q in S) * .5) * adsr(beat * .5, .004, .03) * .34, t0 + (2 * h + 1) * beat); put(filt(white(.05), 5000, 'high') * decay(.05, .012) * .16, t0 + (2 * h + 1) * beat, .2)
     return x
+
+# ---------- New Year's Eve (night 16). Settings found with the tagger in whatis.py as the judge ----------
+def firework(seed=1, wet=.468, far=0.0):
+    """One firework a few streets away: a crack, and a tail of crackle that rains down. far: 0..1 duller. The tagger says Fireworks to several of them in a row."""
+    r = np.random.default_rng(seed); d = 2.2; n = int(d * SR); t = np.arange(n) / SR; w = r.normal(0, 1, n); x = filt(w, [60, 1279], 'band') * np.exp(-t / .11) * .60 + sweep(148, 54, d, .3)[:n] * np.exp(-t / .16) * .34 + filt(w, [1279, 6500], 'band') * np.exp(-t / .035) * 1.185; c = np.zeros(n); m = int(.012 * SR); e = np.exp(-np.arange(m) / (.0022 * SR))
+    for q in r.random(300) ** 1.3 * 1.5 + .22: i = int(q * SR); k = filt(r.normal(0, 1, m), [1800, 7500], 'band') * e * r.uniform(.2, 1) * np.exp(-(q - .22) / 1.3); j = min(m, n - i); c[i:i + j] += k[:j]
+    y = reverb(x + c * 2.16, 2.8, 1.6, 4200 * (1 - .7 * far), wet, seed + 20); return np.stack([filt(y[:, i], 6500 * (1 - .82 * far)) for i in (0, 1)], 1) / 3
+def peak1(x): return x / (np.abs(x).max() + 1e-9)
+def fuse_(d, dens=190): return peak1((filt(white(d), [2600, 9500], 'band') * .7 + crackle(d, dens) * .8) * adsr(d, .02, .05))
+def sparkle(d): return peak1((filt(white(d), [3200, 12000], 'band') * .45 * (.7 + .3 * np.sin(2 * np.pi * 19 * T(d))) + crackle(d, 240) * .9) * adsr(d, .05, .1))
+def torchroar(d, start=True):
+    """A blowtorch: a hard hiss with a flutter in it. start: the pop when it catches."""
+    x = (filt(white(d), [1642, 2464], 'band') * 1.335 + filt(white(d), [2464, 17000], 'band') * 1.6 + filt(white(d), [160, 900], 'band') * .8 + motor(d, 62, 62, .1) * .065) * (.96 + .04 * np.sin(2 * np.pi * 28.9 * T(d))) * adsr(d, .03, .1)
+    if start: k = poof(.35) * 1.6; m = min(len(k), len(x)); x[:m] += k[:m]
+    return peak1(x)
+def flint(flame=1.0):
+    """A thumb on the wheel of a lighter, and the flame."""
+    r = np.random.default_rng(1); n = int(.076 * SR); b = filt(r.normal(0, 1, n), [2566, 4276], 'band') * (.5 + .5 * np.sign(np.sin(2 * np.pi * 140 * np.arange(n) / SR))) * 5.0; c = filt(r.normal(0, 1, int(.30 * SR)), [90, 1554], 'band') * adsr(.30, .05, .2) * .9 * flame; return peak1(np.concatenate([click(2600) * .5, np.zeros(int(.02 * SR)), b, c]))
+def eggring(d=1.1, rate=21.0):
+    """A small mechanical bell that has waited for this for twenty minutes."""
+    n = int(d * SR); x = np.zeros(n); L_ = int(.35 * SR); t = np.arange(L_) / SR; h = np.sin(2 * np.pi * 2100 * t) * np.exp(-t / .096) + .533 * np.sin(2 * np.pi * 5668 * t) * np.exp(-t / .058) + .2 * np.sin(2 * np.pi * 14166 * t) * np.exp(-t / .038); r = np.random.default_rng(2)
+    for i in range(int(d * rate)): j = int(i / rate * SR); m = min(L_, n - j); x[j:j + m] += h[:m] * r.uniform(.8, 1); k = click(3500) * .42; m = min(len(k), n - j); x[j:j + m] += k[:m]
+    return x * adsr(d, .004, .12) / 3
+def plunge(d=1.5, seed=2, size=1.0):
+    """Something falls into a bucket."""
+    r = np.random.default_rng(seed); n = int(d * SR); t = np.arange(n) / SR; w = r.normal(0, 1, n); mod = np.interp(np.arange(n), np.linspace(0, n, int(d * 15.6) + 2), r.uniform(.2, 1, int(d * 15.6) + 2)); x = filt(w, [634, 1036], 'band') * np.exp(-t / .228) * 1.26 + filt(w, [1036, 8294], 'band') * np.exp(-t / .5) * np.clip(t / .03, 0, 1) * mod * .79; k = sweep(168, 84, .28, .5) * adsr(.28, .01, .12) * .9 * size; x[:len(k)] += k
+    for _ in range(26): q = r.uniform(.12, d - .15); i = int(q * SR); f = r.uniform(500, 2600); k = sweep(f, f * r.uniform(1.2, 2.0), .05, .8) * decay(.05, .012) * .48 * np.exp(-q * 1.4) * r.uniform(.3, 1); m = min(len(k), n - i); x[i:i + m] += k[:m]
+    return peak1(x * adsr(d, .002, .2))
+def partyhorn(d=.9, f=330.0):
+    """The paper kind that rolls out."""
+    t = T(d); g = f * (1 + .36 * np.sin(np.pi * np.clip(t / d, 0, 1))); ph = 2 * np.pi * np.cumsum(g * (1 + .02 * np.sign(np.sin(2 * np.pi * 31 * t)))) / SR; return filt(np.tanh(sum(np.sin(ph * k) / k for k in range(1, 9)) * 1.6), [300, 3600], 'band') * adsr(d, .05, .12) * .5
+def cardboard(x, k=1.0):
+    """A voice from inside a paper tube. k: how much of the tube one hears."""
+    n = int(SR / 265); y = filt(x, 180, 'high'); z = y.copy(); z[n:] += .42 * k * y[:-n]; z[2 * n:] += .18 * k * y[:-2 * n]; return filt(z, 6500 - 2200 * k)
+def sneeze(ep, voice='am_michael', seed=1, air=.22):
+    """Ah, choo! In somebody's own voice, with a little more wind in the choo. Returns the samples and the second at which the choo starts. Do not cut the "oo" short: a version that did was heard as a swear word."""
+    a = spoken(ep, 'achoo_', 'Ah, choo!', voice, 1.0); i = np.where(np.abs(a) > .02 * np.abs(a).max())[0]; a = a[max(0, i[0] - 300):i[-1] + 600]; a = a / np.abs(a).max(); hf = np.convolve(np.abs(filt(a, [3500, 9000], 'band')), np.ones(960) / 960, 'same'); ch = np.argmax(hf) / SR; t = np.arange(len(a)) / SR
+    r = np.random.default_rng(seed); y = a * np.where(t < ch - .05, .9, 1.3) * np.exp(-np.maximum(0, t - ch - .30) / .10); o = int((ch - .03) * SR); n = int(.22 * SR); u = np.arange(n) / SR; b = filt(r.normal(0, 1, n), [2500, 9500], 'band') * np.clip(u / .006, 0, 1) * np.exp(-np.maximum(0, u - .03) / .05) * .6; y = np.concatenate([y, np.zeros(max(0, o + n - len(y)))]); y[o:o + n] += b; y = np.concatenate([gasp(air, seed, .13) * .17, y]); return y / np.abs(y).max(), air + ch - .04
+CLIMB = ((293.7, 1), (329.6, 1), (370.0, 1), (440.0, 1), (493.9, 1), (554.4, 2), (440.0, 1), (370.0, 1), (329.6, 1), (293.7, 2))      # our own: it climbs, stops one note before the top and comes down again
+def moontune(beat=.2, k=99, voice='pluck', low=True, shift=1.0, minor=False, top=False, pos0=0):
+    """The tune of the rocket from note pos0 on, k notes long. top: this once it gets there."""
+    S = list(CLIMB[pos0:pos0 + k]); S = S[:6 - pos0] + [(587.3, 4)] if top else S; x = np.zeros(int((sum(b for _, b in S) * beat + 1.8) * SR)); pos = 0
+    for f, b in S:
+        f = {370.0: 349.2, 493.9: 466.2}.get(f, f) if minor else f; y = tune_(voice, f * shift, b * beat); i = int(pos * beat * SR); m = min(len(y), len(x) - i); x[i:i + m] += y[:m]
+        if low and pos % 2 < .5: y = bass((73.4, 110.0)[int(pos / 2) % 2] * shift, beat * 1.7) * .8; m = min(len(y), len(x) - i); x[i:i + m] += y[:m]
+        pos += b
+    return x

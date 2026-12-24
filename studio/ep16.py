@@ -5,7 +5,7 @@ import sys
 from assets_dud import *
 from assets_wolf import crescent
 
-PLAN = [('hook', .22, .30), ('call', .08, .30), ('rules', .08, .28), ('back', .08, .50), ('title', .08, .42), ('label', .10, .50), ('wait', .10, .34), ('spark', .08, .62), ('buck', .10, .80), ('soak', .05, .62), ('torch', .12, .50), ('two', .12, .55), ('three', .12, .42), ('sleep', .08, .95), ('sun', .16, .48), ('ask', .12, .85), ('end', .12, 1.25)]
+PLAN = [('hook', .22, .30), ('call', .08, .30), ('rules', .08, .28), ('back', .08, .50), ('title', .08, .42), ('label', .10, .50), ('wait', .10, .34), ('spark', .08, .62), ('buck', .10, .80), ('soak', .05, .62), ('torch', .12, .50), ('two', .12, .55), ('three', .12, .42), ('sleep', .08, .88), ('sun', .16, .48), ('ask', .12, .85), ('end', .12, 1.18)]
 L, TOTAL = timeline('ep16', PLAN)
 CH = caption_chunks(L); SAY['kyle'] = rgb('C4E84E'); SAY['rocket'] = SUN      # the narrator's own colour: it is him
 hook, call, rules, back, title, label, wait, spark, buck, soak, torch, two, three, sleep_, sun, ask, end = [L[k] for k, _, _ in PLAN]
@@ -14,7 +14,7 @@ for ch in CH:
 FIZZ = hook.at(5) - .10                                   # the spark has gone in, and that is all
 TIP = buck.at(14) + .16                                   # it slides off the shovel
 WET = TIP + .34
-ACHOO = three.words[4][2] + .30
+ACHOO = three.words[4][2] + .64
 DAWN = sun.t0 - .12
 M0, M1 = 1440, 1934      # midnight; 8:14 AM, sunrise in Grand Rapids, Michigan, on Jan 1, 2027
 minute = clock([(0, 1440), (call.t0, 1440), (rules.t0, 1441), (back.t0, 1442), (title.t0, 1443), (label.t0, 1444), (label.t1, 1445), (wait.t0 + .1, 1446), (wait.t1, 1449), (spark.t1, 1452), (buck.t0 - .12, 1453), (buck.t0 + .04, 1460), (WET, 1462), (soak.t0, 1463), (soak.t1 + .5, 1470), (torch.t0 - .10, 1471), (torch.t0 + .16, 1500), (torch.t1 + .4, 1503), (two.t0 - .10, 1504), (two.t0 + .16, 1560), (two.t1 + .45, 1563), (three.t0 - .10, 1564), (three.t0 + .16, 1620), (three.t1, 1621), (sleep_.t1 + .8, 1624), (DAWN - .04, 1625), (DAWN + .16, 1934), (TOTAL, 1936)])

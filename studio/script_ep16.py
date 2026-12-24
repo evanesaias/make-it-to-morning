@@ -15,7 +15,7 @@ LINES = [
  ('soak',  N, "It has to soak all night. [.35] In January?"),
  ('torch', N, "At {1 AM,|one AM,} Kyle comes back with a blowtorch. [.2] We don't like Kyle."),
  ('two',   N, "At {2 AM,|two AM,} you put a blanket around the bucket. [.35] That's really nice of you."),
- ('three', N, "At {3 AM,|three AM,} the bucket sneezes. [.95] Excuse me."),
+ ('three', N, "At {3 AM,|three AM,} the bucket sneezes. [1.2] Excuse me."),
  ('sleep', N, "It's just a firework. [.25] Go back to sleep."),
  ('sun',   N, "{8:14.|Eight fourteen.} The sun comes up. We made it!"),
  ('ask',   K, "So. [.15] Can we light it now?"),
