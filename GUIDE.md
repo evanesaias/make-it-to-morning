@@ -21,7 +21,7 @@ A small guy with a cratered MOON for a head, orange ball cap with a sunrise badg
 2. Write `script_epNN.py` (see script_ep01.py; `{shown|spoken}` for numbers), then `python3 voice.py epNN`.
 3. Write `epNN.py` from ep01.py: PLAN, KEYS (clock), shot functions `f(c,t,u,d)`, SHOTS cued to words with `line.at(i)`. engine.py has captions, night_clock, choice, snow, stills, render. assets.py has skies, car, cabin, bust, people. Draw new set pieces for each story.
 4. `python3 epNN.py sheet 0` (then 1, 2, 3) and look at every still: nothing cut off, captions readable, picture matches words. Fix before rendering.
-5. Write `audio_epNN.py` from audio_ep01.py with effects that fit. It prints voice clarity: aim for 6 dB or more in the speech band on every line. Wind and effects should be clearly audible.
+5. Write `audio_epNN.py` from audio_ep06.py with effects that fit (`sound.py`, `sound_more.py`). It prints voice clarity: aim for 6 dB or more in the speech band on every line. Wind and effects should be clearly audible.
 6. `sh studio/finish.sh epNN "Night N - Short Name"`, then look at a contact sheet of the final file.
 
 ## Make a long video (16:9, 8 to 10 minutes)
