@@ -279,3 +279,68 @@ def pass_by(d=1.0, lo=150, hi=1300, seed=1, way=1):
     """Something big goes past, from the left to the right (way -1: back)."""
     r = np.random.default_rng(seed); t = T(d); x = t / d; w = r.normal(0, 1, len(t)); e = np.sin(np.pi * x) ** 2.2; y = filt(w, [lo, hi], 'band') * e * 1.2 + filt(w, 170) * e * 1.5; p = way * np.clip((x - .5) * 2.4, -1, 1); return np.stack([y * (1 - p) * .7, y * (1 + p) * .7], 1)
 def ping(f=880, d=.8): return under(reverb(tone(f, .10, (1, .3)) * adsr(.10, .004, .05), d, .22, 5200, .8, 27), 1500)      # sound under water
+
+# ---------- a very small railroad (night 13) ----------
+LOOPT = ((493.9, 1), (659.3, 1), (392.0, 1), (370.0, 2), (493.9, 1), (440.0, 1), (523.3, 1), (329.6, 1), (311.1, 3), (392.0, 1), (493.9, 1), (659.3, 1), (587.3, 2), (392.0, 1), (523.3, 1), (440.0, 1), (370.0, 1), (329.6, 3))      # our own, for the model railroad: E minor, three in a bar, 8 bars
+LOOPC = ((82.4, 196.0, 246.9), (123.5, 185.0, 220.0), (110.0, 220.0, 261.6), (123.5, 185.0, 220.0), (82.4, 196.0, 246.9), (98.0, 196.0, 246.9), (110.0, 185.0, 261.6), (82.4, 196.0, 246.9))
+def loopline(beat=.30, bar0=0, bars=8, voice='mbox', comp=True, ring=1.4, slow=0.0, major=False, ratchet=0.0):
+    """The clockwork tune. slow: 1 means that it runs down and the last beat is twice as long as the first. ratchet: how loud the works are."""
+    N = bars * 3; at = lambda p: beat * (p + slow * p * p / (2 * N)); x = np.zeros(int((at(N) + ring + .4) * SR)); pos = 0; up = lambda f: f * 1.0595 if major and min(abs(f / 392.0 - 1), abs(f / 196.0 - 1), abs(f / 587.3 - 1)) < .004 else f
+    def put(y, t): k = int(t * SR); m = min(len(y), len(x) - k); x[k:k + m] += y[:m] if m > 0 else 0
+    for f, b in LOOPT:
+        p = pos - bar0 * 3; pos += b
+        if 0 <= p < N: f = up(f); put({'mbox': lambda: mbox(f * 2, ring), 'low': lambda: mbox(f, ring), 'pluck': lambda: pluck(f, .6, 2600) * .8, 'string': lambda: string(f, .9, .75, .994, b), 'reed': lambda: reed(f, (at(p + b) - at(p)) * .95) * .8}[voice](), at(p))
+    for i in range(bars if comp else 0): lo, a, c_ = LOOPC[(bar0 + i) % 8]; put(mbox(lo * 4, .9) * .34, at(i * 3)); put(pluck(lo * 2, .35, 1100) * .5, at(i * 3)); [put((mbox(up(a) * 2, .5) + mbox(c_ * 2, .5)) * .15, at(i * 3 + q)) for q in (1, 2)]
+    for i in range(N if ratchet > 0 else 0): put(tick(3100 + 500 * (i % 3 == 0)) * ratchet, at(i))
+    return x
+def clack(d, v0=1.0, v1=1.0, gap=.40, toy=False):
+    """Wheels over rail joints, two and two. v0, v1: speed at the start and at the end. toy: the same train, 87 times smaller."""
+    x = np.zeros(int((d + .3) * SR)); t, s, i = 0.0, .72, 0; dt = .001; pat = (0, .17, .52, .69)
+    big = lambda g: np.concatenate([(thump(86) * .9 + np.pad(clunk(390, .16) * .20, (0, int(.22 * SR) - int(.16 * SR)))) * g])
+    while t < d:
+        s0 = s; s += (v0 + (v1 - v0) * t / d) * dt / gap; t += dt
+        for j, p in enumerate(pat):
+            if (s0 - p) // 1 != (s - p) // 1: y = (click(3400) * .5 + 0) * (1, .7, .9, .65)[j] if toy else big((1, .72, .9, .66)[j]); k = int(t * SR); m = min(len(y), len(x) - k); x[k:k + m] += y[:m]
+    return x
+def brakes(d=.7, f=2150, seed=4):
+    """Steel on steel, and not for much longer."""
+    r = np.random.default_rng(seed); t = T(d); n = len(t); wob = 1 + .012 * np.interp(np.arange(n), np.linspace(0, n, 26), r.normal(0, 1, 26)); y = 0
+    for m, a in ((1, 1), (1.343, .7), (1.871, .5), (2.43, .32), (.52, .35)): fl = .45 + .55 * np.interp(np.arange(n), np.linspace(0, n, 18), r.uniform(0, 1, 18)); y = y + a * fl * np.sin(2 * np.pi * np.cumsum(f * m * wob * (1 - .16 * (t / d) ** 3)) / SR + m)
+    return (np.tanh(y * .8) * .6 + filt(r.normal(0, 1, n), [1800, 7000], 'band') * .35) * adsr(d, .05, .16, 1.4)
+def zap(d=.42, seed=3):
+    """A lot of electricity finds a shorter way."""
+    r = np.random.default_rng(seed); t = T(d); n = len(t); g = (r.random(n // 260 + 1) > .42).repeat(260)[:n] * 1.0; x = filt(r.normal(0, 1, n), [900, 9000], 'band') * (.35 + .9 * filt(g, 900, 'low', 1)) + np.tanh(6 * np.sin(2 * np.pi * 120 * t)) * filt(g, 500, 'low', 1) * .40; x *= np.exp(-t / (d * .45)); k = click(2600) * 2.2; x[:len(k)] += k; b = boom(d, 60) * .8; x += b[:n]; return x
+def mains(d, f=60.0, bright=1.0): t = T(d); return filt(sum(a * np.sin(2 * np.pi * f * h * t + h) for h, a in ((1, .5), (2, 1.0), (3, .3), (4, .55), (6, .30 * bright), (8, .22 * bright), (12, .10 * bright))), 1800) * (1 + .05 * np.sin(2 * np.pi * 7.3 * t)) * .5
+def dishes(d=.6, n=16, seed=2, fall=1.0):
+    """Cups on saucers, after a jolt."""
+    r = np.random.default_rng(seed); x = np.zeros(int((d + .3) * SR))
+    for i in range(n): u = (i + r.uniform(0, .8)) / n; f = r.choice((1850, 2240, 2790, 3350, 4180)) * r.uniform(.97, 1.03); y = (tone(f, .16, (1, .35)) * decay(.16, r.uniform(.012, .034), .001) + np.pad(click(f), (0, int(.16 * SR) - int(.03 * SR))) * .25) * r.uniform(.35, 1) * (1 - fall * .85 * u); k = int(u ** 1.25 * d * SR); x[k:k + len(y)] += y
+    return x * .6
+def bigpurr(d, rate=23.5, seed=8):
+    """The same purr when one is an inch tall: from everywhere, and mostly in the floor."""
+    r = np.random.default_rng(seed); t = T(d); n = len(t); br = .5 + .5 * np.sin(2 * np.pi * .42 * t - .8); fr = rate * (1 + .07 * np.sign(np.sin(2 * np.pi * .42 * t - .8))); ph = 2 * np.pi * np.cumsum(fr) / SR; pu = np.clip(np.sin(ph), 0, 1) ** 1.7; out_ = np.zeros((n, 2))
+    for ch in (0, 1): w = r.normal(0, 1, n); out_[:, ch] = (filt(w, [38, 190], 'band') * 2.6 + filt(w, [190, 620], 'band') * 1.0 + filt(w, [620, 1700], 'band') * .22) * (.10 + pu) + np.sin(ph * 2 + ch * .3) * pu * .55 + np.sin(ph * 3) * pu * .25
+    return np.tanh(out_ * (.62 + .38 * br)[:, None] * .9) * adsr(d, .25, .4)[:, None]
+def lampclick(seed=5, chain_=True):
+    """A pull on a bead chain, and the switch in the lamp: down, and up again."""
+    r = np.random.default_rng(seed); x = np.zeros(int(.55 * SR))
+    def put(y, t, g=1.0): k = int(t * SR); m = min(len(y), len(x) - k); x[k:k + m] += y[:m] * g
+    if chain_: [put(tone(r.uniform(5200, 8600), .05) * decay(.05, .007, .0006), .012 * i + r.uniform(0, .006), r.uniform(.05, .16)) for i in range(5)]
+    put(click(1250), .06, 1.7); put(clunk(610, .20), .06, .42); put(thump(150), .06, .30); put(click(2300), .125, .8); put(clunk(840, .15), .125, .22); return x
+def toot(f=740.0, d=.34, seed=2):
+    """The whistle of a train that one could put in a pocket."""
+    t = T(d); v = 1 + .010 * np.sin(2 * np.pi * 7 * t); br = filt(np.random.default_rng(seed).normal(0, 1, len(t)), [f, f * 3.5], 'band') * .16; return (sum(np.sin(2 * np.pi * np.cumsum(f * m * v) / SR) * a for m, a in ((1, .8), (1.26, .7), (1.5, .45), (2, .22), (3, .10))) * .5 + br) * adsr(d, .025, .07)
+def toymotor(d, f0=90, f1=210, seed=3):
+    """A small electric motor with nylon gears."""
+    n = int(d * SR); f = np.linspace(f0, f1, n); ph = np.cumsum(f) / SR; saw = 2 * (ph % 1) - 1; g = 2 * ((ph * 2.75) % 1) - 1; return (filt(saw, [260, 2600], 'band') * .6 + filt(g, [900, 5200], 'band') * .35 + filt(white(d)[:n], [2500, 7000], 'band') * .08) * (.85 + .15 * np.sin(2 * np.pi * ph * .5)) * adsr(d, .08, .12)
+def cuckoo(n=2, gap=.62):
+    """Somewhere in the house it is seven."""
+    x = np.zeros(int((n * gap + .5) * SR))
+    for i in range(n):
+        for f, t0, L_ in ((740.0, 0, .17), (587.3, .22, .26)): y = flute(f, L_) * .8; k = int((i * gap + t0) * SR); x[k:k + len(y)] += y
+    return reverb(x, 1.0, .30, 3200, .45, 33)
+def plip(f=1150, g=1.0): y = sweep(f, f * 1.7, .034, .7) * adsr(.034, .002, .018); y[:int(.006 * SR)] += filt(white(.006), [f, f * 3], 'band')[:int(.006 * SR)] * .5; return y * g      # an eyelid
+def smear(d=.42, seed=6):
+    """A mitten drags wet paint over metal."""
+    r = np.random.default_rng(seed); t = T(d); n = len(t); g = np.interp(np.arange(n), np.linspace(0, n, 24), r.uniform(.2, 1, 24)); return (filt(r.normal(0, 1, n), [350, 2600], 'band') * g * 1.1 + np.sin(2 * np.pi * np.cumsum(520 + 260 * np.sin(np.pi * t / d) + 60 * g) / SR) * g * .35) * adsr(d, .03, .12)
+def bigsniff(d=.24, seed=1): r = np.random.default_rng(seed); t = T(d); w = r.normal(0, 1, len(t)); return (filt(w, [240, 900], 'band') * 1.2 + filt(w, [900, 3000], 'band') * .75) * np.clip(t / (d * .7), 0, 1) ** 1.3 * np.clip((d - t) / (d * .18), 0, 1) * (.8 + .2 * np.sin(2 * np.pi * 41 * t))

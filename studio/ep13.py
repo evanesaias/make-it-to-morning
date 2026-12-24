@@ -12,6 +12,7 @@ for ch in CH:
     if ch['key'] == 'hook' and ch['t0'] > hook.at(11) - .10: ch['col'] = EMBER
 OUT = hook.at(10) + .06      # the lights go out
 CLICK = sun.at(5) + .10      # and on again
+TAPS = [call.at(2) - .30, call.at(2) - .13, call.at(4) + .47]      # his finger on the clock, never on a word
 M0, M1 = 1260, 1860      # 9:00 PM to 7:00 AM, on the dot both times
 minute = clock([(0, 1260), (call.t1, 1260), (title.t0, 1261), (stay.t0, 1263), (stay.t1, 1267), (btn.t0, 1268), (btn.t1, 1270), (lady.t0, 1271), (lady.at(13) - .10, 1272), (lady.t1, 1380), (blink.t0, 1381), (blink.t1 + 1.1, 1383), (three.t0 - .32, 1384), (three.t0 + .06, 1620), (three.t1 + .9, 1623), (sniff.t1, 1627), (hum.t1 + .6, 1634), (sun.t0 - .32, 1636), (sun.t0 + .06, 1859), (CLICK - .02, 1859.4), (CLICK, 1860), (TOTAL, 1861)])
 DIM = .50
@@ -66,7 +67,7 @@ def s_noblink(c, t, u, d):
 # ---------------- nobody is worried ----------------
 def s_nine(c, t, u, d):
     """He taps the glass. There is no glass."""
-    k = ease(u / d); tp = [call.at(2) + .04, call.at(4) + .02, call.at(4) + .30]; hit = max(math.exp(-((t - q) * 13) ** 2) for q in tp)
+    k = ease(u / d); hit = max(math.exp(-((t - q) * 13) ** 2) for q in TAPS)
     with Cam(c, 1.0 + .10 * k, 540, 760, 0, 4 * hit):
         c.rectangle(-60, -60, W + 120, H + 120); lgrad(c, 0, 0, 0, H, ((0, lt(mix(WOOD_, INK, .3), .56)), (.5, lt(WOOD_, .62)), (1, lt(WOOD_D, .5)))); c.fill(); [line(c, [(i * 150 - 40, -60), (i * 150 - 40, H + 60)], 8, lt(WOOD_D, .4), .8) for i in range(9)]; soft(c, 560, 740, 640, 640, rgb('BFD8FF'), .26)
         c.new_path(); c.arc(540, 772, 330, 0, 2 * math.pi); fillc(c, (0, 0, .03), .30); wallclock(c, 540, 750, 320, .86, nums=True); line(c, [(668, 868), (700, 846), (716, 852)], 5, rgb('7A5A3A'), .9)      # a hair of the brush
