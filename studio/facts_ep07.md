@@ -15,3 +15,5 @@ Only in the description: "No ice is 100 percent safe" (Wisconsin DNR: "no such t
 
 Left out on purpose: how long cold shock lasts (one page says one minute, another two to three, so the video only says what the first minute is for) and how to find the hole from under the ice (no official page agrees on it). The title never says "do not climb out", because on its own that could be taken as advice.
 The world under the ice is fiction. The description says to get medical help after a fall into cold water.
+
+How they were read: through a web reader that can hand out a stored copy. Most copies were from Dec 23 or 24; the Maryland page was from Dec 18, the National Weather Service page gave no date. Long passages came back summarized, so only the words in quotation marks are the page's own.

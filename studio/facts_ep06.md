@@ -16,3 +16,5 @@ Only in the description: "Leave no skin uncovered" and "tell somebody where you 
 
 Four stories: the chair in the video hangs about 40 feet up, at 10 feet a story.
 Left out on purpose: how soft the snow is, how long a night on a lift can be survived, and phones in the cold (no claim is made; his is simply dead). Real lifts have an attendant at both ends, which is why the man next to him is so nervous. He, the booth and the ending are fiction.
+
+How they were read: through a web reader that can hand out a stored copy. Most copies were from Dec 23 or 24; the National Weather Service and New York law pages gave no date. Long passages came back summarized, so only the words in quotation marks are the page's own.
