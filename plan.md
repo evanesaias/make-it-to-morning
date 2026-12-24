@@ -45,8 +45,8 @@ Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built t
 | 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | ready |
 | 10 | Dec 28, 5:00 AM | Boat capsized on a night sea | ready |
 | 11 | Dec 28, 5:00 PM | Lost on a desert hike with no water | ready |
-| 12 | Dec 29, 5:00 AM | A shark circling your kayak at dusk | todo |
-| 13 | Dec 29, 5:00 PM | Train dead in a tunnel | todo |
+| 12 | Dec 29, 5:00 AM | A shark circling your kayak at dusk | building 2026-12-24 14:24 UTC |
+| 13 | Dec 29, 5:00 PM | Train dead in a tunnel | building 2026-12-24 14:24 UTC |
 | 14 | Dec 30, 5:00 AM | Moose blocking the trail | todo |
 | 15 | Dec 30, 5:00 PM | Flashlight dies deep in a cave | todo |
 | 16 | Dec 31, 5:00 AM | New Year's Eve firework that did not go off | todo |
