@@ -6,7 +6,8 @@ from kokoro_onnx import Kokoro
 from pocketsphinx import Decoder, Config, get_model_path
 
 CAST = {'narrator': ('am_michael', 1.10, 1.0), 'dispatcher': ('af_sarah', 1.12, 1.0), 'driver': ('am_onyx', 0.98, 0.95),
-        'speaker': ('af_heart', 1.0, 1.0), 'mechanic': ('am_fenrir', 1.02, 0.97)}
+        'speaker': ('af_heart', 1.0, 1.0), 'mechanic': ('am_fenrir', 1.02, 0.97),
+        'captain': ('af_bella', 1.04, 0.95), 'tag': ('bm_lewis+am_onyx', 0.86, 0.90)}   # 'a+b' is the two voices blended
 ep = sys.argv[1]; only = set(sys.argv[2:])
 LINES = importlib.import_module(f'script_{ep}').LINES
 out = f'audio/{ep}'; os.makedirs(out, exist_ok=True)
@@ -25,7 +26,8 @@ def trim(x, sr, th=0.006):
 def say(txt, who):
     """One stretch of speech: samples, rate, and [shown word, start, end] for each word."""
     toks = parse(txt); spoken = ' '.join(s for _, s in toks); voice, speed, pitch = CAST[who]
-    a, sr = k.create(spoken, voice=voice, speed=speed, lang='en-us'); a = trim(a, sr)
+    style = sum(k.get_voice_style(v) for v in voice.split('+')) / len(voice.split('+')) if '+' in voice else voice
+    a, sr = k.create(spoken, voice=style, speed=speed, lang='en-us'); a = trim(a, sr)
     if pitch != 1.0: a = resample_poly(a, 100, int(100 * pitch))
     a = a / max(1e-6, np.abs(a).max()) * 0.9
     pcm = (resample_poly(a, 2, 3) * 32767).clip(-32767, 32767).astype(np.int16)

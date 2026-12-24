@@ -92,7 +92,7 @@ def timeline(ep, plan, t0=0.08):
     return L, t
 
 # ---------- captions ----------
-SAY = {'narrator': SUN, 'dispatcher': rgb('6FE7D8'), 'driver': rgb('9CC8FF'), 'speaker': rgb('8DF59A'), 'mechanic': rgb('9CC8FF')}
+SAY = {'narrator': SUN, 'dispatcher': rgb('6FE7D8'), 'driver': rgb('9CC8FF'), 'speaker': rgb('8DF59A'), 'mechanic': rgb('9CC8FF'), 'captain': rgb('9CC8FF'), 'tag': rgb('FF8A7A')}
 CAP_SIZE, CAP_MAX, CAP_Y = 92, 800, 1330
 _m, _mc = surface(8, 8);
 def tw(s, size=CAP_SIZE):

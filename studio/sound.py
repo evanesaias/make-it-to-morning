@@ -92,7 +92,7 @@ def by_shot(E, levels, default=0.0):  # a level per shot, as one curve
 def mixdown(E, ep, V, M, X, B, music=.62, fx=1.02):
     n = V.n; vo = V.b; e = np.sqrt(np.maximum(1e-9, filt((vo ** 2).sum(1), 6, 'low', 1))); duck = 1 / (1 + (e / .05) ** 1.3 * .95); duck = np.minimum(duck, np.roll(duck, -int(.05 * SR)))[:, None]
     rest = M.b * music * (.40 + .60 * duck) + X.b * fx * (.52 + .48 * duck) + B.b * (.30 + .70 * duck); mix = vo + rest
-    print('peak before limiting', round(np.abs(mix).max(), 2)); mix = np.tanh(mix * 1.5) / 1.5; k = int((E.TOTAL - .025) * SR); mix[k:] *= np.linspace(1, 0, n - k)[:, None]
+    print('peak before limiting', round(np.abs(mix).max(), 2)); peaks(mix); mix = np.tanh(mix * 1.5) / 1.5; k = int((E.TOTAL - .025) * SR); mix[k:] *= np.linspace(1, 0, n - k)[:, None]
     sf.write(f'audio/{ep}/mix_raw.wav', mix.astype(np.float32), SR); sp = lambda q: filt(q[:, 0], [300, 4000], 'band'); db = lambda a, b: 20 * np.log10(np.sqrt((a ** 2).mean()) / np.sqrt((b ** 2).mean()))
     for o in E.L.values():
         i, j = int(o.t0 * SR), int(o.t1 * SR); on = np.zeros(j - i, bool)     # judged only while somebody is speaking, not in the pauses
@@ -118,3 +118,30 @@ def flute(f, d=1.4): v = 1 + .006 * np.sin(2 * np.pi * 4.8 * T(d)) * np.clip(T(d
 def bird(f=3200, seed=1):
     r = np.random.default_rng(seed); return np.concatenate([np.concatenate([sweep(f * r.uniform(.8, 1.3), f * r.uniform(.8, 1.3), .07) * adsr(.07, .01, .03), np.zeros(int(r.uniform(.02, .07) * SR))]) for _ in range(int(r.integers(3, 7)))])
 def thump(f=60): return sweep(f * 1.7, f, .22) * decay(.22, .055) + filt(white(.22), 420) * decay(.22, .03) * .8
+# ---- Christmas, alarms, fire engine ----
+def sleigh(d=.42, seed=1, bright=1.0):
+    """One shake of a strap of sleigh bells: many small bells, each a little late."""
+    r = np.random.default_rng(seed); out_ = np.zeros((int(d * SR), 2)); t = T(d)
+    for _ in range(26):
+        f = r.uniform(2500, 7600) * bright; dl = r.exponential(.012); k = int(dl * SR); y = np.zeros(len(t)); m = len(t) - k; tt_ = t[:m]; y[k:] = (np.sin(2 * np.pi * f * tt_) + .5 * np.sin(2 * np.pi * f * 1.51 * tt_)) * np.exp(-tt_ / r.uniform(.035, .12)) * np.clip(tt_ / .001, 0, 1); p = r.uniform(-.6, .6); out_[:, 0] += y * (1 - p); out_[:, 1] += y * (1 + p)
+    return out_ / 14
+def sleigh_run(d, step_=.25, pat=(1, .42, .66, .42), seed=1, fade=(.0, .0)):
+    """Sleigh bells at a trot for d seconds. fade: seconds of fade in and out."""
+    out_ = np.zeros((int(d * SR), 2)); i = 0
+    while i * step_ < d - .05:
+        x = sleigh(.42, seed + i % 7) * pat[i % len(pat)]; k = int(i * step_ * SR); m = min(len(x), len(out_) - k); out_[k:k + m] += x[:m]; i += 1
+    t = T(d)[:len(out_)]; e = np.clip(t / max(1e-3, fade[0]), 0, 1) * np.clip((d - t) / max(1e-3, fade[1]), 0, 1); return out_ * e[:, None]
+def beeper(d=.10, f=2900): return (tone(f, d, (1, .22, .10))) * adsr(d, .004, .012)
+def muffled(x, f=1500): return filt(filt(x, f), f)
+def tear(d=.5, seed=2):  # thick paper ripped open
+    r = np.random.default_rng(seed); n = int(d * SR); g = np.interp(np.arange(n), np.linspace(0, n, 40), r.uniform(.2, 1, 40) ** 2); return (filt(white(d), [900, 7500], 'band') * g + crackle(d, 260) * .5) * adsr(d, .01, .12)
+def siren(d, f0=560, f1=1250, per=1.5):  # a rising and falling wail
+    t = T(d); f = f0 + (f1 - f0) * (.5 - .5 * np.cos(2 * np.pi * t / per)); ph = 2 * np.pi * np.cumsum(f) / SR; return filt(np.tanh((np.sin(ph) + .4 * np.sin(2 * ph) + .2 * np.sin(3 * ph)) * 1.2), 3200) * adsr(d, .15, .4)
+def bell(f=196, d=3.2):  # church or hall clock striking
+    return sum(a * tone(f * m, d) * decay(d, q, .002) for m, a, q in ((.5, .5, 1.3), (1, 1, 1.0), (1.19, .55, .7), (1.5, .35, .55), (2.0, .6, .5), (2.74, .3, .3), (4.07, .16, .16)))
+def cork(): return np.concatenate([sweep(240, 900, .05, .6) * adsr(.05, .002, .012) * 1.2, filt(white(.10), [300, 2600], 'band') * decay(.10, .02)])
+def tuba(f=58, d=.7): return filt(np.tanh(tone(f, d, (1, .8, .6, .42, .3, .2)) * 1.2), 700) * adsr(d, .03, .22)
+def snowslide(d=1.0): return filt(white(d), [250, 2600], 'band') * adsr(d, .04, .8, 1.8)
+def peaks(x, top=8, win=.25):
+    """Where the mix is loudest: time and level, to find effects that would be crushed by the limiter."""
+    m = np.abs(x).max(1); w = int(win * SR); k = len(m) // w; v = m[:k * w].reshape(k, w).max(1); print('loudest:', ', '.join(f'{i * win:.2f}s {v[i]:.2f}' for i in np.argsort(-v)[:top]))
