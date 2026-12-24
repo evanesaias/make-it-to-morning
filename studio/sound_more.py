@@ -32,13 +32,13 @@ def under(x, f=420): return filt(filt(x, f), f) * 1.6 if x.ndim == 1 else np.sta
 def rub(d, lo=260, hi=2400): return filt(white(d), [lo, hi], 'band') * adsr(d, .03, d * .6, 1.3)
 
 # ---------- a step before mixdown ----------
-def clear_words(E, V, M, X, B, want=7.5, most=9.0, music=.62, fx=1.02):
-    """Turn music and effects down under the words of any line that would be less than `want` dB clear in the speech band. Call it right before mixdown."""
+def clear_words(E, V, M, X, B, want=7.5, most=9.0, music=.62, fx=1.02, more={}):
+    """Turn music and effects down under the words of any line that would be less than `want` dB clear in the speech band. Call it right before mixdown. more: lines that need more than that, such as {'hook': 11}."""
     n = V.n; e = np.sqrt(np.maximum(1e-9, filt((V.b ** 2).sum(1), 6, 'low', 1))); duck = 1 / (1 + (e / .05) ** 1.3 * .95); duck = np.minimum(duck, np.roll(duck, -int(.05 * SR)))[:, None]; rest = M.b * music * (.40 + .60 * duck) + X.b * fx * (.52 + .48 * duck) + B.b * (.30 + .70 * duck); sp = lambda q: filt(q[:, 0], [300, 4000], 'band'); dip = np.zeros(n)
     for o in E.L.values():
         i, j = int(o.t0 * SR), int(o.t1 * SR); on = np.zeros(j - i, bool)
         for _, a, b in o.words: on[int(a * SR) - i:int(b * SR) - i] = True
-        g = min(most, want - 20 * np.log10(np.sqrt((sp(V.b[i:j])[on] ** 2).mean()) / np.sqrt((sp(rest[i:j])[on] ** 2).mean())))
+        g = min(most, more.get(o.key, want) - 20 * np.log10(np.sqrt((sp(V.b[i:j])[on] ** 2).mean()) / np.sqrt((sp(rest[i:j])[on] ** 2).mean())))
         if g > 0:
             print(f'{o.key}: {g:.1f} dB lower under the words')
             for _, a, b in o.words: dip[max(0, int((a - .05) * SR)):int((b + .05) * SR)] = np.maximum(dip[max(0, int((a - .05) * SR)):int((b + .05) * SR)], g)
@@ -149,3 +149,79 @@ def whoof(d=.7): t = T(d); return filt(white(d), [90, 900], 'band') * np.clip(t 
 def rewind(x, d=1.2, speed=2.6):
     """Any sound played backwards and fast, through a thin speaker: tape going back."""
     y = np.interp(np.arange(0, len(x) - 1, speed), np.arange(len(x)), x)[::-1]; y = y[:int(d * SR)]; return np.tanh(filt(y, [500, 3200], 'band') * 2.5) * .5
+
+# ---------- a flat sea, and what is in it (night 10) ----------
+def lapping(d, seed=5):
+    """Small water against a hull: soft, uneven, from both sides."""
+    r = np.random.default_rng(seed); n = int(d * SR); out_ = np.zeros((n, 2)); t = 0.0
+    while t < d - .1:
+        L_ = r.uniform(.45, 1.1); k = int(t * SR); m = min(n - k, int(L_ * SR)); x = r.normal(0, 1, m); u = np.arange(m) / m; f = r.uniform(300, 620); y = filt(x, [f, f * 2.6], 'band') * np.sin(np.pi * u ** .6) ** 2 * r.uniform(.35, 1); p = r.uniform(-.7, .7); out_[k:k + m, 0] += y * (1 - p); out_[k:k + m, 1] += y * (1 + p)
+        if r.random() < .5: b = blip(r.uniform(260, 620), r.uniform(.05, .11)) * r.uniform(.08, .22); j = k + int(r.uniform(.1, .5) * SR); m2 = min(len(b), n - j); (out_.__setitem__((slice(j, j + m2), 0), out_[j:j + m2, 0] + b[:m2] * (1 - p)), out_.__setitem__((slice(j, j + m2), 1), out_[j:j + m2, 1] + b[:m2] * (1 + p))) if m2 > 0 else None
+        t += r.uniform(.30, .95)
+    return out_
+def gull(f=1450, n=3, seed=1):
+    """A gull, far off."""
+    r = np.random.default_rng(seed); q = []
+    for i in range(n): d = r.uniform(.16, .26); t = T(d) / d; fr = f * (1 + .28 * np.sin(np.pi * np.clip(t * 1.3, 0, 1)) - .30 * t) * r.uniform(.94, 1.06); ph = 2 * np.pi * np.cumsum(fr) / SR; q += [np.tanh((np.sin(ph) + .6 * np.sin(2 * ph) + .4 * np.sin(3 * ph)) * 1.3) * adsr(d, .02, .08) * (1 - .18 * i), np.zeros(int(r.uniform(.05, .12) * SR))]
+    return reverb(filt(np.concatenate(q), [700, 5200], 'band'), 1.4, .4, 5200, .45, 17)
+def rotor(d, rate=12.0): t = T(d); return (filt(white(d), [60, 420], 'band') * 1.6 + filt(white(d), [420, 1800], 'band') * .35) * (.12 + .88 * np.clip(np.sin(2 * np.pi * rate * t), 0, 1) ** 2.2) + .25 * np.tanh(3 * np.sin(2 * np.pi * rate * 2 * t)) * .3      # helicopter blades
+def flare_burn(d):
+    """A hand flare: fierce hiss, spitting, a low roar under it."""
+    return (filt(white(d), [2200, 9500], 'band') * .8 + crackle(d, 110) * .55 + filt(white(d), [140, 700], 'band') * .9) * (.86 + .14 * np.sin(2 * np.pi * 17 * T(d))) * adsr(d, .03, .12)
+def deep_groan(d=2.4, f0=62, f1=38, seed=1, wet=.6):
+    """Something very big, far down, moves its jaw."""
+    r = np.random.default_rng(seed); n = int(d * SR); f = np.linspace(f0, f1, n) * (1 + .13 * np.interp(np.arange(n), np.linspace(0, n, 11), r.normal(0, 1, 11))); ph = 2 * np.pi * np.cumsum(f) / SR; x = np.tanh((np.sin(ph) + .7 * np.sin(2 * ph + .4) + .5 * np.sin(3.01 * ph) + .3 * np.sin(5.02 * ph)) * 1.8)
+    return reverb(filt(x, 720) * adsr(d, d * .25, d * .45, 1.2) + filt(white(d), [70, 300], 'band') * .5 * adsr(d, d * .3, d * .5), 2.2, .7, 1800, wet, 23)
+def chomp():
+    """Two rows of teeth meet."""
+    d = .55; x = np.zeros(int(d * SR))
+    for t0, g in ((0, 1), (.014, .8), (.030, .55)): y = (tone(310, .2, (1, .7, .5, .4)) * decay(.2, .020) + filt(white(.2), [700, 5200], 'band') * decay(.2, .010) * 1.5) * g; k = int(t0 * SR); x[k:k + len(y)] += y
+    b = boom(d, 58) * 1.4; x[:len(b)] += b[:len(x)]; return x
+def twang(f=180, d=.7): t = T(d); return np.sin(2 * np.pi * np.cumsum(f * (1 + .10 * np.sin(2 * np.pi * 9 * t) * np.exp(-t / .2))) / SR) * decay(d, .16) + .4 * np.sin(2 * np.pi * np.cumsum(f * 2.7 * (1 + .1 * np.sin(2 * np.pi * 9 * t))) / SR) * decay(d, .07)      # a bent rod let go
+def reed(f, d):
+    """Two reeds of a small concertina, a hair apart."""
+    t = T(d); x = sum(np.sin(2 * np.pi * f * k * s * t + k) / k ** .95 for k in range(1, 8) for s in (.997, 1.003)); return filt(np.tanh(x * .55), [180, 2900], 'band') * adsr(d, .035, .07) * (.9 + .1 * np.sin(2 * np.pi * 5.2 * t))
+SHANTY = ((293.7, 2), (349.2, 1), (440.0, 2), (587.3, 1), (523.3, 2), (440.0, 1), (392.0, 3), (349.2, 2), (392.0, 1), (440.0, 2), (349.2, 1), (329.6, 2), (277.2, 1), (293.7, 3))      # our own, four bars of 6/8 in D minor
+def shanty(k=14, step_=.165, voice='reed', shift=1.0, major=False):
+    x = np.zeros(int((sum(b for _, b in SHANTY[:k]) * step_ + 1.3) * SR)); pos = 0
+    for f, b in SHANTY[:k]:
+        f = {349.2: 370.0, 523.3: 554.4}.get(f, f) * shift if major else f * shift; y = reed(f, b * step_ * .96) * .8 if voice == 'reed' else pluck(f, .7, 2600) if voice == 'pluck' else mbox(f * 2, 1.1) * .8; i = int(pos * step_ * SR); m = min(len(y), len(x) - i); x[i:i + m] += y[:m]; pos += b
+    return x
+def mumble(d=1.2, f=150, seed=3):
+    """A radio announcer heard through a hull and a lot of water: the tune of speech and none of the words."""
+    r = np.random.default_rng(seed); x = np.zeros(int(d * SR)); t = 0.0
+    while t < d - .12: L_ = r.uniform(.08, .17); y = sing(f * r.uniform(.85, 1.25), L_, int(r.integers(1, 99)), r.uniform(.8, 1.1)); k = int(t * SR); m = min(len(y), len(x) - k); x[k:k + m] += y[:m]; t += L_ * r.uniform(.95, 1.35)
+    return filt(filt(x, 620), 620) * 1.6
+
+def shot_levels(E, V, M, X, B, music=.62, fx=1.02):
+    """One row per shot: how loud voice, music, effects and bed are (dB) and the highest peak of the sum. Finds shots that are too empty or too full without listening."""
+    db = lambda x: f'{20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-6):6.1f}'
+    print('shot            from   voice  music effects  bed   peak')
+    for (a, f), b in zip(E.SHOTS, E.STARTS[1:]):
+        s = slice(int(a * SR), int(b * SR)); print(f'{f.__name__:13s} {a:6.2f} {db(V.b[s])} {db(M.b[s] * music)} {db(X.b[s] * fx)} {db(B.b[s])} {np.abs(V.b[s] + M.b[s] * music + X.b[s] * fx + B.b[s]).max():6.2f}')
+
+# ---------- desert (night 11) ----------
+from scipy.signal import lfilter
+def string(f, d=1.4, bright=.55, damp=.996, seed=1):
+    """A plucked steel string: a burst of noise going round a loop."""
+    r = np.random.default_rng(seed + int(f)); n = int(d * SR); N = max(2, int(SR / f - .5)); x = np.zeros(n); b = r.normal(0, 1, N); b = filt(np.tile(b, 3), 900 + 7000 * bright)[N:2 * N]; x[:N] = b - b.mean(); a = np.zeros(N + 2); a[0] = 1; a[N] = -.5 * damp; a[N + 1] = -.5 * damp
+    y = lfilter([1.0], a, x); y = filt(y, 70, 'high'); return y / (np.abs(y).max() + 1e-9) * np.clip((d - T(d)[:n]) / .08, 0, 1)
+def twangy(f, d=1.6, seed=1, wet=.40): return reverb(np.tanh(string(f, d, .7, .9965, seed) * 1.5) * (1 + .12 * np.sin(2 * np.pi * 5.5 * T(d)[:int(d * SR)])), 1.6, .45, 4200, wet, 19)      # the same string through an amplifier with a spring in it
+def whistle(f, d, seed=1, slide_=.94):
+    """Somebody whistles, a long way off."""
+    t = T(d); fr = f * (slide_ + (1 - slide_) * np.clip(t / .09, 0, 1)) * (1 + .010 * np.sin(2 * np.pi * 5.4 * t) * np.clip((t - .15) / .2, 0, 1)); ph = 2 * np.pi * np.cumsum(fr) / SR; return (np.sin(ph) + .05 * np.sin(2 * ph) + filt(white(d), [f * .8, f * 1.5], 'band', 1) * .22) * adsr(d, .05, .10)
+def boing(f=170, d=.6): t = T(d); ph = 2 * np.pi * np.cumsum(f * (1 + .55 * np.sin(2 * np.pi * 11 * t) * np.exp(-t / .22)) * (1 + .4 * t)) / SR; return (np.sin(ph) + .5 * np.sin(2 * ph) + .25 * np.sin(3 * ph)) * decay(d, .17)
+def shaker(d, step_=.15, pat=(1, .4, .7, .4)):
+    x = np.zeros(int((d + .1) * SR)); i = 0
+    while i * step_ < d: y = filt(white(.06), [4200, 11000], 'band') * decay(.06, .014, .004) * pat[i % len(pat)]; k = int(i * step_ * SR); x[k:k + len(y)] += y; i += 1
+    return x[:int(d * SR)]
+def sizzle(d): return (filt(white(d), [2600, 9500], 'band') * .7 + crackle(d, 170) * .55) * adsr(d, .03, d * .4)
+def heat_buzz(d): t = T(d); return filt(white(d), [3600, 6400], 'band') * (.25 + .75 * np.clip(np.sin(2 * np.pi * 47 * t), 0, 1)) * (.6 + .4 * np.sin(2 * np.pi * .35 * t))      # insects that love a hundred degrees
+def gulps(n=4, gap=.24): x = np.zeros(int((n * gap + .3) * SR)); [x.__setitem__(slice(int(i * gap * SR), int(i * gap * SR) + int(.12 * SR)), sweep(190 - 8 * i, 420, .12, .7) * adsr(.12, .01, .06)) for i in range(n)]; return x
+def pickup(d, f0=30, f1=22): return motor(d, f0, f1, .55) * adsr(d, .1, .25) + filt(white(d), [250, 1500], 'band') * .25 * adsr(d, .1, .4)
+DESERT = ((440.0, 1.5), (523.3, .5), (659.3, 1), (587.3, 1), (523.3, .5), (493.9, .5), (440.0, 2))      # our own, for the cactus, A minor
+def desert_tune(k=7, beat=.40, voice='string', shift=1.0):
+    x = np.zeros((int((sum(b for _, b in DESERT[:k]) * beat + 2.4) * SR), 2)); pos = 0
+    for i, (f, b) in enumerate(DESERT[:k]):
+        f *= shift; y = twangy(f / 2, 1.5, i) if voice == 'string' else reverb(whistle(f * 1.0, b * beat * .94, i), 1.6, .5, 6000, .5, 13) if voice == 'whistle' else np.stack([string(f, .8, .8, .990, i)] * 2, 1); j = int(pos * beat * SR); m = min(len(y), len(x) - j); x[j:j + m] += y[:m]; pos += b
+    return x

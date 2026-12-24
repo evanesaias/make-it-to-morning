@@ -8,8 +8,10 @@ from pocketsphinx import Decoder, Config, get_model_path
 CAST = {'narrator': ('am_michael', 1.10, 1.0), 'dispatcher': ('af_sarah', 1.12, 1.0), 'driver': ('am_onyx', 0.98, 0.95),
         'speaker': ('af_heart', 1.0, 1.0), 'mechanic': ('am_fenrir', 1.02, 0.97),
         'captain': ('af_bella', 1.04, 0.95), 'tag': ('bm_lewis+am_onyx', 0.86, 0.90)}   # 'a+b' is the two voices blended
+# Words the voice gets wrong: how to say them (IPA for the voice) and their sounds for the word timer (ARPAbet). A script can bring its own SAYS.
+SAYS = {'saguaro': ('səwˈɑːɹoʊ', 'S AH W AA R OW'), 'saguaros': ('səwˈɑːɹoʊz', 'S AH W AA R OW Z')}
 ep = sys.argv[1]; only = set(sys.argv[2:])
-_script = importlib.import_module(f'script_{ep}'); LINES = _script.LINES; CAST.update(getattr(_script, 'CAST', {}))   # a script can bring its own cast
+_script = importlib.import_module(f'script_{ep}'); LINES = _script.LINES; CAST.update(getattr(_script, 'CAST', {})); SAYS.update(getattr(_script, 'SAYS', {}))   # a script can bring its own cast
 out = f'audio/{ep}'; os.makedirs(out, exist_ok=True)
 old = {r['key']: r for r in json.load(open(f'{out}/lines.json'))} if only and os.path.exists(f'{out}/lines.json') else {}
 k = Kokoro('/home/claude/models/kokoro/kokoro-v1.0.onnx', '/home/claude/models/kokoro/voices-v1.0.bin')
@@ -23,18 +25,22 @@ def parse(t):
 def trim(x, sr, th=0.006):
     n = int(sr * .01); e = np.convolve(np.abs(x), np.ones(n) / n, 'same'); i = np.where(e > th)[0]
     return x[max(0, i[0] - int(.02 * sr)): i[-1] + int(.07 * sr)]
+def phones(txt):
+    """The line as sounds, with the words from SAYS put in by hand. None when no such word is in it."""
+    parts = re.split(r"\b(" + '|'.join(sorted(SAYS, key=len, reverse=True)) + r")\b", txt, flags=re.I)
+    return None if len(parts) < 2 else ' '.join(SAYS[q.lower()][0] if i % 2 else k.tokenizer.phonemize(q, 'en-us').strip() for i, q in enumerate(parts) if q.strip()).replace(' .', '.').replace(' ,', ',')
 def say(txt, who):
     """One stretch of speech: samples, rate, and [shown word, start, end] for each word."""
     toks = parse(txt); spoken = ' '.join(s for _, s in toks); voice, speed, pitch = CAST[who]
     style = sum(k.get_voice_style(v) for v in voice.split('+')) / len(voice.split('+')) if '+' in voice else voice
-    a, sr = k.create(spoken, voice=style, speed=speed, lang='en-us'); a = trim(a, sr)
+    ph = phones(spoken); a, sr = k.create(ph or spoken, voice=style, speed=speed, lang='en-us', is_phonemes=bool(ph)); a = trim(a, sr)
     if pitch != 1.0: a = resample_poly(a, 100, int(100 * pitch))
     a = a / max(1e-6, np.abs(a).max()) * 0.9
     pcm = (resample_poly(a, 2, 3) * 32767).clip(-32767, 32767).astype(np.int16)
     # "AM" and "A.M." are read letter by letter ("ay em"); written "a m" the voice says "uh em". The aligner wants the two letters apart.
     both = [(clean(p), i) for i, (_, s) in enumerate(toks) for w in s.split() for p in ({'AM': 'a m', 'PM': 'p m'}.get(re.sub(r'[^A-Za-z]', '', w), w)).split()]; words = [w for w, _ in both]; owner = [i for _, i in both]
     d = Decoder(Config(hmm=mp + '/en-us', dict=mp + '/cmudict-en-us.dict', lm=None, loglevel='FATAL'))
-    miss = [w for w in words if d.lookup_word(w) is None]; ok = False
+    [d.add_word(w, SAYS[w][1], True) for w in set(words) if w in SAYS and d.lookup_word(w) is None]; miss = [w for w in words if d.lookup_word(w) is None]; ok = False
     if not miss:
         d.set_align_text(' '.join(words)); d.start_utt(); d.process_raw(pcm.tobytes(), full_utt=True); d.end_utt()
         segs = [(s.start_frame / 100, (s.end_frame + 1) / 100) for s in d.seg() if s.word[0] not in '<[(']
