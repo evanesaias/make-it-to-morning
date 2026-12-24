@@ -1,7 +1,9 @@
 # Night 5: What Does It Want?
 
 - Goes out: Friday, Dec 25, 2026, 5:00 PM Pacific (Dec 26, 01:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled. Approved by Evan Dec 24, times read back the same day. Do NOT post it again
+- YouTube: https://youtube.com/shorts/xAP5byCxBtE (private until its time)
+- TikTok: waiting in vidIQ, post 87c5cf00-c95f-42db-99fc-ffe8ff4b1a4e
 - Length: 67.4 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 767fdf09-0fc5-467f-824e-213ad1da7e88 (named "Night 5 - What Does It Want (FINAL)")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/7e5381f8b6a2825bf6fcf5f6739c2ed17c7ae44b/night-005.mp4 (branch outbox-w1, night-005.mp4)
