@@ -13,6 +13,11 @@
 - A bear in your tent: 2.4M views in 2 days (Little Joys). Never sleep on the forest floor: 7M. Surrounded by wolves: 1M. Stuck in an elevator: 302K in 6 days. Horror "rules" for Christmas: 264K in 5 days.
 - Titles that score best: "If (danger), DO NOT (order)". 98 for night 2, 95 for night 3.
 
+## Posting: vidIQ drops the planned time (seen Dec 23, 2026)
+- Setting `publishAt` on a draft looks right in the reply, but reading the draft back shows no time (tried on create, on update, and on the YouTube destination itself). A draft with no time goes public the moment it is published.
+- So, only after Evan says yes: set the draft to private, publish it, then call `vidiq_update_video` with privacyStatus private and the `publishAt` time in UTC, and check it. Do one video first. Never publish a public draft that reads back without a time.
+- vidIQ has no "made for kids" setting. Evan chose not made for kids, so the channel default in YouTube Studio has to say that.
+
 ## For the next nights
 - Do not repeat these devices soon: a voice on a speaker, a stranger who comes too early, a hidden figure in the background, footprints, a second shadow, "help comes at sunrise".
 - Settings not used yet: chairlift stopped overnight, capsized boat, lost in a cave, flooded house (attic or roof), broken-down train, fire lookout tower.
