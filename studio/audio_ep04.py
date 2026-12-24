@@ -20,9 +20,9 @@ def alarm_beeps(t0, a, b, per, p, d, g, box=False, pan=0.0):
 alarm_beeps(wake.at(10), st['s_beep'][0], st['s_beep'][1], 1.55, .17, .102, .115, True, -.15); alarm_beeps(wake.at(10), st['s_tag'][0], st['s_rip'][0], 1.55, .17, .102, .125, True)
 alarm_beeps(alarm.t0, st['s_alarm'][0], st['s_own'][1], .82, .14, .087, .060); alarm_beeps(alarm.t0, st['s_choice'][0], a1.t0 - .05, .82, .14, .087, .038); alarm_beeps(alarm.t0, st['s_run'][0], st['s_run'][1], .82, .14, .087, .030, False, .5); alarm_beeps(alarm.t0, st['s_burst'][0], st['s_911'][1], .82, .14, .087, .055, True, .5)
 # ---- thumps on the roof ----
-def thud(t, g=1.0):
-    X.add(boom(1.7, 44), t, .56 * g); X.add(thump(56), t, .42 * g); X.add(filt(white(.5), [120, 900], "band") * decay(.5, .07), t, .42 * g); X.add(creak(.8, 120, 80, 5), t + .05, .11 * g); X.add(snowslide(1.1), t + .10, .17 * g); X.add(jingle(.30, 4), t + .04, .10 * g)
-X.add(whoosh(.32), .0, .16, -.3); thud(E.T1, .80); thud(E.T2, 1.0); [X.add(jingle(.25, 7 + i), E.T2 + .06 + .13 * i, .07, (-.6, .5, .1)[i]) for i in range(3)]
+def thud(t, g=1.0, soft=1.0):
+    X.add(boom(1.7, 44), t, .56 * g); X.add(thump(56), t, .42 * g); X.add(filt(white(.5), [120, 900], "band") * decay(.5, .07), t, .42 * g); X.add(creak(.8, 120, 80, 5), t + .05, .11 * g * soft); X.add(snowslide(1.1 if soft > .9 else .45), t + .08, .17 * g * soft); X.add(jingle(.30, 4), t + .04, .10 * g)
+X.add(whoosh(.32), .0, .16, -.3); thud(E.T1, .80); thud(E.T2, .85, .30); [X.add(jingle(.25, 7 + i), E.T2 + .05 + .09 * i, .045, (-.6, .5)[i]) for i in range(2)]
 # ---- shot by shot ----
 MIN = (110, 130.8, 164.8)       # A minor under the night
 def motif(t, g=.10, notes=(659.3, 987.8, 880, 622.3), step_=.25, pan=.3):   # our own four notes on a music box

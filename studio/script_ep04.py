@@ -1,7 +1,7 @@
 # Episode 4. Christmas special: 3 AM, thumps on the roof, a present that beeps. {shown|spoken} where the caption differs from the voice, [.3] is a pause. Sources: facts_ep04.md
 N, C, S = 'narrator', 'captain', 'tag'
 LINES = [
- ('hook',  N, "It's {3 AM|three a m} on Christmas. Something heavy lands on your roof. [.12] Do not look up the chimney."),
+ ('hook',  N, "It's {3 AM|three AM} on Christmas. Something heavy lands on your roof. [.12] Do not look up the chimney."),
  ('wake',  N, "You fell asleep by the fire. Your head is pounding. [.10] And under the tree, one of the presents is beeping."),
  ('title', N, "Can you make it to morning?"),
  ('gift',  N, "There's a tag on it, but no name. So you rip it open."),

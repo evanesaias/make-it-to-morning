@@ -145,3 +145,34 @@ def snowslide(d=1.0): return filt(white(d), [250, 2600], 'band') * adsr(d, .04, 
 def peaks(x, top=8, win=.25):
     """Where the mix is loudest: time and level, to find effects that would be crushed by the limiter."""
     m = np.abs(x).max(1); w = int(win * SR); k = len(m) // w; v = m[:k * w].reshape(k, w).max(1); print('loudest:', ', '.join(f'{i * win:.2f}s {v[i]:.2f}' for i in np.argsort(-v)[:top]))
+# ---- spring night, bears, camp things ----
+def peepers(d, seed=3, n=9):
+    """Little frogs in a wet meadow: short rising peeps from many places."""
+    r = np.random.default_rng(seed); out_ = np.zeros((int(d * SR), 2))
+    for k in range(n):
+        f = r.uniform(2350, 3050); per = r.uniform(.85, 1.6); pan = r.uniform(-.95, .95); g = r.uniform(.25, 1); p = sweep(f * .90, f * 1.05, .11, .7) * adsr(.11, .02, .05); t = r.uniform(0, per)
+        while t < d - .2: i = int(t * SR); a = g * r.uniform(.6, 1); out_[i:i + len(p), 0] += p * a * min(1, 1 - pan); out_[i:i + len(p), 1] += p * a * min(1, 1 + pan); t += per * r.uniform(.88, 1.14)
+    return out_ / 2
+def bear_breath(d=1.5, out=True, seed=1):
+    """One slow breath of a big animal."""
+    r = np.random.default_rng(seed); n = int(d * SR); x = filt(r.normal(0, 1, n), [130, 620], 'band') * 1.6 + filt(r.normal(0, 1, n), [620, 1700], 'band') * .35; fl = 1 + .35 * np.sin(2 * np.pi * np.cumsum(np.linspace(23, 17, n)) / SR); rum = np.tanh(sum(np.sin(2 * np.pi * np.cumsum(np.linspace(52, 41, n)) / SR * k) / k for k in range(1, 6))) * .30
+    return (x * fl + (rum if out else 0)) * adsr(d, d * (.25 if out else .55), d * (.6 if out else .3), 1.4)
+def huff(): return (filt(white(.24), [160, 1100], 'band') * 1.4 + sweep(120, 62, .24) * .5) * decay(.24, .06, .012)
+def sniff(n=3, seed=2):
+    r = np.random.default_rng(seed); return np.concatenate([np.concatenate([filt(white(.13), [900 + 200 * i, 3600], 'band') * adsr(.13, .05, .05), np.zeros(int(r.uniform(.05, .10) * SR))]) for i in range(n)])
+def small_yawn(d=1.05):
+    """A cub opens its mouth: a thin voice that goes up and then falls away."""
+    t = T(d) / d; f = 430 + 420 * np.sin(np.pi * np.clip(t * 1.15, 0, 1)) ** 1.2 - 150 * t; f = f * (1 + .012 * np.sin(2 * np.pi * 7 * T(d))); ph = 2 * np.pi * np.cumsum(f) / SR; v = sum(np.sin(ph * k) / k ** 1.25 for k in range(1, 9)); br = filt(white(d), [900, 4200], 'band') * .30
+    w = np.clip((t - .1) / .35, 0, 1) * np.clip((1 - t) / .35, 0, 1); return (filt(v, 900) * (1 - .5 * w) + filt(v, [700, 2600], 'band') * w + br * (.4 + .6 * w)) * adsr(d, .10, .34, 1.3) * .5
+def scribble(d=.30, seed=4): r = np.random.default_rng(seed); n = int(d * SR); g = np.abs(np.sin(np.cumsum(np.interp(np.arange(n), np.linspace(0, n, 12), r.uniform(50, 130, 12))) / SR * np.pi)); return filt(white(d), [1700, 6500], 'band') * (.25 + g) * adsr(d, .012, .05)
+def zipper(d=.7, up=True):
+    n = int(d * SR); rate = np.linspace(38, 120, n) if up else np.linspace(110, 40, n); ph = np.cumsum(rate) / SR; saw = 1 - (ph % 1); lo, hi = (1200, 5200); x = white(d) * saw ** 3; a, b = filt(x, [lo, 2600], 'band'), filt(x, [2600, hi], 'band'); m = np.linspace(0, 1, n) if up else np.linspace(1, 0, n); return (a * (1 - m) + b * m + .10 * np.sin(2 * np.pi * np.cumsum(rate * 6) / SR)) * adsr(d, .03, .06)
+def clank(f=310, d=1.0): return reverb(sum(a * tone(f * m, d) * decay(d, q, .001) for m, a, q in ((1, .9, .20), (1.73, .7, .17), (2.62, .55, .13), (4.21, .4, .09), (6.4, .28, .05))) + filt(white(d), [500, 5200], 'band') * decay(d, .018) * 1.6, .9, .22, 5200, .30, 5)
+def hooves(d, bpm=430):  # three beats and a gap
+    x = np.zeros(int((d + .3) * SR)); g = 60 / bpm; t = 0; k = 0
+    while t < d:
+        if k % 4 != 3: h = np.concatenate([filt(white(.05), [500, 2400], 'band') * decay(.05, .010) * 1.4, np.zeros(int(.05 * SR))]) + sweep(190, 90, .10) * decay(.10, .024) * 1.2; i = int(t * SR); x[i:i + len(h)] += h * (1, .75, .9, 0)[k % 4]
+        t += g; k += 1
+    return x[:int(d * SR)]
+def crowd(d, seed=6): r = np.random.default_rng(seed); n = int(d * SR); e = np.interp(np.arange(n), np.linspace(0, n, 16), r.uniform(.6, 1, 16)); return sum(filt(r.normal(0, 1, n), [f, f * 1.7], 'band') * a for f, a in ((420, 1), (800, .8), (1500, .45))) * e * adsr(d, .10, .25)
+def brush(d, rate=8.3): return filt(white(d), [1500, 6200], 'band') * np.abs(np.sin(np.pi * rate * T(d))) ** 1.5 * adsr(d, .05, .1)

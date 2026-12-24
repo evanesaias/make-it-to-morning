@@ -2,9 +2,9 @@
 
 - Goes out: Friday, Dec 25, 2026, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
 - Status: ready, not approved
-- Length: 70.2 seconds, 1080x1920, 30 fps
-- vidIQ uploadId: c6000f0a-1cad-4055-8746-ec60f3e37ad6
-- File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/74ec42eb47b12f92d9fe60405301657c10e986bb/night-004.mp4 (branch outbox-w1, night-004.mp4)
+- Length: 70.3 seconds, 1080x1920, 30 fps
+- vidIQ uploadId: d2167479-582d-415d-9d2c-b33fc687dbbb (named "Night 4 - Sorry About the Chimney (FINAL)"). An older copy, c6000f0a-1cad-4055-8746-ec60f3e37ad6, has a badly spoken first line: do NOT post that one
+- File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/7e5381f8b6a2825bf6fcf5f6739c2ed17c7ae44b/night-004.mp4 (branch outbox-w1, night-004.mp4)
 
 ## YouTube
 

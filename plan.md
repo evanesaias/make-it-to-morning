@@ -36,7 +36,7 @@ Christmas in every shot: tree lights, stockings, snow on the roof, cookies and m
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
 | 4 | Dec 25, 5:00 AM | CHRISTMAS SPECIAL (Evan asked for this one): 3 AM on Christmas, thumps on the roof, then the carbon monoxide alarm | ready |
-| 5 | Dec 25, 5:00 PM | A bear standing outside your tent | building 2026-12-24 07:03 UTC |
+| 5 | Dec 25, 5:00 PM | A bear standing outside your tent | ready |
 | 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | todo |
 | 7 | Dec 26, 5:00 PM | You fall through lake ice | todo |
 | 8 | Dec 27, 5:00 AM | Wolves around the cabin | todo |
