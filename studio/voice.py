@@ -11,7 +11,7 @@ CAST = {'narrator': ('am_michael', 1.10, 1.0), 'dispatcher': ('af_sarah', 1.12, 
 # Words the voice gets wrong: how to say them (IPA for the voice) and their sounds for the word timer (ARPAbet). A script can bring its own SAYS.
 SAYS = {'saguaro': ('səwˈɑːɹoʊ', 'S AH W AA R OW'), 'saguaros': ('səwˈɑːɹoʊz', 'S AH W AA R OW Z')}
 ep = sys.argv[1]; only = set(sys.argv[2:])
-_script = importlib.import_module(f'script_{ep}'); LINES = _script.LINES; CAST.update(getattr(_script, 'CAST', {})); SAYS.update(getattr(_script, 'SAYS', {})); LANG = getattr(_script, 'LANG', 'en-us')   # a script can bring its own cast, and LANG = 'en-gb'
+_script = importlib.import_module(f'script_{ep}'); LINES = _script.LINES; CAST.update(getattr(_script, 'CAST', {})); SAYS.update(getattr(_script, 'SAYS', {})); LANG, LILT = getattr(_script, 'LANG', 'en-us'), getattr(_script, 'LILT', {})   # a script can bring its own cast, and LANG = 'en-gb'
 out = f'audio/{ep}'; os.makedirs(out, exist_ok=True)
 old = {r['key']: r for r in json.load(open(f'{out}/lines.json'))} if only and os.path.exists(f'{out}/lines.json') else {}
 k = Kokoro('/home/claude/models/kokoro/kokoro-v1.0.onnx', '/home/claude/models/kokoro/voices-v1.0.bin')
@@ -25,6 +25,12 @@ def parse(t):
 def trim(x, sr, th=0.006):
     n = int(sr * .01); e = np.convolve(np.abs(x), np.ones(n) / n, 'same'); i = np.where(e > th)[0]
     return x[max(0, i[0] - int(.02 * sr)): i[-1] + int(.07 * sr)]
+def lilt(x, sr, up=1.45, frm=.52, slow=1.0, low=1.0):
+    """Turn a flat line into a real question: the pitch climbs over the last part of it, to `up` times where it was. slow and low change the whole line. A script asks for it with LILT = {'who': (1.45, .52)}."""
+    try: import pyworld as pw
+    except ImportError: import subprocess; subprocess.run([sys.executable, '-m', 'pip', 'install', '--break-system-packages', '--root-user-action=ignore', '-q', 'pyworld'], check=True); import pyworld as pw
+    x = x.astype(np.float64); f0, t = pw.harvest(x, sr, f0_floor=90, f0_ceil=500); sp, ap = pw.cheaptrick(x, f0, t, sr), pw.d4c(x, f0, t, sr); v = np.where(f0 > 0)[0]; i = np.arange(len(f0)); m = int(v[0] + (v[-1] - v[0]) * frm)
+    r = np.clip((i - m) / max(1, v[-1] - m), 0, 1); base = np.interp(i, v, f0[v]); w = np.minimum(1, r * 2.2); y = pw.synthesize(np.where(f0 > 0, (base * (1 - w) + base[m] * (1 + (up - 1) * r ** 1.5) * w) * low, 0), sp, ap, sr, 5.0 * slow); return (y / np.abs(y).max() * .9).astype(np.float32)
 def phones(txt):
     """The line as sounds, with the words from SAYS put in by hand. None when no such word is in it."""
     parts = re.split(r"\b(" + '|'.join(sorted(SAYS, key=len, reverse=True)) + r")\b", txt, flags=re.I)
@@ -34,6 +40,7 @@ def say(txt, who):
     toks = parse(txt); spoken = ' '.join(s for _, s in toks); voice, speed, pitch = CAST[who]
     style = sum(k.get_voice_style(v) for v in voice.split('+')) / len(voice.split('+')) if '+' in voice else voice
     ph = phones(spoken); a, sr = k.create(ph or spoken, voice=style, speed=speed, lang=LANG, is_phonemes=bool(ph)); a = trim(a, sr)
+    if who in LILT: a = lilt(a, sr, *LILT[who])
     if pitch != 1.0: a = resample_poly(a, 100, int(100 * pitch))
     a = a / max(1e-6, np.abs(a).max()) * 0.9
     pcm = (resample_poly(a, 2, 3) * 32767).clip(-32767, 32767).astype(np.int16)
