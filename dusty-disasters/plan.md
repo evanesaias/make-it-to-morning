@@ -21,7 +21,9 @@ The run that makes a week complete sends Evan its three videos with titles and t
 |---|---|---|---|
 | DS01 | Jan 5, 2027, 5:00 PM | Lake Peigneur, Louisiana, 1980: an oil rig drills into a salt mine and the lake drains like a bathtub | ready |
 | DS02 | Jan 8, 2027, 5:00 PM | The Great Michigan Pizza Funeral, 1973: thousands of frozen pizzas get a burial | ready |
-| DL01 | Jan 9, 2027, 11:00 AM | The Vasa, 1628: the pride of Sweden sails for about twenty minutes | building 2026-12-25 15:40 UTC |
+| DL01 | Jan 9, 2027, 11:00 AM | The Vasa, 1628: the pride of Sweden sails for about twenty minutes | ready |
+
+Week 1: Evan was sent all three videos on Dec 25, 2026 and asked one question: approve week 1 for Dusty Disasters, and is the look and the voice right? No answer yet. Nothing of it is uploaded or scheduled. Send no later weeks before he has answered.
 
 ## Week 2: Jan 11, 2027 to Jan 17, 2027
 
