@@ -20,6 +20,7 @@ def draw(c, tt):
         if _last[1] is None: _last[1], _last[2] = surface()
         q = _last[2]; q.save(); _draw(q, tt); q.restore(); _last[1].flush(); _last[0] = key
     c.set_source_surface(_last[1]); c.paint()
+if os.environ.get('NOCACHE'): draw = _draw
 CHAPTERS = [(0, 'The test'), (S0('ord1') - .4, '1. The measurements'), (S0('tst1') - .4, '2. Thirty men'), (S0('sea1') - .4, '3. Less than a mile'), (S0('crt1') - .4, '4. Whose fault is it?'), (S0('wit1') - .4, '5. The witness'), (S0('app1') - .4, '6. The other one'), (S0('end1') - .4, 'The letter')]
 if __name__ == '__main__':
     m = sys.argv[1]; durs = [b - a for a, b in zip(STARTS, STARTS[1:])]

@@ -9,8 +9,8 @@ PLAN = [('open1', .25, .10), ('open2', G, .25), ('open3', G, .30), ('open4', G, 
  ('tst1', .55, .25), ('tst2', G, .30), ('tst3', G, .45), ('tst4', G, .35), ('tst5', G, .15), ('f1', .15, .25), ('tst7', G, .20), ('tst8', G, .35), ('m1', .15, .30), ('f2', .10, .40), ('tst10', .10, .55), ('tst11', G, .35), ('f3', .25, .85), ('tst12', G, .85),
  ('sea1', .55, .45), ('sea2', G, .25), ('sea3', G, .60), ('sea4', .15, .30), ('sea5', G, .60), ('sea6', G, .50), ('sea7', G, .40), ('sea8', G, .55), ('sea9', G, .60), ('sea10', .25, .90), ('sea11', .20, .80),
  ('crt1', .50, .15), ('c1', .10, .30), ('crt3', G, .35), ('crt4', G, .45), ('crt5', G, .35), ('crt6', G, .30), ('crt7', G, .30), ('crt8', G, .50), ('crt9', G, .40), ('crt10', G, .45), ('crt11', G, .45), ('crt12', G, .30), ('crt13', G, .60),
- ('wit1', .55, .35), ('wit2', G, .45), ('wit3', G, .35), ('wit4', G, .35), ('wit5', G, .35), ('wit6', G, .90), ('wit7', G, .30), ('wit8', G, .40), ('wit9', G, .35), ('wit10', G, .30), ('wit11', G, .70),
- ('app1', .50, .35), ('app2', G, .30), ('app3', G, .30), ('app4', G, .40), ('app5', G, .70),
+ ('wit1', .55, .35), ('wit2', G, .45), ('wit3', G, .35), ('wit4', G, .35), ('wit5', G, .35), ('wit6', G, 1.4), ('wit7', G, .30), ('wit8', G, .40), ('wit9', G, .35), ('wit10', G, .30), ('wit11', G, .70),
+ ('app1', .50, .35), ('app2', G, .30), ('app3', G, .30), ('app4', G, .40), ('app5', G, 1.0),
  ('end1', .45, .35), ('end2', G, .45), ('end3', G, .55), ('end4', .15, .40), ('end5', .25, .80), ('end6', .10, 2.4)]
 L, TOTAL = timeline('ddl01', PLAN, .06); TOTAL = round(TOTAL * 12) / 12
 norm = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
@@ -31,7 +31,7 @@ SAIL, PLUM, ROSE, OCH, GOLD, BLUE = rgb('F5EACB'), rgb('5C3350'), rgb('D69A84'),
 
 # ---------- small tools ----------
 class At:
-    def __init__(s, c, x, y, z=1.0, rot=0, sx=None): s.a = (c, x, y, z, rot, sx)
+    def __init__(s, c, x, y, z=1.0, rot=0, sx=None): z = max(.01, z); s.a = (c, x, y, z, rot, sx)
     def __enter__(s): c, x, y, z, r, sx = s.a; c.save(); c.translate(x, y); c.rotate(r); c.scale(sx if sx else z, z); return c
     def __exit__(s, *a): s.a[0].restore()
 class Fade:

@@ -9,6 +9,13 @@ def s_line(c, t, u, d):
     sheet(c, SKY, 'dots'); city(c, 560, -120, .9); sea(c, t, 560, (W1, W2)); rail(c, 640); deck(c, 730); strip(c, 960, 760, 960, -40, 70, OAK2, sh=1)
     men_row(c, t, 850, 390, 10, x0=60, x1=1700, mouth='flat'); men_row(c, t, 930, 430, 10, brow=-.4, mouth='flat', blink=False); k = out_back(ramp(t, .35, .7), 2)
     if t > .35: label(c, 'STOCKHOLM, 1628', 960, 190, 96 * min(1.06, k), CREAM, NAVY, -.02, sh=1.3)
+def s_dash(c, t, u, d):
+    """All of them run from one side of the deck to the other, and the deck leans after them."""
+    k = ease(t / max(.1, d)); 
+    with Cam(c, 1.16, 960, 620, rot=-.05 + .13 * k):
+        sheet(c, SKY, 'dots'); c.save(); c.translate(-140, 0); c.scale(1.15, 1); city(c, 560, -120, .8); c.restore(); sea(c, t, 560, (W1, W2)); rail(c, 640); deck(c, 730); strip(c, 1000, 760, 1000, -200, 70, OAK2, sh=1)
+        for row, (y, s, n) in enumerate(((850, 390, 7), (950, 440, 7))):
+            for i in range(n): x = lerp(-900, 700, k) + 215 * i + 60 * row + 24 * math.sin(i * 5); q = t * 15 + i * 1.7; sailor(c, x, y - 16 * abs(math.sin(q)), s, i + 3 * row, walk=math.sin(q) * 1.5, lean=.14, armL=(50 + 40 * math.sin(q), 50), armR=(50 - 40 * math.sin(q), 50), look=(1, 0), mouth=('o', 'grin', 'flat')[i % 3])
 def s_power(c, t, u, d):
     sheet(c, SKY2); cloud(c, 330, 260, 1.0); cloud(c, 1620, 210, 1.2); z = 1 + .06 * u
     with Cam(c, z, 960, 700): sea(c, t, 690, (W1,)); ship(c, 900, 790, .82, t, .012 * math.sin(t * 1.6), sails=(0, (1, 0), (1, 0)), crew=6); sea(c, t + 2, 800, (W2, W3, W4))
@@ -109,7 +116,7 @@ def s_henrik(c, t, u, d):
         if k > .01: ship(c, x, y + 28, .20 * min(1.03, k), 0, sails=(1, 1, 1), ports=0, hull=(HULL, OAK2, PINE)[i % 3], flags=False)
     who(c, 'henrik', 330, 1030, 900, armR=(50, 60), look=(1, 0), mouth='smile', blink=1.6 < t < 1.75); label(c, 'HENRIK HYBERTSSON', 1230, 810, 88, CREAM, NAVY, -.01, sh=1)
 def s_decks(c, t, u, d):
-    sheet(c, SKY2, 'grid'); sea(c, t, 640, (W1,)); end_on(c, 520, 640, 1.0, .02 * math.sin(t * 2), t, deck2=False, mast=False, wide=.86); k = popin('ord4', 'two', .35)
+    sheet(c, SKY2, 'grid'); sea(c, t, 640, (W1,)); end_on(c, 520, 640, 1.0, .02 * math.sin(t * 2), t, deck2=False, mast=False, wide=.86); k = popin('ord4', 'this', .35)
     if k: end_on(c, 1370, 640, 1.28 * min(1.03, k), .05 * math.sin(t * 2.2), t, mast=False)
     glass_sea(c, t, 640); label(c, 'HIS OTHER SHIPS', 520, 180, 66, CREAM, NAVY, -.02)
     if k: label(c, 'THIS ONE', 1370, 130, 80, MUST, BROWN, .02)
@@ -166,7 +173,7 @@ def s_approved(c, t, u, d):
     sheet(c, PLUM, 'lines'); slab(c, 640, 60, 1280, 860, GOLD, sh=1.4, sd=2); slab(c, 690, 110, 1230, 810, shade(PLUM, .3), sh=-.3, sd=3)
     c.save(); c.rectangle(690, 110, 540, 700); c.clip(); who(c, 'king', 960, 1160, 1000, mouth='flat', brow=1, look=(-.6, .3), armL=(30, 40), armR=(30, 40)); c.restore()
     k = ease(ramp(t, .6, 1.1)); letter(c, lerp(960, 330, k), lerp(1300, 700, k), 400, -.12 * k); who(c, 'hein', 1590, 1060, 760, armL=(10, 0), look=(-1, -.8), brow=-1, mouth='flat')
-SHOTS_a = [(0, s_line), (A('open1', 'most') - .1, s_power), (S0('open2') - .06, s_run), (A('open2', 'question') - .1, s_question), (S0('open3') - .06, s_three), (A('open3', 'admiral') - .1, s_stop), (S0('open4') - .06, s_yes), (A('open4', 'then') - .1, s_off), (S0('open5') - .06, s_title), (A('open5', 'letter') - .1, s_letter), (S0('open6') - .06, s_search),
+SHOTS_a = [(0, s_line), (A('open1', 'thirty') - .1, s_dash), (A('open1', 'most') - .1, s_power), (S0('open2') - .06, s_run), (A('open2', 'question') - .1, s_question), (S0('open3') - .06, s_three), (A('open3', 'admiral') - .1, s_stop), (S0('open4') - .06, s_yes), (A('open4', 'then') - .1, s_off), (S0('open5') - .06, s_title), (A('open5', 'letter') - .1, s_letter), (S0('open6') - .06, s_search),
  (S0('ord1') - .40, s_map), (A('ord1', 'wants') - .12, s_wants), (S0('ord2') - .06, s_contract), (A('ord2', 'four') - .1, s_four), (S0('ord3') - .06, s_noblue), (A('ord3', 'king') - .1, s_approve), (A('ord3', 'shipbuilder') - .1, s_rules), (S0('ord4') - .06, s_henrik), (A('ord4', 'just') - .1, s_decks), (S0('ord5') - .06, s_guns), (A('ord5', 'one') - .1, s_broad), (A('ord5', 'thats') - .1, s_fourx),
  (S0('ord6') - .06, s_ill), (A('ord6', 'in') - .1, s_chair), (A('ord6', 'his') - .1, s_widow), (A('ord6', 'and') - .1, s_hein), (S0('ord7') - .06, s_wider), (A('ord7', 'that') - .1, s_feeling), (S0('ord8') - .06, s_goodday), (A('ord8', 'but') - .1, s_approved)]
 SLIDES_a = dict(s_question=(1, 0), s_yes=(0, -1), s_title=(0, 1), s_map=(1, 0), s_contract=(-1, 0), s_noblue=(0, 1), s_guns=(1, 0), s_fourx=(1, 0), s_wider=(-1, 0))

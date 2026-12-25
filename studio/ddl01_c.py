@@ -15,7 +15,7 @@ def s_wrote(c, t, u, d):
     """Somebody writes to the king at last: another letter, and too late."""
     courtroom(c, rgb('4E6A60')); sailor(c, 980, 930, 780, 4, coat=INKY, legless=True, hair='rim', haircol=WHITE, beard=True, hat=None, armL=(26, 60), armR=(40, 50 + 10 * math.sin(t * 9)), look=(.2, 1), stripe=None); collar(c, 980, 930, 780); slab(c, 420, 700, 1560, H + 60, OAK2, sh=1.2, sd=3); slab(c, 380, 680, 1600, 740, OAK, sh=1, sd=4); record(c, 1080, 670, 420, 110, .01, 5, sd=2); quill(c, 1160 + 50 * math.sin(t * 9), 650, .8, .6); k = popin('crt4', 'two')
     label(c, 'AUGUST 12', 470, 210, 84, CREAM, NAVY, -.02); 
-    if k: label(c, 'TWO DAYS LATE', 1500, 210, 84 * min(1.04, k), CREAM, WAX, .02)
+    if k: label(c, 'TWO DAYS AFTER', 1500, 210, 84 * min(1.04, k), CREAM, WAX, .02)
 def s_reads(c, t, u, d):
     sheet(c, rgb('B9A77C'), 'dots'); cut(c, [(-60, 1120), (-60, 260), (960, -160), (1980, 260), (1980, 1120)], CREAM, sh=1.4, sd=1); [cut(c, [(960, -160), (960 + a, 1120), (960 + a + 160, 1120)], shade(WAX, -.06), sh=0, edge=0) for a in (-1100, -560, 420, 960)]; q = since('crt5', 'blamed') > -.1; who(c, 'king', 960, 1230, 1100, armL=(26, 116), armR=(26, 116), brow=1.2 if q else 0, mouth='talk' if q and int(t * 7) % 2 else 'frown', look=(0, .4 if not q else 0), tilt=.04 * math.sin(t * 9) * q); record(c, 960, 790, 440, 270, .02 * math.sin(t * 14) * q, 6, sd=4)
     if since('crt5', 'guilty') > -.3: label(c, 'WHO DID THIS?', 1500, 190, 92, CREAM, WAX, .03, sh=1.2)
@@ -29,10 +29,10 @@ def dock(c, t, col=rgb('4E2A34')):
     courtroom(c, col); [judge(c, 1130 + 170 * i, 560, 330, i, look=(-1, .2), mouth='flat', brow=.8) for i in range(4)]; slab(c, 1000, 480, 1990, 700, OAK2, sh=1.2, sd=6); slab(c, 980, 460, 1990, 500, OAK, sh=1, sd=7)
 def rail_(c, x): slab(c, x - 260, 700, x + 260, 740, OAK, sh=1, sd=8); [strip(c, x - 220 + 110 * i, 730, x - 220 + 110 * i, 960, 26, OAK3, sh=.7) for i in range(5)]
 def s_boatswain(c, t, u, d):
-    dock(c, t); q = since('crt7', 'communion') > -1.2; sailor(c, 500, 1010, 860, 5, armL=(26, 130 if q else 20), armR=(26, 130 if q else 20), mouth='smile' if q else 'gasp', look=(0, -.8 if q else 0), brow=-1); rail_(c, 500); k = out_back(ramp(t, .4, .7), 2)
+    dock(c, t); q = since('crt7', 'communion') > -1.2; q and light(c, 500, 240, 420, rgb('FFF0B8'), .6); sailor(c, 500, 1010, 860, 5, armL=(26, 130 if q else 20), armR=(26, 130 if q else 20), mouth='smile' if q else 'gasp', look=(0, -.8 if q else 0), brow=-1); rail_(c, 500); k = out_back(ramp(t, .4, .7), 2)
     if t > .4 and not q: 
         with At(c, 940, 300, min(1.02, k)): box(c, 0, 20, 130, 170, OCH, sh=1); strip(c, 65, -20, 110, 0, 20, OCH); strip(c, 110, 0, 65, 60, 20, OCH); disc(c, 0, -70, 74, WHITE, 11, ry=34, sh=.5)
-    if q: light(c, 500, 200, 420, rgb('FFF0B8'), .7); c.new_path(); c.save(); c.translate(500, 190); c.scale(1, .3); c.arc(0, 0, 110, 0, 7); c.restore(); c.set_source_rgb(*GOLD); c.set_line_width(14); c.stroke()
+    if q: c.new_path(); c.save(); c.translate(500, 190); c.scale(1, .3); c.arc(0, 0, 110, 0, 7); c.restore(); c.set_source_rgb(*GOLD); c.set_line_width(14); c.stroke()
 def s_master(c, t, u, d):
     dock(c, t); q = since('crt8', 'then') > -.1; who(c, 'matsson', 500, 1010, 860, armL=(40, 60), armR=(60, 50), mouth='talk' if int(t * 7) % 2 else 'flat', look=(1, -.1), brow=-.6); rail_(c, 500)
     if not q: [disc(c, 860 + 74 * (i % 3) - 30 * (i // 3 % 2), 890 - 60 * (i // 3), 44, shade(STONE_, .06 * (i % 4)), 9, sh=.7, rot=i) for i in range(int(clamp(t / 1.6) * 8) + 1)]
@@ -47,7 +47,7 @@ def s_portrait(c, t, u, d):
     for i in range(8): head(c, 130 + 238 * i, 800 + 14 * (i % 2), 84, i * 3 + 1, back=True, hat=None)
     if k: [strip(c, 960 + 330 * math.cos(a), 330 + 330 * math.sin(a), 960 + (330 + 80 * min(1, k)) * math.cos(a), 330 + (330 + 80 * min(1, k)) * math.sin(a), 14, MUST, sh=.5) for a in [math.pi * (.75 + .125 * i) * 1.0 for i in range(13)] if math.sin(a) < .5]
 def s_words(c, t, u, d):
-    desk(c, WALL2); q = since('crt10', 'four') + .1; slab(c, 260, 110, 1660, 880, rgb('F0DEB4'), sh=1.4, sd=3); r = random.Random(8)
+    desk(c, WALL2); q = since('crt10', 'record') + .1; slab(c, 260, 110, 1660, 880, rgb('F0DEB4'), sh=1.4, sd=3); r = random.Random(8)
     for y in (220, 300, 720, 800): line(c, [(380 + 10 * k, y + r.uniform(-8, 6)) for k in range(116)], 4, BROWN, .6)
     for i, w in enumerate(('Gudh', 'må', 'det', 'wetta')):
         if q > .12 * i: x = (500, 800, 1050, 1380)[i]; k = min(1, out_back((q - .12 * i) / .25, 1.6)); slab(c, x - width(w, 130) / 2 - 16, 430, x + width(w, 130) / 2 + 16, 600, MUST, sh=.2, sd=i) ; ink(c, w, x, 570, 130 * k, BROWN)
@@ -57,8 +57,11 @@ def frame_(c, x, y, k, draw, name, col=GOLD, cross=0):
     if k <= .01: return
     with At(c, x, y, min(1.03, k)):
         slab(c, -240, -300, 240, 250, col, sh=1.3, sd=2); slab(c, -205, -265, 205, 215, SKY2, sh=-.3, sd=3); c.save(); c.rectangle(-205, -265, 410, 480); c.clip(); draw(); c.restore(); label(c, name, 0, 300, 64, CREAM, NAVY)
+def slots(c):
+    """Three empty places on the wall."""
+    for x in (420, 960, 1500): line(c, [(x - 225, 150), (x + 225, 150), (x + 225, 680), (x - 225, 680), (x - 225, 150)], 6, CREAM, .45, [22, 18]); ink(c, '?', x, 500, 230, shade(PINE, -.18))
 def s_suspects(c, t, u, d):
-    sheet(c, PINE, 'dots'); k = [popin('crt11', w, .3) for w in ('shipbuilder', 'king', 'god')]
+    sheet(c, PINE, 'dots'); k = [popin('crt11', w, .3, lead=q) for w, q in (('shipbuilder', .1), ('king', .1), ('god', .45))]; slots(c)
     def builder(): slab(c, -205, 130, 205, 215, OAK3, sh=.4); cut(c, [(-60, -110), (60, -110), (100, -20), (105, 180), (-105, 180), (-100, -20)], SAND, sh=.8); disc(c, 0, -150, 12, IRON); line(c, [(-60, -110), (0, -150), (60, -110)], 7, SAND)
     def king(): who_head(c, 'king', 0, 10, 120, look=(0, 0), brow=1, mouth='flat')
     def god(): light(c, 0, -30, 230, rgb('FFF0B8'), 1); cloud(c, 0, 30, 1.15)
@@ -145,11 +148,12 @@ def hall(c, col=rgb('3A3F4C')):
     sheet(c, col); [strip(c, 120 + 420 * i, -60, 120 + 420 * i, 900, 26, shade(col, .3), sh=.5) for i in range(5)]; slab(c, -60, 860, W + 60, H + 60, shade(col, .35), sh=1, sd=2); [light(c, 330 + 420 * i, 60, 460, rgb('FFE7B0'), .22) for i in range(4)]
 def s_witness(c, t, u, d):
     """The ship takes the stand; a medal is not for her."""
-    dock(c, t); ship(c, 480, 640, .46, t, .02 * math.sin(t * 2), sails=(0, 0, 0), flags=False, hull=rgb('5E4534'), trim=rgb('9A835A')); face(c, 500, 610, 1, SKINS[0]) if 0 else None; rail_(c, 490); label(c, 'WITNESS', 490, 840, 78, CREAM, WAX, -.02)
+    dock(c, t); ship(c, 480, 640, .46, t, .02 * math.sin(t * 2), sails=(0, 0, 0), flags=False, hull=rgb('5E4534'), trim=rgb('9A835A')); rail_(c, 490); label(c, 'WITNESS', 490, 840, 78, CREAM, WAX, -.02)
 def s_measure(c, t, u, d):
-    hall(c); ship(c, 900, 760, .86, t, sails=(0, 0, 0), masts=False, flags=False, hull=rgb('5E4534'), trim=rgb('9A835A'), wreck=True); [doll(c, x, 1000, 380, coat=co, legs=IRON, hair=h, haircol=hc, skin=SKINS[i % 4], armR=(110 + 14 * math.sin(t * 4 + i), 10), look=(.4, -.6), hat='hard', hatcol=WHITE) for i, (x, co, h, hc) in enumerate(((330, MUST, 'short', BROWN), (760, WAX, 'long', INKY), (1240, BLUE, 'short', OAK), (1640, MUST, 'bun', BROWN)))]
+    hall(c); ship(c, 900, 760, .86, t, sails=(0, 0, 0), masts=False, flags=False, hull=rgb('5E4534'), trim=rgb('9A835A'), wreck=True)
     r = random.Random(4); n = int(clamp((since('wit7', 'measured') + .1) / 1.6) * 26)
     for i in range(n): x, y = r.uniform(480, 1290), r.uniform(560, 800); box(c, x, y, 58, 26, CREAM, r.uniform(-.2, .2), sh=.5); ink(c, str(100 + i * 37), x, y + 9, 22, NAVY)
+    [doll(c, x, 1000, 380, coat=co, legs=IRON, hair=h, haircol=hc, skin=SKINS[i % 4], armR=(110 + 14 * math.sin(t * 4 + i), 10), look=(.4, -.6), hat='hard', hatcol=WHITE) for i, (x, co, h, hc) in enumerate(((330, MUST, 'short', BROWN), (760, WAX, 'long', INKY), (1240, BLUE, 'short', OAK), (1640, MUST, 'bun', BROWN)))]
 def ruler(c, x, y, n, inch, col, k=1.0):
     w = n * inch; slab(c, x, y, x + w, y + 120, col, sh=1.2, sd=n, jit=1)
     for i in range(n + 1): line(c, [(x + i * inch, y + 4), (x + i * inch, y + (52 if i % 3 == 0 else 34))], 4, BROWN)
@@ -175,7 +179,7 @@ def s_lens(c, t, u, d):
 def s_hug(c, t, u, d):
     sheet(c, WAX, 'dots'); slab(c, -60, 860, W + 60, H + 60, OAK3, sh=1, sd=2); who(c, 'king', 860, 1000, 860, armR=(84, 40), armL=(30, 60), mouth='smile', blink=True, tilt=.08); cannon(c, 1130, 690, 2.5); [cut(c, [(x + s * 3 * 16 * math.sin(a) ** 3, y - s * 3 * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a))) for a in [2 * math.pi * i / 18 for i in range(18)]], ROSE, sh=.8) for x, y, s in ((1160, 380 - 30 * t, .9), (1330, 300 - 24 * t, .6), (640, 220 - 20 * t, .7))]
 def s_flawed(c, t, u, d):
-    sheet(c, NAVY, 'grid'); q = since('wit11', 'the', 3) if 0 else t; rows = (('“THE DESIGN', 260, 'design'), ('WAS SIMPLY FLAWED', 450, 'simply'), ('FROM THE BEGINNING.”', 640, 'beginning'))
+    sheet(c, NAVY, 'grid'); q = 1 - ease(ramp(since('wit11', 'design') + .3, 0, .4)); q > .02 and ship(c, 930, 640 + 900 * (1 - q), .82, t, 0, sails=(0, 0, 0), flags=False, hull=rgb('5E4534'), trim=rgb('9A835A')); rows = (('“THE DESIGN', 260, 'design'), ('WAS SIMPLY FLAWED', 450, 'simply'), ('FROM THE BEGINNING.”', 640, 'beginning'))
     for s, y, w in rows:
         k = popin('wit11', w, .25, lead=.2)
         if k: letters(c, s, 960, y + 20, 170 * min(1.02, k), CREAM if w != 'simply' else MUST, sh=1.1)
@@ -207,18 +211,21 @@ def s_barrier(c, t, u, d):
 def s_museum(c, t, u, d):
     hall(c); ship(c, 960, 740, .92, t, sails=(0, 0, 0), flags=False, hull=rgb('6B4A34'), trim=GOLD); [strip(c, 640 + 130 * i, 800, 640 + 130 * i, 880, 30, STONE_, sh=.6) for i in range(6)]; [head(c, (x + 14 * t * (-1) ** i) , 900 + 10 * (i % 3), 50, i * 2 + 1, back=True, hat=None) for i, x in enumerate(range(90, 1900, 150))]
 def s_fell(c, t, u, d):
-    """The other one still lies there."""
-    deep(c, t, 800, .2); wreck(c, 1000, 760, .78, t, .03, masts=False); ridge(c, 830, shade(MUD, .15), 14, 500, 1, sd=7); apple(c, 420, 330, 1.3); fish(c, 1700 - 100 * t, 360, .8, t, -1); k = popin('app5', 'fell'); label(c, 'ÄPPLET, STILL DOWN HERE', 960, 170, 74, CREAM, NAVY, .01) if t > .3 else None
+    """The famous one in its hall, the forgotten one in the dark."""
+    c.save(); c.rectangle(0, 0, 960, H); c.clip(); hall(c); ship(c, 470, 720, .66, t, sails=(0, 0, 0), flags=False, hull=rgb('6B4A34'), trim=GOLD); [head(c, 120 + 170 * i, 900, 50, i * 2 + 1, back=True, hat=None) for i in range(5)]; c.restore()
+    c.save(); c.rectangle(960, 0, 960, H); c.clip(); deep(c, t, 800, .2); wreck(c, 1430, 760, .60, t, .03, masts=False); ridge(c, 830, shade(MUD, .15), 14, 500, 1, sd=7); fish(c, 1750 - 60 * t, 420, .6, t, -1); c.restore(); slab(c, 948, -40, 972, H + 40, OAK3, sh=1)
+    k = popin('app5', 'fell'); label(c, 'STAYED UP 30 YEARS', 1440, 220, 72, CREAM, NAVY, .02)
+    if k: label(c, 'FELL OVER', 480, 220, 84 * min(1.04, k), MUST, BROWN, -.02)
 # ---------- the letter ----------
 def s_sank(c, t, u, d):
-    sheet(c, PINE, 'dots'); k = [popin('end1', 'did', .3, n, .35) for n in (1, 2, 3)]
+    sheet(c, PINE, 'dots'); slots(c); k = [popin('end1', 'did', .3, n, q) for n, q in ((1, .5), (2, .6), (3, 1.35))]
     def wind(): c.set_source_rgb(*SKY); c.paint(); [line(c, [(-150 + 16 * j + 30 * i, -120 + 100 * i + 10 * math.sin(j * .5 + t * 5)) for j in range(15)], 13, WHITE) for i in range(3)]
     def weight(): end_on(c, 0, 40, .62, .25, t, mast=False)
     def paper(): record(c, 0, -20, 330, 420, .03, 9, sd=3); strip(c, -150, 150, 150, 120, 30, MUST, sh=.8)
     frame_(c, 420, 440, k[0], wind, 'THE WIND'); frame_(c, 960, 440, k[1], weight, 'THE WEIGHT'); frame_(c, 1500, 440, k[2], paper, 'THE MEASUREMENTS')
 def s_again(c, t, u, d):
     """Back at the quay: she says it three times, and everybody looks."""
-    q = [since('end2', w) + .15 for w in ('ran', 'told', 'three')]; h = sum(a * (ease(b / .5) - ease((b - .9) / .5) * (i < 2)) for i, (a, b) in enumerate(zip((.13, -.22, .34), q))); sheet(c, SKY); city(c, 560, -500, .7); sea(c, t, 600, (W1,)); m = 0 if q[0] < 0 else (1, -1, 1)[sum(a > 0 for a in q) - 1] * ease(q[sum(a > 0 for a in q) - 1] / .4); end_on(c, 760, 600, 1.0, h, t, men=m, mast=False); glass_sea(c, t, 600); quay(c, 780); cut(c, [(1200, 1120), (1230, 640), (2000, 620), (2000, 1120)], STONE_, sh=1.3, sd=3); who(c, 'hansson', 1380, 960, 560, look=(-1, 0), mouth='gasp'); who(c, 'fleming', 1600, 960, 580, look=(-1, 0), mouth='flat' if q[2] < 0 else 'gasp'); who(c, 'matsson', 1800, 960, 560, look=(-1, 0), mouth='gasp', brow=-1)
+    q = [since('end2', w) + .15 for w in ('ran', 'told', 'three')]; h = sum(a * (ease(b / .5) - ease((b - .9) / .5) * (i < 2)) for i, (a, b) in enumerate(zip((.13, -.22, .34), q))); sheet(c, SKY); city(c, 560, -500, .7); sea(c, t, 600, (W1,)); m = 0 if q[0] < 0 else (1, -1, 1)[sum(a > 0 for a in q) - 1] * ease(q[sum(a > 0 for a in q) - 1] / .4); end_on(c, 760, 600, 1.0, h, t, men=m, mast=False); glass_sea(c, t, 600); quay(c, 780); who(c, 'hansson', 1380, 960, 560, look=(-1, 0), mouth='gasp'); who(c, 'fleming', 1600, 960, 580, look=(-1, 0), mouth='flat' if q[2] < 0 else 'gasp'); who(c, 'matsson', 1800, 960, 560, look=(-1, 0), mouth='gasp', brow=-1)
 def s_worked(c, t, u, d):
     sheet(c, PINE, 'lines'); end_on(c, 560, 620, 1.05, .32 + .02 * math.sin(t * 2), t, mast=False, men=.95); k = popin('end3', 'worked', .3); x, y = 1350, 470
     if k: disc(c, x, y, 290 * min(1.03, k), CREAM, 24, sh=1.4); line(c, [(x - 130, y + 6), (x - 34, y + 110), (x + 150, y - 120)], 62, GREEN)
@@ -229,8 +236,8 @@ def s_here(c, t, u, d):
     """The drawer opens again."""
     k = ease(ramp(t, .2, 1.3)); sheet(c, OAK2); [line(c, [(-20, a), (W + 20, a)], 6, OAK3) for a in (150, 860)]; slab(c, 240, 230, 1680, 800, OAK3, sh=-.5, edge=0, sd=3); slab(c, 280, 260, 1640, 700, INKY, sh=0, sd=4); letter(c, 960, lerp(600, 400, k), 660, -.03 * (1 - k)); fy = lerp(480, 640, k); slab(c, 250, fy, 1670, fy + 230, OAK, sh=1.6, sd=5); disc(c, 960, fy + 115, 44, GOLD, 14, sh=1); disc(c, 960, fy + 115, 20, shade(GOLD, .3), 10, sh=0)
 def s_write(c, t, u, d):
-    desk(c); a = since('end5', 'your') + .05; b = since('end5', 'ship') + .15; c.save(); c.translate(960, 470); c.rotate(-.015); slab(c, -640, -390, 640, 390, WHITE, sh=1.5, sd=7); line(c, [(0, -380), (0, 380)], 2, BROWN, .15); line(c, [(-630, 0), (630, 0)], 2, BROWN, .15); s1, s2 = 'YOUR MAJESTY,', 'THE SHIP FALLS OVER.'; w1, w2 = width(s1, 110), width(s2, 150)
-    c.save(); c.rectangle(-540, -300, w1 * clamp(a / .75), 200); c.clip(); ink(c, s1, -540, -150, 110, NAVY, 'l'); c.restore(); c.save(); c.rectangle(-540, -60, w2 * clamp(b / 1.1), 240); c.clip(); ink(c, s2, -540, 90, 150, NAVY, 'l'); c.restore()
+    desk(c); a = since('end5', 'your') + .05; b = since('end5', 'ship') + .15; c.save(); c.translate(960, 470); c.rotate(-.015); slab(c, -640, -390, 640, 390, WHITE, sh=1.5, sd=7); line(c, [(0, -380), (0, 380)], 2, BROWN, .15); line(c, [(-630, 0), (630, 0)], 2, BROWN, .15); s1, s2 = 'YOUR MAJESTY,', 'THE SHIP FALLS OVER.'; w1, w2 = width(s1, 110), width(s2, 136)
+    c.save(); c.rectangle(-540, -300, w1 * clamp(a / .75), 200); c.clip(); ink(c, s1, -540, -150, 110, NAVY, 'l'); c.restore(); c.save(); c.rectangle(-540, -60, w2 * clamp(b / 1.1), 240); c.clip(); ink(c, s2, -540, 90, 136, NAVY, 'l'); c.restore()
     if b > 1.3: seal(c, 470, 260, 74 * min(1, out_back((b - 1.3) / .25, 2)))
     x, y = (-540 + w1 * clamp(a / .75), -160) if b < 0 else (-540 + w2 * clamp(b / 1.1), 70); quill(c, x, y + 8 * math.sin(t * 34) * (0 < a < .75 or 0 < b < 1.1), 1.25, .5) if b < 1.35 else None; c.restore()
 def s_last(c, t, u, d):

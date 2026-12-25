@@ -172,7 +172,7 @@ def s_small(c, t, u, d):
     """How little wind it was: one flag, half awake."""
     sheet(c, SKY2, 'dots'); strip(c, 760, 1100, 760, 120, 26, OAK2, 16, sh=.9); disc(c, 760, 108, 22, GOLD, 11, sh=.5)
     flag(c, 772, 170, 560 + 20 * math.sin(t * 1.5), t * .45)
-    k = popin('sea11', 'small'); label(c, 'A SMALL GUST', 1400, 330, 100 * min(1.03, k), CREAM, NAVY, .02, sh=1.2) if k else None
+    k = popin('sea11', 'small'); label(c, 'A SMALL GUST', 1300, 720, 110 * min(1.03, k), CREAM, NAVY, .02, sh=1.2) if k else None
 SHOTS_b = [(S0('tst1') - .40, s_heads), (S0('tst2') - .06, s_quayside), (A('tst2', 'wants') - .25, s_look), (S0('tst3') - .06, s_planks), (S0('tst4') - .06, s_wobble), (S0('tst5') - .06, s_stop2), (A('tst5', 'we') - .1, s_repeat), (A('tst5', 'first') - .1, s_stones), (S0('f1') - .12, s_f1), (S0('tst7') - .06, s_upright), (S0('tst8') - .06, s_few), (A('tst8', 'there') - .1, s_problem),
  (S0('m1') - .10, s_m1), (S0('f2') - .10, s_f2), (S0('tst10') - .08, s_dead), (S0('tst11') - .06, s_file), (S0('f3') - .20, s_alone), (S0('tst12') - .06, s_across), (A('tst12', 'nobody') - .1, s_nobody), (A('tst12', 'letter') - .35, s_drawer),
  (S0('sea1') - .40, s_sunday), (A('sea1', 'quay') - .25, s_packed), (S0('sea2') - .06, s_family), (A('sea2', 'theyre') - .1, s_route), (S0('sea3') - .06, s_sails), (A('sea3', 'she') - .1, s_salute), (A('sea3', 'two') - .1, s_windows), (S0('sea4') - .10, s_gust1), (S0('sea5') - .08, s_breath), (S0('sea6') - .08, s_gust2), (S0('sea7') - .08, s_inside), (S0('sea8') - .08, s_down), (A('sea8', 'report') - .15, s_flags),
