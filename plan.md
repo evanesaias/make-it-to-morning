@@ -41,27 +41,27 @@ Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built t
 |---|---|---|---|
 | 4 | Dec 25, 5:00 AM | CHRISTMAS SPECIAL (Evan asked for this one): 3 AM on Christmas, thumps on the roof, then the carbon monoxide alarm | scheduled |
 | 5 | Dec 25, 5:00 PM | A bear standing outside your tent | scheduled |
-| 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | ready |
-| 7 | Dec 26, 5:00 PM | You fall through lake ice | ready |
-| 8 | Dec 27, 5:00 AM | Wolves around the cabin | ready |
-| 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | ready |
-| 10 | Dec 28, 5:00 AM | Boat capsized on a night sea | ready |
-| 11 | Dec 28, 5:00 PM | Lost on a desert hike with no water | ready |
-| 12 | Dec 29, 5:00 AM | A shark circling your kayak at dusk | ready |
-| 13 | Dec 29, 5:00 PM | Train dead in a tunnel | ready |
-| 14 | Dec 30, 5:00 AM | Moose blocking the trail | ready |
-| 15 | Dec 30, 5:00 PM | Flashlight dies deep in a cave | ready |
-| 16 | Dec 31, 5:00 AM | New Year's Eve firework that did not go off | ready |
-| 17 | Dec 31, 5:00 PM | Car stalled on the railroad tracks after midnight | ready |
+| 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | scheduling 2026-12-25 19:00 UTC |
+| 7 | Dec 26, 5:00 PM | You fall through lake ice | scheduling 2026-12-25 19:00 UTC |
+| 8 | Dec 27, 5:00 AM | Wolves around the cabin | scheduling 2026-12-25 19:00 UTC |
+| 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | scheduling 2026-12-25 19:00 UTC |
+| 10 | Dec 28, 5:00 AM | Boat capsized on a night sea | scheduling 2026-12-25 19:00 UTC |
+| 11 | Dec 28, 5:00 PM | Lost on a desert hike with no water | scheduling 2026-12-25 19:00 UTC |
+| 12 | Dec 29, 5:00 AM | A shark circling your kayak at dusk | scheduling 2026-12-25 19:00 UTC |
+| 13 | Dec 29, 5:00 PM | Train dead in a tunnel | scheduling 2026-12-25 19:00 UTC |
+| 14 | Dec 30, 5:00 AM | Moose blocking the trail | scheduling 2026-12-25 19:00 UTC |
+| 15 | Dec 30, 5:00 PM | Flashlight dies deep in a cave | scheduling 2026-12-25 19:00 UTC |
+| 16 | Dec 31, 5:00 AM | New Year's Eve firework that did not go off | scheduling 2026-12-25 19:00 UTC |
+| 17 | Dec 31, 5:00 PM | Car stalled on the railroad tracks after midnight | scheduling 2026-12-25 19:00 UTC |
 
 ## Week 2: Jan 1 to Jan 7
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 18 | Jan 1, 5:00 AM | Avalanche buries the trail | ready |
-| 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | ready |
-| 20 | Jan 2, 5:00 AM | Alligator by the canal | ready |
-| 21 | Jan 2, 5:00 PM | Flooded road at night | ready |
+| 18 | Jan 1, 5:00 AM | Avalanche buries the trail | scheduling 2026-12-25 19:00 UTC |
+| 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | scheduling 2026-12-25 19:00 UTC |
+| 20 | Jan 2, 5:00 AM | Alligator by the canal | scheduling 2026-12-25 19:00 UTC |
+| 21 | Jan 2, 5:00 PM | Flooded road at night | scheduling 2026-12-25 19:00 UTC |
 | 22 | Jan 3, 5:00 AM | Gas smell in the basement | building 2026-12-25 17:21 UTC |
 | 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | building 2026-12-25 17:21 UTC |
 | 24 | Jan 4, 5:00 AM | Rip current at sunset | todo |
