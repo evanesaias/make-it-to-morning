@@ -1,0 +1,72 @@
+from sound_more import *
+import ep18 as E
+# A work song in E minor: a horn without keys calls into the mountains, a bass walks, and the shovels are the drums. It stops for everything that is funny. At sunrise the same song is in G major, and everybody is in it.
+ROOM['boss'] = (.9, .22, 4200, .14); GAIN['boss'] = 1.12
+TOT = E.TOTAL; n = int(TOT * SR); V, M, X, B = Mix(TOT), Mix(TOT), Mix(TOT), Mix(TOT)
+hook, call, party, title, fast, rule, zero, yell, hello, alive, dog, photo, love, sun, found, hug, end = [E.L[k] for k, _, _ in E.PLAN]
+st = {f.__name__: (a, b) for (a, f), b in zip(E.SHOTS, E.STARTS[1:])}; shot = lambda k: st[k]; vox = put_voices(E, V); tt = np.arange(n) / SR; BT = .26
+# ---- beds: wind that never quite stops, and a warm morning ----
+wind = by_shot(E, dict(s_missing=1, s_who=.8, s_spat=.5, s_lights=1.0, s_gear=.8, s_dig=.8, s_title=.7, s_odds=.4, s_beac=.5, s_switch=.3, s_notme=.7, s_zerof=.8, s_hole=.8, s_over=.7, s_yell=.9, s_myth=.9, s_hello=.5, s_alive=.55, s_dogin=1.2, s_dogrun=1.0, s_dogsit=.8, s_good=.8, s_pic=1.1, s_easy=1.0, s_twenty=1.6, s_lucky=.9, s_sun=.5)); day = by_shot(E, dict(s_sun=.6, s_face=1, s_found=.6, s_cheer=.6, s_hug=.6, s_end=1))
+for ch in (0, 1): w = white(TOT)[:n]; g_ = .62 + .38 * np.sin(tt * .9 + 2.1 * ch) * np.sin(tt * .37 + ch); B.b[:, ch] += g_ * (wind * (filt(w, [160, 620], "band") * .27 + filt(w, [620, 1500], "band") * .085) + day * filt(w, [200, 900], "band") * .060)
+def horn(t, notes, g=.16, soft_=0.0, pan=0.0, echo_=.5):
+    q = t
+    for f, d in notes:
+        y = alphorn(f, d + .10, 1, soft_); M.add(reverb(y, 1.8, .6, 2800, .38, 61), q, g, pan)
+        if echo_: M.add(answers(y, .46, 2, .45, 1400), q, g * echo_)
+        q += d
+def song(t0, t1, g=.30, pos=0, fade=.10, **k):
+    x = worksong(BT, int((t1 - t0) / BT + .5), pos, **k); L_ = int((t1 - t0 + fade) * SR); x = x[:L_] * np.clip((L_ - np.arange(min(L_, len(x)))) / (fade * SR), 0, 1)[:, None]; M.add(x, t0, g); return pos + int((t1 - t0) / BT + .5)
+def pad_(t0, t1, notes, g=.17, cut=760, a=.3, r=.3, det=.005): M.add(pad(notes, t1 - t0, a, r, cut, det), t0, g)
+def digs(t0, t1, gap, g=.20, pan=0.0, seed=1): [(X.add(scrape_snow(.17, (seed + i) % 9 + 1), t0 + gap * i, g, pan), X.add(thump(72), t0 + gap * i + .05, g * .8, pan), X.add(snowslide(.22) * .6, t0 + gap * i + gap * .55, g * .55, pan)) for i in range(max(1, int((t1 - t0) / gap)))]
+def beep(t, f=1480, g=.06, d=.07, pan=0.0): X.add(reverb(beeper(d, f), .5, .12, 7000, .16), t, g, pan)
+# ---- 5:52 PM ----
+a, b = shot('s_wave'); d_ = b - a + .10; X.add(avalanche(d_, (.35, .55, .8, 1.0, 1.0)), 0, .92); X.add(sweep(30, 58, d_) * adsr(d_, .3, .05) * .5, 0, .30); [X.add(crackle_ice(.4, i + 2, .8), q, .16, p) for i, (q, p) in enumerate(((.05, -.6), (.52, .5), (1.02, -.3)))]; X.add(knock(230, .2), a + .46 * (b - a), .30, -.6); X.add(gasp(.32), .10, .20); [X.add(filt(crunch(.10), 2600), .165 * i, .20, .1 * (-1) ** i) for i in range(int(d_ / .165))]
+a, b = shot('s_missing'); X.add(under(avalanche(.9, (.7, .3, .05))), a - .02, .34); horn(a + .10, ((293.7, .42), (392.0, .80)), .15, .5, -.2, .8); X.add(reverb(thump(48), 1.2, .4, 900, .5), hook.at(9) - .02, .42)
+a, b = shot('s_who'); X.add(pop(430), a + .06, .22); q = hook.at(12) + .06; X.add(buzz(), q, .13); X.add(knock(300, .15), q, .26); M.add(upright(82.4, .9), q, .40); M.add(upright(77.8, .9), q + .26, .34)
+a, b = shot('s_inside'); d_ = b - a; X.add(under(avalanche(d_ + .1, (1, .9, 1, .9)), 520), a - .03, .52); [X.add(under(whoosh(.55, i % 2 == 0), 900) * 1.5, a + .10 + .60 * i, .34, .7 * (-1) ** i) for i in range(5)]; [X.add(under(knock(260 + 60 * i, .16), 700), a + .42 + .55 * i, .24, .3 * (-1) ** i) for i in range(5)]
+a, b = shot('s_swim'); d_ = b - a; X.add(avalanche(d_ + .06, (.8, 1, .9)), a - .03, .46); [X.add(filt(snowslide(.30), 3200), a + .02 + .349 * i, .36, .5 * (-1) ** i) for i in range(4)]; [X.add(gasp(.22, i + 1), a + .16 + .698 * i, .16) for i in range(2)]
+a, b = shot('s_spat'); q = E.SPAT; X.add(under(avalanche(.8, (.6, .2, 0)), 500), a, .22); [X.add(filt(rub(.10, 500, 3000), 3000), a + .02 + .09 * i, .10, .2 * (-1) ** i) for i in range(int((q - a) / .09))]; X.add(cork(), q - .02, .55); X.add(snow_thud(.7), q, .30); X.add(slide_whistle(420, 1500, .30), q + .02, .045); X.add(slide_whistle(1500, 520, .22), q + .32, .040); X.add(snow_thud(1.1), q + .54, .62); X.add(snowslide(.5), q + .56, .24); [X.add(mbox(f, .5), q + .95 + .07 * i, .035, .4 * (-1) ** i) for i, f in enumerate((1568.0, 1318.5, 1568.0, 1244.5))]
+# ---- lights on the mountain ----
+a, b = shot('s_lights'); q = party.at(4) - .10; pad_(a, b + .1, (82.4, 123.5, 196.0, 246.9), .24, 720, .5, .2); [X.add(filt(crunch(.10), 2000), a + .10 + .135 * i, .05 + .010 * i, -.5 + .09 * i) for i in range(12)]; [X.add(shimmer((f,), .04, .7), a + .15 + .16 * i, .030, -.6 + .2 * i) for i, f in enumerate((987.8, 1318.5, 1174.7, 1568.0, 1318.5))]; horn(q, ((392.0, .30), (587.3, .75)), .20, 0, 0, .5); X.add(filt(mumble(.8, 210, 4), [500, 3000], 'band') * 2.2, q + .35, .05, .5)
+a, b = shot('s_gear'); h = party.at(11) + .02; X.add(whoosh(.30), h - .30, .16); X.add(knock(420, .14), h + .06, .40); X.add(knock(610, .08), h + .13, .16); X.add(twang(300, .3), h + .36, .16); X.add(click(1700), h + .42, .20); X.add(filt(zipper(.22), 6000), h + .50, .10); q = party.at(14); X.add(whoosh(.30), q - .32, .20, .4); X.add(clank(430, .7), q, .26, .3); X.add(thump(90), q, .24, .3)
+P_ = song(party.t0 + .02 + BT * 8, shot('s_dig')[0], .30, 0, dig=0)
+a, b = shot('s_dig'); P_ = song(a, b - .02, .36, 4, dig=1.4); digs(a + .04, b, .278, .24, .3); digs(a + .2, b, .62, .12, -.5, 4)
+a, b = shot('s_title'); pad_(a, b + .1, (98.0, 146.8, 196.0, 246.9, 293.7, 392.0), .34, 1700, .02, .25, .004); horn(a + .02, ((293.7, .22), (392.0, .22), (493.9, .36), (587.3, .85)), .24, 0, 0, .3); X.add(boom(1.6, 49), a + .02, .44); X.add(whoosh(.22), a - .18, .16); digs(a + .30, b, .294, .13, 0, 2)
+# ---- what everybody knows ----
+a, b = shot('s_odds'); q = fast.at(5); e_ = fast.at(9); song(a + .02, q - .04, .28, 0, dig=0); X.add(scrape_snow(q - a - .1, 4) * .8, a + .05, .10); X.add(pop(520), fast.at(3) - .15, .15); X.add(ding(1174.7), fast.words[3][2] + .02, .055); [X.add(tick(1700 - 200 * (i % 2)), q + .02 + .17 * i, .13) for i in range(max(1, int((e_ - q) / .17)))]; X.add(creak(.5, 210, 170, 5), q + .10, .10); X.add(slide_whistle(1300, 260, .50), e_ + .02, .060); X.add(scrape_snow(.55, 6), e_ + .02, .34); X.add(whoosh(.5, False), e_, .24); X.add(snow_thud(1.0), e_ + .54, .40); M.add(upright(73.4, .8), e_ + .56, .34)
+# ---- beep ----
+a, b = shot('s_beac'); pad_(a, b, (82.4, 123.5, 164.8), .20, 500, .1, .1); [beep(a + .06 + .345 * i, 880, .055) for i in range(int((b - a) / .345))]; [X.add(under(thump(60)), a + .06 + .345 * i, .20) for i in range(int((b - a) / .345))]
+a, b = shot('s_switch'); f_ = rule.at(10); song(a + .02, f_ - .16, .30, 0, dig=0, comp=True); [beep(a + .10 + .26 * i, 880, .030, .05, .4 * (-1) ** i) for i in range(int((rule.at(7) - a - .16) / .26))]
+for i in range(3): X.add(click(1500 + 250 * i), f_ - .06 + .16 * i, .40, (-.5, 0, .5)[i]); X.add(knock(700, .05), f_ - .06 + .16 * i, .12, (-.5, 0, .5)[i]); beep(f_ + .01 + .16 * i, (1174.7, 1480.0, 1760.0)[i], .055, .09, (-.5, 0, .5)[i])
+a, b = shot('s_notme'); X.add(pop(600), a + .10, .16); [M.add(upright(f, .5), a + .02 + .26 * i, .34) for i, f in enumerate((98.0, 123.5, 146.8))]; [beep(a + .30 + .4545 * i, 880, .085) for i in range(4)]; X.add(whoosh(.2), a + .24, .08); M.add(upright(138.6, .9), rule.at(14) + .02, .40)      # one wrong note for the one who has not switched
+a, b = shot('s_zerof'); z_ = zero.at(2); k_ = a + .02; g_ = .20
+while k_ < z_ - .02: beep(k_, 1480, .050, .035); k_ += g_; g_ = max(.055, g_ * .82)
+X.add(beeper(.42, 1760), z_ - .02, .042); M.add(upright(82.4, .8), z_, .36)
+a, b = shot('s_hole'); q = zero.at(6); digs(zero.words[5][2] - .02, q - .08, .125, .34, .1); X.add(gasp(.2), q - .16, .08); M.add(tuba(73.4, .34), q + .02, .16); M.add(tuba(69.3, .55), q + .32, .16)
+a, b = shot('s_over'); m0, m1, z_ = zero.at(7), zero.at(9) + .10, zero.at(10); [X.add(filt(crunch(.09), 1900), m0 + .02 + .072 * i, .13, .7 * math.sin(i * 1.3) if False else .7 * np.sin(i * 1.3)) for i in range(int((m1 - m0) / .072))]; song(m0, z_ - .04, .26, 0, dig=0); X.add(beeper(.36, 1760), z_ - .02, .036); [beep(z_ + .42 + .09 * i, 1760, .030, .035) for i in range(5)]; M.add(upright(82.4, .8), z_, .34); M.add(upright(77.8, .8), z_ + .30, .30); M.add(upright(73.4, .8), z_ + .60, .28)
+# ---- hello ----
+a, b = shot('s_yell'); X.add(breath_in(.55, .4), b - .60, .16)
+a, b = shot('s_myth'); q = yell.at(12); [X.add(filt(partyhorn(.30, 196.0), 1500), a + .25 + .62 * i, .030, -.5) for i in range(3)]; [X.add(plip(900 - 80 * i), yell.at(7) + .30 * i, .05, .5) for i in range(3)]; X.add(stamp_(), q - .01, .62); song(a + .05, q - .05, .20, 8, dig=0, comp=False)
+a, b = shot('s_hello'); hx = resample_poly(vox['hello'], 1, 1); X.add(answers(hx, .33, 3, .62, 2300, stop=alive.t0 - hello.t0 - .04), hello.t0, .95)      # the mountains say hello, too, until somebody wants quiet
+a, b = shot('s_alive'); q = alive.at(1); X.add(shutter() * 0, a, 0); X.add(reverb(knock(180, .2), .8, .2, 2500, .4), a + .01, .20); r_ = b - q + .25; X.add(roar(r_, 2), q + .30, .30); X.add(shouting('ep18', r_, 4), q + .34, .34); M.add(worksong(.22, 8, 0, 'horn', dig=0, major=True), q + .32, .30); digs(q + .45, b, .16, .20, -.2, 3)
+# ---- midnight: a professional ----
+a, b = shot('s_dogin'); pad_(a, b + .1, (98.0, 146.8, 196.0, 293.7), .26, 1000, .1, .15); horn(a + .10, ((293.7, .20), (293.7, .10), (392.0, .32), (493.9, .22), (587.3, .80)), .24, 0, 0, .6); X.add(boom(1.4, 46), dog.at(5) - .02, .40); X.add(bell(196.0, 2.2), a + .02, .040, -.4)
+a, b = shot('s_dogrun'); X.add(panting(b - a - .15, 6.2), a, .26); [X.add(filt(crunch(.08), 2400) + .6 * thump(110)[:int(.08 * SR)], a + .02 + (b - a) * u, .14 + .20 * u) for u in np.cumsum([.105] * 9)[:8]]; [M.add(pluck((196.0, 246.9, 293.7, 392.0)[i % 4], .16, 3000), a + .02 + .13 * i, .16 + .012 * i) for i in range(int((b - a) / .13))]; X.add(rings(.5), a + .3, .04)
+a, b = shot('s_dogsit'); X.add(snow_thud(.5), a + .02, .30, .4); X.add(panting(max(.2, E.BARK - a - .75), 4.2, 3), a + .30, .11, .4); [X.add(reverb(bark(seed=i + 1, f0=240 + 12 * i), .7, .15, 5200, .18), E.BARK + .32 * i, .56, .3) for i in (0, 1)]
+a, b = shot('s_good'); q = dog.at(17); [X.add(rub(.09, 500, 3200), a + .10 + .285 * i, .12, .3) for i in range(int((q - a) / .285))]; M.add(upright(98.0, .5), a + .05, .28); M.add(upright(146.8, .5), a + .31, .24); [M.add(pluck(f, .4, 1500), dog.t1 + .02 + .26 * i, .20) for i, f in enumerate((246.9, 233.1))]; X.add(animal_breath(.62, True, 4, .5), dog.t1 + .04, .30, .4)      # a sigh from somebody who has done his job
+# ---- 3 AM ----
+a, b = shot('s_pic'); X.add(flutter(.30, 13), a + .02, .20); pad_(a, b + .1, (82.4, 123.5, 196.0), .16, 520, .4, .2); [M.add(reverb(mbox(f, 1.4), 1.2, .4, 5200, .35), a + .30 + .52 * i, .065, .2 * (-1) ** i) for i, f in enumerate((587.3, 784.0, 987.8, 880.0, 784.0, 1174.7, 987.8))]; X.add(scribble(.24, 5), photo.at(6) - .03, .26); X.add(scribble(.28, 7), photo.at(8) - .03, .26); [X.add(ding(f), t_ + .22, .035) for f, t_ in ((1174.7, photo.at(6)), (1480.0, photo.at(8)))]
+a, b = shot('s_easy'); X.add(flutter(.20, 14), a + .12, .16, .2); [X.add(knock(520, .05), a + .92 + .37 * i, .16, .2) for i in range(5)]; X.add(whoof(.3) * .3, photo.t1 + .02, .12, .4); M.add(tuba(98.0, .3), a + .30, .10); M.add(tuba(92.5, .3), a + .82, .10); M.add(tuba(87.3, .3), a + 1.34, .10); M.add(tuba(82.4, .6), a + 1.86, .11)
+a, b = shot('s_twenty'); lb = shot('s_lucky')[1]; pad_(a, lb + .1, (98.0, 146.8, 246.9, 293.7), .24, 900, .9, .5, .006); song(a + .05, b, .24, 0, lead='horn', dig=1.2); [digs(a + .1 + .13 * i, b, .62 + .05 * i, .060, (-.7, .6, -.2, .8, -.5)[i], i) for i in range(5)]
+[X.add(boom(.7, 60), q, .20) for q in (love.at(4) - .02,)]; X.add(pop(500), love.at(13) - .14, .10)
+a, b = shot('s_lucky'); [M.add(reverb(reed(f, d_), 1.4, .5, 2600, .4), a + .06 + q, .095) for f, q, d_ in ((293.7, 0, .50), (392.0, .52, .26), (493.9, .78, .76), (440.0, 1.56, .60))]; X.add(gulps(1), a + .30, .10, -.3); X.add(animal_breath(.55, True, 2, .3), a + .80, .15, .4)
+# ---- 7:50 AM ----
+a, b = shot('s_sun'); f1 = shot('s_face')[1]; pad_(a, E.GOLD + .55, (98.0, 146.8, 196.0, 246.9, 293.7, 392.0, 493.9), .40, 1900, 1.6, .30, .005); [X.add(reverb(chirps(i + 5, 3500 + 170 * i, 5), .9, .2, 6500, .12, 44), a + .25 + .50 * i, .055, (-.6, .6, -.2, .4)[i % 4]) for i in range(5)]; horn(a + .55, ((293.7, .30), (392.0, .30), (587.3, 1.0)), .14, .4, -.2, .5)
+q = E.GOLD; X.add(reverb(shimmer(tuple(784.0 * 2 ** (k / 12) for k in (0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24)), .045, 1.2), 1.8, .6, 9000, .5), q - .04, .070); X.add(whoosh(.5), q - .05, .10)
+q = E.MATCH; X.add(flutter(.22, 14), q - .22, .22, .4); X.add(ding(1568.0), q + .02, .10); X.add(ding(2093.0), q + .10, .06); [X.add(gasp(.30, i + 2), q + .12 + .10 * i, .14, (-.6, .6, -.2)[i]) for i in range(3)]
+# ---- the song, once more, with everybody ----
+a = shot('s_found')[0]; e_ = TOT - .02; q = found.t1 - .02; X.add(boom(1.3, 52), a + .02, .34); [X.add(roar(d_, s_, claps=70, wh=2), t_, g_) for d_, s_, t_, g_ in ((2.9, 5, q, .34), (2.4, 6, hug.t1 - .2, .15))]; X.add(shouting('ep18', 1.8, 8), q + .02, .32); M.add(worksong(.24, int((e_ - q - .30) / .24), 0, 'horn', dig=1.0, major=True), q, .42); pad_(q, e_ - .25, (98.0, 146.8, 196.0, 246.9, 293.7, 392.0, 587.3), .28, 2000, .05, .3, .004); [M.add(mbox(f, .9), q + .24 * i, .045, .4 * (-1) ** i) for i, f in enumerate((587.3, 784.0, 987.8, 1174.7, 987.8, 784.0, 1174.7, 1568.0))]
+X.add(reverb(bark(seed=3), .7, .15, 5200, .18), hug.at(1) + .30, .34, .5); X.add(rub(.35, 200, 1200), shot('s_hug')[0] + .10, .20); [X.add(squeak(.10, 700 + 60 * i), shot('s_hug')[0] + .30 + .22 * i, .030) for i in range(3)]; X.add(filt(slurp(.4), 2600), shot('s_hug')[0] + .80, .14, .3)
+[X.add(beeper(.05, 2093), end.t1 + .32 + .22 * i, .035) for i in range(4)]; X.add(animal_breath(.5, True, 6, .4), end.t1 + .10, .18, .4); X.add(shutter(), E.FLASH - .06, .60); X.add(power_up(.5)[:int(.4 * SR)] * .4, E.FLASH - .5, .04)
+M.b *= 1.12; X.b *= 1.0
+clear_words(E, V, M, X, B, more={'hook': 10, 'call': 9, 'title': 11, 'hello': 9, 'alive': 10, 'found': 11, 'end': 12, 'hug': 10, 'zero': 13, 'rule': 13, 'love': 13, 'fast': 12, 'dog': 10.5, 'party': 9}); shot_levels(E, V, M, X, B); mixdown(E, 'ep18', V, M, X, B)

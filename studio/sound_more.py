@@ -586,3 +586,66 @@ def walking(pos, n, beat=.32, cool=True):
 def tapejump(x, d=.20, way=-1, speed=3.4):
     """What was just said, run back (-1) or on (1) through a tape head. x: some mono sound of the last second."""
     y = np.interp(np.arange(0, len(x) - 1, speed), np.arange(len(x)), x); y = (y[::-1] if way < 0 else y)[-int(d * SR):]; y = np.tanh(filt(y, [600, 3600], 'band') * 3) * .5; t = T(len(y) / SR)[:len(y)]; y = y + .12 * np.sin(2 * np.pi * np.cumsum(np.linspace(900, 2400, len(y)) if way > 0 else np.linspace(2400, 900, len(y))) / SR); return y * np.clip(np.minimum(np.arange(len(y)), np.arange(len(y))[::-1]) / (.012 * SR), 0, 1)
+
+# ---------- an avalanche and a search party (night 18) ----------
+def avalanche(d=3.0, v=1.0, seed=18):
+    """A mountainside comes down. No note in it anywhere: noise in three floors that tumbles, heavy blows inside, and grit on top. v: how much of it, a number or a curve."""
+    n = int(d * SR); r = np.random.default_rng(seed); v = np.interp(np.arange(n), np.linspace(0, n, len(v)), v) if np.ndim(v) else np.full(n, float(v)); roll = lambda k, a: 1 - a + a * np.interp(np.arange(n), np.linspace(0, n, int(d * k) + 3), r.uniform(0, 1, int(d * k) + 3)); x = filt(r.normal(0, 1, n), [34, 150], 'band') * 3.4 * roll(7, .5) + filt(r.normal(0, 1, n), [150, 800], 'band') * 1.25 * roll(11, .6) + filt(r.normal(0, 1, n), [800, 5200], 'band') * .34 * roll(17, .7) * v
+    for q in np.sort(r.uniform(0, max(.05, d - .3), int(d * 9))): b = blow(.35, int(q * 991) % 97 + 1, 45, 900, .05) * r.uniform(.4, 1.3); i = int(q * SR); m = min(len(b), n - i); x[i:i + m] += b[:m] * 1.1
+    return peak1(np.tanh(x * .9) * v) * adsr(d, .015, .06)
+def alphorn(f, d=1.2, seed=1, soft_=0.0):
+    """Twelve feet of wood on a mountain: the lips find the note from below, it opens slowly, and only then it trembles. soft_: 1 is far away."""
+    r = np.random.default_rng(int(f) + seed); t = T(d); n = len(t); op = np.clip(t / .20, 0, 1) ** .7 * (1 - .40 * np.clip((t - d * .55) / (d * .45), 0, 1)) * (1 - .45 * soft_); ph = 2 * np.pi * np.cumsum(f * (1 - .055 * np.exp(-t / .032)) * (1 + .0036 * np.sin(2 * np.pi * 4.7 * t) * np.clip((t - .35) / .4, 0, 1))) / SR
+    y = sum(np.sin(k * ph + .3 * k) * k ** -.35 * np.exp(-(k - 1) * (1.05 - .80 * op)) for k in range(1, 15)) + filt(r.normal(0, 1, n), [f * .8, min(9000, f * 4)], 'band') * .10 * np.exp(-t / .10); return peak1(y * np.clip(t / .055, 0, 1) ** 1.3 * np.clip((d - t) / min(.24, d * .4), 0, 1))
+def answers(x, gap=.46, n=3, fall=.42, cut=1500, stop=None):
+    """What the mountains say to that: the same again, later, duller, from another side. Only the echoes, not the sound itself. stop: the second at which it is suddenly quiet."""
+    out_ = np.zeros((int(len(x) + (gap * n + 1.2) * SR), 2))
+    for i in range(1, n + 1): y = filt(filt(x, cut / i ** .5), 160, 'high'); y = reverb(y, .9, .22, cut, .5, 50 + i); p = (-.6, .55, -.3)[i % 3]; k = int(gap * i * SR); m = min(len(y), len(out_) - k); out_[k:k + m, 0] += y[:m, 0] * fall ** i * (1 - p); out_[k:k + m, 1] += y[:m, 1] * fall ** i * (1 + p)
+    if stop: j = int(stop * SR); out_ = out_[:j] * np.clip((j - np.arange(min(j, len(out_)))) / (.02 * SR), 0, 1)[:, None]
+    return out_
+SEEK = ((293.7, 1), (392.0, 1), (493.9, 2), (440.0, 1), (392.0, 1), (587.3, 2), (493.9, 1), (440.0, 1), (392.0, 2), (440.0, 1), (493.9, 1), (392.0, 2))      # our own, for the search: notes a horn without keys can play
+SEEKC = ((82.4, (196.0, 246.9)), (130.8, (196.0, 329.6)), (98.0, (246.9, 293.7)), (146.8, (220.0, 370.0)))      # E minor, C, G, D: half a bar each
+SEEKJ = ((98.0, (246.9, 293.7)), (130.8, (261.6, 329.6)), (98.0, (246.9, 392.0)), (146.8, (293.7, 370.0)))      # the same at sunrise: G, C, G, D
+def worksong(beat=.26, n=16, pos0=0, lead=None, low=True, comp=True, dig=1.0, major=False, shift=1.0):
+    """What one sings with a shovel in the hand. n: how many eighths, from eighth pos0 on. lead: 'horn', 'reed', 'mbox', 'flute' or None. dig: how loud the shovels are, on two and four."""
+    x = np.zeros((int((n * beat + 2.2) * SR), 2))
+    def put(y, t, g=1.0, p=0.0): y = np.stack([y * (1 - p), y * (1 + p)], 1) if y.ndim == 1 else y; i = int(t * SR); m = min(len(y), len(x) - i); x[i:i + m] += y[:m] * g if m > 0 else 0
+    C_ = SEEKJ if major else SEEKC
+    for i in range(n):
+        q = pos0 + i; root, ch = C_[(q // 4) % 4]; t = i * beat
+        if low and q % 4 in (0, 2): put(upright(root * (1 if q % 4 == 0 else 1.5) * shift, beat * 1.9), t, .95)
+        if comp and q % 2 == 1: [put(pluck(f * shift, .26, 2600), t, .20, .25 * (-1) ** j) for j, f in enumerate(ch)]
+        if dig and q % 4 == 2: put(scrape_snow(.20, q % 5 + 1), t - .03 if t > .03 else t, .34 * dig, -.2); put(clank(520, .5), t, .05 * dig, .2)
+        if dig and q % 4 == 0: put(crunch(.12), t, .30 * dig, .2)
+    if lead:
+        pos = 0; tot = sum(b for _, b in SEEK)
+        for r_ in range((pos0 + n) // tot + 1):
+            for f, b in SEEK:
+                if pos >= pos0 and pos < pos0 + n: d = b * beat; put({'horn': lambda: reverb(alphorn(f * shift, d * 1.05 + .10), 1.6, .5, 3000, .35, 61), 'reed': lambda: reed(f * shift, d * .95), 'mbox': lambda: mbox(f * 2 * shift, 1.1) * .5, 'flute': lambda: flute(f * shift, d * 1.15) * .7}[lead](), (pos - pos0) * beat, .60)
+                pos += b
+    return x
+def shouting(ep, d=1.6, seed=3, words=('Yeah!', 'Woo hoo!', 'Yay!', 'Woo!', 'Hooray!', 'Yes!'), n=16, wet=.35, name='sh'):
+    """A dozen people who are very glad, each in their own voice and at their own moment."""
+    r = np.random.default_rng(seed); V_ = ('am_fenrir', 'af_bella', 'am_puck', 'af_nicole', 'am_eric', 'af_sky', 'am_liam', 'bf_emma', 'bm_lewis', 'af_sarah'); x = np.zeros((int((d + 1.2) * SR), 2))
+    for i in range(n): w, v = words[i % len(words)], V_[(i * 3) % len(V_)]; y = peak1(spoken(ep, f'{name}{i % len(words)}_{v}', w, v, 1.0)); k = int(r.uniform(0, d * .55) * SR) if i > 1 else int(.04 * i * SR); m = min(len(y), len(x) - k); p = r.uniform(-.8, .8); g = r.uniform(.45, 1); y = resample_poly(y, 100, int(100 * r.uniform(.94, 1.10))); m = min(len(y), len(x) - k); x[k:k + m, 0] += y[:m] * g * (1 - p); x[k:k + m, 1] += y[:m] * g * (1 + p)
+    y = reverb(x, 1.0, .25, 5000, wet, 63); return y / np.abs(y).max()
+def shutter(): return np.concatenate([click(2400) * 1.3, np.zeros(int(.045 * SR)), click(1300) * 1.1, filt(white(.05), [1200, 7000], 'band') * decay(.05, .012) * .6])      # a camera
+# The three below were found by a search with whatis.py as the judge (Dog .46 and Bark .44, Animal .53 and Dog .29, Applause .24 and Crowd .23 and Cheering .17), after the first tries were a pig and a speech
+def bark(d=.19, f0=240.0, seed=1, peak=2.06, end=.97, at=.495, noise=.74, f1=670.0, f1b=1.51, f2=1039.0, f3=2690.0, bw=1.1, rough=.21, sat=6.0, att=.0214, dec=.53, hi=.23):
+    """A big dog says it once. Two of them .32 apart is what the tagger was sure of. f0=337 is a smaller dog."""
+    r = np.random.default_rng(seed); n = int(d * SR); u = np.arange(n) / n; f = f0 * np.where(u < at, .75 + (peak - .75) * np.sin(np.pi / 2 * u / at), peak + (end - peak) * (np.maximum(0, u - at) / (1 - at)) ** .8); w = np.interp(np.arange(n), np.linspace(0, n, 12), r.normal(0, 1, 12)); ph = np.cumsum(f * (1 + .03 * w)) / SR; pul = np.exp(-(ph % 1) * 7); x = np.diff(np.concatenate([[0], pul])) * 3 * (1 - rough * (np.floor(ph) % 2)) + r.normal(0, 1, n) * noise * (.3 + .7 * pul) * .35
+    op = np.sin(np.pi * np.clip(u * 1.15, 0, 1)) ** .8; y = reson(x, f1, 90 * bw) * (1 - op) + reson(x, f1 * f1b, 110 * bw) * op + reson(x, f2, 140 * bw) * .8 + reson(x, f3, 220 * bw) * hi; return np.tanh(y / np.abs(y).max() * sat) * np.clip(u * d / att, 0, 1) * np.clip((1 - u) / dec, 0, 1) ** 1.1
+def panting(d=1.4, rate=4.2, seed=1):
+    """A dog that has run up a mountain and would do it again."""
+    r = np.random.default_rng(seed); x = np.zeros(int((d + .4) * SR)); i = 0
+    while i / rate < d:
+        for q, L_, k, g in ((0, .1026, 1.0, 1.0), (.5 / rate, .1072, 1.25, .4255)): n = int(L_ * r.uniform(.9, 1.1) * SR); u = np.arange(n) / n; w = r.normal(0, 1, n); y = reson(w, 1100 * k, 202) + reson(w, 1896 * k, 243) * 1.16 + reson(w, min(9000, 6447 * k), 404) * .86; y = y / np.abs(y).max() + .28 * np.sin(2 * np.pi * 170 * np.arange(n) / SR) * (k == 1); j = int((i / rate + q) * SR); x[j:j + n] += y * np.sin(np.pi * u ** .8) ** 1.6 * g * r.uniform(.8, 1)
+        i += 1
+    return x
+def roar(d=1.8, seed=1, claps=56, wh=1, warble=.73, lo=.22):
+    """A lot of happy people from a little way off: breath, long vowels, clapping, one of them can whistle. Lay some shouting() over it."""
+    r = np.random.default_rng(seed); n = int(d * SR); w = r.normal(0, 1, n); m_ = int(d * 9) + 2; y = sum(filt(w, [a, a * 1.595], 'band') * b * (1 - warble + warble * np.interp(np.arange(n), np.linspace(0, n, m_), r.uniform(0, 1, m_))) for a, b in ((520, 1), (1050, .8), (1900, .5), (3000, .3)))
+    for _ in range(28): L_ = r.uniform(.4, min(1.1, d * .8)); k = int(r.uniform(0, max(.01, d - L_)) * SR); t = T(L_); f0 = r.uniform(190, 520); ph = np.cumsum(f0 * (1 + r.uniform(-.15, .3) * t / L_ + .02 * np.sin(2 * np.pi * r.uniform(4, 7) * t))) / SR; s = np.diff(np.concatenate([[0], np.exp(-(ph % 1) * 6)])) * 3; v = reson(s, r.uniform(600, 900), 110) + reson(s, r.uniform(1100, 1700), 140) * .8 + reson(s, 2700, 220) * .4; v = v / np.abs(v).max() * np.sin(np.pi * t / L_) ** .7 * r.uniform(.2, 1) * lo; m = min(len(v), n - k); y[k:k + m] += v[:m]
+    for _ in range(int(claps * d / 1.8)): k = int(r.uniform(0, max(.01, d - .1)) * SR); c = clap() * r.uniform(.1, .5); m = min(len(c), n - k); y[k:k + m] += c[:m]
+    for i in range(wh): L_ = r.uniform(.3, .5); k = int(r.uniform(0, max(.01, d - L_)) * SR); v = whistle(r.uniform(1900, 2700), L_, i, .8) * .30; m = min(len(v), n - k); y[k:k + m] += v[:m]
+    return y / np.abs(y).max() * np.clip(np.arange(n) / SR / .02, 0, 1) * np.clip((d - np.arange(n) / SR) / .3, 0, 1)
