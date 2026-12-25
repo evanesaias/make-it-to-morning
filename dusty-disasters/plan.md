@@ -16,6 +16,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 - Nobody looks at a video between the run that makes it and the public, so the checks in GUIDE.md are the last ones. If something is not good enough, leave it `todo`.
 - If the time of a video has passed or is less than an hour away, use the next free time and write it here. If YouTube refuses more uploads that day, do the earliest first and finish in the next run.
 - If he asks for a change to the look or the voice, write it in GUIDE.md and use it in every later video.
+- To check once, by the first run after DS01 (Dec 25, 5:00 PM Central): is it public, and does `vidiq_video_comments` answer? An error means comments are off, which usually means the channel is set as made for kids, and then it cannot earn from most ads. In that case tell Evan in one sentence: YouTube Studio, Settings, Channel, Advanced settings, "No, set this channel as not made for kids". Write the answer here and delete this line.
 
 ## Week 1: Dec 25, 2026 to Dec 29, 2026
 

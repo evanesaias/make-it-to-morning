@@ -1,7 +1,7 @@
 # Night 20: The Leash
 
 - Goes out: Saturday, Jan 2, 2027, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: TikTok scheduled, YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
 - Length: 72.7 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 90162ed0-2ccd-4253-96a2-efe9017db39d (named "Night 20 - The Leash")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/691838644e4156ea8093fc260b4d55a807e44fd6/night-020.mp4 (branch outbox-w2, night-020.mp4)

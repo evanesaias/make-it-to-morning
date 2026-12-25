@@ -1,7 +1,7 @@
 # Night 10: The Bird
 
 - Goes out: Monday, Dec 28, 2026, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled on YouTube (https://youtube.com/shorts/zDSl46bDKig) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 66.7 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: b6293064-26c9-48cf-b577-42ac45e2bad5 (named "Night 10 - The Bird")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/39683999dddd8b6fbcdfbb2a6f84246f14d50ed0/night-010.mp4 (branch outbox-w1, night-010.mp4)

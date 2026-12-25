@@ -1,7 +1,7 @@
 # Night 8: No Moon Tonight
 
 - Goes out: Sunday, Dec 27, 2026, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled on YouTube (https://youtube.com/shorts/O-b23pqxW3c) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 66.4 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 629503ae-81b8-4b77-ad93-45c9945dd9f2 (named "Night 8 - No Moon Tonight")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/1c776238ac01f92f225c8e82e3d38ce3beade88d/night-008.mp4 (branch outbox-w1, night-008.mp4)

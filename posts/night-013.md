@@ -1,7 +1,7 @@
 # Night 13: Do Not Blink
 
 - Goes out: Tuesday, Dec 29, 2026, 5:00 PM Pacific (Dec 30, 01:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled on YouTube (https://youtube.com/shorts/Rfm4M1ue-gk) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 71.2 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: ae09db85-e1fa-4b50-8797-c377380f040f (named "Night 13 - Do Not Blink")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/d2340ba5ea3bbef32cf74ba653f860018b35f666/night-013.mp4 (branch outbox-w1, night-013.mp4)

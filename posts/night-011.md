@@ -1,7 +1,7 @@
 # Night 11: The Cactus
 
 - Goes out: Monday, Dec 28, 2026, 5:00 PM Pacific (Dec 29, 01:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled on YouTube (https://youtube.com/shorts/qVbn61HZAXI) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 71.1 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: f6b034d4-26bf-4f31-9f77-c907d000f828 (named "Night 11 - The Cactus")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/39683999dddd8b6fbcdfbb2a6f84246f14d50ed0/night-011.mp4 (branch outbox-w1, night-011.mp4)

@@ -1,7 +1,7 @@
 # Night 17: The Sign
 
 - Goes out: Thursday, Dec 31, 2026, 5:00 PM Pacific (Jan 1, 01:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: TikTok scheduled, YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
 - Length: 72.5 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 3ef76816-1fd1-4e4b-9e55-1e123c2720d1 (named "Night 17 - The Sign")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/21e7591d9f42d6cd4f47e861be655f182c87ef00/night-017.mp4 (branch outbox-w1, night-017.mp4)

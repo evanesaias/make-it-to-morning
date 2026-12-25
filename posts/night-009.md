@@ -1,7 +1,7 @@
 # Night 9: The Knock
 
 - Goes out: Sunday, Dec 27, 2026, 5:00 PM Pacific (Dec 28, 01:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled on YouTube (https://youtube.com/shorts/Ak8bfDCItNw) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 70.5 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: fad9fbb3-0d86-46cf-a65e-1b05edd449f6 (named "Night 9 - The Knock (final)"). Do not use the older import "Night 9 - The Knock" (cdc6eb51): its last caption is cut in two
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/db008a96cc5aaa8bf5ac02ed27bc92413f8f6664/night-009.mp4 (branch outbox-w1, night-009.mp4)

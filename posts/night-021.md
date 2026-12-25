@@ -1,7 +1,7 @@
 # Night 21: Turn Around
 
 - Goes out: Saturday, Jan 2, 2027, 5:00 PM Pacific (Jan 3, 01:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: TikTok scheduled, YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
 - Length: 69.6 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: f16f4d32-88fc-4383-a3ed-22f80c7e1f9b (named "Night 21 - Turn Around")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/691838644e4156ea8093fc260b4d55a807e44fd6/night-021.mp4 (branch outbox-w2, night-021.mp4)

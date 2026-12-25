@@ -1,7 +1,7 @@
 # Night 12: Laps
 
 - Goes out: Tuesday, Dec 29, 2026, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled on YouTube (https://youtube.com/shorts/8p9xQMzkmJo) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 71.2 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: f0d165f9-1b13-4027-83b3-08ed6f6e67b2 (named "Night 12 - Laps")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/de11dfbd8213f4a9155cafce2ade9131e12d9e3d/night-012.mp4 (branch outbox-w1, night-012.mp4)

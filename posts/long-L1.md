@@ -1,7 +1,7 @@
 # Long 1: Seven Nights Snowed In
 
 - Goes out: Sunday, Dec 27, 2026, 12:00 PM Pacific (20:00 UTC), YouTube only
-- Status: ready, not approved. Evan was sent the video and the thumbnail in the chat of the run that built it (Dec 24); his yes is still needed before anything is posted
+- Status: YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
 - Length: 8:46 (526.1 seconds), 1920x1080, 30 fps, 90.1 MB
 - vidIQ uploadId (video): 76d3ed6d-603a-45f6-86eb-617da268b035
 - vidIQ imageId (thumbnail): 88e1743e-e2a2-4189-a046-a072a0d4e696

@@ -1,7 +1,7 @@
 # Night 15: The Echo
 
 - Goes out: Wednesday, Dec 30, 2026, 5:00 PM Pacific (Dec 31, 01:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled on YouTube (https://youtube.com/shorts/9E0LnIqnxSI) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 74.5 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 1335de84-b4f3-42a8-ab88-d8784872123a (named "Night 15 - The Echo")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/a9c89fcc417efa41b98b34fc1d6c362e5a2e207a/night-015.mp4 (branch outbox-w1, night-015.mp4)

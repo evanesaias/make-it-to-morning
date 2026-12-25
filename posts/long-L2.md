@@ -1,7 +1,7 @@
 # Long 2: Five Lights (the fire lookout tower)
 
 - Goes out: Sunday, Jan 3, 2027, 12:00 PM Pacific (20:00 UTC), YouTube only
-- Status: ready, not approved. Evan's yes is needed (with the Shorts of the same week) before anything is posted
+- Status: YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
 - Length: 9:53 (593.0 seconds), 1920x1080, 30 fps, 89.9 MB
 - vidIQ uploadId (video): 839c993d-7ed1-40f0-9121-7a6635de4176
 - vidIQ imageId (thumbnail): 855c65fe-f8b8-47ba-926f-b1249761fc5f

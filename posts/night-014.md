@@ -1,7 +1,7 @@
 # Night 14: The Antlers
 
 - Goes out: Wednesday, Dec 30, 2026, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled on YouTube (https://youtube.com/shorts/-I1Al3t9jJU) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 74.1 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 1c0f97cf-42d1-4a8a-a38c-a655ed94bbab (named "Night 14 - The Antlers")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/309efd4d0a2a394b455aedec0a11b404f5a8c290/night-014.mp4 (branch outbox-w1, night-014.mp4)

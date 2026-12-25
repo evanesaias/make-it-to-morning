@@ -40,4 +40,4 @@ L1 and L2 show the files and the pace, not a template: every long video needs it
 Public file: branch `outbox-w<week>`, see plan.md. Import into vidIQ with `vidiq_video_upload` and the raw.githubusercontent.com URL that uses the commit SHA.
 Title: under 100 characters, the danger first, then #scarystories #survival #animation (swap one for the topic if it scores better). Test 2 or 3 with vidiq_score_title and use 90 or higher.
 Description: two-line story hook, the tips, sources with links, "Written, drawn and voiced with AI. In a real emergency, call 911.", then 5 hashtags. Entertainment (24). Realistic-AI question: No (cartoon), as the owner chose.
-Nothing goes public until the owner has seen the draft and said yes.
+Since Dec 25, 2026 the owner wants every finished video scheduled right away on all accounts, without seeing it first (see "Evan's decisions" in plan.md). So the checks above are the last ones before the public.

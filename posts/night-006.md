@@ -1,7 +1,7 @@
 # Night 6: Who Turned It Off?
 
 - Goes out: Saturday, Dec 26, 2026, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled on YouTube (https://youtube.com/shorts/01_6L4QNq_A) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 69.0 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: bf715cc9-1edb-4dc9-b1af-34d8b71e8ad6 (named "Night 6 - Who Turned It Off")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/78a8daf00649c140c9ce44dfc906fd4610580427/night-006.mp4 (branch outbox-w1, night-006.mp4)

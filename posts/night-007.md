@@ -1,7 +1,7 @@
 # Night 7: Which Side of the Ice
 
 - Goes out: Saturday, Dec 26, 2026, 5:00 PM Pacific (Dec 27, 01:00 UTC), YouTube and TikTok
-- Status: ready, not approved
+- Status: scheduled on YouTube (https://youtube.com/shorts/00i5DMpaXhY) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 63.1 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 4f982641-d21f-4f71-9a6f-244404045958 (named "Night 7 - Which Side of the Ice")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/78a8daf00649c140c9ce44dfc906fd4610580427/night-007.mp4 (branch outbox-w1, night-007.mp4)
