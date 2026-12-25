@@ -19,13 +19,16 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 - If he asks for a change to the look or the voice, write it in GUIDE.md and use it in every later video.
 - To check once, by the first run after CS01 (Dec 25, 6:00 PM Central): is it public, and does `vidiq_video_comments` answer? An error means comments are off, which usually means the channel is set as made for kids, and then it cannot earn from most ads. In that case tell Evan in one sentence: YouTube Studio, Settings, Channel, Advanced settings, "No, set this channel as not made for kids". Write the answer here and delete this line.
 
+## Asked
+- Dec 25, 2026, by the run that built CL01: sent him CS01, CS02 and CL01 with titles and times and asked: is week 1 approved, and are the look and the voice right? That run was started with the instruction to schedule nothing before his yes in its own conversation, so it did NOT schedule CL01 (ready, not on YouTube yet, due Jan 1, 3:00 PM Central). Check `vidiq_social_post_list` before anybody schedules it.
+
 ## Week 1: Dec 25, 2026 to Jan 1, 2027
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
 | CS01 | Dec 25, 2026, 6:00 PM | The Mona Lisa walks out of the Louvre, 1911 (Evan's approved thumbnail STOLEN! belongs to this one) | scheduled |
 | CS02 | Dec 28, 2026, 6:00 PM | Victor Lustig sells the Eiffel Tower, 1925 (told as an audit: nobody can show a record of the sale) | scheduled |
-| CL01 | Jan 1, 2027, 3:00 PM | The Great Diamond Hoax of 1872 | building Dec 25 18:40 UTC |
+| CL01 | Jan 1, 2027, 3:00 PM | The Great Diamond Hoax of 1872 (told with a scale and an ant) | ready |
 
 ## Week 2: Dec 31, 2026 to Jan 8, 2027
 
