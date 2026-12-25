@@ -60,8 +60,8 @@ Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built t
 |---|---|---|---|
 | 18 | Jan 1, 5:00 AM | Avalanche buries the trail | ready |
 | 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | ready |
-| 20 | Jan 2, 5:00 AM | Alligator by the canal | building 2026-12-25 09:21 UTC |
-| 21 | Jan 2, 5:00 PM | Flooded road at night | building 2026-12-25 09:21 UTC |
+| 20 | Jan 2, 5:00 AM | Alligator by the canal | ready |
+| 21 | Jan 2, 5:00 PM | Flooded road at night | ready |
 | 22 | Jan 3, 5:00 AM | Gas smell in the basement | todo |
 | 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | todo |
 | 24 | Jan 4, 5:00 AM | Rip current at sunset | todo |
