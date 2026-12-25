@@ -1,6 +1,6 @@
 # Night 8: No Moon Tonight
 
-- Goes out: Sunday, Dec 27, 2026, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
+- Goes out: Sunday, Dec 27, 2026, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
 - Status: scheduled on YouTube (https://youtube.com/shorts/O-b23pqxW3c) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 66.4 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 629503ae-81b8-4b77-ad93-45c9945dd9f2 (named "Night 8 - No Moon Tonight")
@@ -41,7 +41,7 @@ Written, drawn and voiced with AI. In a real emergency, call 911.
 
 **Tags**
 
-wolves, wolf howling, surrounded by wolves, cabin in the woods, wolf encounter, what to do if you see a wolf, do wolves howl at the moon, outhouse, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning
+wolves, wolf howling, surrounded by wolves, cabin in the woods, wolf encounter, what to do if you see a wolf, do wolves howl at the moon, outhouse, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning, survival animation, animated survival story, animated survival stories, what would you do
 
 **Settings:** public at its time, not made for kids, Entertainment (24), realistic-AI answer No (cartoon)
 

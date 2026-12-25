@@ -1,6 +1,6 @@
 # Night 6: Who Turned It Off?
 
-- Goes out: Saturday, Dec 26, 2026, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
+- Goes out: Saturday, Dec 26, 2026, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
 - Status: scheduled on YouTube (https://youtube.com/shorts/01_6L4QNq_A) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 69.0 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: bf715cc9-1edb-4dc9-b1af-34d8b71e8ad6 (named "Night 6 - Who Turned It Off")
@@ -41,7 +41,7 @@ Written, drawn and voiced with AI. In a real emergency, call 911.
 
 **Tags**
 
-chairlift, stuck on a chairlift, ski lift, skiing, stuck overnight, frostbite, cold weather survival, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning
+chairlift, stuck on a chairlift, ski lift, skiing, stuck overnight, frostbite, cold weather survival, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning, survival animation, animated survival story, animated survival stories, what would you do
 
 **Settings:** public at its time, not made for kids, Entertainment (24), realistic-AI answer No (cartoon)
 

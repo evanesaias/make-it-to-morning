@@ -10,24 +10,31 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - Dec 25, 2026, 19:03 UTC: he said OK to changing all four scheduled tasks, so their instructions now say the same as this section. A run that was started before that with the older text (ask him first) follows this section too: finished videos are scheduled, nobody asks him.
 - Dusty Disasters and Crooked Getaway started on Dec 25, 2026 with the same rule. Their plans are in their folders.
 
+## Times and money (vidIQ, Dec 25, 2026, Evan: "Have vidiq optimize every channel")
+- YouTube Shorts go out at 12:00 AM and 5:00 PM Pacific, long videos on Sunday at 3:00 PM Pacific. vidIQ's data on English channels: 5:00 PM is the best hour of every day, 5:00 AM is a weak one, and our own two 5:00 AM Shorts did far worse than the two afternoon ones. 12:00 AM means the first minute of that date (08:00 UTC, 07:00 UTC from March 14).
+- TikTok stays at 5:00 AM and 5:00 PM Pacific: there the 5:00 AM Short did as well as the evening one. (The task text says "TikTok at the same time"; this line is newer.)
+- Around Jan 2 compare the midnight Shorts (6, 8, 10, 12) with the 5:00 AM ones (2, 4) and write the answer here. If midnight is not better, try 8:00 PM.
+- YouTube's bar for ad money goes up on February 1, 2027 for channels that are not in yet: 1,000 subscribers plus 8,000 watch hours in 365 days or 20 million Shorts views in 90 days (until then 4,000 hours or 10 million). The smaller step stays: 500 subscribers plus 3,000 hours or 3 million Shorts views, for memberships and Super Thanks. Source: https://support.google.com/youtube/answer/12843009 . Views in the Shorts feed do not count as watch hours, so the hours have to come from the long videos: give them the best stories and titles.
+- Subscribers are the slow part (19 from about 20,000 views). Give people a reason to come back for the next night, without breaking the loop.
+
 ## Open uploads (first thing in every run after Dec 26, 2026, 18:45 UTC, 10:45 AM Pacific)
 YouTube takes 10 uploads a day from a channel that is not verified by phone, and on Dec 25 that was reached after Night 15. The ten videos below are waiting at vidIQ (status `submitted`, `waitingUntil` 2026-12-26 18:44 UTC). They go up by themselves then, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
 1. `vidiq_social_post_list` (free): is the YouTube one `completed`? Then `platformPostId` is the video ID.
-2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each). The earliest first: L1 is due on Sunday, Dec 27.
+2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each). Send the tags from the post file in the same call, and for L1 and L2 also the description (`python3 studio/post_texts.py long-L1` writes it to a file): both were improved after the upload was handed in. The earliest first: L1 is due on Sunday, Dec 27.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (Tags missing: `python3 studio/post_texts.py night-016` prints them; send them with the time.) Then set the status in the tables to `scheduled` and delete the row here.
 4. If one still waits, leave it. If one says `failed` with `limitReached`: send that destination again with all its settings and `allowDeferral` true (see "Posting" in log.md). Never a new draft.
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
 |---|---|---|---|
-| L1 | 2026-12-27T20:00:00Z | d3f128dc-1dbd-419e-8118-740048fe51a9 | ecd4f7b3-aa8c-47c3-8f93-55be41738908 |
-| Night 16 | 2026-12-31T13:00:00Z | 149c86b4-e47b-43ef-a00f-ac8c5acb817f | aac56e38-c7ce-4f96-b20c-c07db0aabd2a |
+| L1 | 2026-12-27T23:00:00Z | d3f128dc-1dbd-419e-8118-740048fe51a9 | ecd4f7b3-aa8c-47c3-8f93-55be41738908 |
+| Night 16 | 2026-12-31T08:00:00Z | 149c86b4-e47b-43ef-a00f-ac8c5acb817f | aac56e38-c7ce-4f96-b20c-c07db0aabd2a |
 | Night 17 | 2027-01-01T01:00:00Z | e84c01ff-f9ff-4a97-97b8-d1f993ae7201 | 90f7d0e5-e224-43d7-80c0-261bdd742061 |
-| Night 18 | 2027-01-01T13:00:00Z | e96df70d-e0c9-47c9-9567-f32de355edd1 | e0009f6b-c20a-4209-b0fd-44aeafcdb2ba |
+| Night 18 | 2027-01-01T08:00:00Z | e96df70d-e0c9-47c9-9567-f32de355edd1 | e0009f6b-c20a-4209-b0fd-44aeafcdb2ba |
 | Night 19 | 2027-01-02T01:00:00Z | a1e5631f-c126-42e4-97e3-cc79c62d67f7 | df958ce5-ea9b-44db-a9bd-4c77bce519f9 |
-| Night 20 | 2027-01-02T13:00:00Z | 7dd86b08-5adb-4710-8ea7-90e9627707e2 | 1d522b4f-2e9e-48c2-b7bf-e96d787d1764 |
+| Night 20 | 2027-01-02T08:00:00Z | 7dd86b08-5adb-4710-8ea7-90e9627707e2 | 1d522b4f-2e9e-48c2-b7bf-e96d787d1764 |
 | Night 21 | 2027-01-03T01:00:00Z | 9db4aa6f-6afa-4d7c-8878-9d1106b9e6e6 | 3bf290b1-7d0d-423e-afaf-814821ec2f7c |
-| Night 22 | 2027-01-03T13:00:00Z | 3010f363-4c03-41d8-8f50-1d1f3264536e | c5679384-a7af-4874-9ff6-121d279656ca |
-| L2 | 2027-01-03T20:00:00Z | 0bb3cdcd-79f4-4129-af9d-757763e02fe7 | 59dbd408-34d1-457c-ab9b-ec35b3f43b72 |
+| Night 22 | 2027-01-03T08:00:00Z | 3010f363-4c03-41d8-8f50-1d1f3264536e | c5679384-a7af-4874-9ff6-121d279656ca |
+| L2 | 2027-01-03T23:00:00Z | 0bb3cdcd-79f4-4129-af9d-757763e02fe7 | 59dbd408-34d1-457c-ab9b-ec35b3f43b72 |
 | Night 23 | 2027-01-04T01:00:00Z | bf3095a8-da9c-47c8-a040-a2ec86bbf53c | fa9c1771-2e06-4df1-af76-112366812caf |
 
 These ten use up the day until Dec 27, about 18:45 UTC. A video finished before that: make its draft the same way (`allowDeferral` true), publish it, and add a row here. It waits in line by itself.
@@ -42,14 +49,14 @@ These ten use up the day until Dec 27, about 18:45 UTC. A video finished before 
 7. Schedule it (Evan's decisions of Dec 25, above), set the status in the table, in the post file and in log.md. Do not message him about single videos.
 8. When every video of a week has been public for two days, delete that week's outbox branch.
 
-## Sunday long videos (16:9, 8 to 10 minutes, noon Pacific, YouTube only)
+## Sunday long videos (16:9, 8 to 10 minutes, 3:00 PM Pacific, YouTube only)
 
 | No. | Sunday | Story | Status |
 |---|---|---|---|
 | L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | YouTube waits in vidIQ, first in line (see "Open uploads") |
 | L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | YouTube waits in vidIQ (see "Open uploads") |
 | L3 | Jan 10 | Life raft: 6 nights on the open ocean | todo |
-| L4 | Jan 17 | A city with no power: 7 winter nights | todo |
+| L4 | Jan 17 | Zombie week: 5 nights with the government's own zombie rules (the CDC really wrote some, as a joke with real advice; check that an official page or archive is still there, or swap back) | todo |
 | L5 | Jan 24 | Lost in the desert: 4 nights to the highway | todo |
 | L6 | Jan 31 | The light in the blizzard: the whole story behind Night 1 | todo |
 
@@ -66,104 +73,104 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 |---|---|---|---|
 | 4 | Dec 25, 5:00 AM | CHRISTMAS SPECIAL (Evan asked for this one): 3 AM on Christmas, thumps on the roof, then the carbon monoxide alarm | scheduled |
 | 5 | Dec 25, 5:00 PM | A bear standing outside your tent | scheduled |
-| 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | scheduled |
+| 6 | Dec 26, 12:00 AM (TikTok 5:00 AM) | Chairlift stopped overnight | scheduled |
 | 7 | Dec 26, 5:00 PM | You fall through lake ice | scheduled |
-| 8 | Dec 27, 5:00 AM | Wolves around the cabin | scheduled |
+| 8 | Dec 27, 12:00 AM (TikTok 5:00 AM) | Wolves around the cabin | scheduled |
 | 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | scheduled |
-| 10 | Dec 28, 5:00 AM | Boat capsized on a night sea | scheduled |
+| 10 | Dec 28, 12:00 AM (TikTok 5:00 AM) | Boat capsized on a night sea | scheduled |
 | 11 | Dec 28, 5:00 PM | Lost on a desert hike with no water | scheduled |
-| 12 | Dec 29, 5:00 AM | A shark circling your kayak at dusk | scheduled |
+| 12 | Dec 29, 12:00 AM (TikTok 5:00 AM) | A shark circling your kayak at dusk | scheduled |
 | 13 | Dec 29, 5:00 PM | Train dead in a tunnel | scheduled |
-| 14 | Dec 30, 5:00 AM | Moose blocking the trail | scheduled |
+| 14 | Dec 30, 12:00 AM (TikTok 5:00 AM) | Moose blocking the trail | scheduled |
 | 15 | Dec 30, 5:00 PM | Flashlight dies deep in a cave | scheduled |
-| 16 | Dec 31, 5:00 AM | New Year's Eve firework that did not go off | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 16 | Dec 31, 12:00 AM (TikTok 5:00 AM) | New Year's Eve firework that did not go off | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 17 | Dec 31, 5:00 PM | Car stalled on the railroad tracks after midnight | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 
 ## Week 2: Jan 1 to Jan 7
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 18 | Jan 1, 5:00 AM | Avalanche buries the trail | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 18 | Jan 1, 12:00 AM (TikTok 5:00 AM) | Avalanche buries the trail | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 20 | Jan 2, 5:00 AM | Alligator by the canal | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 20 | Jan 2, 12:00 AM (TikTok 5:00 AM) | Alligator by the canal | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 21 | Jan 2, 5:00 PM | Flooded road at night | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 22 | Jan 3, 5:00 AM | Gas smell in the basement | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 22 | Jan 3, 12:00 AM (TikTok 5:00 AM) | Gas smell in the basement | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 24 | Jan 4, 5:00 AM | Rip current at sunset | todo |
+| 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | todo |
 | 25 | Jan 4, 5:00 PM | Tornado siren in the dark | todo |
-| 26 | Jan 5, 5:00 AM | Power line down on your car | todo |
+| 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car | todo |
 | 27 | Jan 5, 5:00 PM | Swallowed by a grain bin | todo |
-| 28 | Jan 6, 5:00 AM | Canoe flips on a cold river | todo |
+| 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river | todo |
 | 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats | todo |
-| 30 | Jan 7, 5:00 AM | Tent collapsing under snow | todo |
+| 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | todo |
 | 31 | Jan 7, 5:00 PM | Lightning on an open ridge | todo |
 
 ## Week 3: Jan 8 to Jan 14
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 32 | Jan 8, 5:00 AM | Tsunami siren at a beach motel | todo |
+| 32 | Jan 8, 12:00 AM (TikTok 5:00 AM) | Tsunami siren at a beach motel | todo |
 | 33 | Jan 8, 5:00 PM | Earthquake while you sleep | todo |
-| 34 | Jan 9, 5:00 AM | Eye of the hurricane | todo |
+| 34 | Jan 9, 12:00 AM (TikTok 5:00 AM) | Eye of the hurricane | todo |
 | 35 | Jan 9, 5:00 PM | Snakebite far from the road | todo |
-| 36 | Jan 10, 5:00 AM | Cut off by the tide in a sea cave | todo |
+| 36 | Jan 10, 12:00 AM (TikTok 5:00 AM) | Cut off by the tide in a sea cave | todo |
 | 37 | Jan 10, 5:00 PM | Car sinking in a lake | todo |
-| 38 | Jan 11, 5:00 AM | Bison in the campground | todo |
+| 38 | Jan 11, 12:00 AM (TikTok 5:00 AM) | Bison in the campground | todo |
 | 39 | Jan 11, 5:00 PM | Volcano ash falling at night | todo |
-| 40 | Jan 12, 5:00 AM | Heat wave with the power out | todo |
+| 40 | Jan 12, 12:00 AM (TikTok 5:00 AM) | Heat wave with the power out | todo |
 | 41 | Jan 12, 5:00 PM | Whiteout on a summit | todo |
-| 42 | Jan 13, 5:00 AM | Bee swarm on the trail | todo |
+| 42 | Jan 13, 12:00 AM (TikTok 5:00 AM) | Bee swarm on the trail | todo |
 | 43 | Jan 13, 5:00 PM | Locked out on a roof in January | todo |
-| 44 | Jan 14, 5:00 AM | Small boat in thick fog | todo |
+| 44 | Jan 14, 12:00 AM (TikTok 5:00 AM) | Small boat in thick fog | todo |
 | 45 | Jan 14, 5:00 PM | Flash flood in a slot canyon | todo |
 
 ## Week 4: Jan 15 to Jan 21
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 46 | Jan 15, 5:00 AM | Wildfire crossing the only road out | todo |
+| 46 | Jan 15, 12:00 AM (TikTok 5:00 AM) | Wildfire crossing the only road out | todo |
 | 47 | Jan 15, 5:00 PM | Mudslide after the rain stops | todo |
-| 48 | Jan 16, 5:00 AM | Life raft, first night | todo |
+| 48 | Jan 16, 12:00 AM (TikTok 5:00 AM) | Life raft, first night | todo |
 | 49 | Jan 16, 5:00 PM | Frostbite on the walk home | todo |
-| 50 | Jan 17, 5:00 AM | Black ice on a bridge | todo |
+| 50 | Jan 17, 12:00 AM (TikTok 5:00 AM) | Black ice on a bridge | todo |
 | 51 | Jan 17, 5:00 PM | A bat in your bedroom | todo |
-| 52 | Jan 18, 5:00 AM | Your friend stops shivering | todo |
+| 52 | Jan 18, 12:00 AM (TikTok 5:00 AM) | Your friend stops shivering | todo |
 | 53 | Jan 18, 5:00 PM | Upside down in a tree well | todo |
-| 54 | Jan 19, 5:00 AM | Night swim among jellyfish | todo |
+| 54 | Jan 19, 12:00 AM (TikTok 5:00 AM) | Night swim among jellyfish | todo |
 | 55 | Jan 19, 5:00 PM | Trapped in a parking garage | todo |
-| 56 | Jan 20, 5:00 AM | Plane evacuation slide in the dark | todo |
+| 56 | Jan 20, 12:00 AM (TikTok 5:00 AM) | Plane evacuation slide in the dark | todo |
 | 57 | Jan 20, 5:00 PM | Dust storm on the highway | todo |
-| 58 | Jan 21, 5:00 AM | Lost in a corn maze after closing | todo |
+| 58 | Jan 21, 12:00 AM (TikTok 5:00 AM) | Lost in a corn maze after closing | todo |
 | 59 | Jan 21, 5:00 PM | Fallen tree blocks the way out in an ice storm | todo |
 
 ## Week 5: Jan 22 to Jan 28
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 60 | Jan 22, 5:00 AM | Headache and stumbling at high altitude | todo |
+| 60 | Jan 22, 12:00 AM (TikTok 5:00 AM) | Headache and stumbling at high altitude | todo |
 | 61 | Jan 22, 5:00 PM | Locked in a walk-in freezer | todo |
-| 62 | Jan 23, 5:00 AM | Ferris wheel stuck at the top | todo |
+| 62 | Jan 23, 12:00 AM (TikTok 5:00 AM) | Ferris wheel stuck at the top | todo |
 | 63 | Jan 23, 5:00 PM | Shut in a shopping mall overnight | todo |
-| 64 | Jan 24, 5:00 AM | Lighthouse in a storm | todo |
+| 64 | Jan 24, 12:00 AM (TikTok 5:00 AM) | Lighthouse in a storm | todo |
 | 65 | Jan 24, 5:00 PM | Wild hogs around the truck | todo |
-| 66 | Jan 25, 5:00 AM | Crocodile river crossing | todo |
+| 66 | Jan 25, 12:00 AM (TikTok 5:00 AM) | Crocodile river crossing | todo |
 | 67 | Jan 25, 5:00 PM | Left behind by the dive boat | todo |
-| 68 | Jan 26, 5:00 AM | Old mine shaft in a ghost town | todo |
+| 68 | Jan 26, 12:00 AM (TikTok 5:00 AM) | Old mine shaft in a ghost town | todo |
 | 69 | Jan 26, 5:00 PM | Shelter-in-place alert on every phone | todo |
-| 70 | Jan 27, 5:00 AM | Off the boardwalk at the hot springs | todo |
+| 70 | Jan 27, 12:00 AM (TikTok 5:00 AM) | Off the boardwalk at the hot springs | todo |
 | 71 | Jan 27, 5:00 PM | Snowmobile dead miles from camp | todo |
-| 72 | Jan 28, 5:00 AM | Hot air balloon down in the trees | todo |
+| 72 | Jan 28, 12:00 AM (TikTok 5:00 AM) | Hot air balloon down in the trees | todo |
 | 73 | Jan 28, 5:00 PM | Stuck in a storm drain when it rains | todo |
 
 ## Week 6: Jan 29 to Jan 31
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 74 | Jan 29, 5:00 AM | Sinkhole opens in the street | todo |
+| 74 | Jan 29, 12:00 AM (TikTok 5:00 AM) | Sinkhole opens in the street | todo |
 | 75 | Jan 29, 5:00 PM | Airboat dead in the swamp | todo |
-| 76 | Jan 30, 5:00 AM | Cable car swinging in the wind | todo |
+| 76 | Jan 30, 12:00 AM (TikTok 5:00 AM) | Cable car swinging in the wind | todo |
 | 77 | Jan 30, 5:00 PM | Swinging bridge with broken planks | todo |
-| 78 | Jan 31, 5:00 AM | A week-long blackout, first night | todo |
+| 78 | Jan 31, 12:00 AM (TikTok 5:00 AM) | A week-long blackout, first night | todo |
 | 79 | Jan 31, 5:00 PM | Back to the blizzard: who was carrying the light (sequel to Night 1) | todo |
 
 
@@ -178,7 +185,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 80 | Feb 2, 5:00 PM | Attic of a flooded house | todo |
 | 81 | Feb 5, 5:00 PM | Elevator at the bottom of a flooding shaft | todo |
-| L7 | Feb 7, noon | Fishing boat with a dead engine: 5 nights adrift | todo |
+| L7 | Feb 7, 3:00 PM | Fishing boat with a dead engine: 5 nights adrift | todo |
 
 ## Week 8: Feb 8 to Feb 14
 
@@ -186,7 +193,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 82 | Feb 9, 5:00 PM | Bridge that sways too much | todo |
 | 83 | Feb 12, 5:00 PM | Locked in a museum after closing | todo |
-| L8 | Feb 14, noon | Alone at a polar research hut: 6 nights | todo |
+| L8 | Feb 14, 3:00 PM | Alone at a polar research hut: 6 nights | todo |
 
 ## Week 9: Feb 15 to Feb 21
 
@@ -194,7 +201,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 84 | Feb 16, 5:00 PM | Snowplow driver, alone on the pass | todo |
 | 85 | Feb 19, 5:00 PM | Rowboat with one oar on a foggy lake | todo |
-| L9 | Feb 21, noon | A flooded valley: 4 nights on the roofs | todo |
+| L9 | Feb 21, 3:00 PM | A flooded valley: 4 nights on the roofs | todo |
 
 ## Week 10: Feb 22 to Feb 28
 
@@ -202,7 +209,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 86 | Feb 23, 5:00 PM | Farmhouse, dust devils and a missing barn roof | todo |
 | 87 | Feb 26, 5:00 PM | Subway car stopped under the river | todo |
-| L10 | Feb 28, noon | The night train that never arrives | todo |
+| L10 | Feb 28, 3:00 PM | The night train that never arrives | todo |
 
 ## Week 11: Mar 1 to Mar 7
 
@@ -210,7 +217,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 88 | Mar 2, 5:00 PM | A hiking hut with one bunk too many | todo |
 | 89 | Mar 5, 5:00 PM | Greenhouse in a hailstorm | todo |
-| L11 | Mar 7, noon | Lost in a cave system: 5 nights by sound | todo |
+| L11 | Mar 7, 3:00 PM | Lost in a cave system: 5 nights by sound | todo |
 
 ## Week 12: Mar 8 to Mar 14
 
@@ -218,7 +225,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 90 | Mar 9, 5:00 PM | Night bus at the last stop | todo |
 | 91 | Mar 12, 5:00 PM | Ice storm at a radio tower | todo |
-| L12 | Mar 14, noon | Desert island with a lighthouse: 7 nights | todo |
+| L12 | Mar 14, 3:00 PM | Desert island with a lighthouse: 7 nights | todo |
 
 ## Week 13: Mar 15 to Mar 21
 
@@ -226,7 +233,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 92 | Mar 16, 5:00 PM | A quarry at dusk with the pumps off | todo |
 | 93 | Mar 19, 5:00 PM | Houseboat that has come untied | todo |
-| L13 | Mar 21, noon | A closed ski resort in a storm: 5 nights | todo |
+| L13 | Mar 21, 3:00 PM | A closed ski resort in a storm: 5 nights | todo |
 
 ## Week 14: Mar 22 to Mar 28
 
@@ -234,7 +241,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 94 | Mar 23, 5:00 PM | A theater when the lights go out | todo |
 | 95 | Mar 26, 5:00 PM | Wind turbine, stuck at the top | todo |
-| L14 | Mar 28, noon | The bridge is out: 4 nights in a border town | todo |
+| L14 | Mar 28, 3:00 PM | A city with no power: 7 winter nights | todo |
 
 ## Week 15: Mar 29 to Apr 4
 
@@ -242,7 +249,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 96 | Mar 30, 5:00 PM | A ferry in heavy swell | todo |
 | 97 | Apr 2, 5:00 PM | The last night shift at a mountain observatory | todo |
-| L15 | Apr 4, noon | The very last night: why he has a moon for a head | todo |
+| L15 | Apr 4, 3:00 PM | The very last night: why he has a moon for a head | todo |
 
 
 # April to July (Evan's order, Dec 25, 2026: enough videos for 6 months)
@@ -256,7 +263,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 98 | Apr 6, 5:00 PM | A drive-in movie after the last car leaves | todo |
 | 99 | Apr 9, 5:00 PM | Beach cave with a high-water line above your head | todo |
-| L16 | Apr 11, noon | A circus train stopped in the prairie: 4 nights | todo |
+| L16 | Apr 11, 3:00 PM | A circus train stopped in the prairie: 4 nights | todo |
 
 ## Week 17: Apr 12 to Apr 18
 
@@ -264,7 +271,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 100 | Apr 13, 5:00 PM | A cattle stampede in the dark | todo |
 | 101 | Apr 16, 5:00 PM | The top of a water slide in a thunderstorm | todo |
-| L17 | Apr 18, noon | The dam keeper: 6 nights of rain | todo |
+| L17 | Apr 18, 3:00 PM | The dam keeper: 6 nights of rain | todo |
 
 ## Week 18: Apr 19 to Apr 25
 
@@ -272,7 +279,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 102 | Apr 20, 5:00 PM | Rope bridge camp in the rain forest | todo |
 | 103 | Apr 23, 5:00 PM | A canoe among icebergs | todo |
-| L18 | Apr 25, noon | Jungle river without a map: 6 nights | todo |
+| L18 | Apr 25, 3:00 PM | Jungle river without a map: 6 nights | todo |
 
 ## Week 19: Apr 26 to May 2
 
@@ -280,7 +287,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 104 | Apr 27, 5:00 PM | Library with one light still moving | todo |
 | 105 | Apr 30, 5:00 PM | A sandbar in a rising river | todo |
-| L19 | May 2, noon | An airport closed by snow: 4 nights | todo |
+| L19 | May 2, 3:00 PM | An airport closed by snow: 4 nights | todo |
 
 ## Week 20: May 3 to May 9
 
@@ -288,7 +295,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 106 | May 4, 5:00 PM | The zoo during a blackout | todo |
 | 107 | May 7, 5:00 PM | Paraglider in a tree at dusk | todo |
-| L20 | May 9, noon | The oil platform after the last helicopter: 5 nights | todo |
+| L20 | May 9, 3:00 PM | The oil platform after the last helicopter: 5 nights | todo |
 
 ## Week 21: May 10 to May 16
 
@@ -296,7 +303,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 108 | May 11, 5:00 PM | A caboose that has come loose | todo |
 | 109 | May 14, 5:00 PM | Lost in a sunflower field | todo |
-| L21 | May 16, noon | A canyon with one way out: 4 nights | todo |
+| L21 | May 16, 3:00 PM | A canyon with one way out: 4 nights | todo |
 
 ## Week 22: May 17 to May 23
 
@@ -304,7 +311,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 110 | May 18, 5:00 PM | A pontoon boat and a waterspout | todo |
 | 111 | May 21, 5:00 PM | The escalator in the empty station | todo |
-| L22 | May 23, noon | The island ferry that stopped running: 6 nights | todo |
+| L22 | May 23, 3:00 PM | The island ferry that stopped running: 6 nights | todo |
 
 ## Week 23: May 24 to May 30
 
@@ -312,7 +319,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 112 | May 25, 5:00 PM | Treehouse in a windstorm | todo |
 | 113 | May 28, 5:00 PM | A desert gas station with no phone | todo |
-| L23 | May 30, noon | Moon base, seven nights that last two weeks each | todo |
+| L23 | May 30, 3:00 PM | Moon base, seven nights that last two weeks each | todo |
 
 ## Week 24: May 31 to Jun 6
 
@@ -320,7 +327,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 114 | Jun 1, 5:00 PM | Glacier crevasse with a ledge | todo |
 | 115 | Jun 4, 5:00 PM | The school gym as a storm shelter | todo |
-| L24 | Jun 6, noon | The lock keeper and the flood: 5 nights | todo |
+| L24 | Jun 6, 3:00 PM | The lock keeper and the flood: 5 nights | todo |
 
 ## Week 25: Jun 7 to Jun 13
 
@@ -328,7 +335,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 116 | Jun 8, 5:00 PM | A sailboat with no wind and no water | todo |
 | 117 | Jun 11, 5:00 PM | Fog on a runway | todo |
-| L25 | Jun 13, noon | A hospital ship in fog: 5 nights | todo |
+| L25 | Jun 13, 3:00 PM | A hospital ship in fog: 5 nights | todo |
 
 ## Week 26: Jun 14 to Jun 20
 
@@ -336,7 +343,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 118 | Jun 15, 5:00 PM | Old fort at high tide | todo |
 | 119 | Jun 18, 5:00 PM | A swarm of mosquitoes and a torn net | todo |
-| L26 | Jun 20, noon | The mountain railway: 4 nights in a snowshed | todo |
+| L26 | Jun 20, 3:00 PM | The mountain railway: 4 nights in a snowshed | todo |
 
 ## Week 27: Jun 21 to Jun 27
 
@@ -344,7 +351,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 120 | Jun 22, 5:00 PM | The bell tower and the storm | todo |
 | 121 | Jun 25, 5:00 PM | Motel with a flooded parking lot | todo |
-| L27 | Jun 27, noon | A town with no clocks: 7 nights | todo |
+| L27 | Jun 27, 3:00 PM | A town with no clocks: 7 nights | todo |
 
 ## Week 28: Jun 28 to Jul 4
 
@@ -352,4 +359,4 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 122 | Jun 29, 5:00 PM | Raft on a river that goes underground | todo |
 | 123 | Jul 2, 5:00 PM | Fireflies over a bog you cannot cross | todo |
-| L28 | Jul 4, noon | The other hikers: one trail, 5 nights, told by five people | todo |
+| L28 | Jul 4, 3:00 PM | The other hikers: one trail, 5 nights, told by five people | todo |

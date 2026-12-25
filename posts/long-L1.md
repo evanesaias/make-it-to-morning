@@ -1,6 +1,6 @@
 # Long 1: Seven Nights Snowed In
 
-- Goes out: Sunday, Dec 27, 2026, 12:00 PM Pacific (20:00 UTC), YouTube only
+- Goes out: Sunday, Dec 27, 2026, 3:00 PM Pacific (23:00 UTC), YouTube only
 - Status: YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
 - Length: 8:46 (526.1 seconds), 1920x1080, 30 fps, 90.1 MB
 - vidIQ uploadId (video): 76d3ed6d-603a-45f6-86eb-617da268b035
@@ -18,7 +18,7 @@ Also tested: "If You Get Snowed In for 7 Nights, DO NOT Ignore the Guest Book" (
 
 **Description**
 
-You're snowed in at a mountain cabin. The road opens in seven nights, and there is only enough firewood for four.
+An animated survival story. You're snowed in at a mountain cabin. The road opens in seven nights, and there is only enough firewood for four.
 The last person who got stuck here wrote in the guest book every night. It stops on night five, with three words in a different handwriting.
 
 Which night would have got you? Write the number in the comments.

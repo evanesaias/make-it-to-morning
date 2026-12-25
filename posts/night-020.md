@@ -1,6 +1,6 @@
 # Night 20: The Leash
 
-- Goes out: Saturday, Jan 2, 2027, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
+- Goes out: Saturday, Jan 2, 2027, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
 - Status: TikTok scheduled, YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
 - Length: 72.7 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 90162ed0-2ccd-4253-96a2-efe9017db39d (named "Night 20 - The Leash")
@@ -40,7 +40,7 @@ Written, drawn and voiced with AI. In a real emergency, call 911.
 
 **Tags**
 
-alligator, alligator encounter, gator, florida, florida canal, leash, alligator safety, what to do if you see an alligator, do not zigzag, alligator myth, gator hotline, dog and alligator, funny scary story, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning
+alligator, alligator encounter, gator, florida, florida canal, leash, alligator safety, what to do if you see an alligator, do not zigzag, alligator myth, gator hotline, dog and alligator, funny scary story, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning, survival animation, animated survival story, animated survival stories, what would you do
 
 **Settings:** public at its time, not made for kids, Entertainment (24), realistic-AI answer No (cartoon)
 

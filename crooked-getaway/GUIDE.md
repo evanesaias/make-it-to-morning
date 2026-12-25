@@ -37,6 +37,9 @@ PG. No gore. People who died are treated with respect: no jokes about them, no t
 - Shorts: 1080x1920, 50 to 70 seconds, the strangest true thing in the first sentence, a cut every 2 to 4 seconds, last line runs into the first. 
 - Long: 1920x1080, 8 to 10 minutes, a strong first 15 seconds, chapters, shots of 4 to 8 seconds, a turn in the middle, a real ending, sources in the description. Thumbnail 1280x720, one clear picture, at most four words.
 - Look at a still of every shot and at a frame every second before handing over. Captions readable, nothing cut off, picture matches words, voice at least 6 dB clear.
-- Titles: under 70 characters for long videos, under 100 with hashtags for Shorts, true, no lie to get a click. Test 2 or 3 with vidiq_score_title. vidIQ use under about 20 credits a run.
+- Titles: under 70 characters for long videos, under 100 with hashtags for Shorts, true, no lie to get a click. One test with vidiq_score_title, 90 or higher.
+- Titles and tags (vidIQ, Dec 25, 2026). What breaks out in this niche, also on channels with 600 subscribers: ONE person, ONE odd thing or number, and a second sentence that turns it. Examples of ours: "He Kept the Mona Lisa in His Room for 2 Years. Police Even Visited." Escapes with an everyday object work best (soap, a spoon, a coconut), then heists with a sum of money in them. Leave the year and "why" out of a Short's title. Our own words every time, never theirs.
+- Tags: the names people search first, then always `true crime stories`, `true crime`, `heist`, `famous robberies`, `real crime`, `animated true crime`, `crooked getaway`. Long videos start their description with one plain sentence that has the searched words in it ("The great diamond hoax of 1872, an animated true crime documentary.").
+- Best hour: 7:00 PM Central. The first picture has to show the odd thing, because in the feed nobody reads the title first.
 - Description ends with "Written, drawn and voiced with AI. Sources above."
 - YouTube category Education (27). Not made for kids.

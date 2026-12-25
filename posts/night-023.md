@@ -41,7 +41,7 @@ Written, drawn and voiced with AI. In a real emergency, call 911.
 
 **Tags**
 
-elevator, creepy elevator, hotel fire, haunted hotel, hotel safety, do not take the elevator, stairwell, ninth floor, how to escape a hotel fire, count the doors, waffles, puppy, funny scary story, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning
+elevator, creepy elevator, hotel fire, haunted hotel, hotel safety, do not take the elevator, stairwell, ninth floor, how to escape a hotel fire, count the doors, waffles, puppy, funny scary story, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning, survival animation, animated survival story, animated survival stories, what would you do
 
 **Settings:** public at its time, not made for kids, Entertainment (24), realistic-AI answer No (cartoon)
 

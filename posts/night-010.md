@@ -1,6 +1,6 @@
 # Night 10: The Bird
 
-- Goes out: Monday, Dec 28, 2026, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
+- Goes out: Monday, Dec 28, 2026, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
 - Status: scheduled on YouTube (https://youtube.com/shorts/zDSl46bDKig) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 66.7 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: b6293064-26c9-48cf-b577-42ac45e2bad5 (named "Night 10 - The Bird")
@@ -43,7 +43,7 @@ Written, drawn and voiced with AI. In a real emergency, call 911.
 
 **Tags**
 
-capsized boat, boat flipped over, lost at sea, stranded in the ocean, ocean at night, deep ocean, thalassophobia, signal flare, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning
+capsized boat, boat flipped over, lost at sea, stranded in the ocean, ocean at night, deep ocean, thalassophobia, signal flare, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning, survival animation, animated survival story, animated survival stories, what would you do
 
 **Settings:** public at its time, not made for kids, Entertainment (24), realistic-AI answer No (cartoon)
 

@@ -43,7 +43,7 @@ Written, drawn and voiced with AI. In a real emergency, call 911.
 
 **Tags**
 
-house fire, hot door handle, smoke alarm, fire in the hallway, how to escape a house fire, escape ladder, two ways out, sleep with your door closed, closed door fire, handprints, somebody is behind the door, feet under the door, creepy animation, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning
+house fire, hot door handle, smoke alarm, fire in the hallway, how to escape a house fire, escape ladder, two ways out, sleep with your door closed, closed door fire, handprints, somebody is behind the door, feet under the door, creepy animation, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning, survival animation, animated survival story, animated survival stories, what would you do
 
 **Settings:** public at its time, not made for kids, Entertainment (24), realistic-AI answer No (cartoon)
 

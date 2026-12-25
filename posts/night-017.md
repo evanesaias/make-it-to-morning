@@ -41,7 +41,7 @@ Written, drawn and voiced with AI. In a real emergency, call 911.
 
 **Tags**
 
-train hits car, car stuck on train tracks, car stalled on railroad tracks, railroad crossing, train crossing, freight train, what to do if your car is stuck on the tracks, blue sign at railroad crossing, train animation, told backwards, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning
+train hits car, car stuck on train tracks, car stalled on railroad tracks, railroad crossing, train crossing, freight train, what to do if your car is stuck on the tracks, blue sign at railroad crossing, train animation, told backwards, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning, survival animation, animated survival story, animated survival stories, what would you do
 
 **Settings:** public at its time, not made for kids, Entertainment (24), realistic-AI answer No (cartoon)
 

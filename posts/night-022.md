@@ -1,6 +1,6 @@
 # Night 22: Not the Door
 
-- Goes out: Sunday, Jan 3, 2027, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
+- Goes out: Sunday, Jan 3, 2027, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
 - Status: TikTok scheduled, YouTube open (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 73.6 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 2b853eae-b461-47a9-a21f-a4ef022495bd (named "Night 22 - Not the Door")
@@ -40,7 +40,7 @@ Written, drawn and voiced with AI. In a real emergency, call 911.
 
 **Tags**
 
-gas leak, smell of rotten eggs, rotten egg smell, smell gas in house, what to do if you smell gas, natural gas safety, gas company, creepy basement, something in the basement, do not turn on the light, funny scary story, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning
+gas leak, smell of rotten eggs, rotten egg smell, smell gas in house, what to do if you smell gas, natural gas safety, gas company, creepy basement, something in the basement, do not turn on the light, funny scary story, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning, survival animation, animated survival story, animated survival stories, what would you do
 
 **Settings:** public at its time, not made for kids, Entertainment (24), realistic-AI answer No (cartoon)
 

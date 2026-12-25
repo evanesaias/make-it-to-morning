@@ -38,6 +38,8 @@ L1 and L2 show the files and the pace, not a template: every long video needs it
 
 ## Hand over
 Public file: branch `outbox-w<week>`, see plan.md. Import into vidIQ with `vidiq_video_upload` and the raw.githubusercontent.com URL that uses the commit SHA.
-Title: under 100 characters, the danger first, then #scarystories #survival #animation (swap one for the topic if it scores better). Test 2 or 3 with vidiq_score_title and use 90 or higher.
-Description: two-line story hook, the tips, sources with links, "Written, drawn and voiced with AI. In a real emergency, call 911.", then 5 hashtags. Entertainment (24). Realistic-AI question: No (cartoon), as the owner chose.
+Title: under 100 characters, the danger first, then #scarystories #survival #animation (swap one for the topic if it scores better). The pattern "If X, DO NOT Y" scored 94 to 98 every time, so one test with vidiq_score_title is enough; use 90 or higher.
+Description: two-line story hook, the tips, sources with links, "Written, drawn and voiced with AI. In a real emergency, call 911.", then 5 hashtags. Entertainment (24). Realistic-AI question: No (cartoon), as the owner chose. Long videos start with "An animated survival story."
+Tags (vidIQ, Dec 25, 2026): the danger in the words people type, then always `survival animation`, `animated survival story`, `animated survival stories`, `survival story`, `what would you do`: searched a lot, little competition. For long videos also look at `zombie survival` and `bunker survival` as subjects: over a million and half a million searches a month, and we have real rules to tell.
+What breaks out in scary Shorts right now (vidIQ, Dec 25, 2026): one small thing that is wrong in a normal home (an extra toothbrush, 1.5 million views), a rule that everybody follows and nobody explains (step over the salt), a voice that is not who it says. Take the kind of idea, never the story, the picture or the words.
 Since Dec 25, 2026 the owner wants every finished video scheduled right away on all accounts, without seeing it first (see "Evan's decisions" in plan.md). So the checks above are the last ones before the public.

@@ -1,6 +1,6 @@
 # Night 16: The Dud
 
-- Goes out: Thursday, Dec 31, 2026, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
+- Goes out: Thursday, Dec 31, 2026, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
 - Status: TikTok scheduled, YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
 - Length: 74.6 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 3c82ce35-5894-45e4-a9ef-fcadbfdb894a (named "Night 16 - The Dud")
@@ -43,7 +43,7 @@ Written, drawn and voiced with AI. In a real emergency, call 911.
 
 **Tags**
 
-fireworks, firework fail, dud firework, firework did not go off, firework safety, new years eve, new years eve fireworks, new year 2027, sparkler, bottle rocket, kyle, plot twist, scary stories, animated horror stories, funny animation, survival, survival tips, animation, scary shorts, make it to morning
+fireworks, firework fail, dud firework, firework did not go off, firework safety, new years eve, new years eve fireworks, new year 2027, sparkler, bottle rocket, kyle, plot twist, scary stories, animated horror stories, funny animation, survival, survival tips, animation, scary shorts, make it to morning, survival animation, animated survival story, animated survival stories, what would you do
 
 **Settings:** public at its time, not made for kids, Entertainment (24), realistic-AI answer No (cartoon)
 

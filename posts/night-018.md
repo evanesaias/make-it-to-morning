@@ -1,6 +1,6 @@
 # Night 18: The Search
 
-- Goes out: Friday, Jan 1, 2027, 5:00 AM Pacific (13:00 UTC), YouTube and TikTok
+- Goes out: Friday, Jan 1, 2027, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
 - Status: TikTok scheduled, YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
 - Length: 73.2 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 70de6eaf-1aab-418d-a1de-04e472e7cf5e (named "Night 18 - The Search")
@@ -41,7 +41,7 @@ Written, drawn and voiced with AI. In a real emergency, call 911.
 
 **Tags**
 
-avalanche, avalanche survival, how to survive an avalanche, search party, search and rescue, avalanche rescue, avalanche beacon, avalanche dog, rescue dog, missing person, lost in the mountains, does yelling cause avalanches, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning
+avalanche, avalanche survival, how to survive an avalanche, search party, search and rescue, avalanche rescue, avalanche beacon, avalanche dog, rescue dog, missing person, lost in the mountains, does yelling cause avalanches, plot twist, scary stories, animated horror stories, survival, survival story, survival tips, animation, scary shorts, make it to morning, survival animation, animated survival story, animated survival stories, what would you do
 
 **Settings:** public at its time, not made for kids, Entertainment (24), realistic-AI answer No (cartoon)
 

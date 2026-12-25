@@ -1,6 +1,6 @@
 # Long 2: Five Lights (the fire lookout tower)
 
-- Goes out: Sunday, Jan 3, 2027, 12:00 PM Pacific (20:00 UTC), YouTube only
+- Goes out: Sunday, Jan 3, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
 - Status: YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
 - Length: 9:53 (593.0 seconds), 1920x1080, 30 fps, 89.9 MB
 - vidIQ uploadId (video): 839c993d-7ed1-40f0-9121-7a6635de4176
@@ -20,7 +20,7 @@ Also tested: "Can You Survive 5 Nights Alone in a Fire Lookout Tower?" (99). Not
 
 **Description**
 
-Five fire towers, five people who have never met. Every night at nine, each of them blinks a light to say OK, and nobody sleeps until every light has answered.
+An animated survival story. Five fire towers, five people who have never met. Every night at nine, each of them blinks a light to say OK, and nobody sleeps until every light has answered.
 On night two, one light is missing. Then two. Then only one is left, and it won't stop blinking.
 
 Are you OK? You know how to say it. Answer in the comments the way they do: --- -.-
