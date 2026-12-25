@@ -1,6 +1,6 @@
-# Dusty Disasters: plan, Jan 4 to Apr 4, 2027
+# Dusty Disasters: plan, Jan 4 to Jul 4, 2027
 
-Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 3 months, made in advance. He approves a week at a time, then it is scheduled. YouTube only for now (no TikTok account is connected for this channel).
+Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (extended Dec 25, 2026), made in advance. He approves a week at a time, then it is scheduled. YouTube only for now (no TikTok account is connected for this channel).
 
 ## How a building run works
 1. Pull `main`. Take the next open job in this order: week 1 Shorts (both), week 1 long, week 2 Shorts, week 2 long, and so on. One run makes either the two Shorts of a week or one long video. Set the rows to `building <UTC time>` and push at once. If the push is refused, pull and pick again. A row that says `building` for more than 6 hours is free again.
@@ -116,3 +116,111 @@ The run that makes a week complete sends Evan its three videos with titles and t
 | DS25 | Mar 30, 2027, 5:00 PM | Project Habakkuk, 1943: a ship made of ice and sawdust | todo |
 | DS26 | Apr 2, 2027, 5:00 PM | The cheese fire in a Norwegian tunnel, 2013 | todo |
 | DL13 | Apr 3, 2027, 11:00 AM | The airship Italia, 1928: a crash on the ice and a faint radio | todo |
+
+
+# Months 4 to 6 (Evan's order, Dec 25, 2026: enough videos for 6 months, ready before their dates)
+
+
+## Week 14: Apr 5, 2027 to Apr 11, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS27 | Apr 6, 2027, 5:00 PM | The London Beer Flood, 1814 (people died: respectful) | todo |
+| DS28 | Apr 9, 2027, 5:00 PM | The exploding whale of Florence, Oregon, 1970 | todo |
+| DL14 | Apr 10, 2027, 11:00 AM | The Great Eastern: a ship too big to launch, 1857 | todo |
+
+## Week 15: Apr 12, 2027 to Apr 18, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS29 | Apr 13, 2027, 5:00 PM | An elephant on the frozen Thames, 1814 (check what is legend) | todo |
+| DS30 | Apr 16, 2027, 5:00 PM | The Loch Ness hippo-foot hoax, 1933 | todo |
+| DL15 | Apr 17, 2027, 11:00 AM | The Tay Bridge, 1879 (respectful) | todo |
+
+## Week 16: Apr 19, 2027 to Apr 25, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS31 | Apr 20, 2027, 5:00 PM | The BBC's spaghetti harvest, 1957 | todo |
+| DS32 | Apr 23, 2027, 5:00 PM | The New York to Paris auto race, 1908 | todo |
+| DL16 | Apr 24, 2027, 11:00 AM | Fordlandia: a car town in the jungle, 1928 | todo |
+
+## Week 17: Apr 26, 2027 to May 2, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS33 | Apr 27, 2027, 5:00 PM | Stonehenge goes to auction, 1915 | todo |
+| DS34 | Apr 30, 2027, 5:00 PM | The Washington Monument and the stolen stone, 1854 | todo |
+| DL17 | May 1, 2027, 11:00 AM | The Eddystone lighthouses: four tries on one rock | todo |
+
+## Week 18: May 3, 2027 to May 9, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS35 | May 4, 2027, 5:00 PM | The garbage barge nobody wanted, 1987 | todo |
+| DS36 | May 7, 2027, 5:00 PM | The rubber ducks that crossed the oceans, 1992 | todo |
+| DL18 | May 8, 2027, 11:00 AM | Black Sunday and the Dust Bowl, 1935 | todo |
+
+## Week 19: May 10, 2027 to May 16, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS37 | May 11, 2027, 5:00 PM | The Centralia mine fire, 1962 | todo |
+| DS38 | May 14, 2027, 5:00 PM | The bridge that wobbled: London, 2000 | todo |
+| DL19 | May 15, 2027, 11:00 AM | The French try to dig Panama, 1881 | todo |
+
+## Week 20: May 17, 2027 to May 23, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS39 | May 18, 2027, 5:00 PM | The skyscraper that melted a car, London, 2013 | todo |
+| DS40 | May 21, 2027, 5:00 PM | The grasshopper plague in Kansas, 1874 | todo |
+| DL20 | May 22, 2027, 11:00 AM | The accident that made the Salton Sea, 1905 | todo |
+
+## Week 21: May 24, 2027 to May 30, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS41 | May 25, 2027, 5:00 PM | The eleven days that vanished, 1752 | todo |
+| DS42 | May 28, 2027, 5:00 PM | The US Army buys camels, 1856 | todo |
+| DL21 | May 29, 2027, 11:00 AM | The St. Francis Dam, 1928 (respectful) | todo |
+
+## Week 22: May 31, 2027 to Jun 6, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS43 | Jun 1, 2027, 5:00 PM | The plan to farm hippos in Louisiana, 1910 | todo |
+| DS44 | Jun 4, 2027, 5:00 PM | USS William D. Porter, the unluckiest destroyer, 1943 | todo |
+| DL22 | Jun 5, 2027, 11:00 AM | The Spruce Goose, 1947 | todo |
+
+## Week 23: Jun 7, 2027 to Jun 13, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS45 | Jun 8, 2027, 5:00 PM | The Pastry War, 1838 | todo |
+| DS46 | Jun 11, 2027, 5:00 PM | The whisky ship: SS Politician, 1941 | todo |
+| DL23 | Jun 12, 2027, 11:00 AM | Saving the Leaning Tower of Pisa | todo |
+
+## Week 24: Jun 14, 2027 to Jun 20, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS47 | Jun 15, 2027, 5:00 PM | Mrs. O'Leary's cow did not do it, 1871 | todo |
+| DS48 | Jun 18, 2027, 5:00 PM | The volcano prank of Sitka, Alaska, 1974 | todo |
+| DL24 | Jun 19, 2027, 11:00 AM | Tulip mania: what really happened, 1637 | todo |
+
+## Week 25: Jun 21, 2027 to Jun 27, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS49 | Jun 22, 2027, 5:00 PM | The day of two noons: American railroads change the clocks, 1883 | todo |
+| DS50 | Jun 25, 2027, 5:00 PM | Cane toads arrive in Australia, 1935 | todo |
+| DL25 | Jun 26, 2027, 11:00 AM | Tunguska, 1908 | todo |
+
+## Week 26: Jun 28, 2027 to Jul 4, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| DS51 | Jun 29, 2027, 5:00 PM | The Sydney Harbour Bridge ribbon is cut by the wrong man, 1932 | todo |
+| DS52 | Jul 2, 2027, 5:00 PM | The fishing fleet in the sand: the Aral Sea | todo |
+| DL26 | Jul 3, 2027, 11:00 AM | The airship R101, 1930 (respectful) | todo |

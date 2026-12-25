@@ -1,6 +1,6 @@
-# Crooked Getaway: plan, Jan 4 to Apr 4, 2027
+# Crooked Getaway: plan, Jan 4 to Jul 4, 2027
 
-Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 3 months, made in advance. He approves a week at a time, then it is scheduled. YouTube only for now (no TikTok account is connected for this channel).
+Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (extended Dec 25, 2026), made in advance. He approves a week at a time, then it is scheduled. YouTube only for now (no TikTok account is connected for this channel).
 
 ## How a building run works
 1. Pull `main`. Take the next open job in this order: week 1 Shorts (both), week 1 long, week 2 Shorts, week 2 long, and so on. One run makes either the two Shorts of a week or one long video. Set the rows to `building <UTC time>` and push at once. If the push is refused, pull and pick again. A row that says `building` for more than 6 hours is free again.
@@ -116,3 +116,111 @@ The run that makes a week complete sends Evan its three videos with titles and t
 | CS25 | Mar 29, 2027, 6:00 PM | The Hope Diamond's first theft: the French Blue, 1792 | todo |
 | CS26 | Apr 1, 2027, 6:00 PM | Amy Bock, New Zealand, 1909: the con artist who posed as a rich gentleman to get a dowry | todo |
 | CL13 | Apr 2, 2027, 3:00 PM | D. B. Cooper, 1971 (unsolved: give theories as theories, accuse nobody) | todo |
+
+
+# Months 4 to 6 (Evan's order, Dec 25, 2026: enough videos for 6 months, ready before their dates)
+
+
+## Week 14: Apr 5, 2027 to Apr 11, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS27 | Apr 5, 2027, 6:00 PM | The Cottingley Fairies, 1917 | todo |
+| CS28 | Apr 8, 2027, 6:00 PM | The dog that found the World Cup, 1966 | todo |
+| CL14 | Apr 9, 2027, 3:00 PM | The Great Salad Oil Swindle, 1963 | todo |
+
+## Week 15: Apr 12, 2027 to Apr 18, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS29 | Apr 12, 2027, 6:00 PM | The missing panel of the Ghent Altarpiece, 1934 (unsolved) | todo |
+| CS30 | Apr 15, 2027, 6:00 PM | The Berners Street hoax, 1810 | todo |
+| CL15 | Apr 16, 2027, 3:00 PM | Piltdown Man, 1912 | todo |
+
+## Week 16: Apr 19, 2027 to Apr 25, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS31 | Apr 19, 2027, 6:00 PM | The Tucson artifacts, 1924 | todo |
+| CS32 | Apr 22, 2027, 6:00 PM | William Ireland writes a new Shakespeare, 1796 | todo |
+| CL16 | Apr 23, 2027, 3:00 PM | The Hitler diaries, 1983 (name only the convicted) | todo |
+
+## Week 17: Apr 26, 2027 to May 2, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS33 | Apr 26, 2027, 6:00 PM | George Psalmanazar, the man from nowhere, 1704 | todo |
+| CS34 | Apr 29, 2027, 6:00 PM | The Cock Lane ghost, 1762 | todo |
+| CL17 | Apr 30, 2027, 3:00 PM | Jonathan Wild, the thief-taker, 1725 | todo |
+
+## Week 18: May 3, 2027 to May 9, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS35 | May 3, 2027, 6:00 PM | The Mechanical Turk, 1770 | todo |
+| CS36 | May 6, 2027, 6:00 PM | Louis de Rougemont, 1898 | todo |
+| CL18 | May 7, 2027, 3:00 PM | The Match King: Ivar Kreuger, 1932 | todo |
+
+## Week 19: May 10, 2027 to May 16, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS37 | May 10, 2027, 6:00 PM | Drake's Plate of Brass, 1936 | todo |
+| CS38 | May 13, 2027, 6:00 PM | Ern Malley, the poet who never lived, 1943 | todo |
+| CL19 | May 14, 2027, 3:00 PM | The South Sea Bubble, 1720 | todo |
+
+## Week 20: May 17, 2027 to May 23, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS39 | May 17, 2027, 6:00 PM | The plot to steal Lincoln's body, 1876 | todo |
+| CS40 | May 20, 2027, 6:00 PM | The Vinland Map | todo |
+| CL20 | May 21, 2027, 3:00 PM | The fake autobiography of Howard Hughes, 1972 | todo |
+
+## Week 21: May 24, 2027 to May 30, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS41 | May 24, 2027, 6:00 PM | Black Bart and the laundry mark, 1883 | todo |
+| CS42 | May 27, 2027, 6:00 PM | The stolen Stradivarius, 1936 | todo |
+| CL21 | May 28, 2027, 3:00 PM | The Gunpowder Plot, 1605 | todo |
+
+## Week 22: May 31, 2027 to Jun 6, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS43 | May 31, 2027, 6:00 PM | The Fiji mermaid, 1842 | todo |
+| CS44 | Jun 3, 2027, 6:00 PM | The Spanish Prisoner letters | todo |
+| CL22 | Jun 4, 2027, 3:00 PM | John Gerard's rope out of the Tower, 1597 | todo |
+
+## Week 23: Jun 7, 2027 to Jun 13, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS45 | Jun 7, 2027, 6:00 PM | The Kensington Runestone, 1898 | todo |
+| CS46 | Jun 10, 2027, 6:00 PM | The Keely Motor, 1872 | todo |
+| CL23 | Jun 11, 2027, 3:00 PM | Vidocq: the criminal who became the detective | todo |
+
+## Week 24: Jun 14, 2027 to Jun 20, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS47 | Jun 14, 2027, 6:00 PM | Lord Gordon-Gordon fools a railroad king, 1872 | todo |
+| CS48 | Jun 17, 2027, 6:00 PM | Lord Nithsdale leaves the Tower in a dress, 1716 | todo |
+| CL24 | Jun 18, 2027, 3:00 PM | Kate Warne and the Baltimore Plot, 1861 | todo |
+
+## Week 25: Jun 21, 2027 to Jun 27, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS49 | Jun 21, 2027, 6:00 PM | Mary, Queen of Scots, gets out of Lochleven, 1568 | todo |
+| CS50 | Jun 24, 2027, 6:00 PM | The king in the oak tree, 1651 | todo |
+| CL25 | Jun 25, 2027, 3:00 PM | Teapot Dome, 1922 | todo |
+
+## Week 26: Jun 28, 2027 to Jul 4, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS51 | Jun 28, 2027, 6:00 PM | Hugo Grotius and the book chest, 1621 | todo |
+| CS52 | Jul 1, 2027, 6:00 PM | The Jackalope and other postcards: fake animals for sale | todo |
+| CL26 | Jul 2, 2027, 3:00 PM | The Star of India and the museum window, 1964 | todo |

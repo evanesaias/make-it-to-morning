@@ -216,3 +216,113 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All of these weeks open
 | 96 | Mar 30, 5:00 PM | A ferry in heavy swell | todo |
 | 97 | Apr 2, 5:00 PM | The last night shift at a mountain observatory | todo |
 | L15 | Apr 4, noon | The very last night: why he has a moon for a head | todo |
+
+
+# April to July (Evan's order, Dec 25, 2026: enough videos for 6 months)
+
+Same pace and rules as February and March.
+
+
+## Week 16: Apr 5 to Apr 11
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 98 | Apr 6, 5:00 PM | A drive-in movie after the last car leaves | todo |
+| 99 | Apr 9, 5:00 PM | Beach cave with a high-water line above your head | todo |
+| L16 | Apr 11, noon | A circus train stopped in the prairie: 4 nights | todo |
+
+## Week 17: Apr 12 to Apr 18
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 100 | Apr 13, 5:00 PM | A cattle stampede in the dark | todo |
+| 101 | Apr 16, 5:00 PM | The top of a water slide in a thunderstorm | todo |
+| L17 | Apr 18, noon | The dam keeper: 6 nights of rain | todo |
+
+## Week 18: Apr 19 to Apr 25
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 102 | Apr 20, 5:00 PM | Rope bridge camp in the rain forest | todo |
+| 103 | Apr 23, 5:00 PM | A canoe among icebergs | todo |
+| L18 | Apr 25, noon | Jungle river without a map: 6 nights | todo |
+
+## Week 19: Apr 26 to May 2
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 104 | Apr 27, 5:00 PM | Library with one light still moving | todo |
+| 105 | Apr 30, 5:00 PM | A sandbar in a rising river | todo |
+| L19 | May 2, noon | An airport closed by snow: 4 nights | todo |
+
+## Week 20: May 3 to May 9
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 106 | May 4, 5:00 PM | The zoo during a blackout | todo |
+| 107 | May 7, 5:00 PM | Paraglider in a tree at dusk | todo |
+| L20 | May 9, noon | The oil platform after the last helicopter: 5 nights | todo |
+
+## Week 21: May 10 to May 16
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 108 | May 11, 5:00 PM | A caboose that has come loose | todo |
+| 109 | May 14, 5:00 PM | Lost in a sunflower field | todo |
+| L21 | May 16, noon | A canyon with one way out: 4 nights | todo |
+
+## Week 22: May 17 to May 23
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 110 | May 18, 5:00 PM | A pontoon boat and a waterspout | todo |
+| 111 | May 21, 5:00 PM | The escalator in the empty station | todo |
+| L22 | May 23, noon | The island ferry that stopped running: 6 nights | todo |
+
+## Week 23: May 24 to May 30
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 112 | May 25, 5:00 PM | Treehouse in a windstorm | todo |
+| 113 | May 28, 5:00 PM | A desert gas station with no phone | todo |
+| L23 | May 30, noon | Moon base, seven nights that last two weeks each | todo |
+
+## Week 24: May 31 to Jun 6
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 114 | Jun 1, 5:00 PM | Glacier crevasse with a ledge | todo |
+| 115 | Jun 4, 5:00 PM | The school gym as a storm shelter | todo |
+| L24 | Jun 6, noon | The lock keeper and the flood: 5 nights | todo |
+
+## Week 25: Jun 7 to Jun 13
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 116 | Jun 8, 5:00 PM | A sailboat with no wind and no water | todo |
+| 117 | Jun 11, 5:00 PM | Fog on a runway | todo |
+| L25 | Jun 13, noon | A hospital ship in fog: 5 nights | todo |
+
+## Week 26: Jun 14 to Jun 20
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 118 | Jun 15, 5:00 PM | Old fort at high tide | todo |
+| 119 | Jun 18, 5:00 PM | A swarm of mosquitoes and a torn net | todo |
+| L26 | Jun 20, noon | The mountain railway: 4 nights in a snowshed | todo |
+
+## Week 27: Jun 21 to Jun 27
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 120 | Jun 22, 5:00 PM | The bell tower and the storm | todo |
+| 121 | Jun 25, 5:00 PM | Motel with a flooded parking lot | todo |
+| L27 | Jun 27, noon | A town with no clocks: 7 nights | todo |
+
+## Week 28: Jun 28 to Jul 4
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 122 | Jun 29, 5:00 PM | Raft on a river that goes underground | todo |
+| 123 | Jul 2, 5:00 PM | Fireflies over a bog you cannot cross | todo |
+| L28 | Jul 4, noon | The other hikers: one trail, 5 nights, told by five people | todo |
