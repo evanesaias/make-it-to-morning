@@ -62,8 +62,8 @@ Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built t
 | 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | ready |
 | 20 | Jan 2, 5:00 AM | Alligator by the canal | ready |
 | 21 | Jan 2, 5:00 PM | Flooded road at night | ready |
-| 22 | Jan 3, 5:00 AM | Gas smell in the basement | todo |
-| 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | todo |
+| 22 | Jan 3, 5:00 AM | Gas smell in the basement | building 2026-12-25 17:21 UTC |
+| 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | building 2026-12-25 17:21 UTC |
 | 24 | Jan 4, 5:00 AM | Rip current at sunset | todo |
 | 25 | Jan 4, 5:00 PM | Tornado siren in the dark | todo |
 | 26 | Jan 5, 5:00 AM | Power line down on your car | todo |
