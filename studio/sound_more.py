@@ -695,3 +695,76 @@ def hummed(ep, notes, beat=.30, low=1.0, voice='af_nicole', text='Hmmm.', name='
         if f: y = repitch(a, lambda u: f * low * (1 - .04 * np.exp(-u * 14)) * (1 + .006 * np.sin(2 * np.pi * 5 * u * b * beat)), b * beat * .96, 70, 420); i = int(t * SR); m = min(len(y), len(out) - i); out[i:i + m] += y[:m]
         t += b * beat
     return out / (np.abs(out).max() + 1e-9)
+
+# ---------- a canal in Florida (night 20) ----------
+def steelpan(f, d=1.1, hard=1.0, tau=.156, up_=2.7, third=.42, late=.100, seed=1):
+    """One note of a steel drum. What makes it one (found by a search, with the sound tagger as the judge): the note itself is short, and the octave above it swells up a moment later and is much stronger."""
+    t = T(d); r = np.random.default_rng(int(f * 10) + seed); v = 1 + .0006 * np.sin(2 * np.pi * 5.9 * t + r.uniform(0, 6)) + .012 * np.exp(-t / .03); ph = 2 * np.pi * np.cumsum(f * v) / SR
+    x = np.sin(ph) * np.exp(-t / (tau * .40)) + up_ * np.sin(2.0056 * ph + .4) * (1 - np.exp(-t / late)) * np.exp(-t / tau) + third * np.sin(3.011 * ph + 1) * (1 - np.exp(-t / (late * .7))) * np.exp(-t / (tau * .36)); k = filt(r.normal(0, 1, len(t)), [400, 840], 'band') * np.exp(-t / .007) * .85 * hard
+    return np.tanh((x + k) * 1.03) / 1.03 * np.clip(t / .0016, 0, 1) * np.clip((d - t) / .04, 0, 1) * .8
+A_, AS_, B_, C_, CS_, D_, E_, F_, FS_, G_, GS_ = 220.0, 233.1, 246.9, 261.6, 277.2, 293.7, 329.6, 349.2, 370.0, 392.0, 415.3
+CANAL = ((A_ * 2, 0, 1.5), (C_ * 2, 1.5, 1.5), (E_ * 2, 3, 1), (D_ * 2, 4.5, .5), (C_ * 2, 5, 1), (B_ * 2, 6, 1), (C_ * 2, 7, 1), (A_ * 2, 8, 1.5), (C_ * 2, 9.5, 1.5), (F_ * 2, 11, 1), (E_ * 2, 12.5, .5), (D_ * 2, 13, 1), (GS_, 14, 2),
+         (A_ * 2, 16, 1.5), (C_ * 2, 17.5, 1.5), (E_ * 2, 19, 1), (A_ * 4, 20.5, .5), (G_ * 2, 21, 1), (E_ * 2, 22, 1), (D_ * 2, 23, 1), (F_ * 2, 24, 1.5), (E_ * 2, 25.5, 1.5), (B_ * 2, 27, 1), (A_ * 2, 28, 4))      # our own: (note, eighth where it starts, eighths), four bars of eight, A minor, leaning on 3 + 3 + 2
+CANALB = ((A_ / 2, E_ / 2, A_ / 2), (F_ / 2, C_ / 2, F_ / 2), (A_ / 2, E_ / 2, G_ / 2), (D_ / 2, E_ / 2, A_ / 2))
+CANALC = ((A_, C_, E_), (A_, C_, F_), (A_, C_, E_), (GS_, B_, D_))
+def canal_tune(eighth=.150, k0=0, k1=32, lead='pan', bass_=1.0, comp=1.0, shake_=1.0, major=False, wood=1.0, up=1.0, seed=3):
+    """The tune from eighth k0 to k1. lead: pan, mbox, whistle, reed or None. major: everybody is fine."""
+    r = np.random.default_rng(seed); x = np.zeros((int(((k1 - k0) * eighth + 1.8) * SR), 2)); M_ = {C_: CS_, C_ * 2: CS_ * 2, F_: FS_, F_ * 2: FS_ * 2, G_ * 2: GS_ * 2, G_ / 2: GS_ / 2, C_ / 2: CS_ / 2, F_ / 2: FS_ / 2}; fx_ = lambda f: M_.get(f, f) if major else f
+    def put(y, k, g=1.0, pan=0.0):
+        i = int((k - k0) * eighth * SR); m = min(len(y), len(x) - i)
+        if m > 0 and i >= 0: x[i:i + m, 0] += y[:m] * g * min(1, 1 - pan); x[i:i + m, 1] += y[:m] * g * min(1, 1 + pan)
+    if lead:
+        for f, p, n in CANAL:
+            if k0 <= p < k1: f = fx_(f) * up; d = n * eighth; put({'pan': lambda: steelpan(f, max(.7, d * 1.6)), 'mbox': lambda: mbox(f * 2, 1.1) * .5, 'whistle': lambda: whistle(f * 2, max(.12, d * .92)) * .55, 'reed': lambda: reed(f, d * .92) * .7}[lead](), p, r.uniform(.88, 1.0), .16)
+    for b in range(k0 // 8, -(-k1 // 8)):
+        for i, (h, w) in enumerate(((0, 1.0), (3, .75), (6, .85))):
+            if bass_ and k0 <= b * 8 + h < k1: put(upright(fx_(CANALB[b % 4][i]), .42), b * 8 + h, .62 * w * bass_, -.06)
+        for h, w in ((2, .7), (5, .9), (7, .5)):
+            if comp and k0 <= b * 8 + h < k1: [put(steelpan(fx_(f) * up, .35, .5, .10), b * 8 + h, .15 * w * comp, -.35) for f in CANALC[b % 4]]
+        for h in range(8):
+            if shake_ and k0 <= b * 8 + h < k1: put(filt(white(.06), [4600, 12000], 'band') * decay(.06, .013, .005), b * 8 + h, .16 * (1, .45, .7, .5, .9, .45, .75, .6)[h] * shake_, .4)
+            if wood and h in (0, 3, 6) and k0 <= b * 8 + h < k1: put(knock(820 if h == 0 else 1040, .06), b * 8 + h, .10 * wood, -.5)
+    return x
+def brassbell(f=2045.0, d=.83, hits=2, gap=.121, seed=633, ring=.454):
+    """The little bell on a fishing rod. hits: how often the clapper strikes for one tug."""
+    r = np.random.default_rng(seed); x = np.zeros(int((d + .16 * hits) * SR)); t0, g = 0.0, 1.0
+    for _ in range(hits): y = sum(a * tone(f * m, d) * decay(d, q, .001) for m, a, q in ((1, 1, ring), (2.0069, .378, ring * .7), (3.0261, .525, ring * .4), (3.5638, .20, ring * .2))) + filt(r.normal(0, 1, int(d * SR)), 5000, 'high') * decay(d, .004) * .4; i = int(t0 * SR); m = min(len(y), len(x) - i); x[i:i + m] += y[:m] * g; t0 += gap * r.uniform(.8, 1.3); g *= .547
+    return x / np.abs(x).max()
+def clink(f=3100.0, seed=1, wet=.12):
+    """A small metal hook that touches a tooth."""
+    r = np.random.default_rng(seed); d = .30; y = sum(a * tone(f * m * r.uniform(.99, 1.01), d) * decay(d, q, .0008) for m, a, q in ((1, 1, .055), (1.62, .7, .040), (2.33, .5, .026), (3.1, .3, .015))) + filt(r.normal(0, 1, int(d * SR)), 2500, 'high') * decay(d, .003) * .7; return reverb(y / np.abs(y).max(), .5, .12, 9000, wet, 15)
+def gatorhiss(d=1.0, seed=727, rum=.12):
+    """Something very big lets the air out."""
+    r = np.random.default_rng(seed); t = T(d); n = len(t); w = r.normal(0, 1, n); m = .80 + .20 * np.sin(2 * np.pi * np.cumsum(np.linspace(75, 57, n)) / SR) ** 3; x = (filt(w, [938, 1962], 'band') * .69 + filt(w, [1962, 13400], 'band') * 2.3 + filt(w, [160, 938], 'band') * .80) * m + np.tanh(sum(np.sin(2 * np.pi * np.cumsum(np.linspace(41, 33, n)) / SR * k) / k for k in range(1, 7))) * rum; x = x * np.clip(t / .15, 0, 1) * np.clip((d - t) / (d * .56), 0, 1) ** .8
+    return x / np.abs(x).max()
+def pigoink(f=412.0, d=.209, seed=762, n=2, gap=.10):
+    """What a small pig says (oink() above was heard as something else entirely)."""
+    out_ = []
+    for i in range(n):
+        g = f * (1 - .08 * i); r = np.random.default_rng(seed); t = T(d); u = t / d; k = len(t); fr = g * (1 + .613 * np.sin(np.pi * np.clip(u * 1.1, 0, 1)) ** 1.2) * (1 + .05 * np.interp(np.arange(k), np.linspace(0, k, 14), r.normal(0, 1, 14))); ph = 2 * np.pi * np.cumsum(fr) / SR; e = .05 + .95 * np.clip(np.sin(2 * np.pi * 109.9 * t), 0, 1) ** .7; src = (sum(np.sin(ph * h + h) / h ** .7 for h in range(1, 16)) + r.normal(0, 2.22, k)) * e
+        y = reson(src, 367.5, 143.6) + .8 * reson(src, 1107.8, 100.4) + .45 * reson(src, 4002.6, 655.3); y /= np.abs(y).max() + 1e-9; out_ += [np.tanh(y * 2) * adsr(d, .034, d * .3), np.zeros(int(gap * SR))]
+    return np.concatenate(out_)
+def reelscream(d=.9, f0=62.0, f1=118.0, seed=1):
+    """The line runs out: the ratchet of a fishing reel, faster than anybody can count."""
+    r = np.random.default_rng(seed); n = int(d * SR); u = np.linspace(0, 1, n); rate = (f0 + (f1 - f0) * np.clip(u * 3.2, 0, 1) ** .7) * (1 - .30 * np.clip((u - .72) / .28, 0, 1)) * (1 + .03 * np.sin(2 * np.pi * 9 * u * d)); ph = np.cumsum(rate) / SR; k = ph % 1; e = np.exp(-k * 9.0); w = r.normal(0, 1, n)
+    return (filt(w * e, [1500, 7200], 'band') * 1.5 + np.sin(2 * np.pi * np.cumsum(rate * 21) / SR) * e * .35 + filt(w * e, [500, 1300], 'band') * .5) * adsr(d, .008, d * .25)
+def reeltick(n=5, gap=.045): x = np.zeros(int((n * gap + .06) * SR)); [x.__setitem__(slice(int(i * gap * SR), int(i * gap * SR) + int(.03 * SR)), x[int(i * gap * SR):int(i * gap * SR) + int(.03 * SR)] + click(2900 + 160 * (i % 2)) * .8) for i in range(n)]; return x
+def neonhum(d, start=True, f=120.0, seed=2):
+    """A sign made of glass letters: it stutters, then it hums."""
+    r = np.random.default_rng(seed); t = T(d); n = len(t); x = filt(np.sign(np.sin(2 * np.pi * f * t)) * .5 + sum(np.sin(2 * np.pi * f * k * t + k) / k for k in (2, 4, 6, 10)), [200, 3600], 'band') * .5 + filt(r.normal(0, 1, n), [3500, 9000], 'band') * (.5 + .5 * np.sign(np.sin(2 * np.pi * f * t))) * .06; g = np.ones(n)
+    if start: g[:int(.20 * SR)] = np.repeat(r.random(20) > .45, int(.01 * SR))[:int(.20 * SR)]
+    return x * g * np.clip((d - t) / .05, 0, 1)
+def leaves(d=.6, seed=249, dens=104):
+    """Somebody small goes through a bush."""
+    r = np.random.default_rng(seed); n = int(d * SR); x = np.zeros(n)
+    for t0 in r.random(int(dens * d)) * d:
+        L_ = int(r.uniform(.0087, .152) * SR); i = int(t0 * SR); m = min(L_, n - i); f = r.uniform(1722, 4855)
+        if m > 60: x[i:i + m] += (filt(r.normal(0, 1, L_), [f, min(f * 3.58, 20000)], 'band') * np.hanning(L_))[:m] * r.uniform(.3, 1)
+    x = (x + .51 * filt(r.normal(0, 1, n), [1722, 9000], 'band')) * adsr(d, .03, .12); return x / np.abs(x).max()
+def tummy(d=.8, f=74.0, seed=1):
+    """A stomach that has something to say."""
+    r = np.random.default_rng(seed); n = int(d * SR); g = np.interp(np.arange(n), np.linspace(0, n, 11), r.uniform(.6, 1.7, 11)); ph = 2 * np.pi * np.cumsum(f * g) / SR; e = np.interp(np.arange(n), np.linspace(0, n, 13), r.uniform(.15, 1, 13)); x = np.tanh((np.sin(ph) + .6 * np.sin(2 * ph) + .3 * np.sin(3 * ph)) * 1.8) * e; b = bubbling(d, int(9 * d), 130, 330, seed)[:, 0]; return (filt(x, 420) + b[:n] * .5) * adsr(d, .06, .25)
+def in_belly(x): return filt(filt(x, 760), 760) * 1.5 + .30 * filt(x, [760, 1900], 'band') + .22 * filt(x, 230)      # a voice from inside something: the words are just there
+def whine(d=.4, f=690.0, seed=1):
+    """A puppy that is sad (or somebody who thinks of one)."""
+    t = T(d); u = t / d; fr = f * (1 + .28 * np.sin(np.pi * np.clip(u * 1.1, 0, 1)) - .20 * u) * (1 + .012 * np.sin(2 * np.pi * 8 * t)); ph = 2 * np.pi * np.cumsum(fr) / SR; x = np.sin(ph) + .35 * np.sin(2 * ph) + .12 * np.sin(3 * ph) + filt(white(d), [900, 4200], 'band') * .10; return x * adsr(d, .06, d * .4) * .5
