@@ -11,6 +11,8 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 6. Never publish or schedule without Evan's yes for that exact week.
 
 ## Approval
+Evan wants all 26 weeks (78 videos) ready by January 17, 2027. Week 1 goes to him alone, because it sets the look and the voice. After he has approved week 1, up to four finished weeks go in one message with one question for all of them. If he asked for changes to the look or the voice, write them in GUIDE.md and use them in every later video; do not send later weeks before they follow them.
+
 The run that makes a week complete sends Evan its three videos with titles and times and asks one question: approve this week? It notes here that he was asked. After his yes: schedule them the way "Posting" in the log.md at the top of the repo describes, with this channel's ID, not made for kids. Check `vidiq_social_post_list` and `vidiq_user_videos` first: nothing goes out twice.
 
 ## Week 1: Jan 4, 2027 to Jan 10, 2027

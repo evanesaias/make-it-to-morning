@@ -4,7 +4,7 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, bui
 
 ## How a building run works
 1. Pull `main`. Take the two lowest nights with status `todo` (or `building` for more than 3 hours). Set them to `building <UTC time>` and push at once. If the push is refused, pull and pick again: another run may be working.
-2. Never build past the week that is open. A week opens on the Thursday eight days before it starts (week 1 and week 2: Dec 24; week 3: Dec 31; week 4: Jan 7; week 5: Jan 14; week 6: Jan 21). If nothing in an open week is left, stop.
+2. NEW RULE from Evan, Dec 25, 2026: everything through July 4, 2027 (Night 149, L28) must be ready by January 17, 2027, so ALL weeks are open now. Build in order, lowest number first. The rest of this point no longer applies. (Old rule: Never build past the week that is open. A week opens on the Thursday eight days before it starts (week 1 and week 2: Dec 24; week 3: Dec 31; week 4: Jan 7; week 5: Jan 14; week 6: Jan 21). If nothing in an open week is left, stop.)
 3. Settings are a plan, not a promise. From week 2 on, look at the results in log.md and swap a setting if something else is clearly holding viewers better. Write the swap here. If a setting has no good official source, swap it.
 4. Follow GUIDE.md. Stories must not feel like one template: change the structure as well as the scenery (no A/B cards some nights, a different narrator problem, a choice where both are wrong, a story told backwards from sunrise). Read the last ten rows of log.md for twists already used.
 5. Push the finished mp4 (under 95 MB) to branch `outbox-w<week>` as `night-004.mp4`, adding to the branch and keeping what is there. Import it into vidIQ with `vidiq_video_upload`.
@@ -13,6 +13,8 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, bui
 8. When every video of a week has been public for two days, delete that week's outbox branch.
 
 ## Approval
+From February on, up to four finished weeks go in one message, with one question for all of them (Evan wants everything ready early, Dec 25, 2026). January stays one week per message. If vidIQ or TikTok does not take a date that far ahead, schedule YouTube now, write the open TikTok posts in plan.md, and schedule them closer to the day: his yes covers them.
+
 The run that finishes a week sends Evan all of its videos with titles and times and asks for one yes for the week (week 1 is handled in the chat where he planned this). After his yes: post exactly as "Posting" in log.md says. If YouTube or TikTok refuses more uploads that day, do the earliest videos first and finish the next day: his yes covers those exact videos. Anything changed after his yes needs a new yes.
 
 ## Sunday long videos (16:9, 8 to 10 minutes, noon Pacific, YouTube only)
@@ -142,7 +144,7 @@ Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built t
 
 # February and March (Evan's order, Dec 24, 2026: 3 months in advance)
 
-From Feb 1 the pace is 2 Shorts and 1 long video a week. All of these weeks open on Jan 22, 2027, in order, after everything through Night 79 and L6 is ready. Before building one, look at the results in log.md and swap settings that work badly. Same rules, same weekly approval, TikTok for the Shorts as before. The settings are ideas: check that a good official source exists, or swap.
+From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Evan, Dec 25, 2026), in order, after everything through Night 79 and L6 is ready. Before building one, look at the results in log.md and swap settings that work badly. Same rules, same weekly approval, TikTok for the Shorts as before. The settings are ideas: check that a good official source exists, or swap.
 
 
 ## Week 7: Feb 1 to Feb 7
