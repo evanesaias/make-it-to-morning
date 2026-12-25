@@ -7,6 +7,7 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - So the run that finishes a video also schedules it: YouTube at its time in this file, and every Short on TikTok at the same time, the way "Posting" in log.md describes, with his settings below. Long videos: YouTube only. Look at `vidiq_social_post_list` first: nothing goes out twice. Read the times back, then set the status to `scheduled`.
 - `ready` means finished but not scheduled. The daily Shorts run looks for such videos first (also long ones that another run has built) and schedules them before it builds anything new.
 - Nobody looks at a video between the run that makes it and the public, so the checks in GUIDE.md are the last ones. If it is not good enough, it stays `todo`.
+- Dec 25, 2026, 19:03 UTC: he said OK to changing all four scheduled tasks, so their instructions now say the same as this section. A run that was started before that with the older text (ask him first) follows this section too: finished videos are scheduled, nobody asks him.
 - Dusty Disasters and Crooked Getaway started on Dec 25, 2026 with the same rule. Their plans are in their folders.
 
 ## Open uploads (first thing in every run after Dec 26, 2026, 18:45 UTC, 10:45 AM Pacific)
