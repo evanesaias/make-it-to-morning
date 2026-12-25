@@ -1,6 +1,6 @@
 """Finish a long video: draw it in parts (two at a time, cut where shots start), mix the sound, press it into one file under 95 MB.
 python3 finish_long.py L1 "Long 1 - Snowed In"              everything -> out/<name>.mp4
-python3 finish_long.py L1 "Long 1 - Snowed In" sound        only the sound changed
+python3 finish_long.py L1 "Long 1 - Snowed In" sound swap   only the sound changed: new sound under the finished picture, one minute
 python3 finish_long.py L1 "Long 1 - Snowed In" 243.5 301    draw again only the parts that hold these seconds, then press
 python3 finish_long.py L1 "Long 1 - Snowed In" draw         only draw (add `press` to only press)"""
 import importlib, json, os, subprocess, sys, time
@@ -20,7 +20,7 @@ def draw(todo):
         for q in live[:]:
             if q[1].poll() is not None: assert q[1].returncode == 0, f'part {q[0]} failed'; live.remove(q); print(f'part {q[0]} done after {time.time() - t0:.0f} s', flush=True)
 def sound():
-    run(sys.executable, f'audio_{ep}.py'); src = f'audio/{ep}/mix_raw.wav'; want = 'I=-14:TP=-1.2:LRA=11'
+    run(sys.executable, f'audio_{ep}.py'); src = f'audio/{ep}/mix_raw.wav'; want = 'I=-14:TP=-1.8:LRA=11'
     m = subprocess.run(['ffmpeg', '-hide_banner', '-nostdin', '-i', src, '-af', f'loudnorm={want}:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; m = json.loads(m[m.rindex('{'):m.rindex('}') + 1]); print('measured', m['input_i'], 'LUFS, peak', m['input_tp'], ', range', m['input_lra'])
     run('ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', f"loudnorm={want}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true", '-ar', '48000', f'audio/{ep}/mix.wav')
 def press():
@@ -29,9 +29,13 @@ def press():
     src = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'out/v/{ep}.txt']; run(*src, *vid, '-pass', '1', '-an', '-f', 'null', '/dev/null')
     run(*src, '-i', f'audio/{ep}/mix.wav', '-map', '0:v', '-map', '1:a', *vid, '-pass', '2', '-c:a', 'aac', '-b:a', f'{AUDIO_K}k', '-shortest', '-movflags', '+faststart', f'out/{name}.mp4')
     run('ffprobe', '-v', 'error', '-show_entries', 'format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames', '-of', 'compact', f'out/{name}.mp4'); s = os.path.getsize(f'out/{name}.mp4') / 1e6; print(f'{s:.1f} MB' + ('   TOO BIG: lower MB' if s > 95 else ''))
+def swap():
+    """Only the sound changed and the finished file is there: keep its picture, put the new sound under it. Seconds instead of ten minutes."""
+    src, new = f'out/{name}.mp4', f'out/v/{ep}-swap.mp4'; run('ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-i', f'audio/{ep}/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', f'{AUDIO_K}k', '-shortest', '-movflags', '+faststart', new); os.replace(new, src); print(f"{os.path.getsize(src) / 1e6:.1f} MB")
 if __name__ == '__main__':
     secs = [float(a) for a in rest if a.replace('.', '', 1).isdigit()]; words = [a for a in rest if not a.replace('.', '', 1).isdigit()]
     if not rest or 'draw' in words: draw(range(len(P)))
     elif secs: draw(sorted({i for i, (a, b) in enumerate(P) for q in secs if a <= q < b}))
     if not rest or 'sound' in words: sound()
-    if 'draw' not in words or 'press' in words: press()
+    if 'swap' in words: swap()
+    elif 'draw' not in words or 'press' in words: press()

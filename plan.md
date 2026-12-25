@@ -22,7 +22,7 @@ The run that finishes a week sends Evan all of its videos with titles and times 
 | No. | Sunday | Story | Status |
 |---|---|---|---|
 | L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | ready (posts/long-L1.md) |
-| L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | building 2026-12-25 13:25 UTC |
+| L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | ready (posts/long-L2.md) |
 | L3 | Jan 10 | Life raft: 6 nights on the open ocean | todo |
 | L4 | Jan 17 | A city with no power: 7 winter nights | todo |
 | L5 | Jan 24 | Lost in the desert: 4 nights to the highway | todo |
