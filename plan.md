@@ -56,8 +56,8 @@ Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built t
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 18 | Jan 1, 5:00 AM | Avalanche buries the trail | todo |
-| 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | todo |
+| 18 | Jan 1, 5:00 AM | Avalanche buries the trail | building Dec 25 01:20 UTC |
+| 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | building Dec 25 01:20 UTC |
 | 20 | Jan 2, 5:00 AM | Alligator by the canal | todo |
 | 21 | Jan 2, 5:00 PM | Flooded road at night | todo |
 | 22 | Jan 3, 5:00 AM | Gas smell in the basement | todo |
