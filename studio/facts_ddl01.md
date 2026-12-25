@@ -1,0 +1,43 @@
+# DL01: the Vasa, 1628. Facts, all opened Dec 25, 2026
+Sources
+- [1] Vasa Museum, the inquest: https://www.vasamuseet.se/en/vasa-history/inquest
+- [2] Vasa Museum, the disaster: https://www.vasamuseet.se/en/vasa-history/disaster
+- [3] Vasa Museum, timeline: https://www.vasamuseet.se/en/vasa-history/timeline
+- [4] Court record of Sep 5, 1628 (transcript, Swedish): https://vasamuseet.se/globalassets/vasamuseet/dokument/skola/t_forhorsprotokoll-5-sep-1628-renskrift.pdf
+- [5] Questioning of the captain, Aug 11, 1628 (transcript): https://vasamuseet.se/globalassets/vasamuseet/dokument/skola/t_forhor-med-sofring-hansson-renskrift.pdf
+- [6] The Council's letter to the king, Aug 12, 1628 (transcript): https://www.vasamuseet.se/globalassets/vasamuseet/dokument/skola/t_radets-brev-till-kungen-renskrift.pdf
+- [7] The king's answer, Sep 1, 1628 (extract): https://vasamuseet.se/globalassets/vasamuseet/dokument/skola/t_kungens-brev-till-radet-utsnitt-ordagrann.pdf
+- [8] Vasa Museum audio guide, the inquiry / the shipwreck / the shipyard / Margareta Nilsdotter / the salvage: https://www.vasamuseet.se/besok/audioguide/audioguide-english/textversion/8.-the-inquiry (and 3, 4, 11, 10)
+- [9] Vasa Museum, machine of war: https://www.vasamuseet.se/en/vasa-history/machine-of-war
+- [10] PRI The World, 2013, interview with Fred Hocker: https://theworld.org/stories/2013/08/15/swedish-preservationists-document-likely-cause-sinking-ancient-sailing-ship and [11] WGBH, 2016: https://www.wgbh.org/news/2016-10-11/new-clues-emerge-in-centuries-old-swedish-shipwreck (same interview series)
+- [12] Vasa Museum, search and salvage and excavation: https://www.vasamuseet.se/en/vasa-history/search-for-vasa , /salvage , /excavation
+- [13] Vrak, Museum of Wrecks, Äpplet: https://www.vrak.se/en/about-vrak/press-and-media/press-releases/vasas-sister-ship-applet-discovered--world-unique-find
+- [14] CBS/AFP on Äpplet: https://www.cbsnews.com/news/shipwreck-17th-century-warship-applet-found-sister-vessel-vasa-sweden/ and [15] Smithsonian: https://www.smithsonianmag.com/smart-news/archaeologists-discover-lost-17th-century-warship-applet-in-sweden-180981006/
+- [16] Fairley, The Vasa (Chief Scientist, Australia): https://www.chiefscientist.gov.au/sites/default/files/vasacasestudy.pdf and [17] Carnegie Mellon course page: https://www.andrew.cmu.edu/course/67-325/vasa.html
+- [18] Vasa Museum, how many died: https://faq.vasamuseet.se/category/45/article/1282?lang=en , weather: https://faq.vasamuseet.se/category/45/article/1312?lang=en ; [19] Vrak on Vasa: https://www.vrak.se/en/explore/dive-deep-among-the-wrecks/1600-talet/1628-vasa ; [20] museum school text: https://www.vasamuseet.se/globalassets/vasamuseet/dokument/skola/t_berattelsen-om-vasa.pdf
+
+Facts used
+- Summer 1628, thirty men run across the deck in Vice Admiral Klas Fleming's presence, ship at the quay. First run one plank, then two, then three. Fleming asks them to stop. [1][3][4][8][16][17]. The captain had it shown to Fleming [3][8].
+- "Most powerful warship in the Baltic" [2][3].
+- The master Jöran Matsson did not report it [1]. He was under great pressure from the king to get the ship to sea [1][3]. So no record here shows a warning to the king; the film says "I don't think anybody wrote it" as the narrator's view.
+- Contract January 1625, two Dutch brothers, four ships, two large: Vasa and Äpplet [3][8][13]. War with his cousin Sigismund of Poland [20][19]. No blueprints, king approves main dimensions, rules of proportion [8]; usni.org 1969 too.
+- Henrik Hybertsson had never built a ship with two gun decks or this many guns (Hocker) [10][11]. 64 bronze guns [9][10][19]. One side about 250 kg of shot, about four times a typical Swedish warship of the 1620s [9].
+- Henrik ill in 1626, died 1627 [3][1]; widow Margareta refused to give up the contract [8][19]; Hein Jacobsson took over [3][13].
+- Hein built it "one foot and 5 inches wider" [4], about 40 cm [1]. The museum reads it as doubt [1].
+- Words in court, translated: Fleming "you carry too much ballast, the gunports come close to the water"; Matsson "God grant that she will stand upright on her keel"; Fleming "the shipbuilder has built ships before, he need not worry" [4][17]. "If only His Majesty were at home!" [1][8][4].
+- Experts of 1628: hold too low and narrow to take more ballast, upper works too heavy [4]. More ballast puts the ports closer to the water [4]. "Belly" [1][3][17]. No calculus [1]. Eight opinions [4].
+- Sunday Aug 10, 1628, calm, gusts from the south-southwest [6][18]. Quay packed, small boats follow, families on board, to leave at Vaxholm [2][19]. About 150 people [8][20] (estimates 150 to 200 [18]). The hour differs between sources: left out.
+- Ten sails, four set, salute, ports open on both gun decks [2][3][8].
+- First gust: heels, rights itself; second at Tegelviken/Beckholmen: falls over, water in through the ports [2][6][8]. Captain orders ports closed as water comes in [2]. Captain: "a small gust" (en lijthen kijle) [5].
+- Within minutes, 32 m (105 feet) deep [2][3][19]. "With sails standing, flags and all" [6]. About 1,300 m [3][16].
+- Boats picked up survivors, people held on to the masts [2]. About 30 dead [2][3][8], perhaps more: letters of the time say 30, 40, 50; exact number unknown [18].
+- Captain barely reached the surface [2], locked up and questioned on Aug 11 [1][5]. Nobody drunk, sworn before God Almighty [8][17][5]. Guns secured, or cut him into a thousand pieces [5].
+- Council writes on Aug 12 [1][6][20]. The king's answer, Sep 1: lack of understanding and carelessness [7]; inquiry and punishment [1].
+- 17 men, Tre Kronor castle, Sep 5 [1]. Boatswain accused of drink, had been to communion [4]. Matsson: as much ballast as he could [4][5]. Builder: the measurements approved by the king [1][4][8][17].
+- "Only God knows" / "Gudh må det wetta" (four words) [4][8][17].
+- Nobody punished; all questioned were promoted in time; captain supervising officer of the navy yard; Matsson captain; Fleming never questioned [1][8].
+- 1660s diving bell, almost all guns [3]. Franzén, Aug 25, 1956, black oak, corer he designed [3][12]. Ping-pong balls, freezing [3]. Six tunnels, 18 stages, Apr 24, 1961, after 333 years [3][12][8].
+- Every piece of wood measured; four rulers, two of 12 and two of 11 inches; more structure to port; decks too heavy for the guns; no evidence that the king changed the ship; "the design was simply flawed from the beginning" [10][11].
+- The king did like more and bigger guns [9].
+- Äpplet: launched 1629, Hein Jacobsson, built wider [13][14][15]; toward Germany with about 1,000 men [14]; "the construction still proved unsuccessful" [13]; condemned Dec 1658, sunk on purpose 1659 in a barrier off Vaxholm [13][14][15]; found Dec 2021 [13].
+- About 1.5 million visitors a year [19]; at least a million [10].
