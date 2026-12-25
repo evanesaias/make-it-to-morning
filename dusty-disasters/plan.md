@@ -21,9 +21,9 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
-| DS01 | Dec 25, 2026, 5:00 PM | Lake Peigneur, Louisiana, 1980: an oil rig drills into a salt mine and the lake drains like a bathtub | scheduling 2026-12-25 18:35 UTC (Make It To Morning daily run) |
-| DS02 | Dec 29, 2026, 5:00 PM | The Great Michigan Pizza Funeral, 1973: thousands of frozen pizzas get a burial | scheduling 2026-12-25 18:35 UTC (Make It To Morning daily run) |
-| DL01 | Dec 26, 2026, 11:00 AM | The Vasa, 1628: the pride of Sweden sails for about twenty minutes | scheduling 2026-12-25 18:35 UTC (Make It To Morning daily run) |
+| DS01 | Dec 25, 2026, 5:00 PM | Lake Peigneur, Louisiana, 1980: an oil rig drills into a salt mine and the lake drains like a bathtub | scheduled |
+| DS02 | Dec 29, 2026, 5:00 PM | The Great Michigan Pizza Funeral, 1973: thousands of frozen pizzas get a burial | scheduled |
+| DL01 | Dec 26, 2026, 11:00 AM | The Vasa, 1628: the pride of Sweden sails for about twenty minutes | scheduled |
 
 ## Week 2: Jan 1, 2027 to Jan 5, 2027
 

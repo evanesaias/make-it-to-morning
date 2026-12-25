@@ -2,6 +2,26 @@
 
 Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, built a week at a time. He approves a whole week at once, then it is scheduled. Every Short also goes on TikTok: everyone can watch, comments on, AI label on, music terms accepted. YouTube: public at its time, not made for kids, Entertainment, realistic-AI answer No.
 
+## Evan's decisions of Dec 25, 2026 (they replace the older rules about approval in this file)
+- "When you get the videos done just start scheduling them on all accounts", and yes to: schedule weeks 1 and 2 now, and from now on schedule every new video as soon as it is done, without showing him each week first. (Said in the chat of the daily Shorts run.)
+- So the run that finishes a video also schedules it: YouTube at its time in this file, and every Short on TikTok at the same time, the way "Posting" in log.md describes, with his settings below. Long videos: YouTube only. Look at `vidiq_social_post_list` first: nothing goes out twice. Read the times back, then set the status to `scheduled`.
+- Nobody looks at a video between the run that makes it and the public, so the checks in GUIDE.md are the last ones. If it is not good enough, it stays `todo`.
+- Dusty Disasters and Crooked Getaway started on Dec 25, 2026 with the same rule. Their plans are in their folders.
+
+## Open uploads (do these first, in this order)
+YouTube takes 10 uploads a day from a channel that is not verified by phone. On Dec 25 that was reached after Night 15, and vidIQ sends nothing new to this channel before Dec 26, 2026, 18:45 UTC (10:45 AM Pacific). Every run after that: publish the open YouTube destination with `vidiq_social_post_publish` (postId, the current revision from `vidiq_social_post_draft_get` or the status call, and only this publicationId), wait for the video ID, set the time with `vidiq_update_video` (private plus publishAt), read it back, and cross it out here. The texts, tags and thumbnails are already in the drafts. TikTok is done for all of them.
+
+| Video | YouTube time (UTC) | postId | publicationId |
+|---|---|---|---|
+| L1 | 2026-12-27 20:00 | d3f128dc-1dbd-419e-8118-740048fe51a9 | 29088226-395b-46bb-b6f5-068497dbe244 |
+| Night 16 | 2026-12-31 13:00 | 149c86b4-e47b-43ef-a00f-ac8c5acb817f | bbcb16d6-6628-483b-871a-c6343498fbe8 |
+| Night 17 | 2027-01-01 01:00 | e84c01ff-f9ff-4a97-97b8-d1f993ae7201 | 3fad92da-955e-4661-8a8f-f5a4b70d7d46 |
+| Night 18 | 2027-01-01 13:00 | e96df70d-e0c9-47c9-9567-f32de355edd1 | e0009f6b-c20a-4209-b0fd-44aeafcdb2ba |
+| Night 19 | 2027-01-02 01:00 | a1e5631f-c126-42e4-97e3-cc79c62d67f7 | df958ce5-ea9b-44db-a9bd-4c77bce519f9 |
+| Night 20 | 2027-01-02 13:00 | 7dd86b08-5adb-4710-8ea7-90e9627707e2 | 1d522b4f-2e9e-48c2-b7bf-e96d787d1764 |
+| Night 21 | 2027-01-03 01:00 | 9db4aa6f-6afa-4d7c-8878-9d1106b9e6e6 | 3bf290b1-7d0d-423e-afaf-814821ec2f7c |
+| L2 | 2027-01-03 20:00 | 0bb3cdcd-79f4-4129-af9d-757763e02fe7 | 59dbd408-34d1-457c-ab9b-ec35b3f43b72 |
+
 ## How a building run works
 1. Pull `main`. Take the two lowest nights with status `todo` (or `building` for more than 3 hours). Set them to `building <UTC time>` and push at once. If the push is refused, pull and pick again: another run may be working.
 2. NEW RULE from Evan, Dec 25, 2026: everything through July 4, 2027 (Night 123, L28) must be ready by January 17, 2027, so ALL weeks are open now. Build in order, lowest number first. The rest of this point no longer applies. (Old rule: Never build past the week that is open. A week opens on the Thursday eight days before it starts (week 1 and week 2: Dec 24; week 3: Dec 31; week 4: Jan 7; week 5: Jan 14; week 6: Jan 21). If nothing in an open week is left, stop.)
@@ -9,20 +29,15 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, bui
 4. Follow GUIDE.md. Stories must not feel like one template: change the structure as well as the scenery (no A/B cards some nights, a different narrator problem, a choice where both are wrong, a story told backwards from sunrise). Read the last ten rows of log.md for twists already used.
 5. Push the finished mp4 (under 95 MB) to branch `outbox-w<week>` as `night-004.mp4`, adding to the branch and keeping what is there. Import it into vidIQ with `vidiq_video_upload`.
 6. Write `posts/night-004.md`: title (score 90 or more), description with sources, tags, vidIQ uploadId, raw URL with commit SHA, length. Set status `ready`. Add the row to log.md with status `Ready, not approved`.
-7. Do not create public posts, do not schedule, do not message Evan about single videos.
+7. Schedule it (Evan's decisions of Dec 25, above). Do not message him about single videos.
 8. When every video of a week has been public for two days, delete that week's outbox branch.
-
-## Approval
-From February on, up to four finished weeks go in one message, with one question for all of them (Evan wants everything ready early, Dec 25, 2026). January stays one week per message. If vidIQ or TikTok does not take a date that far ahead, schedule YouTube now, write the open TikTok posts in plan.md, and schedule them closer to the day: his yes covers them.
-
-The run that finishes a week sends Evan all of its videos with titles and times and asks for one yes for the week (week 1 is handled in the chat where he planned this). After his yes: post exactly as "Posting" in log.md says. If YouTube or TikTok refuses more uploads that day, do the earliest videos first and finish the next day: his yes covers those exact videos. Anything changed after his yes needs a new yes.
 
 ## Sunday long videos (16:9, 8 to 10 minutes, noon Pacific, YouTube only)
 
 | No. | Sunday | Story | Status |
 |---|---|---|---|
-| L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | ready (posts/long-L1.md) |
-| L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | ready (posts/long-L2.md) |
+| L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | YouTube open, first in line (see "Open uploads") |
+| L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | YouTube open (see "Open uploads") |
 | L3 | Jan 10 | Life raft: 6 nights on the open ocean | todo |
 | L4 | Jan 17 | A city with no power: 7 winter nights | todo |
 | L5 | Jan 24 | Lost in the desert: 4 nights to the highway | todo |
@@ -35,33 +50,33 @@ Christmas in every shot: tree lights, stockings, snow on the roof, cookies and m
 
 ## Week 1: Dec 25 to Dec 31
 
-Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built them) and SCHEDULED on YouTube and TikTok since Dec 24 08:21 UTC, times read back. Nobody may post them again, and they do not need another yes. The rest of week 1 is approved in the chat where he planned it. Before posting anything, check log.md and `vidiq_social_post_list`: nothing may go out twice.
+Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 18:36 UTC. Nobody may post them again. Before posting anything, look at `vidiq_social_post_list`: nothing may go out twice.
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
 | 4 | Dec 25, 5:00 AM | CHRISTMAS SPECIAL (Evan asked for this one): 3 AM on Christmas, thumps on the roof, then the carbon monoxide alarm | scheduled |
 | 5 | Dec 25, 5:00 PM | A bear standing outside your tent | scheduled |
-| 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | scheduling 2026-12-25 19:00 UTC |
-| 7 | Dec 26, 5:00 PM | You fall through lake ice | scheduling 2026-12-25 19:00 UTC |
-| 8 | Dec 27, 5:00 AM | Wolves around the cabin | scheduling 2026-12-25 19:00 UTC |
-| 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | scheduling 2026-12-25 19:00 UTC |
-| 10 | Dec 28, 5:00 AM | Boat capsized on a night sea | scheduling 2026-12-25 19:00 UTC |
-| 11 | Dec 28, 5:00 PM | Lost on a desert hike with no water | scheduling 2026-12-25 19:00 UTC |
-| 12 | Dec 29, 5:00 AM | A shark circling your kayak at dusk | scheduling 2026-12-25 19:00 UTC |
-| 13 | Dec 29, 5:00 PM | Train dead in a tunnel | scheduling 2026-12-25 19:00 UTC |
-| 14 | Dec 30, 5:00 AM | Moose blocking the trail | scheduling 2026-12-25 19:00 UTC |
-| 15 | Dec 30, 5:00 PM | Flashlight dies deep in a cave | scheduling 2026-12-25 19:00 UTC |
-| 16 | Dec 31, 5:00 AM | New Year's Eve firework that did not go off | scheduling 2026-12-25 19:00 UTC |
-| 17 | Dec 31, 5:00 PM | Car stalled on the railroad tracks after midnight | scheduling 2026-12-25 19:00 UTC |
+| 6 | Dec 26, 5:00 AM | Chairlift stopped overnight | scheduled |
+| 7 | Dec 26, 5:00 PM | You fall through lake ice | scheduled |
+| 8 | Dec 27, 5:00 AM | Wolves around the cabin | scheduled |
+| 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | scheduled |
+| 10 | Dec 28, 5:00 AM | Boat capsized on a night sea | scheduled |
+| 11 | Dec 28, 5:00 PM | Lost on a desert hike with no water | scheduled |
+| 12 | Dec 29, 5:00 AM | A shark circling your kayak at dusk | scheduled |
+| 13 | Dec 29, 5:00 PM | Train dead in a tunnel | scheduled |
+| 14 | Dec 30, 5:00 AM | Moose blocking the trail | scheduled |
+| 15 | Dec 30, 5:00 PM | Flashlight dies deep in a cave | scheduled |
+| 16 | Dec 31, 5:00 AM | New Year's Eve firework that did not go off | TikTok scheduled, YouTube open (see "Open uploads") |
+| 17 | Dec 31, 5:00 PM | Car stalled on the railroad tracks after midnight | TikTok scheduled, YouTube open (see "Open uploads") |
 
 ## Week 2: Jan 1 to Jan 7
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 18 | Jan 1, 5:00 AM | Avalanche buries the trail | scheduling 2026-12-25 19:00 UTC |
-| 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | scheduling 2026-12-25 19:00 UTC |
-| 20 | Jan 2, 5:00 AM | Alligator by the canal | scheduling 2026-12-25 19:00 UTC |
-| 21 | Jan 2, 5:00 PM | Flooded road at night | scheduling 2026-12-25 19:00 UTC |
+| 18 | Jan 1, 5:00 AM | Avalanche buries the trail | TikTok scheduled, YouTube open (see "Open uploads") |
+| 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | TikTok scheduled, YouTube open (see "Open uploads") |
+| 20 | Jan 2, 5:00 AM | Alligator by the canal | TikTok scheduled, YouTube open (see "Open uploads") |
+| 21 | Jan 2, 5:00 PM | Flooded road at night | TikTok scheduled, YouTube open (see "Open uploads") |
 | 22 | Jan 3, 5:00 AM | Gas smell in the basement | building 2026-12-25 17:21 UTC |
 | 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | building 2026-12-25 17:21 UTC |
 | 24 | Jan 4, 5:00 AM | Rip current at sunset | todo |

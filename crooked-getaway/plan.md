@@ -21,8 +21,8 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
-| CS01 | Dec 25, 2026, 6:00 PM | The Mona Lisa walks out of the Louvre, 1911 (Evan's approved thumbnail STOLEN! belongs to this one) | scheduling 2026-12-25 18:35 UTC (Make It To Morning daily run) |
-| CS02 | Dec 28, 2026, 6:00 PM | Victor Lustig sells the Eiffel Tower, 1925 (told as an audit: nobody can show a record of the sale) | scheduling 2026-12-25 18:35 UTC (Make It To Morning daily run) |
+| CS01 | Dec 25, 2026, 6:00 PM | The Mona Lisa walks out of the Louvre, 1911 (Evan's approved thumbnail STOLEN! belongs to this one) | scheduled |
+| CS02 | Dec 28, 2026, 6:00 PM | Victor Lustig sells the Eiffel Tower, 1925 (told as an audit: nobody can show a record of the sale) | scheduled |
 | CL01 | Jan 1, 2027, 3:00 PM | The Great Diamond Hoax of 1872 | todo |
 
 ## Week 2: Dec 31, 2026 to Jan 8, 2027
