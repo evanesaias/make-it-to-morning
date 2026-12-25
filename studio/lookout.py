@@ -451,7 +451,7 @@ def otherpeak(c, t, n, tod='blue', fl=0.0, home=1.0, x=960, y=900, s=640, zoom=1
     """Tower n on its mountain, seen through good binoculars. fl: its lamp flashes towards us; home: light in the window. after(c): drawn behind the tower (the fire under tower One)."""
     P = VT[tod]
     with Look(c, cx, cy, zoom):
-        c.rectangle(-300, -500, W + 600, 700); fillc(c, P['sky'][0]); vgrad(c, [(i / (len(P['sky']) - 1), q) for i, q in enumerate(P['sky'])], 0, 900); c.rectangle(-300, 0, 300, H + 200); grad(c, 0, 0, 0, 900, [(i / (len(P['sky']) - 1), q) for i, q in enumerate(P['sky'])]); c.fill(); c.rectangle(W, 0, 300, H + 200); grad(c, 0, 0, 0, 900, [(i / (len(P['sky']) - 1), q) for i, q in enumerate(P['sky'])]); c.fill()
+        c.rectangle(-400, -600, W + 800, 2400); grad(c, 0, 0, 0, 900, [(i / (len(P['sky']) - 1), q) for i, q in enumerate(P['sky'])]); c.fill()
         if P['st'] > 0: c.save(); c.translate(0, -160); stars(c, W, 860, 210, 11 + n, P['st']); c.restore()
         R = random.Random(n * 7); hz = rgb(P['sky'][-1])
         for base, h_, k, sd in ((820, 170, .45, n), (900, 130, .15, n + 5)):
@@ -669,23 +669,26 @@ def degrees_(c, x, y, w, deg, k=1.0, col=PAPER, fov=14.0):
 def snag(c, x, y, s, t=0.0, ember=0.0, cut=0.0, lit=1.0, crown=True, scar=1.0):
     """A big old pine with a lightning scar. ember: glow inside; cut: 0..1 the trunk opens like a drawing in a book."""
     B, D = mix(rgb('8A5A4A'), INK, .35 * (1 - lit)), mix(rgb('5E3A38'), INK, .35 * (1 - lit)); G = mix(rgb('2F7A58'), INK, .45 * (1 - lit)); w = s * .075
-    if crown:
-        for i, (yy, ww) in enumerate(((.42, .30), (.58, .26), (.74, .20), (.88, .13))): c.new_path(); c.move_to(x - s * ww, y - s * yy); c.curve_to(x - s * ww * .4, y - s * (yy + .05), x - s * .02, y - s * (yy + .13), x, y - s * (yy + .20)); c.curve_to(x + s * .02, y - s * (yy + .13), x + s * ww * .4, y - s * (yy + .05), x + s * ww, y - s * yy); c.curve_to(x + s * ww * .5, y - s * (yy - .035), x - s * ww * .5, y - s * (yy - .035), x - s * ww, y - s * yy); c.close_path(); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, mix(G, INK, .06 * (i % 2)), s * .010)
+    def layers(which):
+        for i, (yy, ww) in [(i, q) for i, q in enumerate(((.42, .30), (.58, .26), (.74, .20), (.88, .13))) if i in which]: c.new_path(); c.move_to(x - s * ww, y - s * yy); c.curve_to(x - s * ww * .4, y - s * (yy + .05), x - s * .02, y - s * (yy + .13), x, y - s * (yy + .20)); c.curve_to(x + s * .02, y - s * (yy + .13), x + s * ww * .4, y - s * (yy + .05), x + s * ww, y - s * yy); c.curve_to(x + s * ww * .5, y - s * (yy - .035), x - s * ww * .5, y - s * (yy - .035), x - s * ww, y - s * yy); c.close_path(); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, mix(G, INK, .06 * (i % 2)), s * .010)
+    if crown: layers((0,))
     poly(c, [(x - w * 1.5, y), (x - w * .8, y - s * .10), (x - w * .62, y - s * .62), (x + w * .62, y - s * .62), (x + w * .8, y - s * .10), (x + w * 1.5, y)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, B, s * .011); [line(c, [(x + w * q, y - s * a), (x + w * q * .9, y - s * b)], s * .006, D, .8) for q, a, b in ((-.5, .06, .20), (.4, .12, .30), (-.3, .30, .46), (.45, .40, .54))]
     if scar > 0: pts = [(x + w * q, y - s * v) for q, v in ((.05, .60), (-.22, .52), (.24, .44), (-.10, .36), (.30, .27), (-.05, .18), (.22, .10), (.02, .03))]; line(c, pts, s * .020 * scar, mix(D, INK, .4)); line(c, pts, s * .010 * scar, mix(rgb('E9C9A0'), mix(SUN, EMBER, .5), ember))
+    if crown: layers((1, 2, 3))
     if cut > .01:
-        c.save(); rr(c, x - w * 1.02 * cut, y - s * .46, w * 2.04 * cut, s * .40, w * .4); c.clip(); c.set_source_rgb(*rgb('2A1420')); c.paint(); f = flick(t); glow(c, x, y - s * .22, s * .24 * ember, rgb('FF6A2A'), .95 * f)
-        for i in range(9): a = i * 2.4; q = w * .55 * math.sqrt(i / 9); r = s * .016 * (1 + .3 * math.sin(t * 3 + i)); c.arc(x + math.cos(a) * q, y - s * .22 + math.sin(a) * q * 1.5, r, 0, 2 * math.pi); fillc(c, mix(rgb('8A2A1A'), rgb('FFB14A'), ember * f * (.6 + .4 * math.sin(t * 2 + i))))
-        c.restore(); rr(c, x - w * 1.02 * cut, y - s * .46, w * 2.04 * cut, s * .40, w * .4); c.set_source_rgb(*PAPER); c.set_line_width(s * .012); c.stroke()
+        def hole(): RR = random.Random(4); P = [(x + math.cos(i * math.pi / 8) * w * .52 * cut * RR.uniform(.84, 1.10), y - s * .25 + math.sin(i * math.pi / 8) * s * .150 * cut * RR.uniform(.88, 1.08)) for i in range(16)]; poly(c, P); c.set_line_join(cairo.LINE_JOIN_ROUND)
+        c.save(); hole(); c.clip(); c.set_source_rgb(*rgb('2A1420')); c.paint(); f = flick(t); glow(c, x, y - s * .22, s * .20 * ember, rgb('FF6A2A'), .95 * f)
+        for i in range(9): a = i * 2.4; q = w * .42 * math.sqrt(i / 9); r = s * .012 * (1 + .3 * math.sin(t * 3 + i)); c.arc(x + math.cos(a) * q, y - s * .215 + math.sin(a) * q * 1.9, r, 0, 2 * math.pi); fillc(c, mix(rgb('8A2A1A'), rgb('FFB14A'), ember * f * (.6 + .4 * math.sin(t * 2 + i))))
+        c.restore(); hole(); c.set_source_rgb(*mix(rgb('E9C9A0'), INK, .10)); c.set_line_width(s * .013); c.stroke_preserve(); c.set_source_rgb(*INK); c.set_line_width(s * .004); c.stroke()
 # ---------------- masks ----------------
 def bandana(c, x, y, r, t=0.0, wet=1.0, col='E8354A'):
     c.save(); c.translate(x, y + r * .13); c.scale(r, r); c.new_path(); c.move_to(-1.0, .10); c.curve_to(-.5, .02, .5, .02, 1.0, .10); c.curve_to(1.02, .5, .7, .95, .10, 1.55 + .03 * math.sin(t * 2)); c.curve_to(-.4, 1.15, -.98, .8, -1.0, .10); c.close_path(); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, rgb(col), .105); [(c.arc(q, w, .055, 0, 2 * math.pi), fillc(c, PAPER)) for q, w in ((-.6, .34), (-.2, .30), (.24, .32), (.64, .36), (-.4, .62), (.02, .60), (.44, .64), (-.12, .90), (.26, .92), (.08, 1.20))]
     if wet: [(c.new_path(), c.move_to(q, w + ((t * .5 + i * .37) % 1) * .5 - .12), c.curve_to(q + .09, w + ((t * .5 + i * .37) % 1) * .5 + .02, q - .09, w + ((t * .5 + i * .37) % 1) * .5 + .02, q, w + ((t * .5 + i * .37) % 1) * .5 - .12), fillc(c, '8FD0FF')) for i, (q, w) in enumerate(((-.62, 1.05), (.12, 1.65), (.66, 1.1)))]
     c.restore()
-def n95(c, x, y, r, straps=True):
+def n95(c, x, y, r, straps=True, flip=False):
     c.save(); c.translate(x, y + r * .12); c.scale(r, r)
     if straps: [line(c, [(s * .55, .28), (s * .98, q)], .07, rgb('F2B32B')) for s in (-1, 1) for q in (-.02, .52)]
-    c.new_path(); c.move_to(-.02, .06); c.curve_to(.40, .10, .70, .34, .66, .62); c.curve_to(.58, .92, .24, 1.02, 0, 1.02); c.curve_to(-.24, 1.02, -.58, .92, -.66, .62); c.curve_to(-.70, .34, -.40, .10, -.02, .06); c.close_path(); fill_stroke(c, rgb('F7F7FF'), .10); line(c, [(-.24, .17), (0, .09), (.24, .17)], .06, rgb('9AA6CF')); c.new_path(); c.arc(0, .30, .46, .4, math.pi - .4); c.set_source_rgba(*INK, .30); c.set_line_width(.045); c.stroke(); text(c, 'N95', 0, .74, .24, rgb('6F7FA8')); c.restore()
+    c.new_path(); c.move_to(-.02, .06); c.curve_to(.40, .10, .70, .34, .66, .62); c.curve_to(.58, .92, .24, 1.02, 0, 1.02); c.curve_to(-.24, 1.02, -.58, .92, -.66, .62); c.curve_to(-.70, .34, -.40, .10, -.02, .06); c.close_path(); fill_stroke(c, rgb('F7F7FF'), .10); line(c, [(-.24, .17), (0, .09), (.24, .17)], .06, rgb('9AA6CF')); c.new_path(); c.arc(0, .30, .46, .4, math.pi - .4); c.set_source_rgba(*INK, .30); c.set_line_width(.045); c.stroke(); (c.scale(-1, 1) if flip else None); text(c, 'N95', 0, .74, .24, rgb('6F7FA8')); c.restore()
 
 
 # ---------------- up the stairs, and the look down ----------------
@@ -794,13 +797,13 @@ def rocks3(tod='red5', seed=4):
         for y, x, w in sorted(B): k = clamp((y - f(x)) / 700); boulder(c, x, y + w * .2, w, w * R.uniform(.5, .74), '%02X%02X%02X' % tuple(int(255 * v) for v in mix(mix(rgb(a), rgb(hi), R.uniform(0, .5) * (1 - k)), rgb(P['pn']), .55 * k)), '%02X%02X%02X' % tuple(int(255 * v) for v in mix(rgb(b), rgb(P['pn']), .4 + .4 * k)), R.randrange(999), 5)
     return once(('rocks3', tod, seed), 2600, 1720, draw)
 def slope_y(x): return 300 + 1000 * ease((x + 200) / 2500)
-def rockway(c, t, x=700, z=1.0, tod='red5', who=None, ridge=0, lake=1.0, sparks=1.0, dy=0, trees=None):
+def rockway(c, t, x=700, z=1.0, tod='red5', who=None, ridge=0, lake=1.0, sparks=1.0, dy=0, trees=None, first=0, per=2):
     """The rocks at night. x: where the camera looks (world); ridge: how many trees on the skyline behind burn."""
     P = VT[tod]; y = slope_y(x) - 60 + dy; vgrad(c, [(i / (len(P['sky']) - 1), q) for i, q in enumerate(P['sky'])], 0, 980); stars(c, W, 620, 130, 6, P['st'])
     with Look(c, x, y, z):
         rx = x - 1500; hz = y + 90        # the hill with the trail, behind us
         glow(c, x - 700, hz - 60, 900, rgb('FF6A2A'), .62 * flick(t)); pts = [(x - 1500 + i * 60, hz - 150 + 46 * math.sin(i * .5) + 5.2 * max(0, i - 14) ** 1.35) for i in range(52)]; poly(c, [(x - 1500, hz + 1200)] + pts + [(x + 1620, hz + 1200)]); fillc(c, mix(rgb(P['m1'][1]), INK, .25)); R = random.Random(3)
-        for i, (px, py) in enumerate(pts[:34]): q = R.uniform(170, 250); on = i // 2 < ridge; tpine(c, px, py + 16, q, mix(rgb(P['pn']), INK, .3)); (flame(c, px, py + 10, q * 1.15 * (.9 + .1 * math.sin(t * 7 + i)), t + i, .96, i), glow(c, px, py - q * .5, q * 1.8, rgb('FF7A2E'), .42)) if on else None
+        for i, (px, py) in enumerate(pts[:34]): q = R.uniform(170, 250); on = i >= first and (i - first) // per < ridge; tpine(c, px, py + 16, q, mix(rgb(P['pn']), INK, .3)); (flame(c, px, py + 10, q * 1.15 * (.9 + .1 * math.sin(t * 7 + i)), t + i, .96, i), glow(c, px, py - q * .5, q * 1.8, rgb('FF7A2E'), .42)) if on else None
         blit(c, rocks3(tod), 0, 0); (who(c) if who else None)
     if sparks > 0: ash3(c, t, sparks, True, int(70 * sparks))
 def shore(tod='red5'):
@@ -873,13 +876,13 @@ def cab5_base():
         line(c, [(660, 166), (1780, 166)], 20, INK); line(c, [(660, 166), (1780, 166)], 9, rgb('C98F3A')); rr(c, 690, 576, 1060, 30, 6); fill_stroke(c, rgb('8FA6C4'), 9)
         rr(c, 980, 58, 480, 92, 10); fill_stroke(c, rgb('2E6B66'), 8); text(c, RULE[0], 1220, 98, 32, rgb('FFF3D6'), track=1); text(c, RULE[1], 1220, 136, 31, rgb('FFF3D6'))
         [(line(c, [(430 + (i % 5) * 20 + (i // 5 % 4) * 128, 250 + (i // 20) * 74), (430 + (i % 5) * 20 + (i // 5 % 4) * 128, 298 + (i // 20) * 74)], 7, PAPER, .75) if i % 5 < 4 else line(c, [(424 + (i // 5 % 4) * 128, 292 + (i // 20) * 74), (498 + (i // 5 % 4) * 128, 256 + (i // 20) * 74)], 7, PAPER, .75)) for i in range(0)]
-        rr(c, 120, 220, 300, 584, 8); fill_stroke(c, rgb('2E3E5C'), 10); rr(c, 142, 240, 256, 560, 6); fill_stroke(c, rgb('B8434C'), 9); rr(c, 184, 280, 172, 170, 8); c.set_operator(cairo.OPERATOR_CLEAR); c.fill(); c.set_operator(cairo.OPERATOR_OVER); rr(c, 184, 280, 172, 170, 8); c.set_source_rgb(*INK); c.set_line_width(9); c.stroke(); line(c, [(270, 280), (270, 450)], 7, INK)
+        rr(c, 120, 220, 300, 584, 8); fill_stroke(c, rgb('2E3E5C'), 10); rr(c, 142, 240, 256, 560, 6); fill_stroke(c, rgb('B8434C'), 9); rr(c, 184, 280, 172, 170, 8); c.set_operator(cairo.OPERATOR_CLEAR); c.fill(); c.set_operator(cairo.OPERATOR_OVER); rr(c, 184, 280, 172, 170, 8); c.set_source_rgb(*INK); c.set_line_width(9); c.stroke(); line(c, [(270, 280), (270, 450)], 7, INK); c.arc(366, 548, 17, 0, 2 * math.pi); fill_stroke(c, SUN, 7)
         for i, y in enumerate((300, 440)): rr(c, 1830, y, 460, 20, 5); fill_stroke(c, rgb('8FA6C4'), 8); [(rr(c, 1850 + j * 74, y - 56, 48, 56, 8), fill_stroke(c, rgb(('F2B32B', '2BB5A8', 'E8354A', 'FFF6E9', 'F2578A', '7CF2B8')[(j + i * 2) % 6]), 6)) for j in range(6)]
         c.rectangle(0, 800, 2400, 300); fillc(c, '35465F'); line(c, [(0, 800), (2400, 800)], 9, INK); [line(c, [(0, 836 + i * 58), (2400, 836 + i * 58)], 5, INK, .42) for i in range(5)]; [(oval(c, 1220, 930, 430 * k, 80 * k), fill_stroke(c, rgb(col), 7) if k == 1 else fillc(c, col)) for k, col in ((1, 'F2B32B'), (.78, 'FFF6E9'), (.56, '2BB5A8'), (.34, 'FFF6E9'))]
     return once(('cab5',), 2400, 1080, draw)
-def mitten5(c, x, y, s, rot=0.0, grip=0.0):
+def mitten5(c, x, y, s, rot=0.0, grip=0.0, arm=190):
     """Five's hand: a knitted mitten with a star on it."""
-    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s / 100, s / 100); rr(c, -34, 40, 68, 190, 26); fill_stroke(c, rgb('4E7A55'), 9); rr(c, -38, 28, 76, 34, 12); fill_stroke(c, rgb('FFF6E9'), 8); c.save(); c.translate(-34, 2); c.rotate(-.7 - .5 * grip); rr(c, -14, -36, 28, 52, 14); fill_stroke(c, rgb('8FD0FF'), 8); c.restore(); rr(c, -36, -52, 72, 86, 34); fill_stroke(c, rgb('8FD0FF'), 9); c.new_path()
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s / 100, s / 100); rr(c, -34, 40, 68, arm, 26); fill_stroke(c, rgb('4E7A55'), 9); rr(c, -38, 28, 76, 34, 12); fill_stroke(c, rgb('FFF6E9'), 8); c.save(); c.translate(-34, 2); c.rotate(-.7 - .5 * grip); rr(c, -14, -36, 28, 52, 14); fill_stroke(c, rgb('8FD0FF'), 8); c.restore(); rr(c, -36, -52, 72, 86, 34); fill_stroke(c, rgb('8FD0FF'), 9); c.new_path()
     for i in range(10): a = -math.pi / 2 + i * math.pi / 5; q = 18 if i % 2 == 0 else 7.5; c.line_to(math.cos(a) * q, -10 + math.sin(a) * q)
     c.close_path(); fillc(c, PAPER); [line(c, [(-28 + i * 9, 30), (-28 + i * 9, 56)], 2.6, rgb('8FA6C4')) for i in range(7)]; c.restore()
 def incab5(c, t, x=1200, y=540, z=1.0, fl=0.0, fire=.5, tod='red3', dark=.45, holes=(), actors=None, front=None, radio=1.0, heli=0.0, lamp=0.0, shadow=None, dx=0, dy=0, home=1.0):
@@ -977,3 +980,24 @@ def plugpic(c, x, y, s, t=0.0, spark_=0.0, out=0.0):
 def onestool(c, x, y, s, t=0.0, mood='scared', look=(0, 0), blink=0.0, lift=0.0, shine=.5, hug=1.0, tilt=0.0, **k):
     """Him on the stool with the glass feet, knees up. x, y: floor; s: height of the stool; lift: how far the cap floats over his head."""
     stool(c, x, y, s, shine); r = sit(c, x, y - s * .97, s * 1.18, t, hug=hug, mood=mood, look=look, blink=blink, tilt=tilt, **k); return r
+
+
+# ---------------- the school from outside, at night ----------------
+def school(c, t, win, all_=0.0, z=1.0, dy=0.0):
+    """A small-town school at night. win(i) -> 0..1: how bright gym window i (0..5) is; all_: how much light falls on the lawn."""
+    P = VT['blue']; vgrad(c, [(0, '050924'), (.55, '14214F'), (1, '2A356E')]); stars(c, W, 620, 170, 12, 1.0)
+    with Look(c, CX, 540 + dy, z):
+        R = random.Random(3); pts = [(-200, 760)] + [(-200 + i * 95, 610 - 70 * R.random() - 90 * math.exp(-((i - 4) / 3.5) ** 2) - 60 * math.exp(-((i - 19) / 3.0) ** 2)) for i in range(26)] + [(2200, 760)]; poly(c, pts); fillc(c, '101A44'); [tpine(c, x, 806 + 8 * math.sin(x), R.uniform(90, 190), rgb('0C1538')) for x in range(-160, 2100, 62) if not 330 < x < 1590]
+        c.rectangle(-200, 800, W + 400, 700); grad(c, 0, 800, 0, 1080, ((0, '16224E'), (1, '0A1030'))); c.fill(); BR, BD, TR = rgb('5C3A56'), rgb('4A2E4C'), rgb('8A86B4')
+        for x0, w in ((214, 260), (1446, 330)):      # two low wings
+            rr(c, x0, 690, w, 176, 4); fill_stroke(c, BD, 10); rr(c, x0 - 12, 674, w + 24, 26, 6); fill_stroke(c, TR, 9)
+            for j in range(3 if w > 300 else 2): xx = x0 + 32 + j * 98; rr(c, xx, 734, 66, 66, 4); fill_stroke(c, rgb('1B2656'), 7); line(c, [(xx + 33, 734), (xx + 33, 800)], 4, INK)
+        rr(c, 460, 548, 1000, 318, 4); fill_stroke(c, BR, 12); [line(c, [(470, y), (1450, y)], 3, BD) for y in range(776, 866, 18)]; rr(c, 440, 524, 1040, 34, 8); fill_stroke(c, TR, 10)
+        for i in range(6):      # the row of high windows of the gym, with two hundred flashlights behind it
+            x = 496 + i * 157; v = win(i); g = mix(rgb('22306A'), rgb('FFF1B8'), v)
+            if v > .02: poly(c, [(x + 6, 600), (x + 137, 600), (x + 215 + (i - 2.5) * 40, 60), (x - 70 + (i - 2.5) * 40, 60)]); grad(c, 0, 600, 0, 120, ((0, (1, .95, .72), .16 * v), (1, (1, .95, .72), 0))); c.fill(); glow(c, x + 71, 660, 210, rgb('FFE9A0'), .62 * v)
+            rr(c, x, 596, 143, 128, 5); fill_stroke(c, g, 10); [line(c, [(x + q, 596), (x + q, 724)], 5, INK) for q in (48, 95)]; line(c, [(x, 660), (x + 143, 660)], 5, INK)
+        rr(c, 868, 752, 184, 114, 4); fill_stroke(c, rgb('B8434C'), 10); line(c, [(960, 752), (960, 866)], 7, INK); [(rr(c, q, 772, 34, 44, 3), fill_stroke(c, mix(rgb('22306A'), rgb('FFF1B8'), .5 * all_), 5)) for q in (898, 988)]; rr(c, 820, 868, 280, 16, 4); fill_stroke(c, TR, 7)
+        glow(c, 960, 905, 700, rgb('FFE9A0'), .26 * all_); poly(c, [(860, 886), (1060, 886), (1250, 1200), (670, 1200)]); fillc(c, '2A3566', .8)
+        line(c, [(350, 870), (350, 380)], 15, INK); line(c, [(350, 870), (350, 380)], 7, TR); c.arc(350, 372, 11, 0, 2 * math.pi); fill_stroke(c, SUN, 5); w_ = [(350 + i * 17, 392 + 7 * math.sin(t * 3 - i * .7) * min(1, i / 3)) for i in range(9)]; poly(c, w_ + [(x, y + 84) for x, y in w_[::-1]]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, EMBER, 8); owl3(c, 418, 474, 62, t)
+        c.save(); c.translate(1600, 900); rr(c, -190, -150, 380, 130, 18); fill_stroke(c, mix(SUN, INK, .22), 10); [(rr(c, -170 + i * 62, -132, 48, 44, 5), fill_stroke(c, mix(rgb('22306A'), rgb('FFF1B8'), .25 * all_), 6)) for i in range(5)]; line(c, [(-186, -62), (186, -62)], 6, INK); text(c, 'SCHOOL BUS', -6, -42, 22, INK); rr(c, 150, -96, 62, 76, 10); fill_stroke(c, mix(SUN, INK, .22), 9); [(c.arc(q, -14, 30, 0, 2 * math.pi), fill_stroke(c, rgb('22284E'), 10), c.arc(q, -14, 9, 0, 2 * math.pi), fillc(c, TR)) for q in (-110, 110)]; c.restore()

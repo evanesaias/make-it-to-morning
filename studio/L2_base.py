@@ -13,7 +13,7 @@ PLAN = [('h1', .45, .12), ('h2', .10, .75), ('title', .30, 1.75),
         ('n3a', CARD, .45), ('n3b', .10, .65), ('n3c', .10, .45), ('n3d', .15, 1.20), ('n3e', .10, .75), ('n3f', .20, .85), ('n3g', .15, .55), ('n3h', .15, 1.05),
         ('n4a', CARD, .65), ('n4b', .10, .55), ('n4c', .10, .45), ('n4d', .20, .55), ('n4e', .15, .55), ('n4f', .15, 1.50),
         ('n5a', CARD, .30), ('n5b', .10, .50), ('n5c', .10, .70), ('n5d', .15, .55), ('n5e', .25, .60), ('n5f', .10, .55), ('n5g', .10, 1.95), ('n5h', .10, .65), ('n5i', .10, 1.15),
-        ('n5j', .25, .35), ('r1', .15, .45), ('n5k', .10, .90), ('n5l', .10, .95), ('n5m', .15, .65), ('n5n', .10, .85), ('n5o', .20, 2.30), ('n5p', .10, 6.05),
+        ('n5j', .25, .35), ('r1', .15, .45), ('n5k', .10, .90), ('n5l', .10, .95), ('n5m', .15, .65), ('n5n', .10, .85), ('n5o', .20, 2.30), ('n5p', .10, 7.05),
         ('n5r', .10, .30), ('n5s', .10, .25), ('n5s2', .10, .35), ('n5t', .10, 1.10),
         ('n6a', .45, .55), ('n6b', .15, 1.05), ('n6c', .55, .60), ('n6d', .30, 10.20),
         ('n7a', .60, .55), ('n7b', .15, .60), ('n7c', .15, 4.10), ('n7d', 1.10, .85), ('n7e', .60, .75), ('n7f', 2.00, .75), ('n7g', .20, .65), ('n7h', .25, 3.95), ('f1', .25, .95),
@@ -54,7 +54,7 @@ send(3, A('n5i', 1) - .05, 'YOUGO', .050, tag='spell'); send(5, A('n5i', 11) - .
 send(3, A('n5k', 18) - .10, 'OK', .100, tag='flip'); send(5, S1('n5l') + .30, 'GO', .100, tag='flip')
 send(5, S1('n5p') + 1.05, 'OK', .130, tag='last'); T_LAST = BL[-1]['t0']; T_OUT = BL[-1]['t1'] + .62      # Five says OK. Then the light goes out
 # the lake and the gym
-send(3, A('n6a', 10) - .02, 'OK', .062, tag='n6'); send(3, A('n6a', 12) - .02, 'OK', .062, tag='n6'); T_MIR = S1('n6d') + .85; send(3, T_MIR, 'OK', .115, tag='mir'); T_REP = BL[-1]['t1'] + 1.55; send(5, T_REP, 'OK', .130, tag='mir')
+send(3, A('n6a', 11) - .33, 'OK', .062, tag='n6'); send(3, A('n6a', 13) - .26, 'OK', .062, tag='n6'); T_MIR = S1('n6d') + .85; send(3, T_MIR, 'OK', .115, tag='mir'); T_REP = BL[-1]['t1'] + 1.55; send(5, T_REP, 'OK', .130, tag='mir')
 send(3, S1('n7c') + .10, 'OK', .118, tag='n7'); send(1, S0('n7d') - .95, 'OK', .150, tag='n7'); send(2, S0('n7e') - .30, 'OK', .088, tag='n7'); send(4, A('n7f', 5) + .32 - morse('OK', .105, bow=True)[-1][1] + .0, 'OK', .105, tag='n7'); send(5, S1('n7h') + .25, 'OK', .130, tag='n7')
 def flash(n, t, tag=None):
     """How bright the signal lamp of tower n is right now, 0..1. It comes on fast and goes out a little slower, like a real bulb."""
@@ -66,7 +66,7 @@ def flash(n, t, tag=None):
 def sig(tag, who, k=0): return [b for b in BL if b['tag'] == tag and b['who'] == who][k]
 
 T_BOOM = Z('n2f', 2) + .10
-FLASH = [(A('n2b', 9) + .1, .35, 6), (A('n2b', 16) + .30, .55, 4), (A('n2c', 5) + .28, .70, 3), (A('n2c', 8) + .22, .85, 2.5), (A('n2c', 14) + .1, .45, 3), (A('n2d', 6), .40, 4), (A('n2d', 15) + .2, .6, 3), (A('n2e', 3) - .04, 1.0, 5), (S0('n2f') - .02, 1.0, 1), (T_BOOM, 1.4, 0)]      # when, how bright, seconds until its thunder
+FLASH = [(A('n2b', 9) + .1, .35, 6), (A('n2b', 16) + .30, .55, 4), (A('n2c', 5) + .28, .70, 3), (A('n2c', 8) + .22, .85, 2.5), (A('n2c', 14) + .1, .45, 3), (A('n2d', 6), .40, 4), (A('n2d', 15) + .2, .6, 3), (A('n2e', 3) - .04, 1.0, 2.2), (S1('n2e') + .06 - 5.0, 1.0, 5.0), (S0('n2f') - .02, 1.0, 1), (T_BOOM, 1.4, 0)]      # when, how bright, seconds until its thunder
 def storm(t):
     """How bright the lightning is right now: two or three quick flickers and a fade."""
     v = 0.0
@@ -93,3 +93,9 @@ def fade_out(c, u, d, k=.3, col=(.02, .02, .06)): wash(c, col, ease((u - d + k) 
 if __name__ == '__main__' and len(sys.argv) < 2:
     for k, _, _ in PLAN: o = L[k]; print(f"{k:6s} {o.t0:7.2f} {o.t1:7.2f}  " + ' '.join(f'{i}:{w[0]}' for i, w in enumerate(o.words)))
     print('TOTAL', round(TOTAL, 1), f'{int(TOTAL // 60)}:{int(TOTAL % 60):02d}'); [print(b['who'], b['word'], round(b['t0'], 2), round(b['t1'], 2), b['tag']) for b in BL]
+def bigclock(c, hm, ap, x, y, z=1.0):
+    """A big time in the picture: 12:00 AM."""
+    w1, w2 = tw(hm, 118), tw(ap, 48); w = w1 + 14 + w2; c.save(); c.translate(x, y); c.scale(z, z); rr(c, -w / 2 - 46, -78, w + 92, 156, 78); c.set_source_rgba(*INK, .88); c.fill(); text(c, hm, -w / 2, 42, 118, PAPER, align='l'); text(c, ap, -w / 2 + w1 + 14, 40, 48, SUN, align='l'); c.restore()
+def vlook(c, x, y, z):
+    """Look() that never leaves the big valley picture."""
+    hw, hh = W / 2 / z + 2, H / 2 / z + 2; return Look(c, min(max(x, hw), VW - hw), min(max(y, hh), 1350 - hh), z)

@@ -32,7 +32,7 @@ def s_nineblink(c, t, u, d):
     if t > A('h1', 12) - .1: c.save(); c.translate(1530, 210); c.scale(max(.02, k), max(.02, k)); rr(c, -190, -66, 380, 132, 66); c.set_source_rgba(*INK, .86); c.fill(); text(c, '9:00', -34, 34, 100, PAPER); text(c, 'PM', 126, 32, 46, SUN); c.restore()
     vignette(c, .35)
 def s_fourback(c, t, u, d):
-    with Look(c, 1200, 640, .84 + .03 * u / d): valley(c, t, 'blue', fl=lambda n: flash(n, t, 'h'))
+    with vlook(c, 1200, 640, .84 + .03 * u / d): valley(c, t, 'blue', fl=lambda n: flash(n, t, 'h'))
     vignette(c, .42)
 def drop(n): return None
 def s_three(c, t, u, d):
@@ -84,7 +84,7 @@ def noteboard(c, x, y, w):
     c.save(); c.translate(x, y); c.rotate(-.03); rr(c, -w / 2, -w * .36, w, w * .72, 14); c.set_source_rgba(0, 0, 0, .3); c.save(); c.translate(8, 12); c.fill(); c.restore(); rr(c, -w / 2, -w * .36, w, w * .72, 14); fill_stroke(c, PAPER, w * .026); text(c, 'GONE FISHING', 0, -w * .15, w * .135, EMBER); text(c, 'BACK IN', 0, w * .005, w * .10, INK); text(c, '5 NIGHTS', 0, w * .18, w * .185, INK); fish_(c, w * .32, w * .29, w * .16, rgb('8FC4E8'), -.2); c.arc(0, -w * .31, w * .022, 0, 2 * math.pi); fill_stroke(c, EMBER, w * .012); c.restore()
 def s_fillin(c, t, u, d):
     k = ease(ramp(u, 1.9, 3.3)); w = rgb(woodset('dusk')[0])
-    with Look(c, lerp(1010, 960, k), lerp(830, 470, k), lerp(2.05, 1.0, k)):
+    with Look(c, lerp(1010, 960, k), lerp(830, 484, k), lerp(2.05, 1.0, k)):
         yourtower(c, t, 'dusk', 960, 960, 800, w=560); outhouse(c, 1440, 1010, 130, 'dusk'); c.rectangle(1078, 640, 0, 0); noteboard(c, 1092, 770, 170); he(c, 800, 968, 250, hands=((-.15, .19), (.16, .10 if u < 1.9 else .19)), mood='calm', look=(.9, -.4) if u < 1.8 else (.3, -1.0), tilt=0 if u < 1.9 else -.16)
     vignette(c, .4)
 def s_howhard(c, t, u, d):
@@ -208,7 +208,7 @@ def s_faces(c, t, u, d):
 def s_sleep(c, t, u, d):
     out = lambda n: 1 - ease((t - A('n1n', 13) - .10 - {1: 0, 2: .28, 4: .56, 5: .84, 3: 1.12}[n]) / .5)
     here = (1, 2, 4, 5)
-    with Look(c, 1200, 675 - 40 * ease(u / d), .80 + .04 * u / d):
+    with vlook(c, 1200, 675 - 40 * ease(u / d), .806 + .035 * u / d):
         blit(c, valley_base('blue')); [minitower(c, x, y + 3, TH[n], mix(rgb(VT['blue']['pn']), INK, .5), .75 * out(n)) for n, (x, y) in PK.items()]
         for n in here: x, y = lampspot(n); k = out_back((t - A('n1n', 12) + .10 - .05 * n) / .3) if t > A('n1n', 12) - .10 + .05 * n else 0; lampglow(c, x, y, n, .75 * clamp(k) * out(n), 1.0, steady=out(n))
         summit(c, 1200, 1268, 330, 'blue', 5, False, 300); tower(c, 1200, 1274, 560, t, 'blue', lit=out(3))

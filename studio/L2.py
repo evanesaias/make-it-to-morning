@@ -15,8 +15,8 @@ KEYS = [(0, 1060), (CS[1], 1068), (S0('n1b'), 1085), (S0('n1c'), 1100), (S0('n1d
         (CS[2], D + 1030), (S0('n2b'), D + 1085), (S0('n2d'), D + 1096), (S0('n2g'), D + 1101), (S0('n2h'), D + 1112), (A('n2h', 10), D + 1141), (S1('n2h'), D + 1220), (S0('n2i') - .1, D + 1260), (S0('n2j'), D + 1266), (A('n2j', 5) - .1, D + 1300), (A('n2j', 6), 2 * D), (CS[3] - .3, 2 * D + 4),
         (CS[3], 2 * D + 385), (S0('n3b'), 2 * D + 415), (A('n3b', 9) - .2, 2 * D + 480), (A('n3b', 10), 2 * D + 720), (S0('n3d'), 2 * D + 735), (S0('n3e'), 2 * D + 750), (S0('n3f') - .2, 2 * D + 900), (S0('n3f'), 2 * D + 1260), (S0('n3h'), 2 * D + 1266), (CS[4] - .3, 2 * D + 1310),
         (CS[4], 3 * D + 390), (S0('n4b'), 3 * D + 440), (S0('n4c'), 3 * D + 900), (S0('n4d') - .2, 3 * D + 1010), (S0('n4d'), 3 * D + 1260), (S0('n4e'), 3 * D + 1264), (A('n4e', 8) - .2, 3 * D + 1270), (A('n4e', 8), 3 * D + 1320), (A('n4e', 10) - .1, 3 * D + 1322), (A('n4e', 10) + .1, 3 * D + 1380), (A('n4e', 11) - .1, 3 * D + 1382), (A('n4e', 11) + .1, 4 * D), (S0('n4f'), 4 * D + 60), (CS[5] - .3, 4 * D + 338),
-        (CS[5], 4 * D + 352), (S0('n5b'), 4 * D + 375), (S0('n5c'), 4 * D + 400), (A('n5c', 14), 4 * D + 480), (A('n5c', 24) - .15, 4 * D + 900), (A('n5c', 25), 4 * D + 1260), (S0('n5g'), 4 * D + 1272), (S0('n5m'), 4 * D + 1290), (S0('n5o'), 4 * D + 1296), (S0('n5r') - .1, 4 * D + 1301), (S0('n5s'), 4 * D + 1310), (S0('n5t'), 4 * D + 1350),
-        (S0('n6a') - .1, 4 * D + 1405), (S0('n6b'), 4 * D + 1412), (A('n6b', 10) - .2, 5 * D + 60), (A('n6b', 11) + .1, 5 * D + 240), (S1('n6b') + .3, 5 * D + 242), (A('n6c', 3), 5 * D + 350), (T_MIR, 5 * D + 372), (S0('n7a') - .5, 5 * D + 380), (S0('n7a') - .1, 5 * D + 1235), (S0('n7b') - .1, 5 * D + 1250), (S0('n7b') + .1, 5 * D + 1260), (TOTAL, 5 * D + 1275)]
+        (CS[5], 4 * D + 352), (S0('n5b'), 4 * D + 375), (S0('n5c'), 4 * D + 400), (A('n5c', 14), 4 * D + 480), (A('n5c', 24) - .15, 4 * D + 900), (A('n5c', 25), 4 * D + 1260), (S0('n5g'), 4 * D + 1272), (S0('n5m'), 4 * D + 1290), (S0('n5o'), 4 * D + 1296), (S0('n5r') - .1, 4 * D + 1301), (S0('n5s'), 4 * D + 1310), (S0('n5t'), 4 * D + 1328),
+        (S0('n6a') - .1, 4 * D + 1350), (S0('n6b') - .15, 4 * D + 1380), (A('n6b', 12) - .15, 5 * D + 240), (S1('n6b') + .3, 5 * D + 242), (A('n6c', 3), 5 * D + 350), (T_MIR, 5 * D + 372), (S0('n7a') - .5, 5 * D + 380), (S0('n7a') - .1, 5 * D + 1235), (S0('n7b') - .1, 5 * D + 1250), (S0('n7b') + .1, 5 * D + 1260), (TOTAL, 5 * D + 1275)]
 KEYS = sorted(KEYS); minute = clock(KEYS)
 T_FIRE, T2, T4 = A('n3d', 28) - .05, Z('n3f', 7) - .30, Z('n4d', 6) - .30       # the moments a light is gone for good
 T3 = A('n5o', 12) + .04; T_SUN = A('n6c', 3) + .2
@@ -42,7 +42,7 @@ def lights_hud(c, t, a=1.0):
         else: c.arc(x, 68, r + 12 * bump, 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, .30 + .6 * bump); c.set_line_width(4); c.stroke(); text(c, str(i), x, 80, 34, mix(INK, PAPER, .38))
         if i == 3: c.save(); c.translate(x, 61); c.scale(.86, .86); cap(c, r * .98, 3.4, True); c.restore()
     if a < .999: g = c.pop_group(); c.set_source(g); c.paint_with_alpha(a)
-NOHUD = {'s_five', 's_people', 's_nineblink', 's_fourback', 's_three', 's_two', 's_onelight', 's_wont', 's_title', 's_side5', 's_radio5', 's_door5', 's_look5', 's_pack5', 's_first', 's_flash34', 's_end'}
+NOHUD = {'s_five', 's_people', 's_nineblink', 's_fourback', 's_three', 's_two', 's_onelight', 's_wont', 's_title', 's_side5', 's_radio5', 's_door5', 's_look5', 's_pack5', 's_first', 's_heli5', 's_lightcan', 's_end'}
 END_HUD = S0('n7j') + 1.0
 def draw(c, t):
     SUNNY[0] = ease(ramp(t, T_SUN + .6, T_SUN + 3.0)) if t < S0('n7a') - .5 else 0
