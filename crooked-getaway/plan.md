@@ -19,8 +19,8 @@ The run that makes a week complete sends Evan its three videos with titles and t
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
-| CS01 | Jan 4, 2027, 6:00 PM | The Mona Lisa walks out of the Louvre, 1911 (Evan's approved thumbnail STOLEN! belongs to this one) | building 2026-12-25 10:39 UTC |
-| CS02 | Jan 7, 2027, 6:00 PM | Victor Lustig sells the Eiffel Tower, 1925 | building 2026-12-25 10:39 UTC |
+| CS01 | Jan 4, 2027, 6:00 PM | The Mona Lisa walks out of the Louvre, 1911 (Evan's approved thumbnail STOLEN! belongs to this one) | ready |
+| CS02 | Jan 7, 2027, 6:00 PM | Victor Lustig sells the Eiffel Tower, 1925 (told as an audit: nobody can show a record of the sale) | ready |
 | CL01 | Jan 8, 2027, 3:00 PM | The Great Diamond Hoax of 1872 | todo |
 
 ## Week 2: Jan 11, 2027 to Jan 17, 2027
