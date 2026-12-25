@@ -138,3 +138,81 @@ Nights 4 and 5 are approved by Evan (Dec 24, in the chat of the run that built t
 | 77 | Jan 30, 5:00 PM | Swinging bridge with broken planks | todo |
 | 78 | Jan 31, 5:00 AM | A week-long blackout, first night | todo |
 | 79 | Jan 31, 5:00 PM | Back to the blizzard: who was carrying the light (sequel to Night 1) | todo |
+
+
+# February and March (Evan's order, Dec 24, 2026: 3 months in advance)
+
+From Feb 1 the pace is 2 Shorts and 1 long video a week. All of these weeks open on Jan 22, 2027, in order, after everything through Night 79 and L6 is ready. Before building one, look at the results in log.md and swap settings that work badly. Same rules, same weekly approval, TikTok for the Shorts as before. The settings are ideas: check that a good official source exists, or swap.
+
+
+## Week 7: Feb 1 to Feb 7
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 80 | Feb 2, 5:00 PM | Attic of a flooded house | todo |
+| 81 | Feb 5, 5:00 PM | Elevator at the bottom of a flooding shaft | todo |
+| L7 | Feb 7, noon | Fishing boat with a dead engine: 5 nights adrift | todo |
+
+## Week 8: Feb 8 to Feb 14
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 82 | Feb 9, 5:00 PM | Bridge that sways too much | todo |
+| 83 | Feb 12, 5:00 PM | Locked in a museum after closing | todo |
+| L8 | Feb 14, noon | Alone at a polar research hut: 6 nights | todo |
+
+## Week 9: Feb 15 to Feb 21
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 84 | Feb 16, 5:00 PM | Snowplow driver, alone on the pass | todo |
+| 85 | Feb 19, 5:00 PM | Rowboat with one oar on a foggy lake | todo |
+| L9 | Feb 21, noon | A flooded valley: 4 nights on the roofs | todo |
+
+## Week 10: Feb 22 to Feb 28
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 86 | Feb 23, 5:00 PM | Farmhouse, dust devils and a missing barn roof | todo |
+| 87 | Feb 26, 5:00 PM | Subway car stopped under the river | todo |
+| L10 | Feb 28, noon | The night train that never arrives | todo |
+
+## Week 11: Mar 1 to Mar 7
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 88 | Mar 2, 5:00 PM | A hiking hut with one bunk too many | todo |
+| 89 | Mar 5, 5:00 PM | Greenhouse in a hailstorm | todo |
+| L11 | Mar 7, noon | Lost in a cave system: 5 nights by sound | todo |
+
+## Week 12: Mar 8 to Mar 14
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 90 | Mar 9, 5:00 PM | Night bus at the last stop | todo |
+| 91 | Mar 12, 5:00 PM | Ice storm at a radio tower | todo |
+| L12 | Mar 14, noon | Desert island with a lighthouse: 7 nights | todo |
+
+## Week 13: Mar 15 to Mar 21
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 92 | Mar 16, 5:00 PM | A quarry at dusk with the pumps off | todo |
+| 93 | Mar 19, 5:00 PM | Houseboat that has come untied | todo |
+| L13 | Mar 21, noon | A closed ski resort in a storm: 5 nights | todo |
+
+## Week 14: Mar 22 to Mar 28
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 94 | Mar 23, 5:00 PM | A theater when the lights go out | todo |
+| 95 | Mar 26, 5:00 PM | Wind turbine, stuck at the top | todo |
+| L14 | Mar 28, noon | The bridge is out: 4 nights in a border town | todo |
+
+## Week 15: Mar 29 to Apr 4
+
+| No. | Goes out (Pacific) | Setting | Status |
+|---|---|---|---|
+| 96 | Mar 30, 5:00 PM | A ferry in heavy swell | todo |
+| 97 | Apr 2, 5:00 PM | The last night shift at a mountain observatory | todo |
+| L15 | Apr 4, noon | The very last night: why he has a moon for a head | todo |

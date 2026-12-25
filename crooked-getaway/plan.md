@@ -1,0 +1,118 @@
+# Crooked Getaway: plan, Jan 4 to Apr 4, 2027
+
+Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 3 months, made in advance. He approves a week at a time, then it is scheduled. YouTube only for now (no TikTok account is connected for this channel).
+
+## How a building run works
+1. Pull `main`. Take the next open job in this order: week 1 Shorts (both), week 1 long, week 2 Shorts, week 2 long, and so on. One run makes either the two Shorts of a week or one long video. Set the rows to `building <UTC time>` and push at once. If the push is refused, pull and pick again. A row that says `building` for more than 6 hours is free again.
+2. The story in the table is a lead, NOT a checked fact. Check it first. If it turns out to be a legend, poorly sourced, or already told the same way by everybody, swap it and write the swap here.
+3. Follow GUIDE.md in this folder. Read the whole log.md so that structure, opening, ending, sound and set pieces differ from the videos before it.
+4. Finished files (under 95 MB) go to branch `outbox-crooked-w<week>` in this repo, then into vidIQ with `vidiq_video_upload` and the raw URL that uses the commit SHA.
+5. Write `posts/<No.>.md` in this folder: title, description with sources, tags, vidIQ uploadId, raw URL, length. Set the status to `ready`, add a row to log.md, commit everything to main.
+6. Never publish or schedule without Evan's yes for that exact week.
+
+## Approval
+The run that makes a week complete sends Evan its three videos with titles and times and asks one question: approve this week? It notes here that he was asked. After his yes: schedule them the way "Posting" in the log.md at the top of the repo describes, with this channel's ID, not made for kids. Check `vidiq_social_post_list` and `vidiq_user_videos` first: nothing goes out twice.
+
+## Week 1: Jan 4, 2027 to Jan 10, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS01 | Jan 4, 2027, 6:00 PM | The Mona Lisa walks out of the Louvre, 1911 (Evan's approved thumbnail STOLEN! belongs to this one) | todo |
+| CS02 | Jan 7, 2027, 6:00 PM | Victor Lustig sells the Eiffel Tower, 1925 | todo |
+| CL01 | Jan 8, 2027, 3:00 PM | The Great Diamond Hoax of 1872 | todo |
+
+## Week 2: Jan 11, 2027 to Jan 17, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS03 | Jan 11, 2027, 6:00 PM | The Captain of Koepenick, 1906: a fake uniform takes a town hall | todo |
+| CS04 | Jan 14, 2027, 6:00 PM | Mister 880: the worst counterfeiter who could not be caught, 1938 to 1948 | todo |
+| CL02 | Jan 15, 2027, 3:00 PM | The Brink's robbery, Boston, 1950 | todo |
+
+## Week 3: Jan 18, 2027 to Jan 24, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS05 | Jan 18, 2027, 6:00 PM | Princess Caraboo, 1817 | todo |
+| CS06 | Jan 21, 2027, 6:00 PM | Goya's Duke of Wellington vanishes, 1961 | todo |
+| CL03 | Jan 22, 2027, 3:00 PM | Colonel Blood and the Crown Jewels, 1671 | todo |
+
+## Week 4: Jan 25, 2027 to Jan 31, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS07 | Jan 25, 2027, 6:00 PM | Jack Sheppard, London, 1724: the man no jail could hold | todo |
+| CS08 | Jan 28, 2027, 6:00 PM | Dillinger and the pistol that may have been wood, 1934 (sources disagree: say so) | todo |
+| CL04 | Jan 29, 2027, 3:00 PM | The escape from Alcatraz, 1962 | todo |
+
+## Week 5: Feb 1, 2027 to Feb 7, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS09 | Feb 1, 2027, 6:00 PM | The Cardiff Giant, 1869 | todo |
+| CS10 | Feb 4, 2027, 6:00 PM | Denis Vrain-Lucas, 1860s: letters from Cleopatra, in French | todo |
+| CL05 | Feb 5, 2027, 3:00 PM | Adam Worth and the stolen Duchess, 1876 | todo |
+
+## Week 6: Feb 8, 2027 to Feb 14, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS11 | Feb 8, 2027, 6:00 PM | Casanova breaks out of the Leads, 1756 | todo |
+| CS12 | Feb 11, 2027, 6:00 PM | The Baker Street robbery, London, 1971, and the man with the radio | todo |
+| CL06 | Feb 12, 2027, 3:00 PM | The Portuguese Bank Note Crisis, 1925 | todo |
+
+## Week 7: Feb 15, 2027 to Feb 21, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS13 | Feb 15, 2027, 6:00 PM | Cassie Chadwick, the fake Carnegie daughter, 1904 | todo |
+| CS14 | Feb 18, 2027, 6:00 PM | The Dreadnought hoax, 1910 | todo |
+| CL07 | Feb 19, 2027, 3:00 PM | The Irish Crown Jewels, 1907 | todo |
+
+## Week 8: Feb 22, 2027 to Feb 28, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS15 | Feb 22, 2027, 6:00 PM | Gregor MacGregor and the country that did not exist, 1822 | todo |
+| CS16 | Feb 25, 2027, 6:00 PM | Ferdinand Demara, the great impostor | todo |
+| CL08 | Feb 26, 2027, 3:00 PM | Isaac Newton hunts a counterfeiter: William Chaloner, 1699 | todo |
+
+## Week 9: Mar 1, 2027 to Mar 7, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS17 | Mar 1, 2027, 6:00 PM | Soapy Smith and the prize soap | todo |
+| CS18 | Mar 4, 2027, 6:00 PM | Deacon Brodie, Edinburgh, 1788: cabinet maker by day | todo |
+| CL09 | Mar 5, 2027, 3:00 PM | Han van Meegeren, the forger who fooled experts | todo |
+
+## Week 10: Mar 8, 2027 to Mar 14, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS19 | Mar 8, 2027, 6:00 PM | The Bottle Conjuror, London, 1749 | todo |
+| CS20 | Mar 11, 2027, 6:00 PM | Ponzi before the scheme fell, Boston, 1920 | todo |
+| CL10 | Mar 12, 2027, 3:00 PM | The Great Gold Robbery, 1855 | todo |
+
+## Week 11: Mar 15, 2027 to Mar 21, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS21 | Mar 15, 2027, 6:00 PM | The Stone of Scone, Christmas 1950 | todo |
+| CS22 | Mar 18, 2027, 6:00 PM | George Parker and the Brooklyn Bridge (check what is legend) | todo |
+| CL11 | Mar 19, 2027, 3:00 PM | The Tichborne Claimant | todo |
+
+## Week 12: Mar 22, 2027 to Mar 28, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS23 | Mar 22, 2027, 6:00 PM | Therese Humbert and the safe with nothing in it, Paris, 1902 | todo |
+| CS24 | Mar 25, 2027, 6:00 PM | The Washing of the Lions, Tower of London, 1857: tickets to nothing | todo |
+| CL12 | Mar 26, 2027, 3:00 PM | The Affair of the Diamond Necklace, 1785 | todo |
+
+## Week 13: Mar 29, 2027 to Apr 4, 2027
+
+| No. | Goes out (Central) | Story | Status |
+|---|---|---|---|
+| CS25 | Mar 29, 2027, 6:00 PM | The Hope Diamond's first theft: the French Blue, 1792 | todo |
+| CS26 | Apr 1, 2027, 6:00 PM | Amy Bock, New Zealand, 1909: the con artist who posed as a rich gentleman to get a dowry | todo |
+| CL13 | Apr 2, 2027, 3:00 PM | D. B. Cooper, 1971 (unsolved: give theories as theories, accuse nobody) | todo |
