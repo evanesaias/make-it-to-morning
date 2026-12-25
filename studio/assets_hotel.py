@@ -35,9 +35,11 @@ def key23(c, x, y, s, rot=0.0, num='909', lit=1.0):
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); ink = mink(lit); lw = .055
     line(c, [(0, -.08), (0, -.95)], .20, ink); line(c, [(0, -.08), (0, -.95)], .09, mt(BR23, lit)); [(line(c, [(0, -.95 + .16 * i), (.24, -.95 + .16 * i)], .19, ink), line(c, [(0, -.95 + .16 * i), (.24, -.95 + .16 * i)], .085, mt(BR23, lit))) for i in (0, 1)]; c.new_path(); c.arc(0, .04, .19, 0, 2 * math.pi); c.set_source_rgb(*ink); c.set_line_width(.20); c.stroke_preserve(); c.set_source_rgb(*mt(BR23, lit)); c.set_line_width(.09); c.stroke()
     path(c, ('M', 0, .20), ('L', .30, .42), ('L', .30, 1.12), ('C', .30, 1.22, .24, 1.26, .16, 1.26), ('L', -.16, 1.26), ('C', -.24, 1.26, -.30, 1.22, -.30, 1.12), ('L', -.30, .42), 'Z'); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, mt('C8354A', lit), lw * 1.4, ink); text(c, num, 0, .78, .29, mt(PAPER, lit)); text(c, 'PLEASE', 0, .965, .145, mt('FFE08A', lit)); text(c, 'RETURN', 0, 1.115, .135, mt('FFE08A', lit)); c.restore()
-def suitcase23(c, x, y, s, lit=1.0):
-    """His suitcase, on a velvet cushion. x, y: under it; s: width."""
-    c.save(); c.translate(x, y); c.scale(s, s); ink = mink(lit); lw = .030; path(c, ('M', -.62, -.02), ('C', -.74, -.10, -.70, -.22, -.58, -.20), ('L', .58, -.20), ('C', .70, -.22, .74, -.10, .62, -.02), ('C', .40, .02, -.40, .02, -.62, -.02), 'Z'); fill_stroke(c, mt('C8354A', lit), lw, ink); [(c.new_path(), c.arc(k * .66, -.11, .05, 0, 2 * math.pi), fill_stroke(c, mt(BR23, lit), lw * .8, ink)) for k in (-1, 1)]
+def suitcase23(c, x, y, s, lit=1.0, cushion=True):
+    """His suitcase, on a velvet cushion or on its own two wheels. x, y: under it; s: width."""
+    c.save(); c.translate(x, y); c.scale(s, s); ink = mink(lit); lw = .030
+    if not cushion: c.translate(0, .10); [(c.new_path(), c.arc(k * .34, -.16, .06, 0, 2 * math.pi), fill_stroke(c, mt("23264A", lit), lw, ink)) for k in (-1, 1)]
+    else: path(c, ('M', -.62, -.02), ('C', -.74, -.10, -.70, -.22, -.58, -.20), ('L', .58, -.20), ('C', .70, -.22, .74, -.10, .62, -.02), ('C', .40, .02, -.40, .02, -.62, -.02), 'Z'); fill_stroke(c, mt('C8354A', lit), lw, ink); [(c.new_path(), c.arc(k * .66, -.11, .05, 0, 2 * math.pi), fill_stroke(c, mt(BR23, lit), lw * .8, ink)) for k in (-1, 1)]
     c.new_path(); c.move_to(-.16, -.92); c.curve_to(-.16, -1.08, .16, -1.08, .16, -.92); c.set_source_rgb(*ink); c.set_line_width(.12); c.stroke_preserve(); c.set_source_rgb(*mt('7A4632', lit)); c.set_line_width(.055); c.stroke(); rrect_(c, -.50, -.92, 1.0, .74, .10, mt(TEAL, lit), lw * 1.2, ink); [(c.rectangle(k * .30 - .05, -.905, .10, .71), fill_stroke(c, mt('7A4632', lit), lw * .7, ink), rrect_(c, k * .30 - .065, -.62, .13, .11, .02, mt(BR23, lit), lw * .6, ink)) for k in (-1, 1)]
     c.save(); c.translate(0, -.48); c.new_path(); c.arc(0, 0, .15, 0, 2 * math.pi); fill_stroke(c, mt(EMBER, lit), lw * .7, ink); c.new_path(); c.arc(0, .04, .07, math.pi, 2 * math.pi); c.close_path(); fillc(c, SUN_L); [line(c, [(math.sin(a) * .09, .04 - math.cos(a) * .09), (math.sin(a) * .125, .04 - math.cos(a) * .125)], .018, SUN_L) for a in (-1, -.5, 0, .5, 1)]; c.restore()
     for dx, dy, r, w, q in ((-.40, -.32, .2, 'NAP', 'FFD24A'), (.40, -.34, -.25, 'ZZZ', 'F29BB0')): c.save(); c.translate(dx, dy); c.rotate(r); rrect_(c, -.09, -.05, .18, .10, .02, mt(q, lit), lw * .5, ink); text(c, w, 0, .028, .075, ink); c.restore()
@@ -100,7 +102,7 @@ def dial23(c, x, y, r, num=9.0, lit=1.0, on=1.0):
 def leaf23(c, x0, y, w, h, side, lit=1.0):
     """One door: half of a sunrise in brass."""
     ink = mink(lit); lgrad(c, x0, 0, x0 + w, 0, ((0, mt('C98F3A', lit), 1), (.45, mt('F2C86A', lit), 1), (1, mt('B87E30', lit), 1))); c.rectangle(x0, y - h, w, h); c.fill(); c.save(); c.rectangle(x0, y - h, w, h); c.clip(); cx, cy = (x0 + w if side < 0 else x0), y - h * .34
-    for i in range(9): a = math.pi * (.5 + side * -.5) + side * (-1) * 0 + (-math.pi / 2 + side * (i + .5) * math.pi / 18); line(c, [(cx + math.cos(a) * w * .55, cy + math.sin(a) * w * .55), (cx + math.cos(a) * w * 2.3, cy + math.sin(a) * w * 2.3)], w * (.055 if i % 2 else .10), mt(BRD23, lit), .85)
+    for i in range(9): a = -math.pi / 2 + side * (i + .5) * math.pi / 18; line(c, [(cx + math.cos(a) * w * .55, cy + math.sin(a) * w * .55), (cx + math.cos(a) * w * 2.3, cy + math.sin(a) * w * 2.3)], w * (.055 if i % 2 else .10), mt(BRD23, lit), .85)
     c.new_path(); c.arc(cx, cy, w * .42, 0, 2 * math.pi); fill_stroke(c, mt(BRL23, lit), w * .045, mt(BRD23, lit)); c.rectangle(x0, cy, w, h); lgrad(c, x0, 0, x0 + w, 0, ((0, mt('C98F3A', lit), 1), (.45, mt('F2C86A', lit), 1), (1, mt('B87E30', lit), 1))); c.fill(); [line(c, [(x0, cy + h * .05 * j), (x0 + w, cy + h * .05 * j)], w * .035, mt(BRD23, lit), .85) for j in (0, 1, 2)]; c.restore(); c.rectangle(x0, y - h, w, h); c.set_source_rgb(*ink); c.set_line_width(max(5, w * .05)); c.stroke()
 def lift23(c, x, y, w, t=0.0, open_=1.0, num=9.0, inside=None, lit=1.0, lamp=1.0, call=1.0, spill=1.0, notes=0.0, dial=True, frame='7A3A4A', panel=True):
     """The elevator. x, y: the floor in the middle of its door; w: width of the opening. inside(c): drawn in its light, 0,0 on its floor, 1 = the width of the opening."""
@@ -208,8 +210,8 @@ def section23(c, t, car=9.0, fire=9, him=None, lit=.75, dark=0.0, doors=0.0, ins
     ink = mink(lit); q = lambda v: mt(v, lit); c.set_source_rgb(*rgb('0E1130')); c.paint(); a, b = floors; top, bot = fy23(b) - 60, fy23(a) + 40
     c.rectangle(110, top, 860, bot - top); fill_stroke(c, q('4A3550'), 16, ink); c.rectangle(660, top, 210, bot - top); fill_stroke(c, mix(rgb('0C0D22'), rgb('3A2A40'), shaftlit), 12, ink); [line(c, [(765 + k * 34, top), (765 + k * 34, fy23(car) - 150)], 6, mix(ink, rgb('8A93BC'), .5)) for k in (-1, 0, 1)]
     for f in range(a, b):
-        y = fy23(f); P = FL23.get(f, FL23[2]); c.rectangle(130, y - 156, 330, 156); fillc(c, q('4F7C88')); c.rectangle(460, y - 156, 200, 156); fillc(c, q(P['wall'])); [motif23(c, P['motif'], 490 + 50 * i, y - 120 + 44 * j, 34, q(P['trim']), .25) for i in range(4) for j in range(3)]; c.rectangle(870, y - 156, 90, 156); fillc(c, q(P['wall2'])); c.rectangle(110, y, 552, 16); fill_stroke(c, q('C9B4C4'), 7, ink); c.rectangle(868, y, 102, 16); fill_stroke(c, q('C9B4C4'), 7, ink); text(c, str(f), 560, y - 44, 92, q('FFE9B0'))
-        if f == fire: c.save(); c.rectangle(460, y - 156, 200, 156); c.clip(); glow(c, 560, y - 20, 260, rgb('FF7A2E'), .8); flames19(c, 450, 670, y + 10, 150, t, 5, 3); c.restore(); c.save(); c.rectangle(870, y - 156, 90, 156); c.clip(); flames19(c, 860, 980, y + 10, 130, t, 3, 6); c.restore()
+        y = fy23(f); P = FL23.get(f, FL23[2]); c.rectangle(130, y - 156, 330, 156); fillc(c, q('4F7C88')); c.rectangle(460, y - 156, 200, 156); fillc(c, q(P['wall'])); [motif23(c, P['motif'], 490 + 50 * i, y - 120 + 44 * j, 34, q(P['trim']), .25) for i in range(4) for j in range(3)]; c.rectangle(870, y - 156, 90, 156); fillc(c, q(P['wall2'])); c.rectangle(110, y, 552, 16); fill_stroke(c, q('C9B4C4'), 7, ink); c.rectangle(868, y, 102, 16); fill_stroke(c, q('C9B4C4'), 7, ink); (text(c, str(f), 560, y - 44, 92, q('FFE9B0')) if f != fire else None)
+        if f == fire: c.save(); c.rectangle(460, y - 156, 200, 156); c.clip(); glow(c, 560, y - 20, 260, rgb('FF7A2E'), .8); flames19(c, 450, 670, y + 10, 150, t, 5, 3); c.restore(); c.save(); c.rectangle(870, y - 156, 90, 156); c.clip(); flames19(c, 860, 980, y + 10, 130, t, 3, 6); c.restore(); text(c, str(f), 560, y - 44, 92, q('FFF6D8'), stroke=9)
         if f > a:      # two half flights down to the floor below
             for k, (xa, ya, xb, yb) in enumerate(((430, y, 170, y + 85), (170, y + 85, 430, y + 170))): line(c, [(xa, ya), (xb, yb)], 22, ink); line(c, [(xa, ya), (xb, yb)], 11, q('B4C8CC')); line(c, [(xa, ya - 46), (xb, yb - 46)], 5, q('E5484F'))
     y = fy23(car)
@@ -242,7 +244,7 @@ def exitdoor23(c, x, y, w, t, letter, cold=0.0, warm=0.0, lit=.85, open_=0.0, ou
                     for v in (.45, .7): px, py = lerp(cx, ex, v), lerp(cy, ey, v); [line(c, [(px, py), (px + math.cos(math.atan2(ey - cy, ex - cx) + g_ * .8) * L_ * .18, py + math.sin(math.atan2(ey - cy, ex - cx) + g_ * .8) * L_ * .18)], w * .010, (1, 1, 1), .8 * cold) for g_ in (-1, 1)]
             c.restore(); [poly(c, [(x - w * .52 + w * .13 * i, y - h - w * .02), (x - w * .43 + w * .13 * i, y - h - w * .02), (x - w * .475 + w * .13 * i, y - h + w * (.10 + .07 * (i * 5 % 3)))]) or fill_stroke(c, rgb('DDF3FF'), lw * .45, ink) for i in range(8)]
     rrect_(c, x - w * .30, y - h - w * .36, w * .60, w * .24, w * .04, rgb('1E7A4A'), lw * .8, INK); text(c, 'EXIT', x, y - h - w * .17, w * .19, PAPER)
-    if k > .03:
+    if k > .03 and open_ < .1:
         r = w * .24 * k; yy = y - h * .72; c.new_path(); c.arc(x, yy, r, 0, 2 * math.pi); fill_stroke(c, EMBER if letter == 'A' else TEAL, lw * 1.3, INK); text(c, letter, x, yy + r * .42, r * 1.25, PAPER)
 def hotel23(c, x, y, s, t, tod='night', fire=1.0, burnt=0.0, lit=None, lobby=1.0, sign=1.0, smoke=1.0):
     """The hotel from the street: nine floors. x, y: ground in the middle; s: width."""
@@ -267,10 +269,11 @@ def hotel23(c, x, y, s, t, tod='night', fire=1.0, burnt=0.0, lit=None, lobby=1.0
     c.restore()
 
 # ---------------- the rest of the night ----------------
-def him23(c, x, y, s, key=1.0, swing=0.0, **k):
+def him23(c, x, y, s, key=1.0, swing=0.0, nose=False, **k):
     """The hero without his pack (he left his things in the room), with the room key hanging from his pocket."""
     k.setdefault('pack', False); f = k.get('facing', 1); P = hero(c, x, y, s, **k); hx, hy = P['hip']
     if key > .02: c.save(); c.translate(hx + f * s * .070, hy - s * .035); c.rotate(swing); c.scale(s, s); line(c, [(0, 0), (0, .045)], .020, INK); rrect_(c, -.036, .035, .072, .105, .014, rgb('C8354A'), .013); [line(c, [(-.016, yy), (.016, yy)], .010, PAPER) for yy in (.075, .105)]; c.restore()
+    if nose: hd, r, w = P['head'], P['r'], s * .050; h = (hd[0] + f * r * .22, hd[1] + r * .36); a = (P['shoulder'][0], P['shoulder'][1] + s * .045); e = joint(*a, *h, s * .13, s * .13, -f); limb(c, [a, e, h], w * 1.75); limb(c, [a, e, h], w * .98, TEAL); c.new_path(); c.arc(*h, w * .95, 0, 2 * math.pi); fill_stroke(c, EMBER, w * .42)
     return P
 def crawl23(c, x, y, s, t, v=8.0, look=(1, 0), key=1.0, **face):
     """On hands and knees, to the right. x, y: the floor under his middle; s: as tall as he stands."""
@@ -321,8 +324,8 @@ def dummy23(c, x, y, s, lit=1.0, back=False, hat=0.0, soot=0.0, t=0.0):
     c.save(); c.translate(.10 * hat, -.945 - .30 * hat); c.rotate(.9 * hat); rrect_(c, -.19, -.022, .38, .040, .018, q('7A4A5A'), lw * .8, ink); rrect_(c, -.105, -.155, .21, .140, .03, q('7A4A5A'), lw * .8, ink); line(c, [(-.10, -.045), (.10, -.045)], .030, q('E8B452')); c.restore(); c.restore()
 def warmwave23(c, P, t, a=1.0, w=30, col='FFD27A', head_=True):
     """The smell of waffles, on its way. P: the points it goes through."""
-    n = 26; Q = []
-    for i in range(n + 1): u = i / n * (len(P) - 1); j = min(len(P) - 2, int(u)); f = u - j; f = f * f * (3 - 2 * f); x, y = lerp(P[j][0], P[j + 1][0], f), lerp(P[j][1], P[j + 1][1], f); Q.append((x, y + 16 * math.sin(i * .9 - t * 7)))
+    n = 64; Q = []
+    for i in range(n + 1): u = i / n * (len(P) - 1); j = min(len(P) - 2, int(u)); f = u - j; f = f * f * (3 - 2 * f); x, y = lerp(P[j][0], P[j + 1][0], f), lerp(P[j][1], P[j + 1][1], f); a_ = math.sin(math.pi * i / n) ** .5; Q.append((x + 15 * a_ * math.sin(i * .36 - t * 7), y + 9 * a_ * math.sin(i * .36 - t * 7 + 1)))
     for k, (ww, al) in enumerate(((w * 2.2, .20), (w, .55), (w * .4, .9))): line(c, Q, ww, mix(rgb(col), (1, 1, 1), .3 * k), a * al)
     if head_: x, y = Q[-1]; c.save(); c.translate(x, y); line(c, [(0, 0), (-w * .9, -w * 1.1)], w * .8, mix(rgb(col), (1, 1, 1), .4), a); line(c, [(0, 0), (-w * 1.1, w * .7)], w * .8, mix(rgb(col), (1, 1, 1), .4), a); c.restore()
 def mop23(c, x, y, s, t=0.0, lit=1.0, wave=1.0):

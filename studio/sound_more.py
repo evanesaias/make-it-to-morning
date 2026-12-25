@@ -939,3 +939,50 @@ def bigbaby(d=.886, f=91.8, up=1.077, end=.717, jit=.032, rough=.101, f1a=467.0,
     src = sum(np.sin(ph * k + .2 * k) / k ** tilt for k in range(1, 28)) * (1 + sub * np.sin(ph * .5)) * (1 + rough * np.sign(np.sin(2 * np.pi * 27 * t)) * .5) + breath * r.normal(0, 1, n); m = np.clip(np.interp(u, [0, .35, .8, 1], [0, 1, 1, .3]), 0, 1)
     A = reson(src, f1a, 110) + .7 * reson(src, f2a, 160) + .2 * reson(src, 2500, 350); B = reson(src, f1b, 130) + .7 * reson(src, f2b, 180) + .25 * reson(src, 2900, 380); y = A * (1 - m) + B * m; y = y / (np.abs(y).max() + 1e-9); return reverb(np.tanh(y * 1.6) * np.clip(t / att, 0, 1) * np.clip((d - t) / (d * .3), 0, 1), 1.2, .32, 3800, wet, 23)
 def doorwind(d, seed=8): r = np.random.default_rng(seed); n = int(d * SR); tt = np.arange(n) / SR; w = r.normal(0, 1, n); return (filt(w, [160, 620], 'band') * .27 + filt(w, [620, 1500], 'band') * .085) * (.62 + .38 * np.sin(tt * .9) * np.sin(tt * .37 + 1))
+
+# ---------- a hotel with an elevator that wants him (night 23) ----------
+LIFTM = ((740.0, 0, 1.4), (659.3, 1.5, 1.4), (554.4, 3, 2.6), (659.3, 6, .9), (740.0, 7, .9), (659.3, 8, 1.4), (587.3, 9.5, 1.4), (493.9, 11, 3.4), (587.3, 15, .9), (587.3, 16, 1.4), (523.3, 17.5, 1.4), (440.0, 19, 2.6), (523.3, 22, .9), (587.3, 23, .9), (554.4, 24, 2.8), (466.2, 27, .9), (440.0, 28, 3.8),
+         (880.0, 32, 2.8), (740.0, 35, .9), (659.3, 36, 2.6), (554.4, 39, .9), (784.0, 40, 2.8), (659.3, 43, .9), (587.3, 44, 2.6), (493.9, 47, .9), (698.5, 48, 2.8), (587.3, 51, .9), (523.3, 52, 2.6), (440.0, 55, .9), (466.2, 56, 2.4), (554.4, 59, .9), (587.3, 60, 1.4), (659.3, 61.5, 2.2))      # our own, eight bars in D; every bar of it falls
+LIFTC = ((73.4, (277.2, 329.6, 370.0)), (65.4, (246.9, 293.7, 329.6)), (58.3, (220.0, 261.6, 293.7)), (55.0, (196.0, 233.1, 277.2)))      # and so does the bass: D, C, B flat, A
+def rim(): return click(1750) * .9 + knock(820, .05)[:int(.03 * SR)] * .7      # a stick across the rim of a drum
+def bossa(k0=0, k1=64, eighth=.19, lead='flute', low=1.0, comp=1.0, shake_=1.0, shift=1.0):
+    """What the elevator plays, from eighth k0 to k1: a bossa nova that only ever goes down. lead: flute, vib, mbox, ep or None. shift: a half step lower on every floor."""
+    x = np.zeros((int(((k1 - k0) * eighth + 2.0) * SR), 2))
+    def put(y, k, g=1.0, pan=0.0):
+        i = int((k - k0) * eighth * SR); m = min(len(y), len(x) - i)
+        if m > 0 and i >= 0: x[i:i + m, 0] += y[:m] * g * min(1, 1 - pan); x[i:i + m, 1] += y[:m] * g * min(1, 1 + pan)
+    for c in range(k0 // 64, -(-k1 // 64)):
+        for f, p, n in LIFTM:
+            if lead and k0 <= c * 64 + p < k1: d = n * eighth; put({'flute': lambda: flute(f * shift, d + .10) * .46, 'vib': lambda: vibes(f * shift, 1.2) * .6, 'mbox': lambda: mbox(f * shift * 2, 1.2) * .5, 'ep': lambda: epiano(f * shift, d + .5, .5) * .8}[lead](), c * 64 + p, .56, .10); (put(vibes(f * shift, .9), c * 64 + p, .13, -.2) if lead == 'flute' else None)
+    for b in range(k0 // 8, -(-k1 // 8)):
+        r_, hs = LIFTC[b % 4]
+        for h, w, m in ((0, 1.0, 1), (3, .50, 1.5), (4, .85, 1.5), (7, .45, 1)):
+            if low and k0 <= b * 8 + h < k1: put(upright((LIFTC[(b + 1) % 4][0] if h == 7 else r_) * m * shift, .55), b * 8 + h, .66 * w * low, -.05)
+        for h, w in (((0, 1.0), (3, .8), (6, .9)) if b % 2 == 0 else ((2, .9), (5, 1.0))):
+            if k0 <= b * 8 + h < k1: ([put(epiano(f * shift, .62, .30), b * 8 + h, .15 * w * comp, -.28) for f in hs] if comp else None); (put(rim(), b * 8 + h, .13 * w * shake_, .30) if shake_ else None)
+    if shake_: y = shaker((k1 - k0) * eighth, eighth, (1, .34, .60, .34)); x[:len(y)] += y[:, None] * .11 * shake_ * np.array([1.0, .7])
+    return x
+def liftding(n=2, shift=1.0, gap=.27, wet=.28):
+    """The bell of the elevator: once is up, twice is down."""
+    x = np.zeros(int((gap * n + 1.2) * SR))
+    for i in range(n): y = ding((1174.7, 932.3)[i % 2] * shift); k = int(i * gap * SR); m = min(len(y), len(x) - k); x[k:k + m] += y[:m] * (1, .9)[i % 2]
+    return reverb(x, 1.8, .42, 5200, wet, 61)
+def hotelalarm(d):
+    """The low alarm of a hotel: three beeps at 520 hertz and a pause."""
+    x = np.zeros(int(d * SR)); y = tone(520, .5, (1, 0, .30, 0, .14)) * adsr(.5, .012, .04); t = 0.0
+    while t < d: [x.__setitem__(slice(int((t + i) * SR), int((t + i) * SR) + len(y)), y) for i in range(3) if int((t + i) * SR) + len(y) < len(x)]; t += 4.0
+    return reverb(x, 1.6, .4, 2600, .35, 62)
+def liftdoor(d=.34, bump=1.0): y = slide(d); z = under(thump(104), 900); x = np.zeros(int((d + .26) * SR)); x[:len(y)] += y; k = int((d - .02) * SR); m = min(len(z), len(x) - k); x[k:k + m] += z[:m] * bump; return x      # two brass doors, and the soft bump at the end
+def footfall(r, low=1.0, t1=.0215, t2=.0122):
+    """One shoe on a stair: the heel, then the sole. Settings from a search with the sound tagger; thumps alone are a drum to it."""
+    x = np.zeros(int(.22 * SR)); m = int(.12 * SR); a = np.arange(m) / SR
+    for k, (g, lo, hi, tau) in enumerate(((1.0, 202 * low, 923 * low, t1), (.776, 1286 * low, 3768 * low, t2))): y = filt(r.normal(0, 1, m), [lo * r.uniform(.85, 1.15), hi * r.uniform(.85, 1.15)], 'band') * np.exp(-a / tau) * np.clip(a / .005, 0, 1); y /= np.abs(y).max() + 1e-9; i = int(k * .071 * r.uniform(.8, 1.2) * SR); n = min(m, len(x) - i); x[i:i + n] += y[:n] * g * r.uniform(.8, 1)
+    b = sweep(234 * low, 156 * low, .10) * decay(.10, .022); x[:len(b)] += b * .135; return x
+def footsteps(d, rate=3.6, seed=1, jit=.10, low=1.0, wet=.22, many=1):
+    """Shoes in a stairwell, rate a second. many: that many people, low: heavier boots."""
+    x = np.zeros(int((d + .4) * SR))
+    for w in range(many):
+        r = np.random.default_rng(seed + 17 * w); t = .02 + (r.uniform(0, 1 / rate) if w else 0)
+        while t < d: y = footfall(r, low * r.uniform(.94, 1.06)); k = int(t * SR); n = min(len(y), len(x) - k); x[k:k + n] += y[:n] * r.uniform(.7, 1); t += r.uniform(1 - jit, 1 + jit) / rate
+    return reverb(x / (np.abs(x).max() + 1e-9), 1.4, .32, 4660, wet, 65)
+def pushbar(): a, b = clank(420, .5), knock(170, .2); x = np.zeros((max(len(a), int(.09 * SR) + len(b)), 2)); x[:len(a)] += a * .5; k = int(.09 * SR); x[k:k + len(b)] += b[:, None]; return x      # the bar of an emergency exit
