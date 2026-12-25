@@ -868,3 +868,33 @@ def lotjingle(d=2.48, step_=.1375):
     for f, k in M_: put(string(f * 2, .7, .8, .994, int(f)), k, .34, .25); put(mbox(f * 4, .5), k, .08, -.3)
     for k in range(0, 17, 4): put(tuba((116.5, 87.3)[(k // 4) % 2] / 2, .22), k, .55); [put(string(f, .3, .5, .98, 3), k + 2, .16, -.35) for f in (_D, _F, _Bb)]; put(clap(), k + 2, .30, .3); put(clap() * .7, k + 2.12, .22, -.3)
     return x
+
+# ---------- the fire tower (long 2) ----------
+# The settings of the splash and the shore were found by a search with the sound tagger as the judge: "Splash", "Waves, surf", "Water". splashing() and lapping() above were a drum machine to it.
+def splat(d=1.3, seed=3, lo=611, hi=1678, t1=.215, t2=.248, drops=37, df=1421, dl=.007, dg=.772, sg=1.777, mod=161, low=.24):
+    """A boot goes into the lake: the slap, the spray, and a few dozen drops that fall back."""
+    r = np.random.default_rng(seed); n = int(d * SR); t = np.arange(n) / SR; w = r.normal(0, 1, n); k = max(4, int(d * mod)); am = np.interp(t, np.linspace(0, d, k), r.uniform(0, 1, k) ** 2)
+    x = filt(w, [lo, hi], 'band') * np.exp(-t / t1) * np.clip(t / .004, 0, 1) + sg * filt(r.normal(0, 1, n), [2200, 10000], 'band') * np.clip(t / .03, 0, 1) * np.exp(-t / t2) * (.25 + 1.5 * am) + low * filt(r.normal(0, 1, n), [60, 260], 'band') * np.exp(-t / .06) * 2
+    for _ in range(int(drops)):
+        q = .05 + r.exponential(.26); L_ = r.uniform(.6, 1.6) * dl; f = df * r.uniform(.5, 2.0); m = int(L_ * 5 * SR); i = int(q * SR)
+        if i + m >= n: continue
+        u = np.arange(m) / SR; x[i:i + m] += dg * r.uniform(.2, 1) * np.sin(2 * np.pi * f * (u + 3 * u * u)) * np.exp(-u / L_) * np.clip(u / .001, 0, 1)
+    x *= np.clip((d - t) / .1, 0, 1); return x / np.abs(x).max()
+def lakeshore(d=6.0, seed=5, per=2.99, lo=161, hi=1009, fizz=.362, base=.268, up=.676, down=1.604, peb=.516, fl=3220):
+    """Small waves run up on pebbles and pull back."""
+    r = np.random.default_rng(seed); n = int(d * SR); out_ = np.zeros((n, 2)); tt = np.arange(n) / SR
+    for ch in (0, 1): out_[:, ch] += base * (filt(r.normal(0, 1, n), [200, 900], 'band') + .4 * filt(r.normal(0, 1, n), [1500, 5000], 'band')) * (.7 + .3 * np.sin(tt * .9 + ch))
+    t = -r.uniform(0, per)
+    while t < d:
+        L_ = up + down + r.uniform(.2, .6); g = r.uniform(.55, 1); p = r.uniform(-.5, .5); m = int(L_ * SR); u = np.arange(m) / SR; w = r.normal(0, 1, m); e = np.where(u < up, (u / up) ** 1.6, np.exp(-(u - up) / (down * .45))); y = filt(w, [lo, hi], 'band') * e + fizz * filt(r.normal(0, 1, m), [fl, 9500], 'band') * np.roll(e, int(.12 * SR)) * np.clip(u / .2, 0, 1)
+        y += peb * filt(r.normal(0, 1, m) * (r.random(m) > .985), [1200, 5000], 'band') * 6 * np.where(u > up, np.exp(-(u - up) / .5), 0); i = int(t * SR); a, b = max(0, -i), min(m, n - i)
+        if b > a: out_[i + a:i + b, 0] += y[a:b] * g * (1 - p); out_[i + a:i + b, 1] += y[a:b] * g * (1 + p)
+        t += per * r.uniform(.7, 1.3)
+    return out_ / np.abs(out_).max()
+def babble(ep, d=6.0, seed=3, n=14, cut=1700, wet=.5):
+    """Two hundred people who talk quietly in a big room: real sentences in many voices, on top of each other, so that no word is left."""
+    W_ = ('Did you feed the dog before we left?', 'I think I left the kitchen light on.', 'They said maybe Thursday, maybe sooner.', 'Is this your blanket or is it mine?', 'We drove past it twice in the smoke.', 'There is soup on the table by the door.', 'He slept in the car the whole way down.', 'Could you hold this for a second, please?'); V_ = ('am_eric', 'af_bella', 'am_liam', 'af_nicole', 'bm_lewis', 'af_sky', 'bf_emma', 'am_puck'); r = np.random.default_rng(seed); x = np.zeros((int((d + 1.5) * SR), 2))
+    for i in range(n):
+        y = peak1(spoken(ep, f'bab{i % 8}', W_[i % 8], V_[i % 8], 1.0)); y = resample_poly(y, 100, int(100 * r.uniform(.90, 1.14))); t = r.uniform(-1.2, .8); p = r.uniform(-.9, .9); g = r.uniform(.35, 1)
+        while t < d: k = int(max(0, t) * SR); z = y[int(max(0, -t) * SR):]; m = min(len(z), int(d * SR) - k); (x.__setitem__((slice(k, k + m), 0), x[k:k + m, 0] + z[:m] * g * (1 - p)), x.__setitem__((slice(k, k + m), 1), x[k:k + m, 1] + z[:m] * g * (1 + p))) if m > 0 else None; t += len(y) / SR + r.uniform(.4, 1.8)
+    y = reverb(filt(x.T, cut).T, 1.6, .45, 2600, wet, 64)[:int(d * SR)]; return y / np.abs(y).max()

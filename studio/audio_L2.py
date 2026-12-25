@@ -48,7 +48,8 @@ def lay(levels, src, g, chunk=20.0):
 for ch in (0, 1):
     wc = by_shot(E, wind).astype(np.float32); w = white(TOT)[:n]; g = .58 + .30 * np.sin(tt * .7 + ch) * np.sin(tt * .29 + 1) + .18 * np.sin(tt * 1.9 + 2 * ch); B.b[:, ch] += (wc * g * (filt(w, [110, 480], 'band') * .34 + filt(w, [650, 2100], 'band') * .085 * (.5 + .5 * np.sin(tt * .53 + 2 * ch)))).astype(np.float32); del w, g
 del wc, tt
-lay(fireb, lambda d, k: housefire(d, 93 + k, 1.0, 11), .30); lay(rain_o, lambda d, k: rainfall(d, 21 + k), .34); lay(rain_i, lambda d, k: rain_in(d, 31 + k), .40); lay(crick, lambda d, k: crickets(d, 4 + k, 4), .16); lay(lap, lambda d, k: lapping(d, 5 + k), .30); lay(room7, lambda d, k: filt(tone(60, d, (1, .5, .4, .25, .2)), 380) * .10 + filt(white(d), [90, 500], 'band') * .16, .10)
+fire1 = lambda d, seed, dens: np.tanh(housefire(d, seed, 1.0, dens) / 2.6) * 2.6      # near, but no single crack louder than a word
+NEAR = ('s_goodfire', 's_bend', 's_hill', 's_trees5', 's_rocks5', 's_steps5', 's_onelight', 's_way1', 's_sparks5'); lay({k: v for k, v in fireb.items() if k in NEAR}, lambda d, k: fire1(d, 93 + k, 12), .34); lay({k: v for k, v in fireb.items() if k not in NEAR}, lambda d, k: filt(housefire(d, 113 + k, .22, 7), 1500), .36); lay(rain_o, lambda d, k: rainfall(d, 21 + k), .34); lay(rain_i, lambda d, k: rain_in(d, 31 + k), .58); lay(crick, lambda d, k: crickets(d, 4 + k, 4), .16); lay(lap, lambda d, k: lakeshore(d, 5 + 7 * k), .22); lay(room7, lambda d, k: filt(tone(60, d, (1, .5, .4, .25, .2)), 380) * .05 + filt(white(d), [90, 500], 'band') * .12, .10)
 
 # ---------------- small sounds ----------------
 def thud(t, g=.5, f=60, pan=0): X.add(thump(f), t, g, pan); X.add(filt(white(.12), [150, 1200], 'band') * decay(.12, .03), t, g * .5, pan)
@@ -119,6 +120,9 @@ def tune(t0, t1, voice=ep_, g=.10, s=S16, alive=ALL, parts=(TH, TA), tr=0, pan=.
             q = t + p * s
             if q < t1 - .12 and (who == 0 or who in alive): M.add(voice(hz(m + tr), l * s), q, g, pan)
         t += 32 * s; i += 1
+def join(m0, t0, t1, s=S16, **k):
+    """The tune comes in on the next bar line of a bass that is already running."""
+    j = int(np.ceil((t0 - m0) / (32 * s) - .02)); tune(m0 + j * 32 * s, t1, s=s, parts=(TA, TH) if j % 2 else (TH, TA), **k)
 D6, BM, GG, AS = (50, 57, 62, 66), (47, 54, 62, 66), (43, 55, 59, 66), (45, 57, 62, 64); EM, F5 = (40, 52, 59, 67), (42, 54, 61, 66); B5 = (47, 54, 59, 66)
 def chords(t0, t1, ch, g=.13, bar=16 * S16, cut=1050, a=.30, det=.004):
     i = 0; t = t0
@@ -145,17 +149,17 @@ a, b = st('s_title'); q = S0('title') - .06; X.add(boom(2.2, 46), q, .74); X.add
 # ================ night one ================
 def card(k, notes, g=.62): a, b = st(f'card{k}'); X.add(boom(2.1, 44 if k < 4 else 38), a + .02, g); X.add(whoosh(.34), a - .26, .14); sting(notes, a, 2.0, .20, 900, .03); return a, b
 a, b = card(1, (38, 50, 57, 62)); [bell_(74 + (0, 2, 4, 7, 9, 12)[i], a + .20 + i * .10, .07, -.5) for i in range(6)]
-m0, m1 = CS[1] + 1.95, st('s_mirror1')[0] - .15; tap(m0, m1, 'OK', (38, 35, 31, 33), .19, S16, .045); chords(m0, m1, (D6, BM, GG, AS), .10); tune(m0 + 32 * S16, st('s_climb')[0] - .1, pl_, .10)
+m0, m1 = CS[1] + 1.95, st('s_mirror1')[0] - .15; tap(m0, m1, 'OK', (38, 35, 31, 33), .19, S16, .045); chords(m0, m1, (D6, BM, GG, AS), .10); mn = m0; join(mn, m0 + 32 * S16, st('s_climb')[0] - .1, voice=pl_, g=.10)
 a, b = st('s_fillin'); paper_(a + .9, .10); X.add(creak(.4, 230, 300, 3), a + 2.2, .05, .4)
 a, b = st('s_howhard'); X.add(pop(330), a + .16, .16, .3); X.add(slurp(.5) if 'slurp' in globals() else pop(500), a + 2.7, .12, .3); broken(a + .3, b, (D6, GG), .07, 2 * S16, 8, pl_, (0, 2, 3, 2, 1, 2, 3, 2), 1)
 a, b = st('s_climb'); feet(a, b - .30, .2856, .30); [X.add(tick(1700 + 14 * i), a + .1 + i * .11, .045) for i in range(int((b - a - .6) / .11))]; X.add(huff(), b - .62, .16); X.add(huff(), b - .30, .14); good(b - .52, .07)
-a, b = st('s_room'); X.add(creak(.5, 210, 300, 5), a - .05, .07, -.4); feet(a + .15, a + .9, .28, .14); tune(a + .2, st('s_nocurt')[0], vb_, .07)
+a, b = st('s_room'); X.add(creak(.5, 210, 300, 5), a - .05, .07, -.4); feet(a + .15, a + .9, .28, .14); join(mn, a, st('s_nocurt')[0] + .8, voice=vb_, g=.07)
 a, b = st('s_nocurt'); [(X.add(pop(420), A('n1b', i) - .12, .16, p), scratch(A('n1b', i) + .06, A('n1b', i) + .20, .10), bad(A('n1b', i) + .08, .05, p)) for i, p in ((20, -.4), (22, .3))]; X.add(slide_whistle(700, 380, .3), A('n1b', 22) + .35, .05)
 a, b = st('s_down'); X.add(whoosh(.9), a - .1, .16); tag_(A('n1b', 24) - .1, 420, .16, .4)
 a, b = st('s_sense'); X.add(click(1300), a + .3, .10); X.add(static(.5, 160), a + .4, .045); good(A('n1c', 9) - .02); good(A('n1c', 12) + .05); X.add(creak(.7, 300, 360, 4), A('n1c', 11), .045); X.add(woodcreak(.6), A('n1c', 14), .06)
 a, b = st('s_mirror1'); broken(a, st('s_poster1')[0], ((47, 54, 59, 64), (47, 53, 59, 64)), .085, 2 * S16, 8, vb_, (0, 1, 2, 3, 2, 1, 2, 3)); X.add(shimmer([hz(m) for m in (81, 85, 88)], .05, 1.0), A('n1c', 24), .05); X.add(squeak(.16, 900), A('n1c', 27) + .05, .05)
 a, b = st('s_stool1'); X.add(boing(180, .5), A('n1c', 33) - .05, .14); [X.add(mbox(f, .8), a + .2 + i * .09, .06, .2) for i, f in enumerate((2093, 2349, 1976))]
-a, b = st('s_poster1'); m0 = a + .05; m1 = st('s_rule')[0] - .1; tap(m0, m1, 'OK', (38, 35, 31, 33), .19, S16, .05); chords(m0, m1, (D6, BM, GG, AS), .10); tune(m0 + 32 * S16, m1, ep_, .085); paper_(a, .12); [(good(A('n1d', i) + .02), scratch(A('n1d', i) - .05, A('n1d', i) + .10, .09)) for i in (5, 8)]; cloth(A('n1d', 10) - .16, .34, .5, -.1); thud(A('n1d', 10) - .02, .22, 90)
+a, b = st('s_poster1'); m0 = a + .05; m1 = st('s_rule')[0] - .1; tap(m0, m1, 'OK', (38, 35, 31, 33), .19, S16, .05); chords(m0, m1, (D6, BM, GG, AS), .10); join(m0, m0 + 32 * S16, m1, voice=ep_, g=.085); paper_(a, .12); [(good(A('n1d', i) + .02), scratch(A('n1d', i) - .05, A('n1d', i) + .10, .09)) for i in (5, 8)]; cloth(A('n1d', 10) - .16, .34, .5, -.1); thud(A('n1d', 10) - .02, .22, 90)
 a, b = st('s_ways'); paper_(a + .02, .26); scratch(A('n1e', 5), A('n1e', 6) + .5, .045); scratch(A('n1e', 9), A('n1e', 16) + .05, .035); tag_(A('n1e', 6) - .05, 420, .18, -.4); tag_(A('n1e', 10) - .05, 520, .18, .4); stamp_s(A('n1e', 19) - .05, .40)
 a, b = st('s_rule'); drone((38, 45, 50, 57), a, st('s_letters')[0] + .3, .16, .8, .6, 700); q = A('n1f', 8); X.add(reverb(tone(330, 2.4, (1, .4, .2)) * decay(2.4, .7), 2.0, .6, 3000, .5), q - .06, .055); X.add(shimmer([hz(m) for m in (74, 78, 81, 86)], .16, 1.4), q + .2, .05); feet(a + .2, a + .8, .29, .12)
 a, b = st('s_letters'); m0 = a; m1 = st('s_ok')[0]; [X.add(pop(f), a + t_, .18, p) for f, t_, p in ((420, .02, 0), (520, .35, .3), (620, .60, .3))]; paper_(a + .1, .12); drone((38, 50, 57), a, m1 + .3, .12, .3, .5, 800); X.add(knock(900), A('n1g', 5), .12, .3)
@@ -165,8 +169,8 @@ q = A('n1g', 16) - .08; stamp_s(q, .5); sting((38, 50, 57, 62, 66, 71), q, 1.5, 
 a, b = st('s_nine1'); [X.add(bell(293.7, 2.4), a + .25 + i * .8, .05) for i in range(3)]; drone((50, 57), a, st('s_dark1')[0] + .2, .08, 1.0, .5, 800)
 # the dark answers: every tower leaves its note standing until all five sound together
 a, b = st('s_dark1'); X.add(owl(370), a + .5, .045, .5)
-hold = {k: sig('n1', k)['t1'] - .2 for k in (1, 2, 4, 5)}; end_ = st('s_sleep')[1] - .3
-for k in (1, 2, 4, 5): drone((PITCH[k], PITCH[k] - 12) if k in (2, 4) else (PITCH[k],), hold[k], end_, .040 if k != 1 else .070, 1.2, 1.4, 1100)
+hold = {k: sig('n1', k)['t1'] - .2 for k in (1, 2, 3, 4, 5)}; end_ = st('s_sleep')[1] - .3
+for k in (1, 2, 3, 4, 5): drone((PITCH[k], PITCH[k] - 12) if k in (2, 4) else (PITCH[k] - 12,) if k == 3 else (PITCH[k],), hold[k], end_, .040 if k != 1 else .070, 1.2, 1.4, 1100)
 [X.add(pop(f), q, .13, .4) for f, q in ((430, A('n1j', 5) - .10), (520, A('n1k', 7) - .10), (480, A('n1l', 9) - .10), (330, A('n1m', 10) - .10))]; X.add(crunch(.10), A('n1k', 7) + .5, .10, .4); X.add(whoosh(.35), A('n1l', 9) + .15, .10, .4); thud(A('n1m', 10) - .08, .34, 52, .3)
 a, b = st('s_faces'); [X.add(pop(400 + 60 * i), A('n1n', 0) + .12 + i * .10, .12, -.5 + .3 * i) for i in range(4)]
 a, b = st('s_sleep'); [M.add(lamp(k, .35, None, .5), A('n1n', 12) - .10 + .05 * k + .02, .11, PAN[k]) for k in (1, 2, 4, 5)]; [(X.add(click(1500), A('n1n', 13) + .10 + q + .05, .09, PAN[k]), M.add(lamp(k, .5, None, .5), A('n1n', 13) + .10 + q + .05, .09, PAN[k])) for k, q in ((1, 0), (2, .28), (4, .56), (5, .84), (3, 1.12))]; X.add(whoosh(.6, False), b - .7, .08)
@@ -212,7 +216,7 @@ a, b = st('s_count11'); X.add(pop(330), A('n3a', 33) - .06, .20); a0 = A('n3a', 
 a, b = st('s_ten'); [X.add(poof(.35), A('n3b', 7) + i * .17 + .3, .10, .6 * np.sin(i * 2)) for i in range(10)]; X.add(whoosh(2.0), A('n3b', 6), .09); dread(A('n3b', 9), st('s_aim')[0], .26, 34, 1.6, .06)
 a, b = st('s_aim'); [X.add(tick(900 + 30 * (i % 3)), A('n3c', 10) + i * .055, .06) for i in range(int((A('n3c', 14) - A('n3c', 10)) / .055))]; X.add(creak(.5, 260, 300, 7), a + .4, .05); [stamp_s(A('n3c', i) - .05, .34) for i in (8, 15)]; dread(a, b, .16, 35, .4); [X.add(tick(1300), a + .1 + i * .52, .05) for i in range(12)]
 a, b = st('s_below'); k_ = A('n3d', 5) - .1; y = filt(sum(np.sin(2 * np.pi * hz(50) * .985 * k * T(3.0) + k) / k ** 1.1 for k in range(1, 8)), 900) * adsr(3.0, .3, 1.0); M.add(y, a, .085, -.3); X.add(whoosh(.8), k_, .11); [stamp_s(A('n3d', i) - .1, .36) for i in (8, 13)]; dread(a, b, .20, 34, 1.5, .05)
-a, b = st('s_goodfire'); slam(a, .62); X.add(whoosh(.8, False), a - .05, .22); X.add(torchroar(b - a) * .7, a, .10); sting((34, 46, 53, 58), a, 2.0, .26, 700); X.add(pop(420), A('n3d', 22) - .1, .16, -.4); X.add(whoosh(.7), A('n3d', 28) - .1, .16, -.3); X.add(boom(1.8, 42), A('n3d', 28), .5); X.add(gasp(.4), A('n3d', 28) + .40, .10, .4)
+a, b = st('s_goodfire'); slam(a, .62); X.add(whoosh(.8, False), a - .05, .22); X.add(env(fire1(b - a + .2, 96, 20), .04, .2), a, .26); sting((34, 46, 53, 58), a, 2.0, .26, 700); X.add(pop(420), A('n3d', 22) - .1, .16, -.4); X.add(whoosh(.7), A('n3d', 28) - .1, .16, -.3); X.add(boom(1.8, 42), A('n3d', 28), .5); X.add(gasp(.4), A('n3d', 28) + .40, .10, .4)
 a, b = st('s_cross'); paper_(a + .02, .22); tap(a, st('s_right')[0], 'OK', (35, 35, 31, 30), .17); broken(a, st('s_right')[0], (BM, BM, GG, F5), .06, 2 * S16, 8, pl_); scratch(A('n3e', 1), A('n3e', 6), .035); scratch(A('n3e', 10), A('n3e', 13), .04); [X.add(pop(300 + 40 * i), A('n3e', 7) + i * .12, .14, -.3) for i in range(3)]; X.add(whoosh(.3), A('n3e', 14) - .25, .10); stamp_s(A('n3e', 14) - .05, .44); X.add(whoosh(.5), A('n3e', 14), .10)
 a, b = st('s_right'); r1 = A('n3e', 21) - .1; tune(a, r1 - .1, pl_, .10, S16, (2, 3, 4, 5), (TA,)); X.add(clunk(500, .5), A('n3e', 20) - .1, .10); X.add(tape_stop(static(.6, 60), .5), r1 - .1, .10); [X.add(tuba(hz(m), .45), r1 + .55 + i * .5, .15) for i, m in enumerate((47, 42))]; [X.add(static(.05), A('n3e', 23) + q, .09) for q in (.3, .5, .55)]
 # from here on the bass says something else
@@ -241,7 +245,7 @@ a, b = st('s_ceilblink'); drone((47, 54, 59), a, b, .08, 1.0, .8, 620); X.add(wo
 a, b = card(5, (30, 42, 49, 54)); X.add(whoosh(.9), a + .05, .16); X.add(crackle(1.6, 60), a + .1, .22)
 a, b = st('s_decide'); m0 = a; m1 = st('s_bend')[0] + 2.0; tap(m0, m1, 'GO', (35, 35, 31, 30), .20, S16, .04, .12); chords(m0, m1, (BM, BM, GG, F5), .11); q = A('n5a', 17) - .1; X.add(zipper(.45), q - .1, .12); feet(q, q + .5, .14, .16); stamp_s(A('n5a', 19) - .06, .50); cloth(q + .15, .16)
 a, b = st('s_down5'); feet(a, b, .1848, .30); [X.add(tick(2300 - 40 * i), a + .05 + i * .10, .04) for i in range(int((b - a) / .10))]
-a, b = st('s_bend'); q = A('n5b', 8) - .12; feet(a, q, .349, .20, False); dread(a + .6, q, .20, 34, 1.4, .06); X.add(torchroar(1.8), q, .20); slam(q, .78); X.add(blow(1.2, 6, 60, 1800, .3), q, .5); X.add(whoosh(.7, False), q - .1, .26); sting((34, 41, 46, 52), q, 2.0, .28, 900); X.add(gasp(.4), q + .12, .10)
+a, b = st('s_bend'); q = A('n5b', 8) - .12; feet(a, q, .349, .20, False); dread(a + .6, q, .20, 34, 1.4, .06); X.add(env(fire1(2.4, 97, 26), .03, .5), q, .34); slam(q, .78); X.add(blow(1.2, 6, 60, 1800, .3), q, .5); X.add(whoosh(.7, False), q - .1, .26); sting((34, 41, 46, 52), q, 2.0, .28, 900); X.add(gasp(.4), q + .12, .10)
 a, b = st('s_hill'); d_ = A('n5b', 19) + .3 - A('n5b', 14); X.add(filt(white(d_), [200, 2200], 'band') * adsr(d_, d_ * .8, .1), A('n5b', 14) - .1, .16); X.add(sweep(180, 720, d_) * adsr(d_, .2, .1), A('n5b', 14) - .1, .035); stamp_s(A('n5b', 18) + .02, .42); X.add(pop(260), A('n5b', 21) + .05, .16, -.5); X.add(sweep(420, 240, .5) * adsr(.5, .05, .3), A('n5b', 21) + .05, .04, -.5); tap(a, st('s_boots5')[0], 'GO', (35, 31), .18, S16, 0, .10)
 a, b = st('s_way1'); paper_(a, .20); q = A('n5b', 28) - .08; [X.add(whoosh(.12), q + j * .09, .16) for j in (0, 1)]; X.add(buzz(), q, .09); thud(q, .4)
 a, b = st('s_boots5'); drone((47, 54, 57), a, st('s_clear')[0] + .3, .10, .8, .5, 560); [X.add(filt(crunch(.14), 1300), a + .6 + i * .6, .10) for i in range(4)]; X.add(squeak(.14, 700), A('n5c', 12), .05)
@@ -266,7 +270,7 @@ a, b = st('s_radio5'); X.add(static(.5), S0('r1') - .25, .08); X.add(static(.35)
 a, b = st('s_heli5'); X.add(rotor(b - a + .1, 11.5) * adsr(b - a + .1, .06, .1), a, .17, .2); X.add(whoosh(.5), a - .2, .12)
 a, b = st('s_door5'); X.add(filt(rotor(b - a + .1, 11), 420) * adsr(b - a + .1, .05, .1), a, .085); feet(a + .05, a + 1.1, .175, .16, True, 190); X.add(clunk(420, .5), A('n5k', 9) - .02, .14, -.4); X.add(creak(.35, 260, 320, 9), A('n5k', 9) + .1, .06, -.4)
 a, b = st('s_look5'); X.add(filt(rotor(b - a + .1, 11), 380) * np.linspace(.9, .25, len(rotor(b - a + .1, 11))), a, .05); drone((43, 50, 59), a, b + .2, .09, .5, .6, 800); X.add(woodcreak(.5), a + .1, .05); q = sig('flip', 3)['t1']; drone((43, 50, 59, 66), q - .3, b + .4, .08, .3, .5, 1000)
-a, b = st('s_lightcan'); y = rotor(2.6, 11.5); X.add(y * np.linspace(1, 0, len(y)) ** 1.6, a, .15, .4); q = A('n5l', 7) - .10; X.add(shimmer([hz(m) for m in (71, 78, 83, 90)], .07, 1.3), q, .08); M.add(lamp(5, .9, None, .6, 2.4), q, .20, 0); X.add(whoosh(.5), q - .1, .14)
+a, b = st('s_lightcan'); y = rotor(3.0, 11.5); X.add(y * np.linspace(1, 0, len(y)) ** 1.8, a - .1, .19, .4); q = A('n5l', 7) - .10; X.add(shimmer([hz(m) for m in (71, 78, 83, 90)], .07, 1.3), q, .08); M.add(lamp(5, .9, None, .6, 2.4), q, .20, 0); X.add(whoosh(.5), q - .1, .14)
 a, b = st('s_pack5'); q = A('n5l', 14) - .02 + .22; thud(q, .95, 52, -.4); X.add(filt(white(.3), [150, 1500], 'band') * decay(.3, .07), q, .30, -.4); X.add(jingle(.35), q + .02, .08, -.4); feet(q + .12, Z('n5l', 15) + .1, .12, .16, True, 190); X.add(clunk(520, .4), Z('n5l', 15) + .20, .14)
 a, b = st('s_aslong'); m0 = a; m1 = st('s_house')[0]; tap(m0, m1, 'GO', (35, 31, 38, 33), .20, S16, .035, .10); chords(m0, m1, (BM, GG, D6, AS), .13); [M.add(lamp(5 if i % 2 else 3, .34, None, .4), m0 + .1 + i * 4 * S16, .10, .5 if i % 2 else -.1) for i in range(int((m1 - m0) / (4 * S16)))]; [tag_(A('n5m', i) - .05, f, .20, p) for i, f, p in ((8, 420, .5), (19, 520, -.2))]
 a, b = st('s_house'); [(X.add(click(1500), A('n5n', 4) + i * .16, .16), X.add(tone(180, .2, (1, .4)) * decay(.2, .05), A('n5n', 4) + i * .16, .06)) for i in range(5)]; X.add(firesiren(3.0, .85), A('n5n', 9) - .5, .055, .5); X.add(motor(2.0, 36, 44, .5) * adsr(2.0, .8, .3), A('n5n', 9), .09, .4); good(A('n5n', 11) - .05, .09); chords(a, b, (D6, GG), .10, 2.6)
@@ -281,12 +285,12 @@ drone((35,), T_OUT + .8, st('s_steps5')[0] + .5, .10, .8, .5, 300)
 # ================ down ================
 a, b = st('s_steps5'); t_ = .2094; feet(a + .05, b - .1, t_, .30); tap(a, st('s_trees5')[0], 'GO', (35, 35, 31, 30), .15, S16 * 1.1); drone((47, 54), a, st('s_bare')[0], .08, .8, .5, 520)
 a, b = st('s_rocks5'); [X.add(stone(700 + 260 * (i % 3), .16, i), a + .1 + i * .449, .22, .3 * (-1) ** i) for i in range(int((b - a) / .449) + 1)]; X.add(stone(420, .3, 9), a + 1.6, .16, .4); X.add(stone(510, .3, 8), a + 1.85, .10, .5)
-a, b = st('s_bare'); [X.add(stone(640 + 300 * (i % 3), .16, i + 4), a + .2 + i * .449, .16, .2) for i in range(int((b - a) / .449))]; tag_(A('n5s', 16) - .08, 380, .18, -.4); tag_(A('n5s', 20) - .08, 520, .18, .5); X.add(plunge(.8, 3, .5), A('n5s', 20) + .05, .05, .5)
+a, b = st('s_bare'); [X.add(stone(640 + 300 * (i % 3), .16, i + 4), a + .2 + i * .449, .16, .2) for i in range(int((b - a) / .449))]; tag_(A('n5s', 16) - .08, 380, .18, -.4); tag_(A('n5s', 20) - .08, 520, .18, .5); X.add(splat(1.0, 9), A('n5s', 20) + .05, .07, .5)
 a, b = st('s_trees5'); T_ = [A('n5s2', i) - .05 for i in (6, 7, 8)]; T_ += [T_[-1] + .42 + i * .11 for i in range(14)]; dread(a, b, .26, 34, 1.5, .12)
 for i, t in enumerate(T_): X.add(filt(white(.7), [120, 1500], 'band') * decay(.7, .16, .03), t, .42 if i < 3 else .24, -.5 + .06 * i); (X.add(boom(1.0, 52 + 4 * i), t, .55), X.add(whoosh(.35), t - .05, .16)) if i < 3 else None
-X.add(torchroar(T_[-1] - T_[2]) * np.linspace(.2, 1, len(torchroar(T_[-1] - T_[2]))), T_[2], .15); feet(A('n5s2', 9), b, .16, .22, False)
+y = fire1(b - T_[0] + .3, 98, 24); X.add(env(y * np.linspace(.15, 1, len(y)), .05, .3), T_[0], .40); feet(A('n5s2', 9), b, .16, .22, False)
 a, b = st('s_sparks5'); X.add(whoosh(1.6), a, .16); X.add(crackle(b - a, 40), a, .20); [X.add(sweep(r_, r_ * .5, .4) * adsr(.4, .05, .3), a + .1 + i * .21, .012, .7 * np.sin(i * 2)) for i, r_ in enumerate(rng.uniform(1800, 4200, 16))]; stamp_s(A('n5t', 10) - .05, .42); tap(a, st('s_wet')[0] + 1.6, 'GO', (35, 31), .20, S16 * .95, .03, .12)
-a, b = st('s_wet'); feet(a, A('n5t', 18) - .1, .20, .26, False); X.add(splashing(1.1, 1.0, 3), A('n5t', 18) + .06, .50); X.add(boom(1.2, 48), A('n5t', 18) + .06, .22)
+a, b = st('s_wet'); feet(a, A('n5t', 18) - .1, .20, .26, False); X.add(splat(1.3, 3), A('n5t', 18) + .05, .62); X.add(boom(1.2, 48), A('n5t', 18) + .06, .10)
 
 # ================ the lake ================
 a, b = st('s_shore1'); drone((47, 54), a, st('s_dies')[1], .060, 1.6, 1.4, 480); [tag_(t, 240, .10, .4) for t in (A('n6a', 12) - .08, A('n6a', 14) - .08)]; X.add(huff(), a + .5, .10)
@@ -295,9 +299,9 @@ a, b = st('s_dies'); q0, q1 = A('n6b', 13), Z('n6b', 14) + .15; y = tone(118, q1
 # the sun: the first D in the bass since the second night
 a, b = st('s_sunrise'); q = A('n6c', 3) - .1; drone((38, 50, 57, 62), a, st('s_mirror6')[0] + 1.4, .16, 1.8, 1.0, 1000); X.add(shimmer([hz(m) for m in (74, 78, 81, 86, 90)], .13, 1.8), q, .045); [X.add(chirps(11 + i, 3000 + 380 * i, 5 + i % 3), a + .2 + i * .9, .055, .7 * np.sin(i * 2)) for i in range(3)]
 [X.add(chirps(21 + i, 2900 + 330 * (i % 4), 5 + i % 3), t, .035, .7 * np.sin(i * 2)) for i, t in enumerate(np.arange(st('s_make')[0], st('s_gym1')[0] - 1, 1.45)) if not (T_MIR + 2.6 < t < T_REP + 1.0)]
-a, b = st('s_mirror6'); tune(a + .1, st('s_first')[0] + .1, ep_, .13, S16 * .95, ALL, (TH,)); chords(a, st('s_first')[0], (D6, BM), .10, 1.4); X.add(shimmer([hz(m) for m in (86, 90, 93)], .06, 1.2), A('n6c', 10) + .1, .06); X.add(squeak(.12, 1200), A('n6c', 12), .035)
+a, b = st('s_mirror6'); tune(a + .1, st('s_first')[0] + .3, ep_, .13, S16 * .80, ALL, (TH,)); chords(a + .1, st('s_first')[0], (D6, BM), .10, 16 * S16 * .80); X.add(shimmer([hz(m) for m in (86, 90, 93)], .06, 1.2), A('n6c', 10) + .1, .06); X.add(squeak(.12, 1200), A('n6c', 12), .035)
 # 1915: the same tune, on something with a crank
-a, b = st('s_first'); X.add(projector(b - a, 16, 3) if 'projector' in globals() else crackle(b - a, 30), a, .05); X.add(crackle(b - a, 26), a, .06); old = lambda f, d: filt(np.tanh((reed(f, d) + .5 * mbox(f, d + .2)[:len(reed(f, d))]) * 1.4), [500, 3200], 'band') * .8; tune(a, b - .1, old, .075, S16 * .82); [M.add(filt(pluck(hz(m), .3), [250, 2400], 'band') * 1.3, a + i * 2 * S16 * .82 * 2, .11) for i, m in enumerate((38, 57, 45, 57, 35, 54, 42, 54, 31, 55, 38, 55, 33, 57)) if a + i * 4 * S16 * .82 < b - .2]; X.add(knock(300), A('n6c', 19) - .1, .3); stamp_s(A('n6c', 28) - .05, .24)
+a, b = st('s_first'); X.add(projector(b - a, 16, 3) if 'projector' in globals() else crackle(b - a, 30), a, .05); X.add(crackle(b - a, 26), a, .06); old = lambda f, d: filt(np.tanh((reed(f, d) + .5 * mbox(f, d + .2)[:len(reed(f, d))]) * 1.4), [500, 3200], 'band') * .8; so = S16 * .64; tune(a + .02, b + .1, old, .075, so); [M.add(filt(pluck(hz(m), .3), [250, 2400], 'band') * 1.3, a + .02 + i * 4 * so, .11) for i, m in enumerate((38, 57, 45, 57, 35, 54, 42, 54, 31, 55, 38, 55, 33, 57, 38, 57)) if a + i * 4 * so < b - .1]; X.add(knock(300), A('n6c', 19) - .1, .3); stamp_s(A('n6c', 28) - .05, .24)
 [X.add(ping(2600 + 300 * (i % 2), .3), a + i * .9 + .1, .03, .7 * (-1) ** i) for i in range(6)]
 a, b = st('s_onlysun'); q = A('n6c', 31) - .1; X.add(shimmer([hz(m) for m in (78, 81, 86, 90, 93, 98)], .09, 1.8), q, .075); drone((38, 50, 57, 62, 66), a, b + .4, .15, .6, .5, 1300); X.add(ding(1864), A('n6c', 33), .05)
 a, b = st('s_make'); tune(S0('n6d') - .05, T_MIR - .3, ep_, .11, S16 * .98, ALL, (TA,)); chords(a, T_MIR - .35, (GG, AS, D6), .13, 1.36)
@@ -307,10 +311,10 @@ drone((45, 57, 62, 64), sig('mir', 3)['t1'] - .2, T_REP - .5, .070, .8, .6, 900)
 Q = sig('mir', 5)['q']
 for z0, z1, e, li in Q: t = T_REP + z0; M.add(lamp(5, z1 - z0, 71, .45, 2.0), t, .16, .2); M.add(lamp(5, z1 - z0, None, .4), t, .16, .1); X.add(shimmer([hz(m) for m in (95, 102)], .03, .6), t, .055, .2)
 [M.add(pad([hz(m) for m in c_], d_, .10, .9, 1300, .004), T_REP + p, g_) for c_, d_, p, g_ in (((50, 57), 2.4, Q[3][0], .13), ((38, 50, 57, 62, 66), 2.6, Q[5][0], .26))]; yes = T_REP + Q[5][0]; X.add(boom(1.6, 48), yes, .40)
-a, b = st('s_joy'); tune(a - .02, b + .1, vb_, .14, S16 * .5, ALL, (TH,)); [thud(a + i * .419, .26, 72) for i in range(4)]; [X.add(splashing(.4, .4, i + 5), a + .02 + i * .419, .10) for i in range(4)]; tap(yes + .2, b + .2, 'OK', (38, 38), .22, S16 * .75, 0, .14); [bell_(m, a + i * .10, .06) for i, m in enumerate((86, 90, 93, 98))]
+a, b = st('s_joy'); tune(a - .02, b + .1, vb_, .14, S16 * .5, ALL, (TH,)); [thud(a + i * .419, .26, 72) for i in range(4)]; [X.add(splat(.7, i + 5), a + .02 + i * .419, .13) for i in range(4)]; tap(yes + .2, b + .2, 'OK', (38, 38), .22, S16 * .75, 0, .14); [bell_(m, a + i * .10, .06) for i, m in enumerate((86, 90, 93, 98))]
 
 # ================ nine o'clock ================
-a, b = st('s_gym1'); X.add(crowd(b - a + 6.5, 4) * adsr(b - a + 6.5, .6, 2.0), a, .060); [X.add(woodcreak(.4, seed=30 + i), a + .8 + i * 1.7, .035, .6 * (-1) ** i) for i in range(3)]; m0 = a + .1; m1 = st('s_lightsoff')[0]; tune(m0, m1, ep_, .10, S16); chords(m0, m1, (D6, BM, GG, AS), .11); tap(m0, m1, 'OK', (38, 35, 31, 33), .15, S16, .03)
+a, b = st('s_gym1'); X.add(env(babble('L2', 8.2), .5, 1.6), a - .1, .24); [X.add(woodcreak(.4, seed=30 + i), a + .8 + i * 1.7, .035, .6 * (-1) ** i) for i in range(3)]; m0 = a + .1; m1 = st('s_lightsoff')[0]; tune(m0, m1, ep_, .10, S16); chords(m0, m1, (D6, BM, GG, AS), .11); tap(m0, m1, 'OK', (38, 35, 31, 33), .15, S16, .03)
 a, b = st('s_bath'); [X.add(shimmer([hz(m) for m in (74, 78, 81, 86, 90, 93)], .05, 1.6), A('n7a', 15) - .05, .085) for _ in (0,)]; M.add(pad([hz(m) for m in (62, 66, 69, 74)], 2.0, .15, .9, 2600, .006), A('n7a', 15) - .05, .12)
 a, b = st('s_lightsoff'); T_ = [A('n7b', 3) + .1, A('n7b', 5) - .02, A('n7b', 7) - .05]; [(X.add(breaker(120 - 12 * i, 10 + i), t, .30, -.4 + .4 * i), X.add(clunk(200 - 20 * i, .8), t, .10, -.4 + .4 * i)) for i, t in enumerate(T_)]; X.add(power_down(1.0), T_[2], .12); drone((50, 57), a, T_[0], .07, .3, .4)
 nh = neonhum(st('s_more7')[0] - T_[2]); X.add(nh, T_[2] + .1, .010, .5)
