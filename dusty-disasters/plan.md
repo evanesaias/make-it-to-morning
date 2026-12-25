@@ -19,8 +19,8 @@ The run that makes a week complete sends Evan its three videos with titles and t
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
-| DS01 | Jan 5, 2027, 5:00 PM | Lake Peigneur, Louisiana, 1980: an oil rig drills into a salt mine and the lake drains like a bathtub | building 2026-12-25 07:40 UTC |
-| DS02 | Jan 8, 2027, 5:00 PM | The Great Michigan Pizza Funeral, 1973: thousands of frozen pizzas get a burial | building 2026-12-25 07:40 UTC |
+| DS01 | Jan 5, 2027, 5:00 PM | Lake Peigneur, Louisiana, 1980: an oil rig drills into a salt mine and the lake drains like a bathtub | ready |
+| DS02 | Jan 8, 2027, 5:00 PM | The Great Michigan Pizza Funeral, 1973: thousands of frozen pizzas get a burial | ready |
 | DL01 | Jan 9, 2027, 11:00 AM | The Vasa, 1628: the pride of Sweden sails for about twenty minutes | todo |
 
 ## Week 2: Jan 11, 2027 to Jan 17, 2027

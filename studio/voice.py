@@ -11,7 +11,7 @@ CAST = {'narrator': ('am_michael', 1.10, 1.0), 'dispatcher': ('af_sarah', 1.12, 
 # Words the voice gets wrong: how to say them (IPA for the voice) and their sounds for the word timer (ARPAbet). A script can bring its own SAYS.
 SAYS = {'saguaro': ('səwˈɑːɹoʊ', 'S AH W AA R OW'), 'saguaros': ('səwˈɑːɹoʊz', 'S AH W AA R OW Z')}
 ep = sys.argv[1]; only = set(sys.argv[2:])
-_script = importlib.import_module(f'script_{ep}'); LINES = _script.LINES; CAST.update(getattr(_script, 'CAST', {})); SAYS.update(getattr(_script, 'SAYS', {}))   # a script can bring its own cast
+_script = importlib.import_module(f'script_{ep}'); LINES = _script.LINES; CAST.update(getattr(_script, 'CAST', {})); SAYS.update(getattr(_script, 'SAYS', {})); LANG = getattr(_script, 'LANG', 'en-us')   # a script can bring its own cast, and LANG = 'en-gb'
 out = f'audio/{ep}'; os.makedirs(out, exist_ok=True)
 old = {r['key']: r for r in json.load(open(f'{out}/lines.json'))} if only and os.path.exists(f'{out}/lines.json') else {}
 k = Kokoro('/home/claude/models/kokoro/kokoro-v1.0.onnx', '/home/claude/models/kokoro/voices-v1.0.bin')
@@ -28,12 +28,12 @@ def trim(x, sr, th=0.006):
 def phones(txt):
     """The line as sounds, with the words from SAYS put in by hand. None when no such word is in it."""
     parts = re.split(r"\b(" + '|'.join(sorted(SAYS, key=len, reverse=True)) + r")\b", txt, flags=re.I)
-    return None if len(parts) < 2 else ' '.join(SAYS[q.lower()][0] if i % 2 else k.tokenizer.phonemize(q, 'en-us').strip() for i, q in enumerate(parts) if q.strip()).replace(' .', '.').replace(' ,', ',')
+    return None if len(parts) < 2 else ' '.join(SAYS[q.lower()][0] if i % 2 else k.tokenizer.phonemize(q, LANG).strip() for i, q in enumerate(parts) if q.strip()).replace(' .', '.').replace(' ,', ',')
 def say(txt, who):
     """One stretch of speech: samples, rate, and [shown word, start, end] for each word."""
     toks = parse(txt); spoken = ' '.join(s for _, s in toks); voice, speed, pitch = CAST[who]
     style = sum(k.get_voice_style(v) for v in voice.split('+')) / len(voice.split('+')) if '+' in voice else voice
-    ph = phones(spoken); a, sr = k.create(ph or spoken, voice=style, speed=speed, lang='en-us', is_phonemes=bool(ph)); a = trim(a, sr)
+    ph = phones(spoken); a, sr = k.create(ph or spoken, voice=style, speed=speed, lang=LANG, is_phonemes=bool(ph)); a = trim(a, sr)
     if pitch != 1.0: a = resample_poly(a, 100, int(100 * pitch))
     a = a / max(1e-6, np.abs(a).max()) * 0.9
     pcm = (resample_poly(a, 2, 3) * 32767).clip(-32767, 32767).astype(np.int16)
