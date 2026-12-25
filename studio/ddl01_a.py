@@ -7,11 +7,11 @@ def deck(c, y=760, col=OAK):
 def rail(c, y): [strip(c, 60 + 150 * i, y + 90, 60 + 150 * i, y, 20, OAK3, sh=.4) for i in range(13)]; slab(c, -60, y - 14, W + 60, y + 14, OAK2, sh=.6, sd=2)
 def s_line(c, t, u, d):
     sheet(c, SKY, 'dots'); city(c, 560, -120, .9); sea(c, t, 560, (W1, W2)); rail(c, 640); deck(c, 730); strip(c, 960, 760, 960, -40, 70, OAK2, sh=1)
-    men_row(c, t, 930, 430, 10, brow=-.4, mouth='flat', blink=False); k = out_back(ramp(t, .35, .7), 2)
+    men_row(c, t, 850, 390, 10, x0=60, x1=1700, mouth='flat'); men_row(c, t, 930, 430, 10, brow=-.4, mouth='flat', blink=False); k = out_back(ramp(t, .35, .7), 2)
     if t > .35: label(c, 'STOCKHOLM, 1628', 960, 190, 96 * min(1.06, k), CREAM, NAVY, -.02, sh=1.3)
 def s_power(c, t, u, d):
     sheet(c, SKY2); cloud(c, 330, 260, 1.0); cloud(c, 1620, 210, 1.2); z = 1 + .06 * u
-    with Cam(c, z, 960, 700): sea(c, t, 690, (W1,)); ship(c, 900, 770, .98, t, .012 * math.sin(t * 1.6), sails=(0, (1, 0), (1, 0)), crew=6); sea(c, t + 2, 800, (W2, W3, W4))
+    with Cam(c, z, 960, 700): sea(c, t, 690, (W1,)); ship(c, 900, 790, .82, t, .012 * math.sin(t * 1.6), sails=(0, (1, 0), (1, 0)), crew=6); sea(c, t + 2, 800, (W2, W3, W4))
 def s_run(c, t, u, d):
     """The thirty run from side to side; the ship answers a little more every time."""
     sheet(c, rgb('E6D3A6')); cloud(c, 300, 200, .9); sea(c, t, 600, (W1,)); p = math.sin(t * 2.5); m = clamp(p * 1.7, -1, 1); amp = .07 + .05 * min(3, t / 1.4)
@@ -21,7 +21,7 @@ def s_question(c, t, u, d):
     for i, (x, r, s) in enumerate(ks):
         k = out_back(ramp(since('open2', 'question') + .15, .12 + .26 * i, .42 + .26 * i), 1.8)
         if k > .01:
-            with At(c, x, 520, max(.01, k)): slab(c, -255, -340, 255, 330, CREAM, sh=1.2, sd=i); slab(c, -225, 90, 225, 200, W2, sh=0, sd=3); end_on(c, 0, 60 if i < 2 else 86, .40, r + .03 * math.sin(t * 3 + i), t, men=None); slab(c, -225, 130, 225, 200, W3, sh=.4, sd=4); ink(c, s, 0, 302, 84, (PINE, OCH, WAX)[i])
+            with At(c, x, 520, max(.01, k)): slab(c, -255, -340, 255, 330, CREAM, sh=1.2, sd=i); slab(c, -225, 90, 225, 200, W2, sh=0, sd=3); c.save(); c.rectangle(-250, -335, 500, 660); c.clip(); end_on(c, 0, 60 if i < 2 else 86, .40, r + .03 * math.sin(t * 3 + i), t, men=None); c.restore(); slab(c, -225, 130, 225, 200, W3, sh=.4, sd=4); ink(c, s, 0, 302, 84, (PINE, OCH, WAX)[i])
 def s_three(c, t, u, d):
     """One, two, three: how far she leans."""
     q = [since('open3', 'first'), since('open3', 'second'), since('open3', 'third')]; n = sum(a > -.1 for a in q); a = q[max(0, n - 1)]; h = (.10, .20, .34)[max(0, n - 1)] * ease(a / .8 + .1) * (-1 if n == 2 else 1)
@@ -40,7 +40,7 @@ def s_title(c, t, u, d):
     sheet(c, NAVY, 'dots'); [strip(c, 960 + 60 * math.cos(a), 1020 + 60 * math.sin(a), 960 + 1300 * math.cos(a), 1020 + 1300 * math.sin(a), 20, shade(NAVY, -.10), 150, sh=.3) for a in [math.pi + math.pi * (i + .5) / 11 for i in range(11)]]
     k = out_back(ramp(t, .05, .4), 1.5); letters(c, 'A TEST THAT', 960, 330 - 300 * (1 - k), 190, CREAM); 
     if t > .35: letters(c, 'WORKED', 960, 600, 300 * min(1.04, out_back((t - .35) / .3, 2)), MUST, sh=1.3)
-    sea(c, t, 760, (W3, W4)); ship(c, 960, 850, .32, t, .05 * math.sin(t * 2.4), sails=(1, 1, 1)); sea(c, t + 4, 870, (W2, W4))
+    sea(c, t, 760, (W3, W4)); ship(c, 960, 856, .20, t, .05 * math.sin(t * 2.4), sails=(1, 1, 1)); sea(c, t + 4, 870, (W2, W4))
 def desk(c, col=OAK2, y=None): sheet(c, col); [line(c, [(-20, 130 + 210 * i), (W + 20, 124 + 210 * i)], 4, shade(col, .22)) for i in range(5)]
 def s_letter(c, t, u, d):
     desk(c); k = ease(ramp(t, 0, .4)); wr = since('open5', 'ship') + .1
@@ -77,17 +77,17 @@ def s_wants(c, t, u, d):
     with At(c, 1290, 400, min(1.02, k)): disc(c, 0, 0, 480, CREAM, 22, ry=310, sh=1.2); [ship(c, a, b + 6 * math.sin(t * 3 + i), .33 * z, t, sails=(1, 1, 1)) for i, (a, b, z) in enumerate(((-190, -30, 1), (190, -10, 1.05), (0, 190, .95)))]
 def s_contract(c, t, u, d):
     sheet(c, WALL, 'lines'); box(c, 960, 300, 420, 330, SKY, sh=-.4); slab(c, 750, 292, 1170, 306, OAK3, sh=.3); slab(c, 953, 135, 967, 465, OAK3, sh=.3)
-    who(c, 'king', 420, 1040, 860, armR=(62, 30), look=(1, .4), mouth='flat'); who(c, 'henrik', 1290, 1040, 820, armL=(60, 30), look=(-1, .4), mouth='smile'); who(c, 'arendt', 1640, 1040, 850, look=(-1, .3), mouth='smile'); slab(c, 640, 800, 1140, H + 60, OAK2, sh=1.2, sd=3); slab(c, 600, 770, 1180, 820, OAK3, sh=1, sd=4)
-    record(c, 890, 730, 360, 130, .02, 5, sd=3); quill(c, lerp(760, 1000, u), 720, .8, .5); label(c, 'JANUARY 1625', 960, 560, 54, CREAM, NAVY, .02)
+    who(c, 'king', 420, 1040, 860, armR=(40, 40), look=(1, .4), mouth='flat'); who(c, 'henrik', 1290, 1040, 820, armL=(40, 40), look=(-1, .4), mouth='smile'); who(c, 'arendt', 1640, 1040, 850, look=(-1, .3), mouth='smile'); slab(c, 640, 800, 1140, H + 60, OAK2, sh=1.2, sd=3); slab(c, 600, 770, 1180, 820, OAK3, sh=1, sd=4)
+    record(c, 890, 730, 360, 130, .02, 5, sd=3); quill(c, lerp(780, 880, u), 730, .5, .9); label(c, 'JANUARY 1625', 960, 600, 60, CREAM, NAVY, .02)
 def s_four(c, t, u, d):
     sheet(c, W1, 'lines'); q = since('ord2', 'four') + .05
-    for i, (x, y, s) in enumerate(((480, 520, .72), (1430, 520, .72), (520, 860, .30), (1400, 860, .30))):
+    for i, (x, y, s) in enumerate(((450, 540, .62), (1390, 540, .62), (780, 870, .24), (1120, 870, .24))):
         k = out_back(ramp(q, .18 * i, .18 * i + .3), 1.6); 
         if k > .01: slab(c, x - 440 * s, y + 60 * s, x + 560 * s, y + 90 * s, W3, sh=.4, sd=i); ship(c, x, y, s * min(1.04, k), t, sails=(0, 0, 0) if i > 1 else (0, (1, 0), (1, 0)), ports=0 if i > 1 else 1, hull=HULL if i % 2 == 0 else OAK2)
     k = popin('ord2', 'vasa')
-    if k: label(c, 'VASA', 480, 690, 92 * min(1.05, k), CREAM, WAX, -.03, sh=1.2)
+    if k: label(c, 'VASA', 400, 700, 92 * min(1.05, k), CREAM, WAX, -.03, sh=1.2)
     k = popin('ord2', 'remember')
-    if k: label(c, 'REMEMBER ME', 1430, 690, 78 * min(1.05, k), MUST, BROWN, .03, sh=1.2)
+    if k: label(c, 'REMEMBER ME', 1500, 700, 78 * min(1.05, k), MUST, BROWN, .03, sh=1.2)
 def s_noblue(c, t, u, d):
     desk(c); k = ease(t / .4); q = popin('ord3', 'no')
     with At(c, 960, 470, 1, -.02): slab(c, -640, -330, 640, 330, BLUE, sh=1.4, sd=2, tex='grid'); ink(c, '?', 0, 130, 420, shade(BLUE, -.3))
@@ -117,9 +117,9 @@ def cannon(c, x, y, s, rot=0, way=1):
     with At(c, x, y, s, rot, s * way): box(c, -10, 26, 190, 46, OAK2, sh=.7); cut(c, [(-130, -36), (150, -24), (162, -30), (166, 24), (150, 18), (-130, 32), (-150, 0)], MUST, sh=1, sd=4); [box(c, a, -2, 10, 66 - 10 * i, shade(MUST, .25), sh=0) for i, a in enumerate((-100, -10, 90))]; disc(c, -160, -2, 16, shade(MUST, .2), 9, sh=.3); [disc(c, a, 58, 30, OAK3, 11, sh=.5) for a in (-70, 54)]
 def s_guns(c, t, u, d):
     sheet(c, PINE, 'lines'); n = int(64 * clamp((since('ord5') + .1) / 3.0))
-    for i in range(n): cannon(c, 250 + 128 * (i % 12) + 0, 170 + 118 * (i // 12), .34)
+    for i in range(n): cannon(c, 212 + 100 * (i % 16), 190 + 130 * (i // 16), .28)
     k = popin('ord5', 'sixtyfour', .3)
-    if k: letters(c, '64', 1520, 830, 330 * min(1.05, k), MUST, sh=1.4)
+    if k: letters(c, '64', 960, 890, 260 * min(1.05, k), MUST, sh=1.4)
 def s_broad(c, t, u, d):
     sheet(c, SKY2); cloud(c, 1580, 210, 1.0); sea(c, t, 640, (W1,)); q = since('ord5', 'throw') + .15; f = {(r, i): (q - .07 * i - .22 * r) / 1.3 for r in range(2) for i in range(10)}
     ship(c, 760, 760, 1.05, t, -.02 * clamp(q * 4) * math.exp(-max(0, q)), sails=(0, 0, 0), fire=f); sea(c, t + 1, 800, (W2, W3)); k = popin('ord5', '250kilos')
@@ -148,7 +148,7 @@ def s_widow(c, t, u, d):
     workshop(c, .2); [sailor(c, 1330 + 220 * i, 1000, 720, i + 2, armL=(70, 50 + 10 * math.sin(t * 5 + i)), look=(-1, 0), mouth='talk' if int(t * 6 + i) % 2 else 'o') for i in range(3)]; margareta(c, 640, 1000, 880, armL=(28, 110), armR=(28, 110), mouth='flat', brow=1, look=(1, 0)); record(c, 640, 620, 300, 220, -.04, 6, sd=5); seal(c, 720, 690, 34)
 def s_hein(c, t, u, d):
     workshop(c); k = ease(ramp(t, .2, 1.0)); margareta(c, 470, 1000, 860, armR=(76, 10), look=(1, 0), mouth='smile'); who(c, 'hein', 1300, 1000, 860, armL=(70, 20), look=(-1, .3), mouth='smile' if t < 1.6 else 'flat', brow=0 if t < 1.6 else -1); record(c, lerp(760, 1010, k), 560, 230, 170, .05, 5, sd=5)
-    if since('ord6', 'hein') > -.05: label(c, 'HEIN JACOBSSON', 1300, 190, 74, CREAM, NAVY, .02, sh=1)
+    if since('ord6', 'hein') > -.05: label(c, 'HEIN JACOBSSON', 1300, 120, 70, CREAM, NAVY, .02, sh=1)
 def s_wider(c, t, u, d):
     """He pushes the ribs apart."""
     sheet(c, SKY2, 'grid'); slab(c, -60, 850, W + 60, H + 60, OAK3, sh=1, sd=2); k = ease(ramp(since('ord7', 'makes') + .1, 0, .9)); wd = 1 + .16 * k; X = lambda a: 960 + a * wd

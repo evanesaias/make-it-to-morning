@@ -151,7 +151,7 @@ def ship(c, x, y, s, t=0, rot=0, sails=(0, 0, 0), ports=1.0, fire=(), flags=True
                     if not wreck: strip(c, px, py_ + 3, px + 6, py_ + 15, 15, MUST, 18, sh=.3); disc(c, px + 5, py_ + 13, 8, shade(MUST, .35), 9, sh=0)
                     if not wreck: box(c, px, py_ - 28 * ports, 38, 22, WAX, sh=.4)
                 else: box(c, px, py_, 38, 34, WAX, sh=.3)
-                if (r, i) in fire: puff(c, px + 14, py_ + 30, .5, fire[(r, i)])
+                if (r, i) in fire: puff(c, px + 14, py_ + 24, .8, fire[(r, i)])
 def puff(c, x, y, s, u):
     """A cloud of powder smoke, u from 0 to 1."""
     if 0 < u < 1:
