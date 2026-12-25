@@ -898,3 +898,44 @@ def babble(ep, d=6.0, seed=3, n=14, cut=1700, wet=.5):
         y = peak1(spoken(ep, f'bab{i % 8}', W_[i % 8], V_[i % 8], 1.0)); y = resample_poly(y, 100, int(100 * r.uniform(.90, 1.14))); t = r.uniform(-1.2, .8); p = r.uniform(-.9, .9); g = r.uniform(.35, 1)
         while t < d: k = int(max(0, t) * SR); z = y[int(max(0, -t) * SR):]; m = min(len(z), int(d * SR) - k); (x.__setitem__((slice(k, k + m), 0), x[k:k + m, 0] + z[:m] * g * (1 - p)), x.__setitem__((slice(k, k + m), 1), x[k:k + m, 1] + z[:m] * g * (1 + p))) if m > 0 else None; t += len(y) / SR + r.uniform(.4, 1.8)
     y = reverb(filt(x.T, cut).T, 1.6, .45, 2600, wet, 64)[:int(d * SR)]; return y / np.abs(y).max()
+
+# ---------- a basement, a gas van and a warm hill (night 22) ----------
+def bassoon(f, d=.2):
+    """A small dry bassoon: somebody who walks on tiptoe and thinks nobody hears it."""
+    t = T(d); ph = 2 * np.pi * np.cumsum(f * (1 + .004 * np.sin(2 * np.pi * 5.1 * t))) / SR; x = sum(np.sin(ph * k + .3 * k) / k ** .55 for k in range(1, 30) if f * k < 6500); y = reson(x, 460, 120) + .42 * reson(x, 1180, 200) + .10 * reson(x, 2400, 400); y = y / (np.abs(y).max() + 1e-9) + .22 * filt(x, 260) / (np.abs(filt(x, 260)).max() + 1e-9); return np.tanh(y * 1.1) * .62 * adsr(d, .010, min(.05, d * .3))
+SNEAK = ((164.8, 0, 1.4), (196.0, 2, .8), (246.9, 3, .8), (233.1, 4, 1.6), (196.0, 6, 1.2), (220.0, 8, 1.4), (185.0, 10, .8), (155.6, 11, .8), (164.8, 12, 2.4), (164.8, 16, 1.4), (196.0, 18, .8), (246.9, 19, .8), (261.6, 20, 1.6), (246.9, 22, 1.2), (185.0, 24, 1.4), (220.0, 26, .8), (155.6, 27, .8), (123.5, 28, 2.6),
+         (196.0, 32, 1.4), (246.9, 34, .8), (329.6, 35, .8), (311.1, 36, 1.6), (246.9, 38, 1.2), (261.6, 40, 1.4), (220.0, 42, .8), (185.0, 43, .8), (196.0, 44, 2.4), (220.0, 48, 1.4), (261.6, 50, .8), (246.9, 51, .8), (185.0, 52, 1.6), (155.6, 54, 1.2), (164.8, 56, 2.2), (123.5, 59, .8), (82.4, 60, 2.6))      # our own, eight bars in E minor
+SNEAKC = ((82.4, (246.9, 329.6)), (110.0, (220.0, 311.1)), (82.4, (246.9, 392.0)), (61.7, (220.0, 311.1)), (98.0, (246.9, 329.6)), (110.0, (261.6, 329.6)), (61.7, (246.9, 311.1)), (82.4, (246.9, 329.6)))
+def sneaktune(k0=0, k1=64, eighth=.205, lead='bsn', low=1.0, comp=1.0, shake_=1.0, shift=1.0, major=False):
+    """The tune of Night 22 from eighth k0 to k1: bassoon on tiptoe, plucked strings after the beat, and for once an egg shaker that is there for a reason. lead: bsn, flute, mbox, vib or None. shift: every hour of the night it stands a little higher."""
+    x = np.zeros((int(((k1 - k0) * eighth + 1.8) * SR), 2)); up = {196.0: 207.7, 261.6: 277.2, 233.1: 246.9, 392.0: 415.3, 98.0: 103.8} if major else {}
+    def put(y, k, g=1.0, pan=0.0):
+        i = int((k - k0) * eighth * SR); m = min(len(y), len(x) - i)
+        if m > 0 and i >= 0: x[i:i + m, 0] += y[:m] * g * min(1, 1 - pan); x[i:i + m, 1] += y[:m] * g * min(1, 1 + pan)
+    for c in range(k0 // 64, -(-k1 // 64)):
+        for f, p, n in SNEAK:
+            if lead and k0 <= c * 64 + p < k1: f = up.get(f, f) * shift; d = n * eighth * .82; put({'bsn': lambda: bassoon(f, d), 'flute': lambda: flute(f * 4, d + .14) * .32, 'mbox': lambda: mbox(f * 4, 1.1) * .42, 'vib': lambda: vibes(f * 2, .9) * .5}[lead](), c * 64 + p, .60, .08)
+    for b in range(k0 // 8, -(-k1 // 8)):
+        r_, hs = SNEAKC[b % 8]
+        for h, w, m in ((0, 1.0, 1), (4, .85, 1.5)):
+            if low and k0 <= b * 8 + h < k1: put(upright(up.get(r_, r_) * m * shift, .42), b * 8 + h, .60 * w * low, -.05)
+        for h, w in ((2, .9), (3, .5), (6, 1.0)):
+            if comp and k0 <= b * 8 + h < k1: [put(string(up.get(f, f) * shift, .30, .42, .982, 3), b * 8 + h, .17 * w * comp, -.35) for f in hs]
+    if shake_: y = shaker((k1 - k0) * eighth, eighth, (1, .30, .62, .34)); x[:len(y)] += y[:, None] * .15 * shake_ * np.array([.7, 1.0])
+    return x
+def eggcrack(d=.30, seed=4, n=7):
+    """A shell gives way: a few dry ticks, closer and closer, and a soft one at the end."""
+    r = np.random.default_rng(seed); x = np.zeros(int((d + .12) * SR)); t = 0.0
+    for i in range(n): y = stone(r.uniform(900, 2300), .05, seed + i) * r.uniform(.5, 1) + filt(r.normal(0, 1, int(.05 * SR)), [1800, 8000], 'band') * decay(.05, .0035) * .9; k = int(t * SR); m = min(len(y), len(x) - k); x[k:k + m] += y[:m]; t += d / n * r.uniform(.4, 1.5)
+    return x / (np.abs(x).max() + 1e-9)
+def burrow(d=1.6, seed=528, rate=10.92, lo=803.0, hi=6334.0, soft_=.851, bed=.119, L0=.106, L1=.191):
+    """Something in a hurry under the snow. Settings from a search with the sound tagger ("Rub", "Sanding"); short hard bursts were a machine gun to it."""
+    r = np.random.default_rng(seed); x = np.zeros(int((d + .3) * SR)); t = 0.0
+    while t < d: L_ = r.uniform(L0, L1); m = int(L_ * SR); y = filt(r.normal(0, 1, m), [lo, hi * r.uniform(.7, 1.3)], 'band') * np.sin(np.pi * (np.arange(m) / m) ** soft_) ** 1.5 * r.uniform(.4, 1); k = int(t * SR); m = min(m, len(x) - k); x[k:k + m] += y[:m]; t += r.uniform(.6, 1.4) / rate
+    g = r.normal(0, 1, len(x)); g = np.sign(g) * np.maximum(0, np.abs(g) - 2.2); x += filt(g, [lo, 5200], 'band') * bed; return x[:int(d * SR)] * adsr(d, .08, .08)
+def bigbaby(d=.886, f=91.8, up=1.077, end=.717, jit=.032, rough=.101, f1a=467.0, f1b=936.8, f2a=704.6, f2b=1789.9, breath=.21, seed=290, tilt=.457, sub=.426, att=.107, wet=.25):
+    """The first word of something the size of a house. Found by a search: the tagger hears cattle. A chick's peep made slower and lower was a siren."""
+    t = T(d); u = t / d; r = np.random.default_rng(seed); n = len(t); wob = np.interp(np.arange(n), np.linspace(0, n, 18), r.normal(0, 1, 18)); ph = 2 * np.pi * np.cumsum(f * np.interp(u, [0, .45, 1], [1, up, end]) * (1 + jit * wob)) / SR
+    src = sum(np.sin(ph * k + .2 * k) / k ** tilt for k in range(1, 28)) * (1 + sub * np.sin(ph * .5)) * (1 + rough * np.sign(np.sin(2 * np.pi * 27 * t)) * .5) + breath * r.normal(0, 1, n); m = np.clip(np.interp(u, [0, .35, .8, 1], [0, 1, 1, .3]), 0, 1)
+    A = reson(src, f1a, 110) + .7 * reson(src, f2a, 160) + .2 * reson(src, 2500, 350); B = reson(src, f1b, 130) + .7 * reson(src, f2b, 180) + .25 * reson(src, 2900, 380); y = A * (1 - m) + B * m; y = y / (np.abs(y).max() + 1e-9); return reverb(np.tanh(y * 1.6) * np.clip(t / att, 0, 1) * np.clip((d - t) / (d * .3), 0, 1), 1.2, .32, 3800, wet, 23)
+def doorwind(d, seed=8): r = np.random.default_rng(seed); n = int(d * SR); tt = np.arange(n) / SR; w = r.normal(0, 1, n); return (filt(w, [160, 620], 'band') * .27 + filt(w, [620, 1500], 'band') * .085) * (.62 + .38 * np.sin(tt * .9) * np.sin(tt * .37 + 1))
