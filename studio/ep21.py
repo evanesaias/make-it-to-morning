@@ -17,12 +17,12 @@ SLACK = end.t1 + .34                      # she is gone
 RED = end.t1 + .92                        # and the light is back
 M0, M1 = 1420, 1885      # 11:40 PM; 7:25 AM, sunrise near Richmond, Virginia, on Jan 2
 CLOCK = clock([(0, 1420), (call.t1, 1421), (foot.t0, 1424), (foot.t1, 1426), (turn2.t0, 1441), (half.t1, 1449), (stop.t0, 1462), (hill.t1, 1466), (ding.at(4) - .1, 1478), (ding.at(6) - .02, 1612), (ding.at(6) + .2, 1620), (thanks.t1, 1621), (gps.t1, 1622), (stare.at(2), 1624), (sun.t0 - .06, 1883), (sun.t0 + .1, 1885), (TOTAL, 1889)])
-PERL = .96
+PERL = PER21                              # the light blinks in time with the wipers
 def lamp(t):
     """The little light. Off once the empty seat is buckled in, and back on at the very end."""
     if CLICK <= t < RED: return 0.0
     if t >= RED: return 1.0
-    return 1.0 if t % PERL < .52 else .10
+    return 1.0 if t % PERL < .58 else .10
 def sm(t, sp, ph=0.0): return math.sin(t * sp + ph)
 def driver21(t, mood='calm', look=(0, 0), hands=((-.98, 1.86), (.98, 1.86)), **f):
     f.setdefault('halo', False)

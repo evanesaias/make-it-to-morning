@@ -768,3 +768,103 @@ def in_belly(x): return filt(filt(x, 760), 760) * 1.5 + .30 * filt(x, [760, 1900
 def whine(d=.4, f=690.0, seed=1):
     """A puppy that is sad (or somebody who thinks of one)."""
     t = T(d); u = t / d; fr = f * (1 + .28 * np.sin(np.pi * np.clip(u * 1.1, 0, 1)) - .20 * u) * (1 + .012 * np.sin(2 * np.pi * 8 * t)); ph = 2 * np.pi * np.cumsum(fr) / SR; x = np.sin(ph) + .35 * np.sin(2 * ph) + .12 * np.sin(3 * ph) + filt(white(d), [900, 4200], 'band') * .10; return x * adsr(d, .06, d * .4) * .5
+
+# ---------- a car in the rain, and somebody in it (night 21) ----------
+def rainfall(d, seed=21, inside=False):
+    """Rain that is heard as rain and not as a broken radio (settings found by a search over many seeds): noise that is not too bright, with a few hundred single drops a second on top. inside: from the seat of a car, dull, with the edges gone."""
+    r = np.random.default_rng(seed); n = int(d * SR); out_ = np.zeros((n, 2)); k_ = int(d * 6) + 3; dens, lo, hi, drops, fa, fb, fl, big, tilt = (483.7, 865, 7576, .739, 3412, 10555, .157, 0, .649) if inside else (346.8, 307, 5847, 1.249, 6372, 20000, .227, .427, .86)
+    for ch in (0, 1):
+        def imp(q): y = np.zeros(n); m = max(1, int(q * d)); np.add.at(y, r.integers(0, n, m), r.exponential(1.0, m) * r.choice((-1, 1), m)); return y
+        c = filt(imp(dens), [fa, fb], 'band'); w = filt(r.normal(0, 1, n), [lo, hi], 'band'); w = w / w.std() * (1 + fl * np.interp(np.arange(n), np.linspace(0, n, k_), r.normal(0, 1, k_))); b = reson(imp(54), 2613, 500) + reson(imp(54), 4442, 700); y = w + drops * c / c.std() + big * b / b.std(); y = y + tilt * filt(y, 700) * 2; y = under(y, 1700) + .16 * y if inside else y; out_[:, ch] = y / y.std() / 6
+    return out_
+def rain_in(d, seed=21): return rainfall(d, seed, True)
+def thunder(d=3.2, seed=726, crack=.44, far=0.0):
+    """Ten blows that fall over each other. far: 1 is only a long low rumble."""
+    r = np.random.default_rng(seed); n = int(d * SR); x = np.zeros(n); t = np.arange(n) / SR
+    for i in range(10): q = 0 if i == 0 else r.exponential(.774); L_ = int(r.uniform(.5, 1.6) * SR); s = np.arange(L_) / SR; b = filt(r.normal(0, 1, L_), [27, r.uniform(.4, 1.3) * 451], 'band') * np.clip(s / r.uniform(.01, .08), 0, 1) * np.exp(-s / (.627 * r.uniform(.5, 1.4))) * (r.uniform(.3, 1) if i else 1.2); k = int(q * SR); m = min(L_, n - k); x[k:k + max(0, m)] += b[:max(0, m)]
+    x = x / np.abs(x).max(); c = filt(r.normal(0, 1, n), [300, 6000], 'band') * np.exp(-t / .12) * r.random(n) ** 2 * crack * (1 - far); g = .4 + .6 * np.interp(np.arange(n), np.linspace(0, n, int(d * 14)), r.uniform(0, 1, int(d * 14))); y = np.tanh((x * 1.6 + c) * g) * np.clip((d - t) / (d * .4), 0, 1); y = filt(y, 240) * 1.4 if far > .5 else y; return peak1(y)
+def frogcroak(d=.219, f0=259.9, seed=825):
+    """One word from a frog."""
+    r = np.random.default_rng(seed); t = T(d); n = len(t); u = t / d; ph = 2 * np.pi * np.cumsum(f0 * (1 + .50 * u) * (1 + .03 * np.interp(np.arange(n), np.linspace(0, n, 9), r.normal(0, 1, 9)))) / SR; s = (sum(np.sin(ph * k + k) / k ** .5 for k in range(1, 26)) + r.normal(0, .45, n)) * (.062 + .938 * np.clip(np.sin(2 * np.pi * 56.3 * t), 0, 1) ** .8)
+    return peak1(np.tanh(peak1(reson(s, 288, 147) + .7 * reson(s, 1422, 58) + .3 * reson(s, 1907, 116)) * 2)) * adsr(d, .12, d * .3)
+def beltchime(f=1174.7, d=.9, tau=.138):
+    """Ding. Your passenger is not buckled in."""
+    t = T(d); return (np.sin(2 * np.pi * f * t) + .565 * np.sin(4 * np.pi * f * t) + .06 * np.sin(2 * np.pi * 3.01 * f * t) + .59 * np.sin(np.pi * f * t) + .14 * np.sin(2 * np.pi * f * 1.211 * t)) * np.clip(t / .014, 0, 1) * np.exp(-t / tau) * np.clip((d - t) / .08, 0, 1) * .55
+def kaching(f=1166.7, seed=512, drawer=.35):
+    """An old cash register: the lever, the bell, the drawer."""
+    r = np.random.default_rng(seed); n = int(1.1 * SR); x = np.zeros(n)
+    def put(y, q, g=1.0): i = int(q * SR); m = min(len(y), n - i); x[i:i + m] += y[:m] * g
+    put(filt(r.normal(0, 1, int(.07 * SR)), [500, 3000], 'band') * decay(.07, .016), 0, 1.1); put(knock(300, .08), .012, .73); [put(sum(a * tone(ff * k, .9) * decay(.9, .33 * z, .001) for k, a, z in ((1, 1, 1), (2.76, .55, .45), (5.4, .67, .22), (1.004, .5, 1))), q, .5) for q, ff in ((.039, f), (.051, f * 1.273))]; put(filt(r.normal(0, 1, int(.22 * SR)), [260, 2400], 'band') * adsr(.22, .05, .05) * (.6 + .4 * np.sin(2 * np.pi * 31 * T(.22))), .12, drawer); put(clunk(240, .3), .34, drawer * .7); return peak1(x)
+def beltreel(d=.45, seed=332, r0=40.0, r1=95.0):
+    """A seat belt comes out of its reel."""
+    r = np.random.default_rng(seed); n = int(d * SR); e = np.exp(-(np.cumsum(np.linspace(r0, r1, n)) / SR % 1) * 6); w = r.normal(0, 1, n); return peak1(filt(w * e, [1995, 8837], 'band') + .30 * filt(w, [220, 900], 'band') * (.4 + .6 * e)) * adsr(d, .03, d * .2)
+def buckle(seed=509, big=1.0):
+    """The tongue goes in, and it holds: two clicks, and the second one has a body."""
+    r = np.random.default_rng(seed); n = int(.45 * SR); x = np.zeros(n)
+    def put(y, q, g=1.0): i = int(q * SR); m = min(len(y), n - i); x[i:i + m] += y[:m] * g
+    put(filt(r.normal(0, 1, int(.03 * SR)), [1200, 5200], 'band') * decay(.03, .006, .0006), 0, .9); put(filt(r.normal(0, 1, int(.09 * SR)), [420, 2600], 'band') * decay(.09, .016, .0006), .046, 1.9); put(filt(r.normal(0, 1, int(.02 * SR)), [2600, 9000], 'band') * decay(.02, .003, .0004), .046, .9); put(tone(196, .12, (1, .5, .25)) * decay(.12, .022, .0008), .046, .9 * big); put(sweep(150, 70, .12) * decay(.12, .035), .046, .9 * big); put(sum(tone(q, .2) * decay(.2, .03, .001) for q in (2077, 2965)), .047, .14); return peak1(x)
+def drain(d=1.0, f0=380.0, f1=110.0, seed=759):
+    """The plug is out."""
+    r = np.random.default_rng(seed); n = int(d * SR); x = np.zeros(n); q = 0.0; k_ = int(d * 22) + 3
+    while q < d - .10: u = q / d; L_ = r.uniform(.07, .13); f = (f0 + (f1 - f0) * u) * r.uniform(.85, 1.2); y = sweep(f, f * r.uniform(1.5, 2.3), L_, .8) * adsr(L_, .006, L_ * .7); i = int(q * SR); m = min(len(y), n - i); x[i:i + m] += y[:m] * r.uniform(.5, 1); q += r.uniform(.6, 1.4) / (9.4 * (1 + .8 * u))
+    w = r.normal(0, 1, n); e = np.interp(np.arange(n), np.linspace(0, n, k_), r.uniform(0, 1, k_)) ** 2; s = peak1(reson(w * e, 420, 345) + .6 * reson(w * e, 900, 690)); return peak1(x + .39 * filt(w, [300, 2600], 'band') * e + 1.5 * s * np.linspace(.2, 1, n)) * adsr(d, .02, .12)
+def wiping(d, t0=0.0, per=1.10, seed=2, old=.14, thud=.55):
+    """The wipers of an old car from second t0 of the film on, in step with their picture: a swish that is as fast as the arm, a tired squeak on the way back, a soft thud where they turn. They are the drummer."""
+    r = np.random.default_rng(seed); n = int(d * SR); t = np.arange(n) / SR + t0; ph = (t % per) / per; v = np.abs(np.sin(2 * np.pi * ph)); back = ph >= .5; w = filt(r.normal(0, 1, n), [595, 6500], 'band'); x = w * v ** 1.4 * np.where(back, .78, 1) * .30; j = filt(r.normal(0, 1, n), 30); s = np.tanh(np.sin(2 * np.pi * np.cumsum(690 * (1 + .10 * v + .02 * j / j.std())) / SR) * 2.2) * v ** 4 * np.where(back, 1, .3) * old; x += filt(s, [400, 4000], 'band'); k = int(np.ceil(t0 / (per / 2) - 1e-6))
+    while k * per / 2 < t0 + d - .12: i = int((k * per / 2 - t0) * SR); y = sweep(150, 74, .10) * decay(.10, .028); y[:int(.03 * SR)] += filt(r.normal(0, 1, int(.03 * SR)), [700, 2600], 'band') * decay(.03, .005) * .8; x[i:i + len(y)] += y[:len(x) - i] * thud * (1 if k % 2 == 0 else .75); k += 1
+    p = -.45 * np.cos(2 * np.pi * ph); return np.stack([x * (1 - np.clip(p, 0, 1)), x * (1 + np.clip(p, -1, 0))], 1)
+def projector(d=1.6, rate=16.0, seed=27):
+    """A film projector at the back of the classroom."""
+    r = np.random.default_rng(seed); n = int(d * SR); x = np.zeros(n); q, i_ = 0.0, 0
+    while q < d - .04: y = filt(r.normal(0, 1, int(.03 * SR)), [1804, 8315], 'band') * decay(.03, .0033, .0008) * (1 if i_ % 2 == 0 else .68) * r.uniform(.8, 1.1); i = int(q * SR); m = min(len(y), n - i); x[i:i + m] += y[:m]; q += .5 / rate; i_ += 1
+    return peak1(x + .05 * filt(tone(120, d, (1, .6, .4, .3)), 700) + .06 * filt(r.normal(0, 1, n), [400, 4000], 'band')) * adsr(d, .02, .05)
+def wetskid(d=1.0, seed=295):
+    """Somebody has seen it just in time."""
+    r = np.random.default_rng(seed); n = int(d * SR); j = filt(r.normal(0, 1, n), 24); ph = 2 * np.pi * np.cumsum(np.linspace(1214, 813, n) * (1 + .0616 * j / j.std())) / SR; g = .5 + .5 * np.clip(filt(r.normal(0, 1, n), 18) * 14, 0, 1); w = filt(r.normal(0, 1, n), [1114, 3382], 'band'); return peak1(1.62 * np.tanh((np.sin(ph) + .313 * np.sin(2.02 * ph) + .4 * np.sin(3.1 * ph)) * 1.6) * g + .46 * w / w.std()) * adsr(d, .04, d * .35)
+def blinker(d, gap=.3667, g=1.0):
+    """Tick, tock: the turn signal."""
+    x = np.zeros(int((d + .1) * SR)); [x.__setitem__(slice(int(i * gap * SR), int(i * gap * SR) + int(.07 * SR)), (knock(1500 if i % 2 == 0 else 1120, .07) * .6 + np.pad(click(2600 if i % 2 == 0 else 1900), (0, int(.07 * SR) - int(.03 * SR)))) * g) for i in range(int(d / gap) + 1)]; return x
+def carspeaker(x): return np.tanh((filt(filt(x, [230, 4600], 'band'), 700, 'low', 1) * .5 + filt(x, [230, 4600], 'band')) * 1.5) / 1.5      # a voice that seems to come out of the dashboard
+def epiano(f, d=1.6, tau=.95):
+    """An electric piano late at night: nearly a pure note, with a little glass in it."""
+    t = T(d); return np.tanh((np.sin(2 * np.pi * f * t + .184 * np.exp(-t / .33) * np.sin(2 * np.pi * f * t)) + .469 * np.sin(4 * np.pi * f * t) * np.exp(-t / (tau * .5)) + .06 * np.exp(-t / .105) * np.sin(2 * np.pi * min(f * 6, 9000) * t)) * .506) / .506 * np.exp(-t / tau) * np.clip(t / .003, 0, 1) * np.clip((d - t) / .06, 0, 1) * .7
+def humming(notes, beat=.275, up=1.0, seed=77):
+    """Somebody hums with closed lips and thinks nobody hears it. Built from scratch, because a voice model that says "hmm" on every note (hummed()) is heard as talking; these settings, from a search, are heard as humming. notes: (frequency, beats), 0 is a breath. Best between 170 and 260 Hz."""
+    r = np.random.default_rng(seed); D = sum(b for _, b in notes) * beat; n = int((D + .3) * SR); f = np.zeros(n); e = np.zeros(n); t = 0.0; last = next(q for q, _ in notes if q)
+    for q, b in notes:
+        i, j = int(t * SR), int((t + b * beat) * SR); k = np.arange(j - i) / SR
+        if q: last = q; e[i:j] = np.minimum(1, .38 + .62 * k / .048) * np.minimum(1, .38 + .62 * (b * beat - k) / .05)
+        f[i:j] = last * up; t += b * beat
+    f[int(t * SR):] = last * up; T_ = np.arange(n) / SR; j_ = filt(r.normal(0, 1, n), 20); s_ = filt(r.normal(0, 1, n), 12); f = np.exp(smooth(np.log(f), .0395)) * (1 + .0154 * np.sin(2 * np.pi * 6.9 * T_ + r.uniform(0, 6)) * np.clip(T_ / .4, 0, 1)) * (1 + .0067 * j_ / j_.std()); e = smooth(e, .02) * (1 + .11 * s_ / s_.std()); ph = 2 * np.pi * np.cumsum(f) / SR; s = sum(np.sin(ph * k + .3 * k) / k ** 3.65 for k in range(1, int(min(28, 6000 / f.max())) + 1)) + .09 * r.normal(0, 1, n); u = lambda q: q / q.std()
+    y = u(reson(s, 439.5, 193)) + .30 * u(reson(s, 1099, 170)) + .51 * u(reson(s, 3285, 198)) + .385 * u(s); return peak1(y * e * np.clip((D + .1 - T_) / .18, 0, 1))
+_Bb, _A, _G, _F, _Fs, _Eb, _D, _C = 466.2, 440.0, 392.0, 349.2, 370.0, 311.1, 293.7, 261.6
+TURN = ((_Bb, 0, 2), (_A, 2, 1), (_G, 3, 3), (_G, 8, 2), (_F, 10, 1), (_Eb, 11, 3), (_D, 14, 1), (_Eb, 15, 1), (_Eb, 16, 2), (_D, 18, 1), (_C, 19, 3), (_Fs, 24, 2), (_A, 26, 1), (_D * 2, 27, 4),
+        (_D * 2, 32, 2), (_C * 2, 34, 1), (_Bb, 35, 3), (_A, 38, 1), (_Bb, 39, 1), (_C * 2, 40, 2), (_Bb, 42, 1), (_G, 43, 3), (_Eb * 2, 48, 2), (_D * 2, 50, 1), (_C * 2, 51, 3), (_Bb, 56, 2), (_A, 58, 1), (_Fs, 59, 1), (_G, 60, 4))      # our own: a long, a short, a long, the way one says "turn around"; (note, eighth, eighths), G minor, eight bars of eight
+TURNC = ((98.0, (_G / 2, _Bb / 2, _D)), (77.8, (_G / 2, _Bb / 2, _D)), (65.4, (_G / 2, _Bb / 2, _Eb)), (73.4, (_Fs / 2, _A / 2, _C)), (98.0, (_Bb / 2, _D, _G)), (77.8, (_G / 2, _Bb / 2, _Eb)), (65.4, (_G / 2, _C, _Eb)), (73.4, (_Fs / 2, _A / 2, _D)))
+TURNJ = ((_D * 2, 0, 2), (_C * 2, 2, 1), (_Bb, 3, 3), (_C * 2, 8, 2), (_D * 2, 10, 1), (_F * 2, 11, 4), (_G * 2, 16, 2), (_F * 2, 18, 1), (_D * 2, 19, 3), (_C * 2, 24, 2), (_D * 2, 26, 1), (_Bb, 27, 4))      # the same at sunrise: B flat major
+TURNJC = ((58.3, (_Bb / 2, _D, _F)), (87.3, (_A / 2, _C, _F)), (77.8, (_G / 2, _Bb / 2, _Eb)), (87.3, (_A / 2, _C, _Eb)))
+def turntune(k0=0, k1=64, eighth=.275, lead='ep', low=1.0, comp=1.0, tap=1.0, major=False, shift=1.0):
+    """The tune of a car that knows the way, from eighth k0 to k1. Its beat is the wiper (one eighth is a quarter of a wipe), its top note is the chime of the seat belt light. lead: ep, mbox, flute, reed or None. tap: a thumb on the steering wheel."""
+    x = np.zeros((int(((k1 - k0) * eighth + 2.0) * SR), 2)); mel, ch = (TURNJ, TURNJC) if major else (TURN, TURNC); N = 32 if major else 64; trem = lambda y, q: np.stack([y * (1 + .28 * np.sin(2 * np.pi * 4.6 * (T(len(y) / SR)[:len(y)] + q))), y * (1 - .28 * np.sin(2 * np.pi * 4.6 * (T(len(y) / SR)[:len(y)] + q)))], 1)
+    def put(y, k, g=1.0, pan=0.0):
+        i = int((k - k0) * eighth * SR); y = np.stack([y, y], 1) if y.ndim == 1 else y; m = min(len(y), len(x) - i)
+        if m > 0 and i >= 0: x[i:i + m] += y[:m] * g * np.array([min(1, 1 - pan), min(1, 1 + pan)])
+    for c in range(k0 // N, -(-k1 // N)):
+        for f, p, n in mel:
+            if lead and k0 <= c * N + p < k1: d = n * eighth; put(trem({'ep': lambda: epiano(f * shift, d + .9, .55 + .3 * d), 'mbox': lambda: mbox(f * 2 * shift, 1.2) * .5, 'flute': lambda: flute(f * shift, d * .95) * .45, 'reed': lambda: reed(f * shift, d * .92) * .6}[lead](), p * eighth), c * N + p, .55, .10)
+    for b in range(k0 // 8, -(-k1 // 8)):
+        r_, hs = ch[b % len(ch)]
+        for h, w, f in ((0, 1.0, r_), (3, .55, r_), (4, .80, r_ * 1.5), (7, .45, r_ * 2)):
+            if low and k0 <= b * 8 + h < k1: put(upright(f * shift, .55), b * 8 + h, .62 * w * low, -.05)
+        for h, w in ((0, 1.0), (5, .55)):
+            if comp and k0 <= b * 8 + h < k1: [put(trem(epiano(f * shift, 1.5, .6), (b * 8 + h) * eighth), b * 8 + h, .15 * w * comp, -.25) for f in hs]
+        for h, w in ((2, .8), (5, .5), (6, 1.0)):
+            if tap and k0 <= b * 8 + h < k1: put(under(thump(120), 900) * .5 + np.pad(click(1000) * .35, (0, len(thump(120)) - len(click(1000)))), b * 8 + h, .30 * w * tap, .25)
+    return x
+def lotjingle(d=2.48, step_=.1375):
+    """Two seconds of a commercial that cost forty dollars: tuba, plucked strings, clapping, everybody smiles."""
+    x = np.zeros((int((d + 1.2) * SR), 2)); M_ = ((_F, 0), (_Bb, 1), (_D * 2, 2), (_Bb, 3), (_F, 4), (_Eb, 5), (_D, 6), (_Eb, 7), (_F, 8), (_G, 9), (_A, 10), (_Bb, 11), (_C * 2, 12), (_A, 13), (_Bb, 14), (_Bb, 16)); r = np.random.default_rng(4)
+    def put(y, k, g=1.0, pan=0.0): i = int(k * step_ * SR); m = min(len(y), len(x) - i); x[i:i + m, 0] += y[:m] * g * min(1, 1 - pan); x[i:i + m, 1] += y[:m] * g * min(1, 1 + pan)
+    for f, k in M_: put(string(f * 2, .7, .8, .994, int(f)), k, .34, .25); put(mbox(f * 4, .5), k, .08, -.3)
+    for k in range(0, 17, 4): put(tuba((116.5, 87.3)[(k // 4) % 2] / 2, .22), k, .55); [put(string(f, .3, .5, .98, 3), k + 2, .16, -.35) for f in (_D, _F, _Bb)]; put(clap(), k + 2, .30, .3); put(clap() * .7, k + 2.12, .22, -.3)
+    return x
