@@ -649,3 +649,49 @@ def roar(d=1.8, seed=1, claps=56, wh=1, warble=.73, lo=.22):
     for _ in range(int(claps * d / 1.8)): k = int(r.uniform(0, max(.01, d - .1)) * SR); c = clap() * r.uniform(.1, .5); m = min(len(c), n - k); y[k:k + m] += c[:m]
     for i in range(wh): L_ = r.uniform(.3, .5); k = int(r.uniform(0, max(.01, d - L_)) * SR); v = whistle(r.uniform(1900, 2700), L_, i, .8) * .30; m = min(len(v), n - k); y[k:k + m] += v[:m]
     return y / np.abs(y).max() * np.clip(np.arange(n) / SR / .02, 0, 1) * np.clip((d - np.arange(n) / SR) / .3, 0, 1)
+
+# ---------- a house fire (night 19) ----------
+# The settings of the fire and the creak were found by a search: whatis.py had to say "Fire" and "Squeak, Creak".
+def smokebeep(d=.26, f=2640.0, wet=.30):
+    """One beep of a smoke alarm in a bedroom. Real ones sit near 3,100 Hz; this one is a little lower, because it goes on for a minute."""
+    x = (tone(f, d, (1, .0, .30, .0, .10)) + .16 * np.sign(tone(f, d))) * adsr(d, .004, .010); return reverb(x, .7, .16, 9000, wet, 63)
+def housefire(d, seed=93, near=1.0, dens=13.5, shut=False):
+    """A room on fire: a low roar that breathes, with wood cracking in it. shut: with a door in between."""
+    r = np.random.default_rng(seed); n = int(d * SR); w = r.normal(0, 1, n); k = max(4, int(d * 5)); br = np.interp(np.arange(n), np.linspace(0, n, k), r.uniform(.66, 1.0, k)); x = (filt(w, [45, 190], 'band') * 1.35 + filt(w, [190, 700], 'band') * .55 + filt(w, [700, 3800], 'band') * .22 * near) * br; c = np.zeros(n)
+    for q in r.random(int(dens * d)) * d:
+        i = int(q * SR); m = min(int(.06 * SR), n - i)
+        if m < 300: continue
+        u = np.arange(m) / SR; big = r.random() < .084; f = r.uniform(600, 1500) if big else r.uniform(1800, 6000); c[i:i + m] += filt(r.normal(0, 1, m), [f * .6, f * 1.7], 'band') * np.exp(-u / (.0139 if big else .004)) * (r.uniform(1, 2) * 5.5 if big else r.uniform(.2, 1.3))
+    x = x + c * near; return filt(filt(x, 620), 620) * 1.25 if shut else x
+def woodcreak(d=1.14, f0=142.6, f1=742.0, seed=7827, wob=.469, nw=14, rough=.943, fs=(1140, 1576, 2678, 2687, 5000), bw=39.0, noise=.08, gap=.137, up=2.29, wet=.28):
+    """Old wood that has to move: a rough saw that slides up through the resonances of a plank."""
+    r = np.random.default_rng(seed); n = int(d * SR); i = np.arange(n); u = i / n; f = np.interp(i, np.linspace(0, n, nw), r.uniform(1 - wob, 1 + wob, nw)) * (f0 * (f1 / f0) ** (u ** up)); f *= 1 + .16 * smooth(r.normal(0, 1, n), .004); ph = np.cumsum(f) / SR; src = np.where(np.diff(np.concatenate([[0], np.floor(ph)])) > 0, 1.0, 0.0) * (1 - rough * r.random(n)) + noise * r.normal(0, 1, n) * .02
+    y = sum(reson(src, q, bw * q / 900) * g for q, g in zip(fs, (1, .9, .7, .5, .4))) * smooth(np.interp(i, np.linspace(0, n, nw * 2), np.where(r.random(nw * 2) < gap, .08, r.uniform(.5, 1, nw * 2))), .006); y /= np.abs(y).max() + 1e-9; return reverb(y * np.clip(i / (.01 * SR), 0, 1) * np.clip((n - i) / (.05 * SR), 0, 1), .8, .2, 5200, wet, 23)
+def floorboard(d=.457, k=1.0):
+    """Somebody shifts his weight on an old floor. k: lower for a heavier somebody. (With resonances above 3,000 Hz the tagger heard a mosquito.)"""
+    return woodcreak(d, 212.3 * k, 446.1 * k, 7326, .503, 13, .600, (552, 1008, 1162, 2063, 2207), 116.9, .181, .402, 1.171, .26)
+def doorslam(d=.8, seed=56):
+    """A bedroom door falls shut: the air, the wood, the frame, the latch."""
+    r = np.random.default_rng(seed); n = int(d * SR); u = np.arange(n) / SR; w = r.normal(0, 1, n); x = filt(w, [40, 180], 'band') * 3.715 * np.exp(-u / .161) + filt(w, [180, 900], 'band') * 2.0 * np.exp(-u / .060) + filt(w, [900, 5000], 'band') * .948 * np.exp(-u / .0136) + (np.sin(2 * np.pi * 71.6 * u) * np.exp(-u / .06) + .6 * np.sin(2 * np.pi * 288.5 * u) * np.exp(-u / .045)) * .8
+    for k in range(3): i = int((.03 + .0741 * k * r.uniform(.7, 1.3)) * SR); q = knock(r.uniform(300, 900), .06) * .5 * .7 ** k; m = min(len(q), n - i); x[i:i + m] += q[:m]
+    y = filt(w, [1500, 6000], 'band') * np.exp(-u / .006) * 1.573; i = int(.045 * SR); x[i:] += y[:n - i]; x = np.tanh(x * 1.5); return reverb(x / np.abs(x).max(), 1.0, .115, 3500, .20, 23)
+def knocks(n_=2, gap=.264, seed=62):
+    """Knuckles on the bedroom door, from the other side."""
+    r = np.random.default_rng(seed); x = np.zeros(int((gap * n_ + .35) * SR))
+    for k in range(n_): m = int(.25 * SR); u = np.arange(m) / SR; y = np.sin(2 * np.pi * 108.2 * u * (1 + .15 * np.exp(-u / .01))) * np.exp(-u / .0129) + .7 * np.sin(2 * np.pi * 231.3 * u) * np.exp(-u / .0202) + 1.11 * filt(r.normal(0, 1, m), [300, 1950], 'band') * np.exp(-u / .008); i = int(k * gap * SR); x[i:i + m] += np.tanh(y * .815) * r.uniform(.8, 1)
+    return reverb(x / np.abs(x).max(), .8, .108, 3500, .48, 23)
+def firesiren(d=2.2, far=0.0):
+    """A fire engine somewhere in the streets. far: 0 near, 1 on the other side of town."""
+    t = T(d); f = 516 + 981 * (.5 - .5 * np.cos(2 * np.pi * (t / 4.833 + .1845))); ph = 2 * np.pi * np.cumsum(f) / SR; x = np.tanh(sum(np.sin(k * ph) * .836 ** (k - 1) for k in range(1, 9)) * 2.74) * (.832 + .168 * np.sin(2 * np.pi * 7 * t)); cut = 1915 - 900 * far; return reverb(filt(x, cut) * adsr(d, .1, .3), 2.0, .34 + .4 * far, cut, .37 + .6 * far, 5)
+def smallcough(k=1.0, seed=27):
+    """Somebody very small has swallowed smoke. k: size, 1 a person, .7 a clock."""
+    r = np.random.default_rng(seed); out_ = []
+    for d in (.141, .141): n = int(d * SR); u = np.arange(n) / n; w = r.normal(0, 1, n); p = np.cumsum(290 / k * (1.15 - .4 * u)) / SR % 1; src = w * (np.exp(-u * 5) + .25 * np.sin(np.pi * u)) + .747 * np.exp(-p * 5) * np.sin(np.pi * u) ** .7; y = reson(src, 673 / k, 98) + .8 * reson(src, 1754 / k, 128) + .5 * reson(src, 3536 / k, 196); y = y / np.abs(y).max(); out_ += [y * np.clip((n - np.arange(n)) / (.03 * SR), 0, 1), np.zeros(int(.088 * SR))]
+    return np.concatenate(out_)
+def hummed(ep, notes, beat=.30, low=1.0, voice='af_nicole', text='Hmmm.', name='hm'):
+    """Somebody hums a tune with closed lips: one 'hmm' from the voice model, moved to every note. notes: (frequency, beats), 0 is a rest."""
+    a = spoken(ep, name, text, voice, .7); out = np.zeros(int((sum(b for _, b in notes) * beat + 1.2) * SR)); t = 0.0
+    for f, b in notes:
+        if f: y = repitch(a, lambda u: f * low * (1 - .04 * np.exp(-u * 14)) * (1 + .006 * np.sin(2 * np.pi * 5 * u * b * beat)), b * beat * .96, 70, 420); i = int(t * SR); m = min(len(y), len(out) - i); out[i:i + m] += y[:m]
+        t += b * beat
+    return out / (np.abs(out).max() + 1e-9)
