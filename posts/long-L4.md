@@ -1,12 +1,12 @@
 # Long 4: The Slowest Parade (zombie week)
 
 - Goes out: Sunday, Jan 17, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
-- Status: draft at vidIQ since Dec 26, 16:26 UTC, not handed to YouTube yet, because L1 goes first (see "Open uploads" in plan.md). postId cea4a2d8-8345-465b-904d-8d0bdfeae1f7, publicationId 94944b6f-cbaa-4147-9f60-f8dae05d3f37
-- Length: 9:54 (594.9 seconds), 1920x1080, 30 fps, 90.2 MB
-- vidIQ uploadId (video): f7bb310e-ddd3-405e-b90d-e20878dee101
+- Status: draft at vidIQ since Dec 26, 17:03 UTC, not handed to YouTube yet, because L1 goes first (see "Open uploads" in plan.md). postId cea4a2d8-8345-465b-904d-8d0bdfeae1f7, publicationId 94944b6f-cbaa-4147-9f60-f8dae05d3f37
+- Length: 9:54 (595.0 seconds), 1920x1080, 30 fps, 90.2 MB
+- vidIQ uploadId (video): f15456a5-0bf3-49cc-a2dc-913e335b18fd (called "final"; f7bb310e at vidIQ is an older version, never use it)
 - vidIQ imageId (thumbnail): 50c25e6a-69ec-4032-9f3c-ffe3b56ef990
-- Video: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/74f376254e42fc2d1416c119880f682a9b1dc32e/long-L4.mp4 (branch outbox-w4, long-L4.mp4)
-- Thumbnail: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/74f376254e42fc2d1416c119880f682a9b1dc32e/long-L4.jpg (1280x720, 217 kB, the words on it: YOU'RE A GONER)
+- Video: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/3786b31528715722286735078d78023d69ea60bf/long-L4.mp4 (branch outbox-w4, long-L4.mp4)
+- Thumbnail: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/3786b31528715722286735078d78023d69ea60bf/long-L4.jpg (1280x720, 217 kB, the words on it: YOU'RE A GONER)
 
 ## YouTube
 
