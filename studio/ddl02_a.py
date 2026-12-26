@@ -26,6 +26,7 @@ def s_nobody(c, t, u, d):
     sheet(c, rgb('9DBFC0'), 'grid'); skylab(c, 1060, 470, .86, t); k = popin('open4', 'steer', .3); who(c, 'boss', 250, 1010, 640, look=(1, -.3), armR=(100, 30) if k else (20, 10), mouth='flat', brow=-.6)
     if k:
         with At(c, 1530, 470, min(1.05, k)): line(c, [(-90, -60), (-30, -60), (30, -150), (190, -170), (190, 170), (30, 150), (-30, 60), (-90, 60), (-90, -60)], 9, RED, 1, [26, 18]); ink(c, 'NO', 76, -10, 92, RED); ink(c, 'ENGINE', 80, 62, 60, RED)
+def s_shop0(c, t, u, d): shop(c, t); board(c, 1200, 460, .98); bookie(c, 330, 1020, 800, armR=(96 + 8 * math.sin(t * 5), 12), look=(.2, 0), mouth='talk' if int(t * 6) % 2 and t < 2 else 'smile', brow=.2)
 def s_slips(c, t, u, d):
     """Five betting slips on a string. Four fall. One stays."""
     sheet(c, DUSK, 'lines'); line(c, [(-20, 210), (480, 232), (960, 238), (1440, 232), (1940, 210)], 6, CREAM); f = A('open5', 'lost') - .1; five = A('open5', 'five') - .1; o = (0, 1, 2, 4)
@@ -99,7 +100,7 @@ def s_bet1(c, t, u, d): shop(c, t); w = since('one7', 'something') + .1; board(c
 def s_nine(c, t, u, d):
     space(c, t, NIGHT); n = since('two1', 'nine') + .1; y0 = 640; line(c, [(-20, y0), (W + 20, y0)], 10, MUST); m = clamp((n + .2) / 1.6) * 9; [(disc(c, 170 + 175 * i, y0, 24, CREAM if i <= m else DUSK, 11, sh=.5), ink(c, str(1974 + i), 170 + 175 * i, y0 + 90, 54, CREAM if i <= m else shade(DUSK, -.3))) for i in range(10)]; skylab(c, 170 + 175 * m, y0 - 210 - 30 * math.sin(m * .7), .34, t, .02 * math.sin(t * 2)); k = popin('two1', '1983', .3)
     if k: label(c, '1983', 1690, 260, 130 * min(1.05, k), MUST, NAVY, .04, sh=1.2)
-    hourglass(c, 240, 260, .9, clamp(m / 9 * .5)); chapter(c, t, 2, 'UNTIL 1983')
+    hourglass(c, 960, 200, .75, clamp(m / 9 * .5)); chapter(c, t, 2, 'UNTIL 1983')
 def s_bet2(c, t, u, d): shop(c, t); board(c, 1200, 460, .98, (1, t / .8, 0, 0, 0), hot=1); bookie(c, 330, 1020, 800, armR=(100, 10), look=(1, -.2), mouth='smile')
 def s_air(c, t, u, d):
     space(c, t, rgb('2A3A6E')); globe(c, 860, t * 2.4); k = since('two2', 'little') > -.1; skylab(c, 1040, 460, .86, t, -.03); r = random.Random(4)
@@ -120,7 +121,7 @@ def s_swell(c, t, u, d):
     space(c, t, rgb('2A3A6E')); k = ease((since('two3', 'swells') + .3) / 1.3); sunface(c, 280, 220, 130, t, None, spots=5); globe(c, 880, t * 2, air=.05 + 1.9 * k); y = 330; skylab(c, 1130, y + 26 * k + 6 * k * math.sin(t * 17), .72, t, -.03 + .02 * k * math.sin(t * 13)); a = since('two3', 'through')
     if a > -.1: [line(c, [(1600 - (t * 900 + i * 260) % 1500, 200 + 47 * i), (1700 - (t * 900 + i * 260) % 1500, 200 + 47 * i)], 6, CREAM, .7) for i in range(8)]
 def s_spots(c, t, u, d):
-    sheet(c, rgb('C9DAD0'), 'grid'); slab(c, 760, 90, 1800, 830, CREAM, sh=1.3, sd=3); w = since('two4', 'forecaster') + .4; n = 20; h = lambda i: 120 + 210 * (.5 - .5 * math.cos(i / 9 * 2 * math.pi)); line(c, [(820, 760), (1750, 760)], 6, NAVY); [box(c, 850 + 44 * i, 760 - (h(i) if i < 14 else h(i) * 1.0) * .5 * min(1, max(.02, w * 2 - i * .05)), 30, max(2, (h(i)) * min(1, max(.02, w * 2 - i * .05))), rgb('E9B23C'), sh=.3) for i in range(14)]; g = since('two4', 'big')
+    sheet(c, rgb('C9DAD0'), 'grid'); slab(c, 760, 90, 1800, 830, CREAM, sh=1.3, sd=3); w = t * .55; n = 20; h = lambda i: 120 + 210 * (.5 - .5 * math.cos(i / 9 * 2 * math.pi)); line(c, [(820, 760), (1750, 760)], 6, NAVY); [box(c, 850 + 44 * i, 760 - (h(i) if i < 14 else h(i) * 1.0) * .5 * min(1, max(.02, w * 2 - i * .05)), 30, max(2, (h(i)) * min(1, max(.02, w * 2 - i * .05))), rgb('E9B23C'), sh=.3) for i in range(14)]; g = since('two4', 'big')
     [box(c, 1466 + 44 * i, 760 - .5 * max(3, min(1, max(0, (g + .5) / .5 - .1 * i)) * (180 + 120 * i)), 34, max(3, min(1, max(0, (g + .5) / .5 - .1 * i)) * (180 + 120 * i)), RED, sh=.6) for i in range(4)]; ink(c, 'SUNSPOTS', 1000, 210, 92, NAVY); hl, hr = who(c, 'sunman', 400, 1030, 830, armR=(104, 14), look=(1, -.2), brow=-.8, mouth='talk' if int(t * 7) % 2 else 'flat'); strip(c, hr[0], hr[1], hr[0] + 230, hr[1] - 90, 12, WOOD, 6, sh=.6)
     q = popin('two4', '1977', .3); (label(c, '1977', 1220, 330, 84 * min(1.05, q), MUST, NAVY, -.03) if q and g < -.4 else None)
 def s_schedule(c, t, u, d):
@@ -133,7 +134,7 @@ def s_pile(c, t, u, d):
 def s_look(c, t, u, d):
     space(c, t, NIGHT); o = ease((since('two6', 'looked') + .05) / .35); sunface(c, 1400, 440, 330, t, o, (-1, .1), 7); skylab(c, 500, 560, .72, t, -.05); r = since('two6', 'look') ; [line(c, [(395 + 20 * math.cos(a), 420), (1060, 380 + 60 * q)], 4, LAMP, .5, [16, 16]) for a, q in ((0, -1), (1, 1))] if r > -.2 and o < .1 else None
 def s_lost2(c, t, u, d): shop(c, t); k = since('two7', 'lost') + .06; board(c, 1200, 460, .98, (1, 1, 0, 0, 0), (None, 'LOST', None, None, None), (0, out_back(k / .22, 2) if k > 0 else 0, 0, 0, 0), hot=1); bookie(c, 330, 1020, 800, armR=((110, 20) if 0 < k < .3 else (40, 30)), look=(.6, .2), mouth='frown', brow=-.7)
-SHOTS_a = [(0, s_ticket), (A('open1', 'offence') - .15, s_offence), (S0('open2') - .1, s_litter), (S0('open3') - .1, s_joke), (A('open3', 'come') - .15, s_night), (S0('open4') - .1, s_nobody), (S0('open5') - .1, s_slips), (S1('open5') + .35, s_title),
+SHOTS_a = [(0, s_ticket), (A('open1', 'offence') - .15, s_offence), (S0('open2') - .1, s_litter), (S0('open3') - .1, s_joke), (A('open3', 'come') - .15, s_night), (S0('open4') - .1, s_nobody), (S0('open5') - .1, s_shop0), (A('open5', 'as') - .1, s_slips), (S1('open5') + .35, s_title),
  (S0('one1') - .4, s_meet), (A('one1', 'went') - .15, s_launch), (S0('one2') - .1, s_63), (A('one2', 'isnt') - .3, s_notbet), (S0('one3') - .1, s_shield), (A('one3', 'inside') - .15, s_hot), (S0('one4') - .1, s_parasol), (A('one4', 'then') - .3, s_wing), (S0('one5') - .1, s_lived), (A('one5', 'february') - .15, s_hatch), (S0('one6') - .1, s_empty), (A('one6', 'years') - .15, s_asked), (S0('one7') - .1, s_bet1),
  (S0('two1') - .4, s_nine), (A('two1', 'thats') - .1, s_bet2), (S0('two2') - .1, s_air), (S0('two3') - .1, s_swell), (S0('two4') - .1, s_spots), (A('two4', 'if') - .1, s_schedule), (S0('sun1') - .1, s_pile), (S0('two6') - .1, s_look), (S0('two7') - .1, s_lost2)]
 SLIDES_a = dict(s_meet=(-1, 0), s_nine=(-1, 0), s_bet1=(0, 1), s_lived=(1, 0), s_joke=(0, -1))

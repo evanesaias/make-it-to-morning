@@ -23,8 +23,9 @@ def ctlroom(c, t): control(c, t); [console(c, 130 + 330 * i, 880, .95, t, i) for
 def andes(c, t): sheet(c, PEACH, 'dots'); ridge(c, 520, rgb('B98A9A'), 110, 420, 1, sd=3, sharp=True); ridge(c, 720, EARTH, 14, 500, 1, sd=4); dish(c, 1740, 860, .9, -1.2)
 def s_phone(c, t, u, d):
     def L(): ctlroom(c, t); hl, hr = who(c, 'houston', 480, 1120, 860, armR=(38, 150), armL=(30, 60), look=(.8, 0), mouth='talk' if int(t * 7) % 2 and since('fiv4', 'reads') > 0 else 'flat', brow=-.4); phone(c, 604, 440, 1.2, .1)
-    def R(): andes(c, t); who(c, 'chile', 1400, 1120, 860, armL=(38, 150), armR=(30, 30), look=(-.8, 0), brow=-.4); phone(c, 1278, 440, 1.2, -.1)
-    split(c, L, R if since('fiv4', 'chile') > -.6 else lambda: sheet(c, IRONY, 'lines'), 'HOUSTON', 'CHILE' if since('fiv4', 'chile') > -.6 else '')
+    ch = since('fiv4', 'chile') > -.6
+    def R(): andes(c, t); who(c, 'chile', 1400, 1120, 860, armL=(38, 150) if ch else (24, 20), armR=(30, 30), look=(-.8, 0), brow=-.4); phone(c, 1278, 440, 1.2, -.1) if ch else phone(c, 1120, 850 + 6 * math.sin(t * 40), 1.2, 1.57)
+    split(c, L, R, 'HOUSTON', 'CHILE' if ch else '')
 def s_code(c, t, u, d):
     sheet(c, NAVY, 'grid'); w = [since('ctl1', q) + .06 for q in ('one', 'zero', 'six', 'two')]; [(slab(c, 330 + 330 * i, 320, 600 + 330 * i, 730, CREAM, sh=1.3, sd=i), slab(c, 330 + 330 * i, 522, 600 + 330 * i, 528, INKY, sh=0, edge=0)) for i in range(4)]; [ink(c, '1062'[i], 465 + 330 * i, 660, 350 * min(1, max(.1, out_back(w[i] / .18, 1.4))), RUST) for i in range(4) if w[i] > 0]; label(c, 'LOAD MARK', 960, 200, 90, MUST, NAVY, -.01)
 def s_tumbling(c, t, u, d): space(c, t, NIGHT); globe(c, 860, t * 1.5); a = max(0, t - .5); skylab(c, 960, 460, .78, t, a * 1.7 + .3 * a * a * (a < 2) + 1.2 * (a >= 2)); [(c.new_path(), c.arc(960, 460, 430, s + t, s + t + .9), c.set_source_rgba(*MUST, .8), c.set_line_width(12), c.stroke()) for s in (0, 2.09, 4.19)]
@@ -47,7 +48,7 @@ def s_press(c, t, u, d):
     if k:
         with At(c, 1500, 330, min(1.05, k), .05): slab(c, -230, -140, 230, 140, SEA, sh=1.3, sd=3, tex='lines'); ink(c, 'INDIAN OCEAN', 0, -40, 66, CREAM); [line(c, [(-150 + 100 * i, 40 + 14 * (i % 2)), (-80 + 100 * i, 40 + 14 * (i % 2))], 6, WHITE) for i in range(4)]; ink(c, '✓' if False else 'DONE.', 0, 112, 56, MUST)
 def s_four(c, t, u, d):
-    sheet(c, CREAM, 'grid'); k = ease(since('fiv8', 'four') / .4 + .3); x0, x1 = 200, 1720; slab(c, x0, 420, x1, 540, SEA, sh=1, sd=2); w = (x1 - x0) * .04; slab(c, x1 - w * k, 420, x1, 540, RED, sh=0, edge=0); [line(c, [(x0 + (x1 - x0) * i / 25, 540), (x0 + (x1 - x0) * i / 25, 566 + 14 * (i % 5 == 0))], 4, NAVY) for i in range(26)]; q = popin('fiv8', 'four', .3)
+    sheet(c, rgb('F0CF95'), 'grid'); k = ease(since('fiv8', 'four') / .4 + .3); x0, x1 = 200, 1720; slab(c, x0, 420, x1, 540, CREAM, sh=1, sd=2); slab(c, x0, 420, lerp(x0 + 20, x1, ease(t / 2.3)), 540, SEA, sh=0, sd=2); w = (x1 - x0) * .04; slab(c, x1 - w * k, 420, x1, 540, RED, sh=0, edge=0); [line(c, [(x0 + (x1 - x0) * i / 25, 540), (x0 + (x1 - x0) * i / 25, 566 + 14 * (i % 5 == 0))], 4, NAVY) for i in range(26)]; q = popin('fiv8', 'four', .3)
     if q: letters(c, '4%', 1560, 380, 260 * min(1.05, q), RED, sh=1.3); arrow(c, x1 - w / 2, 640, 110, 70, RED, -math.pi / 2)
 def s_australia(c, t, u, d):
     """The target slides across the ocean, and stops on a country."""
@@ -90,7 +91,7 @@ def s_count(c, t, u, d):
     WLD.draw(c); r = random.Random(12); pts = [(lerp(min(p[0] for p in P), max(p[0] for p in P), r.random()), lerp(min(p[1] for p in P), max(p[1] for p in P), r.random())) for P in (WORLD[k] for k in ('na', 'sa', 'af', 'eu', 'eu', 'eu', 'ind', 'au')) for _ in range(9)]; k = since('six6', 'the', 2) if False else since('six6', 'people'); a = since('six6', 'pieces')
     if a > -1.4 and k < -.1: [lump(c, *WLD(116 + 3.4 * (i % 6), -20 - 3.2 * (i // 6) - (i % 2)), 11, i) for i in range(18)]
     if k > -.1: [headshot(c, *WLD(*p), 17 * min(1.1, max(.05, out_back((k + .1 - .006 * i) / .25, 2))), i) for i, p in enumerate(pts) if k + .1 > .006 * i]
-def s_nobody6(c, t, u, d): sheet(c, CREAM, 'dots'); dots152(c, 1, 0, t, col=GREEN); k = popin('six7', 'nobody', .35); letters(c, '0', 960, 700, 620 * min(1.05, max(.05, k)), GREEN, sh=1.8)
+def s_nobody6(c, t, u, d): sheet(c, rgb('F0CF95'), 'dots'); dots152(c, 1, 0, t, col=GREEN); k = popin('six7', 'nobody', .35); letters(c, '0', 960, 700, 620 * min(1.05, max(.05, k)), GREEN, sh=1.8)
 from ddl02_b import dots152
 def s_board6(c, t, u, d):
     shop(c, t); a, b = since('six8', 'lost') + .06, since('six8', 'won') + .06; z = lambda k: out_back(k / .22, 2) if k > 0 else 0; f = since('six8', 'bet', 2); board(c, 1200, 460, .98, (1, 1, 1, 1, 1), ('LOST', 'LOST', 'LOST', 'WON', 'LOST'), (1, 1, 1, z(b), z(a)), hot=4 if f < -.1 else 3); hop = 40 * abs(math.sin(t * 9)) if b > 0 else 0; bookie(c, 330, 1020 - hop, 800, armR=(160, 0) if b > 0 else (40, 30), armL=(160, 0) if b > 0 else (12, 0), look=(.8, 0), mouth='grin' if b > 0 else 'flat', brow=-.7)

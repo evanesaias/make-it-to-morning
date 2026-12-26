@@ -86,7 +86,7 @@ def board(c, x, y, s=1.0, rows=(0, 0, 0, 0, 0), res=(None,) * 5, k=(1,) * 5, hot
             yy = -152 + 118 * i
             if hot == i: slab(c, -588, yy - 74, 588, yy + 30, rgb('35605A'), sh=0, edge=0, jit=0)
             if rows[i] > 0:
-                c.save(); c.rectangle(-600, yy - 90, 1200 * clamp(rows[i]), 140); c.clip(); ink(c, str(i + 1), -540, yy, 72, MUST); ink(c, b, -480, yy, 62, CHALK if res[i] != 'LOST' else rgb('8FA79D'), 'l'); c.restore()
+                c.save(); c.rectangle(-600, yy - 90, 1200 * clamp(rows[i]), 140); c.clip(); ink(c, str(i + 1), -540, yy, 72, MUST); ink(c, b, -480, yy, 62, CHALK if res[i] != 'LOST' or k[i] < .6 else rgb('8FA79D'), 'l'); c.restore()
                 if res[i] == 'LOST' and k[i] > .6: line(c, [(-484, yy - 22), (-476 + width(b, 62), yy - 26)], 6, RED, .9)
             else: line(c, [(-540, yy), (300, yy)], 4, CHALK, .16, [6, 16])
             if res[i]: stampit(c, 480, yy - 24, res[i], RED if res[i] == 'LOST' else GOLD, k[i], 60 if res[i] == 'LOST' else 72)
