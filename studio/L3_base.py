@@ -21,7 +21,7 @@ Z = lambda k, i: L[k].words[i][2]    # when word i of line k ends
 S0 = lambda k: L[k].t0
 S1 = lambda k: L[k].t1
 CS = {n: S0(k) - CARD for n, k in enumerate(('n1a', 'n2a', 'n3a', 'n4a', 'n5a', 'n6a'), 1)}   # when each chapter card comes up
-CH = caption_chunks(L)
+CH = recut(caption_chunks(L), dict(n1i={3: None}, n1k={19: 18, 29: 30}, n2d={8: 7}, n3c={5: 4, 21: 20}, n4b={32: 30}, n4h={18: 16}, n5d={13: 15}, n5g={19: 21}, n5h={5: 4}, n6b={5: 3}, n6g={25: [24, 29]}, n6n={19: 18}, n7d={6: 4, 24: 23}))      # so that every piece can stand alone
 
 # ---------------- what pictures and sound share ----------------
 BELL = []      # (time, loudness 0..1): in the rhythm of her name, pe-NEL-o-pe

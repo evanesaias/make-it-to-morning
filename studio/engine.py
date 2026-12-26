@@ -128,6 +128,20 @@ def join_caption(chunks, key, n=2, until=None, start=None):
     own[0]['words'] = [w for ch in own for w in ch['words']]; own[0]['t1'] = until or own[-1]['t1']
     return chunks
 
+def recut(chunks, cuts):
+    """Move the places where captions are cut, so that every piece makes sense on its own ("SHOWS / YOU WHAT'S BEHIND YOU" reads badly). cuts: {line: {old start: new start or None or a list}}, counted in words of that line."""
+    out = []; seen = set()
+    for ch in chunks:
+        k = ch['key']
+        if k not in cuts: out.append(ch); continue
+        if k in seen: continue
+        seen.add(k); own = [c for c in chunks if c['key'] == k]; ws = [w for c in own for w in c['words']]; st = [0]
+        for c in own[:-1]: st.append(st[-1] + len(c['words']))
+        for old, new in cuts[k].items(): assert old in st, (k, old, st); st.remove(old); st += [] if new is None else new if isinstance(new, list) else [new]
+        st = sorted(set(st)) + [len(ws)]; out += [dict(words=ws[i:j], who=ch['who'], key=k) for i, j in zip(st, st[1:])]
+    for i, ch in enumerate(out): ch['t0'] = ch['words'][0][1] - 0.03; ch['t1'] = min(out[i + 1]['words'][0][1] - 0.03 if i + 1 < len(out) else 1e9, ch['words'][-1][2] + (.55 if WIDE else .42))
+    return out
+
 def wide_chunks(L):
     """Phrases of up to one row, broken at punctuation and at pauses first."""
     out = []
