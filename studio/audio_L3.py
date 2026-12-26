@@ -72,7 +72,7 @@ def sting(notes, t, d=1.2, g=.22, cut=1500, a=.02): M.add(pad([hz(m) for m in no
 def low(t, g=.30, m=33, d=1.6): M.add(np.tanh(filt(tone(hz(m), d, (1, .7, .5, .3, .2)), 300) * 1.4) * decay(d, d * .33, .006), t, g); X.add(boom(d, hz(m) * .95), t, g * .8)
 def song(t0, t1, db=-31.0, k0=0, e=.31, **k):
     """The boat song from t0 for as long as whole eighths fit before t1. k0 -1 starts with the little note before the bar. db: how loud it is on average, in the finished mix."""
-    k1 = k0 + max(1, int((t1 - t0) / e + .02)); x = barca(k0, k1, e, **k); m = int((t1 - t0) * SR); r = np.sqrt((x[:m] ** 2).mean()) + 1e-9; LongMix.add(M, x, t0, 10 ** (db / 20) / .66 / r); return k1
+    k1 = k0 + max(1, int((t1 - t0) / e + .02)); x = barca(k0, k1, e, **k); m = int((t1 - t0) * SR); r = np.sqrt((x[:m] ** 2).mean()) + 1e-9; LongMix.add(M, x, t0, 10 ** (db / 20) / .80 * 1.21 / r); return k1
 def bang(t, g=1.0):
     """A very big watermelon meets a water pipe (a door that slams is heard as a bang; a boom alone is a drum)."""
     X.add(doorslam(.9), t, .95 * g); X.add(clank(168, 1.0), t + .01, .36 * g); X.add(splat(.8, 9), t + .04, .42 * g); X.add(dishes(.8, 14, 6), t + .10, .22 * g); X.add(boom(1.4, 44), t, .32 * g)
@@ -249,7 +249,7 @@ a, b = st('s_left7'); X.add(rub(.35, 300, 1900), a + .25, .07); X.add(rubbery(.3
 t = BELL[[q[2] for q in BELL].index('end')][0]; drone((45, 52, 57, 61), S1('n7f') - .05, t + 2.4, .075, .6, 1.0, 1300); M.add(barca(29, 48, lead='duet', comp='uke', major=True, low=1.0, gc=1.0, kick=.08, tail=1.6), t + 6 * .31, .46); X.add(plip(1150, .9), T_WINK, .09, -.1); tl = t + 19 * .31; M.add(pad([hz(m) for m in (45, 57, 61, 64, 69)], TOT - tl, .10, 1.2, 1700, .004), tl, .24); X.add(shimmer([hz(m) for m in (73, 76, 81, 85, 88)], .08, 1.6), tl + .10, .035); X.add(shipbell(880.0, 3.0, .2), tl + .62, .07, -.1)
 
 # words that need more air than their neighbours
-for t0, t1, g in ((A('n5i', 11), Z('n5i', 11), .22), (A('n6i', 12), Z('n6i', 12), .4)):
+for t0, t1, g in ((A('n5i', 11), Z('n5i', 11), .22), (A('n6i', 12), Z('n6i', 12), .4), (A('n2f', 4), Z('n2f', 4), .30)):
     i, j = int((t0 - .08) * SR), int((t1 + .20) * SR); u = np.arange(j - i) / SR; e = 1 - (1 - g) * np.clip(u / .08, 0, 1) * np.clip((t1 + .20 - t0 + .08 - u) / .20, 0, 1); [m.b.__setitem__(slice(i, j), m.b[i:j] * e[:, None].astype(np.float32)) for m in (M, X, B)]
 # nothing: for two seconds there is only a very quiet sea, then "And nothing happens."
 i, j = int((S1('n5i') + .56) * SR), int((S0('n5k') - .30) * SR); u = np.arange(j - i) / SR; e = (1 - .93 * np.clip(u / .12, 0, 1) * np.clip((len(u) / SR - u) / .5, 0, 1))[:, None].astype(np.float32); [m.b.__setitem__(slice(i, j), m.b[i:j] * e) for m in (M, B)]
@@ -257,5 +257,5 @@ i, j = int((S1('n5i') + .56) * SR), int((S0('n5k') - .30) * SR); u = np.arange(j
 k = int(1.2 * SR); r_ = np.linspace(1, 0, k)[:, None].astype(np.float32); [m.b.__setitem__(slice(n - k, n), m.b[n - k:n] * r_) for m in (M, X, B)]
 if __name__ == '__main__':
     import sys
-    if 'levels' in sys.argv: shot_levels(E, V, M, X, B, .66, 1.0)
-    mixdown_long(E, 'L3', V, M, X, B, music=.66)
+    if 'levels' in sys.argv: shot_levels(E, V, M, X, B, .80, 1.0)
+    mixdown_long(E, 'L3', V, M, X, B, music=.80)
