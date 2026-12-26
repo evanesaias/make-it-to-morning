@@ -39,6 +39,7 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | Night 23 | 2027-01-04T01:00:00Z | bf3095a8-da9c-47c8-a040-a2ec86bbf53c | fa9c1771-2e06-4df1-af76-112366812caf |
 | Night 24 | 2027-01-04T08:00:00Z | bb64de60-90bb-4141-bf9a-622f3ab67812 | aed46502-d6d9-4804-a8a0-f20f41adaa8d |
 | Night 25 | 2027-01-05T01:00:00Z | d698c74a-e12b-462a-af68-f02da1c29a45 | 27ab7543-c346-4e76-9080-2b34f1e1e81e |
+| L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 **draft**: nobody has published it yet |
 
 **L1 goes first (rule since Dec 26, 02:45 UTC).** Twelve are waiting now, and YouTube takes ten a day: all of them are tried again on Dec 26 at 18:44 UTC, and whatever is refused then waits another day. Nobody knows for sure in which order vidIQ sends them, and L1 is due on Sunday, Dec 27, 23:00 UTC. So until L1 is on YouTube, put nothing more into that line:
 - A Short finished before that: make the draft with both destinations as usual, but publish only its TikTok part (`vidiq_social_post_publish` with `publicationIds`). A long video: only make the draft. Add a row here with "draft" behind the publicationId. The next run after L1 is up publishes the YouTube part (read the draft again first for its new revision) and sets the time once it has a video ID.
@@ -61,7 +62,7 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 |---|---|---|---|
 | L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | YouTube waits in vidIQ, first in line (see "Open uploads") |
 | L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | YouTube waits in vidIQ (see "Open uploads") |
-| L3 | Jan 10 | Life raft: 6 nights on the open ocean | building 2026-12-26 04:25 UTC |
+| L3 | Jan 10 | Life raft: 6 nights on the open ocean, and every night the same ship comes back ("The Same Ship") | finished; its YouTube upload is a draft at vidIQ and waits until L1 is up (see "Open uploads") |
 | L4 | Jan 17 | Zombie week: 5 nights with the government's own zombie rules (the CDC really wrote some, as a joke with real advice; check that an official page or archive is still there, or swap back) | todo |
 | L5 | Jan 24 | Lost in the desert: 4 nights to the highway | todo |
 | L6 | Jan 31 | The light in the blizzard: the whole story behind Night 1 | todo |

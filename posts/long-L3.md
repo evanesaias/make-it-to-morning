@@ -1,12 +1,12 @@
 # Long 3: The Same Ship (the life raft)
 
 - Goes out: Sunday, Jan 10, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
-- Status: STATUS
-- Length: 9:29 (569.0 seconds), 1920x1080, 30 fps, SIZE MB
-- vidIQ uploadId (video): UPLOADID
-- vidIQ imageId (thumbnail): IMAGEID
-- Video: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/SHA/long-L3.mp4 (branch outbox-w3, long-L3.mp4)
-- Thumbnail: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/SHA/long-L3.jpg (1280x720, 168 kB, the words on it: BEHIND YOU)
+- Status: draft at vidIQ since Dec 26, 07:30 UTC, not handed to YouTube yet, because L1 goes first (see "Open uploads" in plan.md). postId 9c779473-c502-44b8-adad-d27ca71326cb, publicationId 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9
+- Length: 9:29 (569.0 seconds), 1920x1080, 30 fps, 90.2 MB
+- vidIQ uploadId (video): 105bb121-ec08-4a0b-8697-5f51c0a16e54
+- vidIQ imageId (thumbnail): 726f34ee-ef07-4a8e-b336-5b36100c482e
+- Video: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/64f1260e0feaa982edb42dc9bf7728b7e1d9bdd2/long-L3.mp4 (branch outbox-w3, long-L3.mp4)
+- Thumbnail: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/64f1260e0feaa982edb42dc9bf7728b7e1d9bdd2/long-L3.jpg (1280x720, 168 kB, the words on it: BEHIND YOU)
 
 ## YouTube
 
