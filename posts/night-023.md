@@ -1,7 +1,7 @@
 # Night 23: Going Down
 
 - Goes out: Sunday, Jan 3, 2027, 5:00 PM Pacific (Jan 4, 01:00 UTC), YouTube and TikTok
-- Status: TikTok scheduled, YouTube open (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: TikTok scheduled, YouTube waits at vidIQ since Dec 26, 19:09 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 74.3 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: c2a0846e-d0f9-4676-a671-100cef2f5b95 (named "Night 23 - Going Down")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/84df92778e3ef8f6940d902acd03199e3a830a3d/night-023.mp4 (branch outbox-w2, night-023.mp4)

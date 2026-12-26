@@ -1,7 +1,7 @@
 # Long 3: The Same Ship (the life raft)
 
 - Goes out: Sunday, Jan 10, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
-- Status: draft at vidIQ since Dec 26, 07:30 UTC, not handed to YouTube yet, because L1 goes first (see "Open uploads" in plan.md). postId 9c779473-c502-44b8-adad-d27ca71326cb, publicationId 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9
+- Status: waits at vidIQ for YouTube since Dec 26, 19:09 UTC (see "Open uploads" in plan.md). postId 9c779473-c502-44b8-adad-d27ca71326cb, publicationId 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9
 - Length: 9:29 (569.0 seconds), 1920x1080, 30 fps, 90.2 MB
 - vidIQ uploadId (video): 105bb121-ec08-4a0b-8697-5f51c0a16e54
 - vidIQ imageId (thumbnail): 726f34ee-ef07-4a8e-b336-5b36100c482e

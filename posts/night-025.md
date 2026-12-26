@@ -1,7 +1,7 @@
 # Night 25: Do Not Look Up
 
 - Goes out: Monday, Jan 4, 2027, 5:00 PM Pacific (Jan 5, 01:00 UTC), YouTube and TikTok
-- Status: TikTok scheduled, YouTube open (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: TikTok scheduled, YouTube waits at vidIQ since Dec 26, 19:09 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 67.4 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: a07f6410-8b63-4665-a4aa-dc73b7971c31 (named "Night 25 - Do Not Look Up")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/d5ae6f925b419add7d89f5fe848b1bbdfad67612/night-025.mp4 (branch outbox-w2, night-025.mp4)

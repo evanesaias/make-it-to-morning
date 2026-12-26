@@ -1,7 +1,7 @@
 # Night 28: Nice Canoe
 
 - Goes out: Wednesday, Jan 6, 2027, 12:00 AM Pacific (2027-01-06 08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
-- Status: TikTok scheduled, YouTube open (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: TikTok scheduled, YouTube waits at vidIQ since Dec 26, 19:09 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 74.9 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: f46f5f03-6014-4beb-b16e-1ea7210aeeed (named "Night 28 - Nice Canoe")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/4ab1b480bfb74a65c8acb084552ddb305042403c/night-028.mp4 (branch outbox-w2, night-028.mp4)

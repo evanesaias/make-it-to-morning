@@ -1,7 +1,7 @@
 # Night 29: The Long Way
 
 - Goes out: Wednesday, Jan 6, 2027, 5:00 PM Pacific (2027-01-07 01:00 UTC) on YouTube and TikTok
-- Status: TikTok scheduled, YouTube open (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: TikTok scheduled, YouTube waits at vidIQ since Dec 26, 19:09 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 75.1 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 9fe9256e-35b3-4191-b24f-b99495cde1fa (named "Night 29 - The Long Way")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/959be51bc93068048fe9c416bee12694bd65e746/night-029.mp4 (branch outbox-w2, night-029.mp4)

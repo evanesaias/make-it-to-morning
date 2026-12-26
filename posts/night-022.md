@@ -1,7 +1,7 @@
 # Night 22: Not the Door
 
 - Goes out: Sunday, Jan 3, 2027, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
-- Status: TikTok scheduled, YouTube open (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: scheduled on YouTube (https://youtube.com/shorts/sVPQZijzdYQ) and TikTok, times read back on Dec 26, 2026. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 73.6 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 2b853eae-b461-47a9-a21f-a4ef022495bd (named "Night 22 - Not the Door")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/84df92778e3ef8f6940d902acd03199e3a830a3d/night-022.mp4 (branch outbox-w2, night-022.mp4)

@@ -1,7 +1,7 @@
 # Night 27: Not Him Again
 
 - Goes out: Tuesday, Jan 5, 2027, 5:00 PM Pacific (2027-01-06 01:00 UTC) on YouTube and TikTok
-- Status: TikTok scheduled, YouTube open (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: TikTok scheduled, YouTube waits at vidIQ since Dec 26, 19:09 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 68.6 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 4af651c9-8619-46b9-851c-bee2f7c15c2c (named "Night 27 - Not Him Again")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/84f3ac1833055016d85b1e0418547a21d24ba1d7/night-027.mp4 (branch outbox-w2, night-027.mp4)

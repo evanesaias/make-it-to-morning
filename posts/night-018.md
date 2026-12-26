@@ -1,7 +1,7 @@
 # Night 18: The Search
 
 - Goes out: Friday, Jan 1, 2027, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
-- Status: TikTok scheduled, YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
+- Status: scheduled on YouTube (https://youtube.com/shorts/6wB_KtbrAS4) and TikTok, times read back on Dec 26, 2026 (Evan's yes of Dec 25)
 - Length: 73.2 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 70de6eaf-1aab-418d-a1de-04e472e7cf5e (named "Night 18 - The Search")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/22d887bdc1db21e9e8b1193a534e35e162ff0e4c/night-018.mp4 (branch outbox-w2, night-018.mp4)

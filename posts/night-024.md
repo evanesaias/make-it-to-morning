@@ -1,7 +1,7 @@
 # Night 24: Wave Back
 
 - Goes out: Monday, Jan 4, 2027, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
-- Status: TikTok scheduled, YouTube open (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: TikTok scheduled, YouTube waits at vidIQ since Dec 26, 19:09 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 69.1 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 241669da-8ff1-4a44-951d-a542d007e3ed (named "Night 24 - Wave Back")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/d5ae6f925b419add7d89f5fe848b1bbdfad67612/night-024.mp4 (branch outbox-w2, night-024.mp4)

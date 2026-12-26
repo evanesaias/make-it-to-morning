@@ -1,7 +1,7 @@
 # Night 26: Nobody Got Out
 
 - Goes out: Tuesday, Jan 5, 2027, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
-- Status: TikTok scheduled, YouTube open (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: TikTok scheduled, YouTube waits at vidIQ since Dec 26, 19:09 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 72.9 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: ece93545-2066-4530-a7ac-ecf333d57186 (named "Night 26 - Nobody Got Out")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/b37679729d7865a479fe19d609389144fd28191c/night-026.mp4 (branch outbox-w2, night-026.mp4)

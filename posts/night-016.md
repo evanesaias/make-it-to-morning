@@ -1,7 +1,7 @@
 # Night 16: The Dud
 
 - Goes out: Thursday, Dec 31, 2026, 12:00 AM Pacific (08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
-- Status: TikTok scheduled, YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
+- Status: scheduled on YouTube (https://youtube.com/shorts/HYHO7avl8fg) and TikTok, times read back on Dec 26, 2026 (Evan's yes of Dec 25)
 - Length: 74.6 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 3c82ce35-5894-45e4-a9ef-fcadbfdb894a (named "Night 16 - The Dud")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/7b32516759b6e16a7f896b52aad107f4e4f7918d/night-016.mp4 (branch outbox-w1, night-016.mp4)

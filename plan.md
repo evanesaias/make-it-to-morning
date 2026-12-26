@@ -18,32 +18,28 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - YouTube's bar for ad money goes up on February 1, 2027 for channels that are not in yet: 1,000 subscribers plus 8,000 watch hours in 365 days or 20 million Shorts views in 90 days (until then 4,000 hours or 10 million). The smaller step stays: 500 subscribers plus 3,000 hours or 3 million Shorts views, for memberships and Super Thanks. Source: https://support.google.com/youtube/answer/12843009 . Views in the Shorts feed do not count as watch hours, so the hours have to come from the long videos: give them the best stories and titles.
 - Subscribers are the slow part (19 from about 20,000 views). Give people a reason to come back for the next night, without breaking the loop.
 
-## Open uploads (first thing in every run after Dec 26, 2026, 18:45 UTC, 10:45 AM Pacific)
-YouTube takes 10 uploads a day from a channel that is not verified by phone, and on Dec 25 that was reached after Night 15. The videos below (ten since Dec 25, Nights 24 and 25 since Dec 26, 02:41 UTC) are waiting at vidIQ (status `submitted`, `waitingUntil` 2026-12-26 18:44 UTC). They go up by themselves then, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
-1. `vidiq_social_post_list` (free): is the YouTube one `completed`? Then `platformPostId` is the video ID.
-2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each). Send the tags from the post file in the same call, and for L1 and L2 also the description (`python3 studio/post_texts.py long-L1` writes it to a file): both were improved after the upload was handed in. The earliest first: L1 is due on Sunday, Dec 27.
-3. One `vidiq_user_videos` at the end: are all times and tags there? (Tags missing: `python3 studio/post_texts.py night-016` prints them; send them with the time.) Then set the status in the tables to `scheduled` and delete the row here.
+## Open uploads (first thing in every run after Dec 27, 2026, 19:00 UTC, 11:00 AM Pacific)
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone, and on Dec 26 that was reached at 19:08 UTC. The nine below were handed in after that, on Dec 26, 19:09 UTC, and wait at vidIQ (status `submitted`, `waitingUntil` 2026-12-27 18:59 UTC). They go up by themselves then, one every two minutes (a long video takes five), in the order they came in, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
+1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
+2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-023` prints them). The earliest first.
+3. One `vidiq_user_videos` at the end: are all times and tags there? Then set the status in the tables to `scheduled` and delete the row here.
 4. If one still waits, leave it. If one says `failed` with `limitReached`: send that destination again with all its settings and `allowDeferral` true (see "Posting" in log.md). Never a new draft.
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
 |---|---|---|---|
-| L2 | 2027-01-03T23:00:00Z | 0bb3cdcd-79f4-4129-af9d-757763e02fe7 | 59dbd408-34d1-457c-ab9b-ec35b3f43b72 |
-| Night 23 | 2027-01-04T01:00:00Z | bf3095a8-da9c-47c8-a040-a2ec86bbf53c | a6ef31f0-e821-403e-8b80-8be39079da77 **draft** since Dec 26, 07:48 UTC |
-| Night 24 | 2027-01-04T08:00:00Z | bb64de60-90bb-4141-bf9a-622f3ab67812 | 522575e9-4d0f-4bd4-93cc-1f50ffee03b0 **draft** since Dec 26, 07:48 UTC |
-| Night 25 | 2027-01-05T01:00:00Z | d698c74a-e12b-462a-af68-f02da1c29a45 | c6ad74e5-74ad-433b-9bd9-d902d51b3172 **draft** since Dec 26, 07:48 UTC |
-| Night 26 | 2027-01-05T08:00:00Z | b13afddf-373d-48d6-9c77-61a58aed1875 | be81937e-bc59-4da9-b3bf-07c1d6a3d6e0 **draft**: not published yet (Dec 26, 10:20 UTC) |
-| Night 27 | 2027-01-06T01:00:00Z | 14f3994f-d127-4d52-8f48-007715a43ef2 | 05680cdd-6eb3-4799-aed9-0a4fb1dde3dd **draft**: not published yet (Dec 26, 10:41 UTC) |
-| Night 28 | 2027-01-06T08:00:00Z | 96b2945d-b973-40cc-ad0b-b2bf633fc54a | 6b74db2c-5da3-452c-9b87-a2c269958e1f **draft**: not published yet (Dec 26, 18:18 UTC) |
-| Night 29 | 2027-01-07T01:00:00Z | 078816ba-87ac-4016-9cb4-9b51f29ebede | e87e34f7-c9ee-46ef-88bd-096d0641e6f2 **draft**: not published yet (Dec 26, 18:53 UTC) |
-| L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 **draft**: nobody has published it yet |
-| L4 | 2027-01-17T23:00:00Z | cea4a2d8-8345-465b-904d-8d0bdfeae1f7 | 94944b6f-cbaa-4147-9f60-f8dae05d3f37 **draft**: nobody has published it yet |
+| Night 23 | 2027-01-04T01:00:00Z | bf3095a8-da9c-47c8-a040-a2ec86bbf53c | a6ef31f0-e821-403e-8b80-8be39079da77 |
+| Night 24 | 2027-01-04T08:00:00Z | bb64de60-90bb-4141-bf9a-622f3ab67812 | 522575e9-4d0f-4bd4-93cc-1f50ffee03b0 |
+| Night 25 | 2027-01-05T01:00:00Z | d698c74a-e12b-462a-af68-f02da1c29a45 | c6ad74e5-74ad-433b-9bd9-d902d51b3172 |
+| Night 26 | 2027-01-05T08:00:00Z | b13afddf-373d-48d6-9c77-61a58aed1875 | be81937e-bc59-4da9-b3bf-07c1d6a3d6e0 |
+| Night 27 | 2027-01-06T01:00:00Z | 14f3994f-d127-4d52-8f48-007715a43ef2 | 05680cdd-6eb3-4799-aed9-0a4fb1dde3dd |
+| Night 28 | 2027-01-06T08:00:00Z | 96b2945d-b973-40cc-ad0b-b2bf633fc54a | 6b74db2c-5da3-452c-9b87-a2c269958e1f |
+| Night 29 | 2027-01-07T01:00:00Z | 078816ba-87ac-4016-9cb4-9b51f29ebede | e87e34f7-c9ee-46ef-88bd-096d0641e6f2 |
+| L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 |
+| L4 | 2027-01-17T23:00:00Z | cea4a2d8-8345-465b-904d-8d0bdfeae1f7 | 94944b6f-cbaa-4147-9f60-f8dae05d3f37 |
 
-**Extra 1 and Night 7 are done (Dec 26, 19:12 UTC).** Evan asked for a new Short on every channel to go out next, so Extra 1 (https://youtu.be/Xkww43pSEUk) has Night 7's old slot, Dec 27, 01:00 UTC, and Night 7 (https://youtu.be/00i5DMpaXhY) goes out on Feb 2, 2027, 01:00 UTC, on YouTube and TikTok. Read back. Nights 23, 24 and 25 were taken out of the line for it and are drafts: their YouTube parts still have to be published. L1 is up too, so the drafts below may go into the line now, earliest first. Ten uploads went up on Dec 26 between 18:44 and 19:08 UTC, so YouTube probably takes the next ones on Dec 27 from about 18:45 UTC. vidIQ sends one every two minutes, in the order they came in.
+**The line is open again (Dec 26, 19:10 UTC).** L1, L2, Extra 1 and Nights 16 to 22 are up, with their times and tags, read back. So a finished video is handed in right away again, YouTube and TikTok together (YouTube with `allowDeferral` true), and gets a row here. Nothing is kept back as a draft any more. Only if a video is due in less than two days: count how many are waiting, because number eleven goes up a day later. Ten a day are enough for everything (about 130 uploads until January 17).
 
-**L1 goes first (rule since Dec 26, 02:45 UTC).** Twelve are waiting now, and YouTube takes ten a day: all of them are tried again on Dec 26 at 18:44 UTC, and whatever is refused then waits another day. Nobody knows for sure in which order vidIQ sends them, and L1 is due on Sunday, Dec 27, 23:00 UTC. So until L1 is on YouTube, put nothing more into that line:
-- A Short finished before that: make the draft with both destinations as usual, but publish only its TikTok part (`vidiq_social_post_publish` with `publicationIds`). A long video: only make the draft. Add a row here with "draft" behind the publicationId. The next run after L1 is up publishes the YouTube part (read the draft again first for its new revision) and sets the time once it has a video ID.
-- The Shorts run that starts on Dec 26 at 9:17 AM Pacific is still working at 10:45 AM: look at this list again at the end of it. If L1 was refused that day, it is tried again on Sunday, Dec 27, about 18:45 UTC (10:45 AM Pacific), so a run has to set its time between then and 3:00 PM Pacific. Too late for that: next free time, and note it in the table.
-- After that ten a day are enough for everything (about 135 uploads until January 17), as long as each run looks here first.
+**Extra 1 and Night 7 are done (Dec 26, 19:12 UTC).** Evan asked for a new Short on every channel to go out next, so Extra 1 (https://youtu.be/Xkww43pSEUk) has Night 7's old slot, Dec 27, 01:00 UTC, and Night 7 (https://youtu.be/00i5DMpaXhY) goes out on Feb 2, 2027, 01:00 UTC, on YouTube and TikTok.
 
 ## How a building run works
 1. Pull `main`. Take the two lowest nights with status `todo` (or `building` for more than 3 hours). Set them to `building <UTC time>` and push at once. If the push is refused, pull and pick again: another run may be working.
@@ -60,9 +56,9 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | No. | Sunday | Story | Status |
 |---|---|---|---|
 | L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | scheduled |
-| L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | YouTube waits in vidIQ (see "Open uploads") |
-| L3 | Jan 10 | Life raft: 6 nights on the open ocean, and every night the same ship comes back ("The Same Ship") | finished; its YouTube upload is a draft at vidIQ and waits until L1 is up (see "Open uploads") |
-| L4 | Jan 17 | Zombie week: 5 nights with the government's own zombie rules, which the CDC really wrote in 2011 ("The Slowest Parade") | finished; its YouTube upload is a draft at vidIQ and waits until L1 is up (see "Open uploads") |
+| L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | scheduled |
+| L3 | Jan 10 | Life raft: 6 nights on the open ocean, and every night the same ship comes back ("The Same Ship") | YouTube waits in vidIQ (see "Open uploads") |
+| L4 | Jan 17 | Zombie week: 5 nights with the government's own zombie rules, which the CDC really wrote in 2011 ("The Slowest Parade") | YouTube waits in vidIQ (see "Open uploads") |
 | L5 | Jan 24 | Lost in the desert: 4 nights to the highway | todo |
 | L6 | Jan 31 | The light in the blizzard: the whole story behind Night 1 | todo |
 
@@ -105,10 +101,10 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 25 | Jan 4, 5:00 PM | Tornado siren in the dark | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car (true story: 34 cars in Maryland) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
-| 27 | Jan 5, 5:00 PM | Swallowed by a grain bin (Carl) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
-| 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river (the beaver) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
-| 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats (the long way) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
+| 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car (true story: 34 cars in Maryland) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 27 | Jan 5, 5:00 PM | Swallowed by a grain bin (Carl) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river (the beaver) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats (the long way) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | todo |
 | 31 | Jan 7, 5:00 PM | Lightning on an open ridge | todo |
 

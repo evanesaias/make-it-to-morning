@@ -1,7 +1,7 @@
 # Night 19: The Door
 
 - Goes out: Friday, Jan 1, 2027, 5:00 PM Pacific (Jan 2, 01:00 UTC), YouTube and TikTok
-- Status: TikTok scheduled, YouTube waits in vidIQ (see "Open uploads" in plan.md; Evan's yes of Dec 25)
+- Status: scheduled on YouTube (https://youtube.com/shorts/FG-8mM4vNew) and TikTok, times read back on Dec 26, 2026 (Evan's yes of Dec 25)
 - Length: 65.9 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: e38daa94-6fdf-4dca-a307-f4a1af5b3dd3 (named "Night 19 - The Door")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/22d887bdc1db21e9e8b1193a534e35e162ff0e4c/night-019.mp4 (branch outbox-w2, night-019.mp4)
