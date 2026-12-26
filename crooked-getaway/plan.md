@@ -19,7 +19,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 - Nobody looks at a video between the run that makes it and the public, so the checks in GUIDE.md are the last ones. If something is not good enough, leave it `todo`.
 - If the time of a video has passed or is less than an hour away, use the next free time and write it here. If YouTube refuses more uploads that day, do the earliest first and finish in the next run.
 - If he asks for a change to the look or the voice, write it in GUIDE.md and use it in every later video.
-- To check once, by the first run after CS01 (Dec 25, 7:00 PM Central): is it public, and does `vidiq_video_comments` answer? An error means comments are off, which usually means the channel is set as made for kids, and then it cannot earn from most ads. In that case tell Evan in one sentence: YouTube Studio, Settings, Channel, Advanced settings, "No, set this channel as not made for kids". Write the answer here and delete this line.
+- Checked Dec 26, 2026: CS01 went public on time and its comments can be read (an empty list, no error), so the channel is not set as made for kids.
 
 ## Asked
 - Dec 25, 2026, by the run that built CL01: sent him CS01, CS02 and CL01 with titles and times and asked: is week 1 approved, and are the look and the voice right? That run was started with the instruction to schedule nothing before his yes in its own conversation, so it did NOT schedule CL01 (ready, not on YouTube yet, due Jan 1, 3:00 PM Central). Check `vidiq_social_post_list` before anybody schedules it. ANSWERED the same day in the Make It To Morning chat: he wants every finished video scheduled without being asked. CL01 is on YouTube since Dec 25 (https://youtu.be/3xr4tbBXyfo, private, goes public Jan 2, 7:00 PM Central). Nobody may upload it again, also not after a yes in the other chat.
@@ -36,8 +36,8 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
-| CS03 | Dec 31, 2026, 7:00 PM | Dillinger and the pistol that may have been wood, 1934 (sources disagree: say so) | building 2026-12-26 02:40 UTC |
-| CS04 | Jan 4, 2027, 7:00 PM | Mister 880: the worst counterfeiter who could not be caught, 1938 to 1948 | building 2026-12-26 02:40 UTC |
+| CS03 | Dec 31, 2026, 7:00 PM | Dillinger and the pistol that may have been wood, 1934 (sources disagree: say so) | scheduled |
+| CS04 | Jan 4, 2027, 7:00 PM | Mister 880: the worst counterfeiter who could not be caught, 1938 to 1948 | scheduled |
 | CL02 | Jan 9, 2027, 7:00 PM | The escape from Alcatraz, 1962 | todo |
 
 ## Week 3: Jan 7, 2027 to Jan 15, 2027
