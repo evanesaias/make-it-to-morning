@@ -13,9 +13,9 @@ assert all(b - a > .2 for a, b in zip(STARTS, STARTS[1:])), [(f.__name__, round(
 D = 1440
 KEYS = [(0, 900), (CS[1], 960), (S0('n1b') - .080, 1078), (S0('n1c'), 1105), (S0('n1d') - .102, 1120), (S0('n1d') - .100, 1140), (S0('n1e'), 1160), (T_BLACKOUT, 1200), (S0('n1f'), 1225), (S0('n1h'), 1262), (S0('n1i'), 1330), (CS[2] - .002, D + 40),
         (CS[2], D + 1080), (S0('n2b') - .1, D + 1140), (S0('n2c') - .152, D + 1200), (S0('n2c') - .150, D + 1290), (S0('n2d'), D + 1300), (S0('n2f'), D + 1322), (S0('n2g'), D + 1345), (S0('n2j'), D + 1380), (CS[3] - .002, D + 1400),
-        (CS[3], 2 * D + 1200), (S0('n3b'), 2 * D + 1260), (S0('n3c'), 2 * D + 1290), (S0('n3d'), 2 * D + 1400), (S0('n3e'), 2 * D + 1500), (S0('n3g'), 2 * D + 1506), (S0('n3i'), 2 * D + 1530), (CS[4] - .002, 2 * D + 1545),
+        (CS[3], 2 * D + 1200), (S0('n3b'), 2 * D + 1275), (S0('n3c'), 2 * D + 1290), (S0('n3d') - .1, 2 * D + 1360), (A('n3d', 7) - .3, 2 * D + 1531), (S0('n3e'), 2 * D + 1538), (S0('n3g'), 2 * D + 1542), (S0('n3i'), 2 * D + 1552), (CS[4] - .002, 2 * D + 1565),
         (CS[4], 3 * D + 1140), (S0('n4b'), 3 * D + 1170), (A('n4f', 1), 3 * D + 1440), (S0('n4i'), 3 * D + 1470), (S0('n4j'), 3 * D + 1490), (S0('n4m'), 3 * D + 1530), (CS[5] - .002, 3 * D + 1532),
-        (CS[5], 4 * D + 1050), (S0('n5b'), 4 * D + 1080), (S0('n5d'), 4 * D + 1090), (S0('n5e'), 4 * D + 1100), (S0('n5f') - .102, 4 * D + 1140), (S0('n5f') - .100, 4 * D + 1290), (S0('n5h'), 4 * D + 1330), (A('n5j', 1), 4 * D + 1440), (A('n5j', 7), 4 * D + 1560), (A('n5j', 14), 4 * D + 1620), (S0('n5k'), 4 * D + 1640), (S0('n5m'), 4 * D + 1690), (S0('n5n'), 4 * D + 1740), (S0('n5p'), 4 * D + 1790), (S0('n5q'), 4 * D + 1800), (S0('n5s'), 4 * D + 1838), (S0('n6a'), 4 * D + 1862), (S1('n6a'), 4 * D + 1866), (S0('d1'), 4 * D + 1870), (S0('n6b'), 4 * D + 1880), (S0('n6e') - .4, 4 * D + 1950), (TOTAL, 4 * D + 1960)]
+        (CS[5], 4 * D + 1050), (S0('n5b'), 4 * D + 1080), (S0('n5d'), 4 * D + 1090), (S0('n5e'), 4 * D + 1100), (S0('n5f') - .102, 4 * D + 1140), (S0('n5f') - .100, 4 * D + 1290), (S0('n5h'), 4 * D + 1330), (A('n5j', 1), 4 * D + 1440), (A('n5j', 7), 4 * D + 1560), (A('n5j', 14), 4 * D + 1620), (S0('n5k'), 4 * D + 1660), (S0('n5m') - .14, 4 * D + 1760), (S0('n5n') - .12, 4 * D + 1761), (S0('n5p'), 4 * D + 1812), (S0('n5q'), 4 * D + 1818), (S0('n5s'), 4 * D + 1842), (S0('n6a'), 4 * D + 1862), (S1('n6a'), 4 * D + 1866), (S0('d1'), 4 * D + 1870), (S0('n6b'), 4 * D + 1880), (S0('n6e') - .4, 4 * D + 1950), (TOTAL, 4 * D + 1960)]
 KEYS = sorted(KEYS); minute = clock(KEYS)
 def label(t):
     n = max([k for k, q in CS.items() if t >= q - .01], default=1)
@@ -32,8 +32,8 @@ def hud4(c, t, a, left=1.0, right=1.0):
         x0 = chip4(c, W - 44, num, t, k, mode, new)
         if T_BITE + .9 < t < T_CURE + 3.5: human4(c, x0 - 16, human(t), t, ease((t - T_BITE - .9) / .3) * (1 - ease((t - T_CURE - 3.1) / .4)))
     if a < .999: g = c.pop_group(); c.set_source(g); c.paint_with_alpha(a)
-NOHUD = {'s_hundred', 's_rules0', 's_crash', 's_every', 's_bitten', 's_title'}
-NOLEFT = {'card1', 'card2', 'card3', 'card4', 'card5', 's_sneeze', 's_leave', 's_onebite', 's_pentagon', 's_two', 's_dontstop'}      # no clock: a card, another day, or a thing that is explained
+NOHUD = {'s_officers', 's_hundred', 's_rules0', 's_crash', 's_every', 's_bitten', 's_title'}
+NOLEFT = {'s_hour', 's_six', 'card1', 'card2', 'card3', 'card4', 'card5', 's_sneeze', 's_leave', 's_onebite', 's_pentagon', 's_two', 's_dontstop'}      # no clock: a card, another day, or a thing that is explained
 NORIGHT = {'card1', 'card2', 'card3', 'card4', 'card5', 's_sneeze', 's_leave', 's_phones', 's_onebite', 's_pentagon'}
 END_HUD = S0('n6e') - .45
 def draw(c, t):

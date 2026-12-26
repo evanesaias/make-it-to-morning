@@ -17,11 +17,13 @@ def grad(c, x0, y0, x1, y1, stops):
     g = cairo.LinearGradient(x0, y0, x1, y1)
     for p, col, *a in stops: g.add_color_stop_rgba(p, *(rgb(col) if isinstance(col, str) else col), a[0] if a else 1)
     c.set_source(g)
-_cache = {}
+_cache = {}; KEEP = 800e6      # bytes of still pictures one process may hold; without a limit L4 grew to 2.4 GB, and two processes draw at the same time
 def once(key, w, h, draw, alpha=True):
-    """Draw a still picture one time and keep it."""
-    if key not in _cache: s, c = surface(w, h, alpha); draw(c); _cache[key] = s
-    return _cache[key]
+    """Draw a still picture one time and keep it (the ones not used for the longest time go first when there are too many)."""
+    if key in _cache: s = _cache.pop(key); _cache[key] = s; return s
+    s, c = surface(w, h, alpha); draw(c); _cache[key] = s
+    while len(_cache) > 1 and sum(q.get_stride() * q.get_height() for q in _cache.values()) > KEEP: del _cache[next(iter(_cache))]
+    return s
 
 # ---------------- light and weather ----------------
 def night(c, a, holes=(), col=(.02, .025, .10)):

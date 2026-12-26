@@ -4,7 +4,7 @@
 N, R, D, G, Z = 'narrator', 'radio', 'doctor', 'gary', 'zgary'
 H = 'hush'      # the narrator again, slower
 CAST = {'narrator': ('am_michael', 1.10, 1.0), 'hush': ('am_michael', 0.95, 1.0), 'radio': ('bm_george', 1.0, 1.0), 'doctor': ('af_heart', 1.0, 1.0), 'gary': ('am_puck', 0.94, 1.0), 'zgary': ('am_puck', 0.62, 0.80)}
-SAYS = {"millers'": ('mˈɪlɚz', 'M IH L ER Z'), 'hummed': ('hˈʌmd', 'HH AH M D'), 'letteray': ('ˈeɪ', 'EY')}
+SAYS = {"millers'": ('mˈɪlɚz', 'M IH L ER Z'), 'hummed': ('hˈʌmd', 'HH AH M D'), 'letteray': ('ˈeɪ', 'EY'), 'cannoun': ('kˈæn', 'K AE N')}      # 'can opener': without this the voice says it like "I can open"
 LINES = [
  ('h1',    N, "There are a hundred zombies outside your house. [.25] And the government has real rules for that."),
  ('h2',    N, "The {CDC|c d c} wrote them in {2011.|twenty eleven.} So many people wanted to read them, the website crashed."),
@@ -15,14 +15,14 @@ LINES = [
  ('n1b',   N, "So now it's you, and a hundred zombies. The good news: they're slow. [.25] The bad news: they don't stop."),
  ('n1c',   N, "And one bite is enough. You don't turn right away. [.25] It takes until sunrise."),
  ('n1d',   N, "So you get out the list. Water. One gallon, per person, per day. A flashlight. A radio. A whistle, to call for help. And a bar of soap. [.35] You look for the part about weapons. [.6] There's a towel."),
- ('n1e',   N, "And food that you don't have to cook. You've got thirty cans of soup. [.15] And one can opener. [.75] It's electric."),
+ ('n1e',   N, "And food that you don't have to cook. You've got thirty cans of soup. [.15] And one {can|cannoun} opener. [.75] It's electric."),
  ('n1f',   N, "So dinner is a glass of water. But first, you wash your hands. Twenty seconds. The {CDC|c d c} says: hum the birthday song, twice. [.2] So you hum."),
  ('n1g',   N, "That second part, [.2] wasn't you."),
  ('n1h',   N, "You look out of the window. They've stopped walking. All over town, they just stand there. Three at the flagpole. Two at the pond. One, all alone, on the library steps. [.4] And four, right at the mailbox, in front of your house."),
  ('n1i',   N, "And far away, something is playing a song. [.5] Very, [.5] very slowly."),
 
  ('n2a',   N, "Night two. You've tried to open the soup with a spoon. With a shoe. [.3] With kindness."),
- ('n2b',   N, "The Millers next door must have a can opener. And you've noticed something. When it gets dark, every zombie goes back to the same spot. [.2] So at night, you know exactly where they are."),
+ ('n2b',   N, "The Millers next door must have a {can|cannoun} opener. And you've noticed something. When it gets dark, every zombie goes back to the same spot. [.2] So at night, you know exactly where they are."),
  ('n2c',   N, "Twenty feet. [.35] Fine. [.6] Nineteen feet. [.9] Not fine."),
  ('n2d',   N, "Halfway across the lawn, something's chewing. [.6] It's Gary, your other neighbor. [.2] He's eating your hedge."),
  ('n2e',   N, "The Pentagon has a zombie plan, too. It was only for practice. But it lists eight kinds of zombies, and one of them is vegetarian. [.25] It even tells you what they say. It isn't brains."),

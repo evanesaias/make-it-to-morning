@@ -59,13 +59,13 @@ def drum4(c, x, y, r, hit=0.0, rot=0.0, lit=None, side=False, shake=0.0):
 def mallet4(c, x, y, L_, rot=0.0):
     """A drum stick with a big soft head; x, y: where the hand holds it."""
     ink = inkk(); c.save(); c.translate(x, y); c.rotate(rot); line(c, [(0, L_ * .22), (0, -L_ * .74)], L_ * .13, ink); line(c, [(0, L_ * .22), (0, -L_ * .74)], L_ * .065, Q('D9A05A')); oval(c, 0, -L_ * .86, L_ * .22, L_ * .19); fill_stroke(c, Q('FFF6E9'), L_ * .055, ink); oval(c, -L_ * .06, -L_ * .91, L_ * .07, L_ * .05); fillc(c, (1, 1, 1), .8); c.restore()
-def drummer(c, x, y, s, t, beat=0.0, walk=None, facing=1, mood='calm', look=(.5, 0), lean=0.0, arm=1.0, bob=0.0, **k):
-    """Him with the drum on his belly, from the side. beat: 1 right on the hit, falling to 0; arm 0: it hangs down."""
-    ph = walk; feet = None
+def drummer(c, x, y, s, t, beat=0.0, walk=None, facing=1, mood='calm', look=(.5, 0), lean=0.0, arm=1.0, bob=0.0, sw=None, **k):
+    """Him with the drum on his belly, from the side. beat: 1 right on the hit, falling to 0 (the skin); sw: the stick, 1 on the skin, 0 raised behind his shoulder (never in front of his face); arm 0: it hangs down."""
+    ph = walk; feet = None; sw = beat if sw is None else sw
     if walk is not None: st = .12; feet = ((st * math.cos(ph) * facing, -.055 * max(0, math.sin(ph))), (-st * math.cos(ph) * facing, -.055 * max(0, -math.sin(ph)))); bob = s * .016 * abs(math.sin(ph))
-    up = (1 - beat) * arm; hx, hy = facing * lerp(.18, .10, up), lerp(.10, -.06, up) if arm > .02 else .22; hx = lerp(facing * -.02, hx, arm); hy = lerp(.27, hy, arm)
+    up = 1 - sw; hx, hy = lerp(.095, -.235, up), lerp(.120, -.030, up) + .20 * math.sin(math.pi * up); hx = facing * lerp(-.02, hx, arm); hy = lerp(.27, hy, arm)
     r = him4(c, x, y - bob, s, t, facing, hands=((facing * .24, .10), (hx, hy)), feet=feet, lean=lean, mood=mood, look=look, ribbon=1.0, **k); sh = r['shoulder']; dx, dy, R_ = sh[0] + facing * s * .235, sh[1] + s * .155, s * .205; line(c, [(sh[0] - s * .05, sh[1] + s * .02), (dx, dy - R_ * .6)], s * .030, inkk()); line(c, [(sh[0] - s * .05, sh[1] + s * .02), (dx, dy - R_ * .6)], s * .015, Q('F6F2E8')); drum4(c, dx, dy, R_, beat, .02 * math.sin(t * 5)); head(c, r['head'][0], r['head'][1], r['r'], mood=mood, look=look, halo=False, **{a: b for a, b in k.items() if a in ('blink', 'talk', 'tilt')})
-    h = (sh[0] + hx * s, sh[1] + hy * s); a = (sh[0], sh[1] + s * .045); e = joint(*a, *h, s * .13, s * .13, facing); w = s * .050; limb(c, [a, e, h], w * 1.75); limb(c, [a, e, h], w * .98, TEAL); rot = facing * lerp(1.15, -.35, up) if arm > .02 else facing * 2.9; rot = lerp(facing * 2.8, rot, arm); mallet4(c, h[0], h[1], s * .24, rot); c.new_path(); c.arc(*h, w * .80, 0, 2 * math.pi); fill_stroke(c, EMBER, w * .42)
+    h = (sh[0] + hx * s, sh[1] + hy * s); a = (sh[0], sh[1] + s * .045); e = joint(*a, *h, s * .13, s * .13, facing if sw * arm > .45 or arm < .5 else -facing); w = s * .050; limb(c, [a, e, h], w * 1.75); limb(c, [a, e, h], w * .98, TEAL); rot = facing * lerp(2.8, lerp(1.35, -.60, min(1, up * 1.45)), arm); mallet4(c, h[0], h[1], s * .24, rot); c.new_path(); c.arc(*h, w * .80, 0, 2 * math.pi); fill_stroke(c, EMBER, w * .42)
     if HURT[0] > .5: bandage(c, h[0], h[1], s * .040, rot)
     return r
 
@@ -163,7 +163,7 @@ def sheet4(c, x, y, w, who='millers', rot=0.0, mag=0, k=1.0, extra=None, printed
         else:      # one place, one name: Mrs. Pike, him, Gary
             pl, pic, wn, wp, col = {'pike': ('THE PARK BENCH', 'bench', 'WALTER', 'cat', '7A5AB0'), 'him': ('THE COUCH', 'couch', 'ME', 'me', 'E8582E'), 'gary': ('THE HEDGE', 'hedge', 'THE GUY', 'me', '2A7A3A')}[who]; c.select_font_face('Lilita One'); text(c, 'IF SOMETHING HAPPENS, WE MEET', 500, 130, 58, rgb('5A6A8A')); text(c, 'WHERE?', 76, 290, 72, rgb('5A6A8A'), align='l'); text(c, 'WHO?', 76, 800, 72, rgb('5A6A8A'), align='l'); [(rr(c, 70, yy, 860, 340, 18), c.set_source_rgba(*rgb('5A6A8A'), .55), c.set_line_width(6), c.stroke()) for yy in (330, 840)]
             def f(c):
-                pic4(c, pic, 250, 610, 230, 7); crtext(c, pl, 645, 535, 104 if len(pl) < 11 else 74, col, seed=8)
+                pic4(c, pic, 232, 602, 190 if pic == 'hedge' else 215, 7); crtext(c, pl, 660, 535, 92 if len(pl) < 11 else 70, col, seed=8)
                 if wp == 'cat': pic4(c, 'cat', 250, 1120, 300, 9); crtext(c, wn, 645, 1040, 118, col, seed=10)
                 elif who == 'him': stick4(c, 250, 1160, 300, '2BB5A8', seed=11, round_=True); crtext(c, 'ME', 645, 1060, 180, col, seed=12)
                 else: stick4(c, 240, 1160, 300, '2BB5A8', seed=13, round_=True); crtext(c, 'THE GUY', 650, 990, 116, col, seed=14); crtext(c, 'NEXT DOOR', 650, 1110, 104, col, seed=15)
@@ -188,7 +188,7 @@ def goner4(c, x, y, w, t=0.0, which=0, k=1.0, scroll=0.0):
     def para(yy, seed, n=3): R = random.Random(seed); [(rr(c, -660, yy + i * 54, 1320 * (R.uniform(.82, 1) if i < n - 1 else R.uniform(.3, .6)), 20, 10), fillc(c, 'B8C0D4', .8)) for i in range(n)]
     c.translate(0, -scroll); para(-350, 1, 2); text(c, 'First aid supplies', -660, -160, 74, rgb('2F6BD8'), align='l'); text(c, '(although', -660, -50, 82, ink, align='l'); mk = ease(clamp(k)) if which == 0 else 1; x0 = -660 + tw('(although ', 82)
     if mk > .01: rr(c, x0 - 12, -128, (tw("you're a goner", 82) + 24) * mk, 108, 18); fillc(c, 'FFD23D')
-    text(c, "you're a goner", x0, -50, 82, ink, align='l'); text(c, 'if a zombie bites you, you can use', -660, 60, 82, ink, align='l'); text(c, 'these supplies for basic cuts.)', -660, 166, 82, ink, align='l'); para(250, 5, 3); para(470, 6, 4); para(740, 7, 3); text(c, 'Never fear', -660, 990, 74, rgb('2F6BD8'), align='l'); para(1040, 8, 2); text(c, '... and how', -660, 1230, 88, ink, align='l'); x1 = -660 + tw('... and how ', 88); mk = ease(clamp(k)) if which == 1 else 0
+    text(c, "you're a goner", x0, -50, 82, ink, align='l'); text(c, 'if a zombie bites you, you can use', -660, 60, 82, ink, align='l'); text(c, 'these supplies to treat basic cuts', -660, 166, 82, ink, align='l'); text(c, 'and lacerations ...', -660, 272, 82, ink, align='l'); para(340, 5, 2); para(470, 6, 4); para(740, 7, 3); text(c, 'Never fear', -660, 990, 74, rgb('2F6BD8'), align='l'); para(1040, 8, 2); text(c, '... and how', -660, 1230, 88, ink, align='l'); x1 = -660 + tw('... and how ', 88); mk = ease(clamp(k)) if which == 1 else 0
     if mk > .01: rr(c, x1 - 12, 1146, (tw('patients', 88) + 24) * mk, 114, 18); fillc(c, '8CF0B0')
     text(c, 'patients', x1, 1230, 88, ink, align='l'); text(c, 'can best be treated.', -660, 1340, 88, ink, align='l'); para(1410, 9, 3); c.restore(); c.restore()
 def note4(c, x, y, w, rot=0.0, k=1.0):
@@ -224,7 +224,7 @@ def kitchen4(c, t, kind='his', x=960, y=540, z=1.0, rot=0.0, outside=None, actor
         wx, wy, ww, wh = KW; c.save(); c.rectangle(wx - 4, wy - 4, ww + 8, wh + 8); c.clip()
         if outside: c.save(); c.translate(wx + ww / 2, wy + wh / 2); q = max(ww / W, wh / H) * 1.06; c.scale(q, q); c.translate(-W / 2, -H / 2); outside(c); c.restore()
         else: grad(c, 0, wy, 0, wy + wh, ((0, OC[tod]['sky'][1]), (1, OC[tod]['sky'][3]))); c.paint(); (c.save(), c.translate(wx + ww / 2, wy + wh), c.scale(.42, .42), blit(c, far4(tod), -1500, -560), c.restore())
-        c.restore(); blit(c, kitchen_still(kind), 0, 0)
+        c.restore(); c.rectangle(-40, -40, 2380, 48); fillc(c, Q(KIT[kind]['wall'])); c.rectangle(-40, 1070, 2380, 60); fillc(c, Q(KIT[kind]['floor'])); blit(c, kitchen_still(kind), 0, 0)
         if sheet: sheet4(c, FX + 14, FY - FH * .38, 236, sheet, .03, {'his': 2, 'miller': 0, 'gary': 1}[kind])
         for s_ in sheets: s_(c)
         if actors: actors(c)
@@ -272,7 +272,7 @@ def river4(c, t, tod='mist', x=960, y=540, z=1.0, broken=1.0, ribbon=1.0, back=N
         with light_(tod):
             ink = inkk(); c.new_path(); c.move_to(-400, 560); [c.line_to(q, 556 + 9 * math.sin(q * .008)) for q in range(-400, 2341, 40)]; c.line_to(2340, 700); c.line_to(-400, 700); c.close_path(); fillc(c, Q('3F6A4A')); [tpine4(c, q, 566 + 6 * math.sin(q), 150 + 60 * math.sin(q * 1.7)) for q in range(-380, 2330, 118)]
             if back: back(c)
-            grad(c, 0, 610, 0, 900, ((0, Q('8FC4D8')), (.5, Q('3E7A9A')), (1, Q('1E4A6A')))); c.rectangle(-400, 610, 2740, 420); c.fill(); [line(c, [((q * 137 + t * v * 60) % 2800 - 420, 630 + (q * 53) % 250), ((q * 137 + t * v * 60) % 2800 - 420 + 60 + (q * 31) % 110, 630 + (q * 53) % 250)], 4 + (q % 3), mix(Q('8FC4D8'), (1, 1, 1), .5), .5) for q in range(34) for v in (1 + (q % 3) * .4,)]
+            grad(c, 0, 610, 0, 900, ((0, Q('8FC4D8')), (.5, Q('3E7A9A')), (1, Q('1E4A6A')))); c.rectangle(-400, 610, 2740, 640); c.fill(); [line(c, [((q * 137 + t * v * 60) % 2800 - 420, 630 + (q * 53) % 250), ((q * 137 + t * v * 60) % 2800 - 420 + 60 + (q * 31) % 110, 630 + (q * 53) % 250)], 4 + (q % 3), mix(Q('8FC4D8'), (1, 1, 1), .5), .5) for q in range(34) for v in (1 + (q % 3) * .4,)]
             # the bridge: two rows of posts, planks that stop
             by = 690
             for i in range(9):
@@ -340,7 +340,7 @@ def chip4(c, x1, n, t, a=1.0, mode='zombies', bump=0.0, total=100):
 def human4(c, x1, v, t, a=1.0):
     """How much of him is still human, 100 to 0."""
     if a <= .01: return
-    v = clamp(v, 0, 100); lab, num = 'HUMAN', f'{int(round(v))}%'; w1 = tw(lab, 34); w = 32 + w1 + 16 + 170 + 14 + 96 + 22; x0 = x1 - w; low = v < 25; c.push_group(); rr(c, x0, 34, w, 68, 34); c.set_source_rgba(*INK, .82); c.fill(); text(c, lab, x0 + 32, 80, 34, PAPER, align='l'); bx = x0 + 32 + w1 + 16; rr(c, bx, 54, 170, 28, 14); c.set_source_rgba(1, 1, 1, .16); c.fill(); q = v / 100; col = mix(rgb('7FC46A'), rgb('FFC23D'), ease(q)) if not (low and int(t * 3) % 2) else rgb('E8354A')
+    v = clamp(v, 0, 100); lab, num = 'HUMAN', f'{int(round(v))}%'; w1 = tw(lab, 34); w = 32 + w1 + 16 + 170 + 14 + 96 + 22; x0 = x1 - w; low = v < 25; c.push_group(); rr(c, x0, 34, w, 68, 34); c.set_source_rgba(*INK, .82); c.fill(); text(c, lab, x0 + 32, 80, 34, PAPER, align='l'); bx = x0 + 32 + w1 + 16; rr(c, bx, 54, 170, 28, 14); c.set_source_rgba(1, 1, 1, .16); c.fill(); q = v / 100; col = mix(rgb('7FC46A'), rgb('FFC23D'), ease(q)) if not (low and v > .6 and int(t * 3) % 2) else rgb('E8354A')
     if q > .01: rr(c, bx, 54, max(28 * min(1, q * 8), 170 * q), 28, 14); fillc(c, col)
     text(c, num, bx + 184, 82, 40, col, align='l'); g = c.pop_group(); c.set_source(g); c.paint_with_alpha(a)
 def tag3(c, s, x, y, size, k=1.0, col=INK, bg=PAPER, rot=0.0, lw=11):

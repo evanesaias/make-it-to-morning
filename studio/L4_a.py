@@ -220,10 +220,10 @@ def hnote(c, x, y, s, col, a=1.0, two=False):
     c.push_group(); (line(c, [(x + s * .26, y), (x + s * .26, y - s * 1.1), (x + s * .70, y - s * .86)], s * .24, INK)); c.new_path(); c.save(); c.translate(x, y); c.rotate(-.35); c.scale(1.25, .9); c.arc(0, 0, s * .32, 0, 2 * math.pi); c.restore(); c.set_source_rgb(*INK); c.set_line_width(s * .20); c.stroke_preserve(); c.fill(); line(c, [(x + s * .26, y), (x + s * .26, y - s * 1.1), (x + s * .70, y - s * .86)], s * .11, rgb(col)); c.new_path(); c.save(); c.translate(x, y); c.rotate(-.35); c.scale(1.25, .9); c.arc(0, 0, s * .32, 0, 2 * math.pi); c.restore(); fillc(c, col); g = c.pop_group(); c.set_source(g); c.paint_with_alpha(a)
 def s_hum(c, t, u, d):
     """He hums the first line. Somebody outside hums the second."""
-    v1 = t - H0; v2 = t - H1; now1 = any(a <= t < a + q for a, q, _ in HUM1); z = 1.12 + .05 * u / d; hd = (1000, 660)
+    v1 = t - H0; v2 = t - H1; now1 = any(a <= t < a + q for a, q, _ in HUM1); z = 1.12 + .05 * u / d; hd = (1000, 660); k2 = ease((v2 + .15) / 1.3)
     out = lambda c: yard(c, t, 'one', 700, 600, 1.15, lit=0, mid=lambda c: [zed(c, x, YG + 92, 330, FAM[n], t, 1, look=(.6, 0), seed=i, talk=.5 if v2 > 0 and t < H1 + 2.8 else 0) for i, (n, x) in enumerate((('mom', 480), ('ben', 680), ('lily', 850), ('tim', 960)))], leaves=3, solar=False)
     def him(c): him4(c, 960, 1030, 560, t, -1, hands=((-.16, .02 + .012 * math.sin(t * 16)), (-.06, .04 - .012 * math.sin(t * 16))), mood='calm' if v2 < .30 else 'shock', look=(-.5, .3) if v2 < .30 else (-1, -.5), talk=.0, tilt=.05 * math.sin(t * 4) * (v2 < 0), blink=1 if now1 and v1 > 0 else 0)
-    with light_('one', .92): kitchen4(c, t, 'his', 830, 540, z, outside=out, actors=him, dark=.42, holes=[(960, 640, 760, .5)])
+    with light_('one', .92): kitchen4(c, t, 'his', lerp(830, 690, k2), lerp(540, 430, k2), z + .56 * k2, outside=out, actors=him, dark=.42, holes=[(960, 640, 760, .5)])
     for i, (a, q, m) in enumerate(HUM1): e = t - a; hnote(c, 1080 + i * 46 + 70 * e, 470 - (m - 67) * 16 - 120 * e, 62, 'FFC23D', clamp(e / .08) * (1 - ease((e - 1.0) / .7))) if e > 0 else None
     for i, (a, q, m) in enumerate(HUM2): e = t - a; hnote(c, 560 + i * 26 + 60 * e, 330 - (m - 67) * 12 + 60 * e, 58, '9CC48A', clamp(e / .10) * (1 - ease((e - 1.2) / .8))) if e > 0 else None
     fact_tag(c, t, S0('n1f'), S1('n1f') + .3, 'CDC', y=898); vignette(c, .42)
@@ -322,17 +322,35 @@ def kindpic(c, i, x, y, s, t):
     if i == 4: rr(c, x - s * .30, y - s * .46, s * .60, s * .20, 8); fill_stroke(c, rgb('6A7A4A'), 7)
     if i == 5: [line(c, bez([(x + q * s * .1, y - s * .28), ((x + q * s * .16, y - s * .5), (x + q * s * .30, y - s * .4), (x + q * s * .26, y - s * .62))]), 11, rgb('9A6FC0')) for q in (-1, 0, 1)]
     if i == 6: leaf4(c, x + s * .02, y + s * .30, s * .14, .4, '4E9A5A')
+OFFI = (Who(2, 'bun', '1E1A24', top='6A7A4A', pants='4E5A3A', hat='garrison', h=.95, c2='C8B88A', shoe='boot', sc='2A2F42', leaf=False), Who(0, 'short', '8A5A3A', top='6A7A4A', pants='4E5A3A', hat='garrison', h=1.08, glasses=True, c2='C8B88A', shoe='boot', sc='2A2F42', leaf=False), Who(3, 'short', '1E1A24', top='6A7A4A', pants='4E5A3A', hat='garrison', h=1.0, c2='C8B88A', shoe='boot', sc='2A2F42', leaf=False))
+def papermask(c):
+    """A zombie face, cut out of green paper, on a rubber band. In body units."""
+    ink = inkk(); c.save(); c.translate(0, -.150); [line(c, [(q * .10, -.01), (q * .145, -.02)], .012, ink) for q in (-1, 1)]; rr(c, -.118, -.085, .236, .205, .05); fill_stroke(c, Q('9CC48A'), .016, ink); [(oval(c, q * .052, -.012, .038, .040), fill_stroke(c, Q('FFFFFF'), .010, ink), c.new_path(), c.arc(q * .052 + .006, .004, .013, 0, 2 * math.pi), fillc(c, ink), line(c, [(q * .052 - .036, -.034), (q * .052 + .036, -.030)], .014, ink)) for q in (-1, 1)]; line(c, [(-.06, .072), (-.03, .058), (0, .074), (.03, .058), (.06, .074)], .014, ink); c.restore()
+def toy4(c, x, y, s, i, t, rot=0.0): c.save(); c.translate(x, y); c.rotate(rot); oval(c, 0, 0, s * .30, s * .09); fill_stroke(c, Q('4E6A4A'), 7, inkk()); zed(c, 0, 0, s, ALL[(3, 22, 41, 57, 66, 78, 90)[i % 7]], 0, 1, arms='reach', face=1 if i % 2 else -1, seed=i); c.restore()
+def s_officers(c, t, u, d):
+    """Young officers in training. One of them has to be the zombie."""
+    o = lambda i: A('n2e', i) - (t - u); T3 = o(9); c.set_source_rgb(*rgb('56664E')); c.paint(); [(c.rectangle(i * 240, 0, 120, 700), fillc(c, '5E7056', .7)) for i in range(8)]; c.rectangle(0, 640, W, 460); fillc(c, '3E4A3A'); line(c, [(0, 640), (W, 640)], 10, INK)
+    with Look(c, 960, 540, 1.0 + .05 * ease(u / d)):
+        rr(c, 470, 24, 980, 306, 12); fill_stroke(c, rgb('FFFBEF'), 14); text(c, 'ZOMBIE PLAN', 960, 146, 112, INK); text(c, 'U.S. MILITARY, 2011', 960, 204, 44, rgb('5A6A8A')); stamp(c, 'FOR PRACTICE', 960, 292, 78, u - T3, rgb('E8354A'), -.03, PAPER)
+        with light_('dayz', .97):
+            push = ease((u - .5) / 1.5); wob_ = .05 * math.sin(u * 5.2); zx = 1540 - 130 * ease(u / d) + 12 * math.sin(u * 5.2); S = 660
+            zed(c, 960, 1090, S, OFFI[1], t, 0, look=(-.4 if u < T3 else .8, .7 if u < T3 else .1), hands=((-.13, .13), (.10, .12)), mood=None if u < T3 else 'smile', blink=1 if 1.6 < u < 1.72 else 0)
+            zed(c, zx, 1090, S, OFFI[2], t, 0, lean=wob_, arms='reach', face=-1, front=papermask, walk=u * 5.2); zed(c, 400, 1090, S, OFFI[0], t, 0, look=(1, .9), hands=((-.10, .16), (.26, .15 + .02 * math.sin(u * 3))))
+            poly(c, [(90, 706), (1830, 706), (2080, 1130), (-160, 1130)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, Q('8A6A4A'), 15, inkk()); poly(c, [(330, 734), (1590, 734), (1760, 1060), (160, 1060)]); fill_stroke(c, Q('F2E4C2'), 9, inkk()); line(c, [(290, 850), (1650, 830)], 22, Q('D8C49A')); line(c, [(960, 736), (930, 1058)], 22, Q('D8C49A')); line(c, bez([(1300, 736), ((1240, 840), (1420, 930), (1360, 1058))]), 34, Q('7AC4E8'))
+            for i, (x, y) in enumerate(((1040, 800), (1500, 812), (1190, 868), (1590, 906), (1090, 902))): toy4(c, x, y, 160, i, t)
+            x = lerp(610, 850, push); fall = ease((u - 2.1) / .18); toy4(c, x, 872, 180, 5, t, 1.45 * fall); hx, hy = 400 + .26 * S * .95, 1090 - .70 * S * .95 + .15 * S * .95; line(c, [(hx, hy), (x - 60, 860)], 20, inkk()); line(c, [(hx, hy), (x - 60, 860)], 9, Q('D9A05A')); line(c, [(x - 62, 828), (x - 58, 886)], 24, inkk()); line(c, [(x - 62, 828), (x - 58, 886)], 11, Q('D9A05A')); c.new_path(); c.arc(hx, hy, 29, 0, 2 * math.pi); fill_stroke(c, Q('B97C56'), 10, inkk())
+    fact_tag(c, t, S0('n2e') + .5, A('n2e', 12) - .2, 'U.S. STRATEGIC COMMAND, 2011', y=898); vignette(c, .42)
 def s_pentagon(c, t, u, d):
     """A real plan, written to practise planning: eight kinds of zombies."""
     o = lambda i: A('n2e', i) - (t - u); T1, T2, T3 = o(12), o(20), o(26); c.set_source_rgb(*rgb('3A4636')); c.paint(); [(line(c, [(0, i * 90 + 20), (W, i * 90)], 3, rgb('2E382A'), .8)) for i in range(13)]; k = out_back(u / .3, 1.2)
     with Look(c, 960, lerp(1000, 540, k) if u < .3 else 540, 1.0 + .03 * u / d):
         rr(c, 150, 60, 1620, 900, 20); fill_stroke(c, rgb('D9B878'), 15); rr(c, 200, 20, 460, 80, 14); fill_stroke(c, rgb('D9B878'), 13); rr(c, 200, 130, 1520, 790, 10); fill_stroke(c, rgb('FFFBEF'), 10); text(c, 'ZOMBIE PLAN', 250, 236, 92, INK, align='l'); text(c, 'U.S. MILITARY, 2011', 250, 292, 44, rgb('5A6A8A'), align='l'); stamp(c, 'FOR PRACTICE', 1390, 215, 74, u - o(9), rgb('E8354A'), .06, PAPER)
         for i in range(8):
-            q = pop(u, T1 + .25 + i * .10, .22, 1.8); x, y = 385 + (i % 4) * 382, 470 + (i // 4) * 275; hi = i == 6 and u > T2; dimm = u > T2 + .2 and i != 6
+            q = pop(u, T1 + .20 + i * .10, .22, 1.8); x, y = 385 + (i % 4) * 382, 470 + (i // 4) * 275; hi = i == 6 and u > T2; dimm = u > T2 + .2 and i != 6
             if q > .02: c.save(); c.translate(x, y); c.scale(q * (1 + .10 * hi * ease((u - T2) / .3)), q * (1 + .10 * hi * ease((u - T2) / .3))); rr(c, -170, -130, 340, 250, 18); fill_stroke(c, rgb('B8F0A0') if hi else rgb('EDE6D2'), 9); kindpic(c, i, 0, -20, 190, t); text(c, KINDS8[i], 0, 104, 42 if len(KINDS8[i]) < 10 else 38, INK); (rr(c, -170, -130, 340, 250, 18), fillc(c, 'FFFBEF', .62)) if dimm else None; c.restore()
     q = pop(u, o(34) - .05, .22, 2)
     if q > .02: tag3(c, 'BRAINS', 1190, 330, 80, q, INK, PAPER, -.04); w = ease((u - o(34) - .3) / .2); line(c, [(1040, 345), (1040 + 300 * w, 318)], 16, rgb('E8354A')) if w > .02 else None
-    fact_tag(c, t, S0('n2e') + .5, A('n2e', 12), 'U.S. STRATEGIC COMMAND, 2011', y=898); vignette(c, .35)
+    vignette(c, .35)
 def s_grains(c, t, u, d):
     T1 = S0('z1') - (t - u); q = pop(u, T1, .3, 1.6); tk = .5 + .5 * math.sin(u * 9) if 0 < u - T1 < 1.2 else 0; yard(c, t, 'twoz', 1625, 560, 2.9, lit=0, eaten=.34, garyin=lambda c: zed(c, 1625, YG + 44, 430, FAM['gary'], t, 1, look=(0, .1), talk=tk, chew=0 if u < T1 + 1.2 else 1, hands=((-.16, .12), (.16, .12)), tilt=.06 * math.sin(u * 2)), fog=.2, leaves=3, mo=None); wash(c, (.0, .06, .08), .18)
     if q > .02:
@@ -401,4 +419,4 @@ def s_waiting(c, t, u, d):
 o_ = lambda k, i, d=.06: A(k, i) - d
 SHOTS_A = [(0.0, s_hundred), (o_('h1', 8), s_rules0), (S0('h2') - .06, s_crash), (S0('h3') - .06, s_every), (o_('h3', 5), s_bitten), (S0('title') - .25, s_title),
     (CS[1], cardshot(1)), (o_('n1a', 2), s_sneeze), (o_('n1a', 9), s_leave), (o_('n1a', 17), s_phones), (S0('n1b') - .08, s_onehundred), (o_('n1b', 8), s_slow), (o_('n1b', 13), s_dontstop), (S0('n1c') - .08, s_onebite), (S0('n1d') - .10, s_list), (o_('n1d', 28), s_weapons), (S0('n1e') - .08, s_cans), (o_('n1e', 14, .10), s_electric), (S0('n1f') - .10, s_dinner), (o_('n1f', 7), s_wash), (o_('n1f', 15), s_hum), (S0('n1g') - .08, s_second), (S0('n1h') - .10, s_look), (o_('n1h', 16, .12), s_flag3), (o_('n1h', 20), s_pond2), (o_('n1h', 24), s_lib1), (o_('n1h', 31), s_mail4), (S0('n1i') - .12, s_song),
-    (CS[2], cardshot(2)), (o_('n2a', 2), s_spoon), (o_('n2a', 11, .10), s_shoe), (o_('n2a', 14, .10), s_kind), (S0('n2b') - .10, s_next), (o_('n2b', 9), s_samespot), (o_('n2b', 25), s_know), (S0('n2c') - .15, s_twenty), (S0('n2d') - .10, s_chew), (o_('n2d', 6, .12), s_gary), (S0('n2e') - .10, s_pentagon), (S0('z1') - .16, s_grains), (S0('n2f') - .10, s_drawer), (o_('n2f', 10, .10), s_eat3), (S0('n2g') - .10, s_fridge2), (o_('n2g', 15, .10), s_plan2), (S0('n2h') - .10, s_two), (S0('n2i') - .10, s_names), (o_('n2i', 6, .10), s_window2), (o_('n2i', 19, .12), s_five2), (S0('n2j') - .12, s_waiting)]
+    (CS[2], cardshot(2)), (o_('n2a', 2), s_spoon), (o_('n2a', 11, .10), s_shoe), (o_('n2a', 14, .10), s_kind), (S0('n2b') - .10, s_next), (o_('n2b', 9), s_samespot), (o_('n2b', 25), s_know), (S0('n2c') - .15, s_twenty), (S0('n2d') - .10, s_chew), (o_('n2d', 6, .12), s_gary), (S0('n2e') - .10, s_officers), (o_('n2e', 12, .12), s_pentagon), (S0('z1') - .16, s_grains), (S0('n2f') - .10, s_drawer), (o_('n2f', 10, .10), s_eat3), (S0('n2g') - .10, s_fridge2), (o_('n2g', 15, .10), s_plan2), (S0('n2h') - .10, s_two), (S0('n2i') - .10, s_names), (o_('n2i', 6, .10), s_window2), (o_('n2i', 19, .12), s_five2), (S0('n2j') - .12, s_waiting)]

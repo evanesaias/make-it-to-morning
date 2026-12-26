@@ -13,7 +13,7 @@ def bread(c, x, y, w, h, rot=0.0): c.save(); c.translate(x, y); c.rotate(rot); r
 def s_ab(c, t, u, d):
     """How to move a zombie. The answer looks tasty."""
     o = lambda i: A('n3a', i) - (t - u); T3 = o(24); c.set_source_rgb(*rgb('20443A')); c.paint(); R = random.Random(2); [soft(c, R.uniform(0, W), R.uniform(0, H), 300, 60, (1, 1, 1), .05, R.uniform(-.5, .5)) for _ in range(12)]; c.rectangle(20, 20, W - 40, H - 40); c.set_source_rgb(*rgb('9A6A44')); c.set_line_width(52); c.stroke_preserve(); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke()
-    ka, kb = pop(u, o(19) - .05, .22, 2), pop(u, o(22) - .05, .22, 2); chalk = rgb('F4F8EE')
+    ka, kb = pop(u, o(19) - .05, .22, 2), pop(u, o(22) - .05, .22, 2); chalk = rgb('F4F8EE'); s = 'HOW TO MOVE A ZOMBIE'; c.select_font_face('Schoolbell'); c.set_font_size(104); w_ = c.text_extents(s)[4]; text(c, s[:int(len(s) * clamp((u - .15) / 1.1))], 960 - w_ / 2, 176, 104, chalk, font='Schoolbell', align='l')
     if ka > .02: text(c, 'A', 330, 330, 150 * ka, chalk)
     if kb > .02: text(c, 'B', 1590, 330, 150 * kb, chalk)
     k = ease((u - o(22)) / .5)
@@ -216,13 +216,20 @@ def s_eighty(c, t, u, d):
     n, _ = together(t); map4(c, t, x=760, y=540, z=1.18, labels=0, dots=n / 80); wash(c, (.10, .03, .25), .22); q = pop(u, A('n4f', 3) - (t - u), .22, 2); tag3(c, '80', 1560, 480, 190, q, INK, '9BE8A0', .04); vignette(c, .35)
 def s_twentym(c, t, u, d):
     room4(c, t, 'four', shapes=False); bust(c, 760, 420, 200, t, hands=((-1.1, 2.4), (1.2, 1.5)), mood='sad', look=(.8, .4), tilt=.05); q = pop(u, .15, .25, 1.6); c.save(); c.translate(1390, 520); c.scale(q, q); c.rotate(.04); rr(c, -270, -330, 540, 660, 16); fill_stroke(c, rgb('FFFBEF'), 14); [(c.new_path(), c.arc(-220 + i * 63, -330, 13, 0, 2 * math.pi), fill_stroke(c, rgb('D8DDEE'), 7)) for i in range(8)]; text(c, 'STILL MISSING', 0, -210, 62, INK, font='Patrick Hand'); text(c, '20', 0, 50, 260, rgb('E8354A')); [text(c, '?', -170 + 113 * i, 230, 110, rgb('B8B0C8')) for i in range(4)]; c.restore(); vignette(c, .42)
-def s_radio4(c, t, u, d):
+def s_radio5(c, t, u, d):
+    with Cam(c, 1.18 + .04 * u, 1070, 600): s_radio4(c, t, u + 9, d, tag=False)
+def s_fieldn(c, t, u, d):
+    """There it lies, empty, on the other side of the river. The place where it will happen, and the outline of what will come down."""
+    k = ease(u / max(.1, d - .3)); field4(c, t, 'four', lerp(1.0, 1.10, k), 960, 580, mo=(330, 170, 74, .7), score=('0', '0'), leaves=8); glow(c, 960, 860, 700, rgb('FFE6A8'), .16 + .10 * k); y = lerp(-60, 720, ease(u / max(.1, d - .5)))
+    c.push_group(); heli4(c, 960, y, 420, t); g = c.pop_group(); c.set_source(g); c.paint_with_alpha(.42); c.set_dash([26, 20]); oval(c, 960, 905, 420, 74); c.set_source_rgba(*rgb('FFE79A'), .9); c.set_line_width(10); c.stroke(); c.set_dash([]); tag3(c, 'FOOTBALL FIELD', 960, 160, 84, pop(u, A('r1', 11) - (t - u), .2, 2), INK, '9BE8A0', -.02); vignette(c, .45)
+def s_radio4(c, t, u, d, tag=True):
     """The radio wakes up."""
     tk = talk_amt(L['r1'], t); T1 = A('r1', 11) - (t - u)
-    with light_('four', .80): counter4(c, t, 'his', y=790); radio4(c, 700, 830, 620, t, 1 if u > .15 else 0, t * 2)
+    with light_('four', .80): counter4(c, t, 'his', y=790); radio4(c, 700, 830, 620, t, 1 if u > .15 else 0, .9)
     [(c.new_path(), c.arc(540, 640, 170 + 260 * ((u * 1.1 + i / 3) % 1), 0, 2 * math.pi), c.set_source_rgba(*rgb('9FF0D8'), .55 * tk * (1 - ((u * 1.1 + i / 3) % 1))), c.set_line_width(9), c.stroke()) for i in range(3)]; bust(c, 1530, 470, 185, t, hands=((-1.0, 2.7), (1.1, 2.7)), mood='shock' if u < 2.0 else 'calm', look=(-1, .4)); glow(c, 700, 600, 700, rgb('9FF0D8'), .18)
     with light_('dayz'): pass
-    tag3(c, 'SUNDAY, SUNRISE', 1420, 190, 66, pop(u, A('r1', 6) - (t - u), .2, 2), INK, 'FFE79A', .02) if u < T1 - .1 else tag3(c, 'FOOTBALL FIELD', 1420, 190, 66, pop(u, T1 + .2, .2, 2), INK, '9BE8A0', -.02); vignette(c, .42)
+    if tag: tag3(c, 'SUNDAY, SUNRISE', 1420, 190, 66, pop(u, A('r1', 6) - (t - u), .2, 2), INK, 'FFE79A', .02)
+    vignette(c, .42)
 def s_pat(c, t, u, d):
     """The word stays in the room. Then he looks out, and there they are."""
     T1 = A('n4g', 1) - (t - u) - .15
@@ -235,12 +242,12 @@ def s_with1(c, t, u, d):
     o = lambda i: A('n4h', i) - (t - u); c.set_source_rgb(*rgb('20443A')); c.paint(); c.rectangle(20, 20, W - 40, H - 40); c.set_source_rgb(*rgb('9A6A44')); c.set_line_width(52); c.stroke_preserve(); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke(); chalk = rgb('F4F8EE'); T2 = o(20) - .05
     with light_('dayz'): head4(c, 420, 320, 105, FAM['dad'], 1, t=t); q = pop(u, T2, .25, 1.8); [head4(c, 260 + (i % 5) * 84 + 30 * (i // 5 % 2), 640 + (i // 5) * 78, 46, ALL[i * 3 + 2], 1, seed=i, t=t) for i in range(15) if u > T2 + i * .03]
     text(c, '=', 700, 360, 150, chalk); text(c, '4 HOURS', 1230, 372, 160, SUN) if u > o(18) - .1 else None; text(c, '=', 760, 770, 150, chalk) if u > T2 else None; text(c, '? ? ?', 1230, 790, 210, rgb('FF8A7A')) if u > T2 + .35 else None; vignette(c, .35)
-def arrow4(c, x, y, w, s, sub, h=250):
-    ink = inkk(); [(line(c, [(x + q * w * .30, y + h * .5), (x + q * w * .30, y + 420)], 40, ink), line(c, [(x + q * w * .30, y + h * .5), (x + q * w * .30, y + 420)], 22, Q('8A6A4A'))) for q in (-1, 1)]; poly(c, [(x - w * .5, y - h * .5), (x + w * .38, y - h * .5), (x + w * .56, y), (x + w * .38, y + h * .5), (x - w * .5, y + h * .5)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, Q('FFE79A'), 15, ink); text(c, s, x - w * .03, y - 4, h * .38, INK); text(c, sub, x - w * .03, y + h * .34, h * .26, Q('C93A46'))
+def arrow4(c, x, y, w, s, sub, h=250, post=420):
+    ink = inkk(); [(line(c, [(x + q * w * .30, y + h * .5), (x + q * w * .30, y + post)], 40, ink), line(c, [(x + q * w * .30, y + h * .5), (x + q * w * .30, y + post)], 22, Q('8A6A4A'))) for q in (-1, 1)]; poly(c, [(x - w * .5, y - h * .5), (x + w * .38, y - h * .5), (x + w * .56, y), (x + w * .38, y + h * .5), (x - w * .5, y + h * .5)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, Q('FFE79A'), 15, ink); text(c, s, x - w * .03, y - 4, h * .38, INK); text(c, sub, x - w * .03, y + h * .34, h * .26, Q('C93A46'))
 def s_signs(c, t, u, d):
     """The way to the doctor is well signposted."""
     lawn4(c, t, 'four', 700, mo=(320, 180, 74, .7), leaves=8, trees=((-40, 760, 1, 4),))
-    with light_('four'): arrow4(c, 900, 400, 900, 'THIS WAY', 'TO THE DOCTOR'); [zed(c, 1300 - i * 380 - 150 * u, 900 + 14 * (i % 2), 470, ALL[(35, 41, 58, 49)[i]], t, 1, look=(-1, 0), face=-1, arms='reach' if i % 2 else 'hang', walk=t * 4 + i, seed=i) for i in range(4)]
+    with light_('four'): arrow4(c, 900, 330, 900, 'THIS WAY', 'TO THE DOCTOR', post=560); [zed(c, 1300 - i * 380 - 150 * u, 920 + 14 * (i % 2), 440, ALL[(35, 41, 58, 49)[i]], t, 1, look=(-1, 0), face=-1, arms='reach' if i % 2 else 'hang', walk=t * 4 + i, seed=i) for i in range(4)]
     haze4(c, t, 800, 150, 'F0B8C8', .3); vignette(c, .45)
 def s_orders(c, t, u, d):
     lawn4(c, t, 'four', 700, mo=(320, 180, 74, .7), leaves=8, trees=((1960, 760, 2, 4),)); q = .5 + .5 * math.sin(u * 22)
@@ -332,4 +339,4 @@ def s_heads(c, t, u, d):
     vignette(c, .5); fade_out(c, u, d, .22) if k == n - 1 else None
 
 SHOTS_B = [(CS[3], cardshot(3)), (o_('n3a', 2), s_lib3), (o_('n3a', 9), s_ab), (S0('n3b') - .15, s_go), (S0('n3c') - .10, s_chase), (o_('n3c', 10), s_tie), (o_('n3c', 16), s_soup3), (o_('n3c', 20), s_slip), (S0('n3d') - .10, s_six), (o_('n3d', 7), s_backw), (o_('n3d', 22, .12), s_trike), (S0('n3e') - .12, s_ten), (o_('n3e', 4, .15), s_bends), (o_('n3e', 7, .15), s_over), (S0('n3f') - .12, s_mbx), (S0('n3g') - .15, s_handh), (o_('n3g', 7, .10), s_quiet), (o_('n3g', 17, .10), s_hard), (S0('n3h') - .10, s_ran), (o_('n3h', 23), s_prac), (S0('n3i') - .12, s_five3), (o_('n3i', 6, .12), s_homew), (o_('n3i', 16, .10), s_every3),
-    (CS[4], cardshot(4)), (o_('n4a', 2), s_read), (S0('n4b') - .10, s_bowl), (o_('n4b', 11), s_twin), (S0('n4c') - .10, s_pike), (o_('n4c', 10, .10), s_walter), (S0('n4d') - .10, s_skip), (o_('n4d', 13), s_carrot4), (S0('n4e') - .10, s_couch), (S0('n4f') - .12, s_eighty), (o_('n4f', 10, .10), s_twentym), (S0('r1') - .22, s_radio4), (S0('n4g') - .12, s_pat), (S0('n4h') - .10, s_field4), (o_('n4h', 13, .10), s_with1), (S0('n4i') - .10, s_signs), (o_('n4i', 4), s_orders), (o_('n4i', 8, .12), s_humm), (S0('n4j') - .10, s_foll), (o_('n4j', 12, .15), s_band), (o_('n4j', 22), s_mid4), (S0('n4k') - .10, s_drumg), (o_('n4k', 8, .10), s_notime), (S0('n4l') - .10, s_sum), (S0('n4m') - .12, s_stick), (S0('n4n') - .10, s_heads)]
+    (CS[4], cardshot(4)), (o_('n4a', 2), s_read), (S0('n4b') - .10, s_bowl), (o_('n4b', 11), s_twin), (S0('n4c') - .10, s_pike), (o_('n4c', 10, .10), s_walter), (S0('n4d') - .10, s_skip), (o_('n4d', 13), s_carrot4), (S0('n4e') - .10, s_couch), (S0('n4f') - .12, s_eighty), (o_('n4f', 10, .10), s_twentym), (S0('r1') - .22, s_radio4), (o_('r1', 9, .12), s_fieldn), (o_('r1', 15, .12), s_radio5), (S0('n4g') - .12, s_pat), (S0('n4h') - .10, s_field4), (o_('n4h', 13, .10), s_with1), (S0('n4i') - .10, s_signs), (o_('n4i', 4), s_orders), (o_('n4i', 8, .12), s_humm), (S0('n4j') - .10, s_foll), (o_('n4j', 12, .15), s_band), (o_('n4j', 22), s_mid4), (S0('n4k') - .10, s_drumg), (o_('n4k', 8, .10), s_notime), (S0('n4l') - .10, s_sum), (S0('n4m') - .12, s_stick), (S0('n4n') - .10, s_heads)]
