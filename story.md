@@ -1,0 +1,26 @@
+# The running story (Evan, Dec 26, 2026: "Give him a running story, so episodes build on each other")
+
+Starts with Night 26 and L4. Everything up to Night 25 and L3 stays as it is. Evan asked for a running story; the plot below is Claude's proposal, so change it if he says so.
+
+## What it is about
+In Night 1 there was a light on the frozen lake, and bare footprints at his window. He never found out who carried the light. Since then he sees it again, always a little too far away, and he wants to know who it is.
+
+| Part | Videos | What moves forward |
+|---|---|---|
+| 1. The light | Nights 26 to 78, L4, L5 | He starts to notice it. It always turns up where somebody is in trouble, and it never comes closer. Small facts about the carrier, one at a time: walks alone, has no boots, ties red ribbons where help should stop |
+| 2. The lake | L6 and Night 79 (both Jan 31) | He goes back to the blizzard. The carrier is himself, on a later night: he gave his boots away, and came to make sure that he stays in the car. L6 tells the whole story, Night 79 is the short way in |
+| 3. The way there | Nights 80 to 97, L7 to L14 | Now he knows that he will carry the light one day, and learns what for: each night somebody else is helped a little by him |
+| 4. The last night | L15 (Apr 4) | Why he has a moon for a head: so that there is a light for somebody who is out there without one |
+| 5. He carries it | Nights 98 to 123, L16 to L28 | He is the light in other people's nights. L28: the five hikers are people he helped, and they walk him home |
+
+## Rules
+- Every video must work alone, for somebody who has never seen the channel. The running story gets one moment of 2 to 5 seconds in a Short, one scene in a long video. The night's own story, its safety facts and its ending come first.
+- Every video moves it a little: one new fact, or one thing kept from the night before (last night's object hangs on his yellow pack). Only what the viewer can see or hear, no "previously on".
+- The light itself appears in about one Short out of three, never at the same moment of the film and never explained before L6. This is allowed although log.md says to leave hidden figures and footprints alone.
+- Do not give away the answer before L6: not in a title, a description or a comment.
+- Read the table below before writing. Add a row in the same push that sets a video to `building`, and correct it when the video is done, because two runs can work at the same time. Never contradict a lower row.
+
+## What has happened so far
+| Video | What he keeps, or what we learn | Light seen? |
+|---|---|---|
+| Night 1 | A light on the lake, bare footprints at his window. He tied a red ribbon to the antenna | yes |

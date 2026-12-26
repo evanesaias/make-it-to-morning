@@ -1,19 +1,41 @@
 # Make It To Morning: how to make a night
 
-The calendar and the building rules are in plan.md. Read it after this file.
+The calendar and the building rules are in plan.md, the running story is in story.md. Read both after this file.
 
 Faceless YouTube Shorts channel (@MakeItToMorningYT, UCmERwEGLALfPauUm8IlOj6A). One person, one bad night, a clock that runs to sunrise, A-or-B choices, real survival facts, and a last line that changes the story.
 
 ## Hero and brand (do not change)
+Evan, Dec 26, 2026: the channel name, this character and the line "Can you make it to morning?" stay in every video. That is the brand. Everything else has to vary.
+
 A small guy with a cratered MOON for a head, orange ball cap with a sunrise badge, teal turtleneck jacket, yellow pack, orange mittens. His head turns gold after sunrise (`SUNNY[0]` in rig.py). Never a beanie: that is another channel's character (Beanie Survives). Never copy another channel's character, story or lines.
 
+## Evan's variety rules (Dec 26, 2026, from Night 26 and L4 on; they win over older lines in this file)
+YouTube does not pay for channels that put their characters into the same situation with the same ending again and again, on a template story (https://support.google.com/youtube/answer/1311392), and reviewers look at the newest and most viewed videos and at the titles. So:
+
+1. **Titles.** "If X, DO NOT Y" on one Short in three: the nights whose number divides by 3 (27, 30, 33 ...). All other nights get another kind of title, and not the same kind twice in a row: something odd that happens ("The Ice Broke. You Swam Toward the Wrong Moon."), a question, a number that does not fit ("You Whistled 3 Times in a Dark Cave. 4 Came Back."). The title must be true and must not give the ending away. Long videos: no "DO NOT" titles.
+2. **Story shape.** It goes by the night number, so that two runs never pick the same one. Divide the night by 6 and take the remainder:
+
+| Remainder | First nights | Shape |
+|---|---|---|
+| 2 | 26, 32, 38 | **True survival story.** Something that really happened, from an official or otherwise solid source, checked in two sources and linked in the description. The person lived, nobody died, no name, no private details. Say that it is true, and do not invent facts: the hero plays it, and anything made up (like the running story) must be easy to tell apart |
+| 3 | 27, 33, 39 | Free: the classic night, with a twist |
+| 4 | 28, 34, 40 | **From the animal's side.** The animal tells it or we stay with it, and he is the strange one. No animal in distress for effect |
+| 5 | 29, 35, 41 | **He makes the wrong choice.** It costs him something, then he puts it right. The right step is said and shown clearly, so that nobody learns the wrong one |
+| 0 | 30, 36, 42 | Free: the classic night, with a twist |
+| 1 | 31, 37, 43 | **No twist.** A real ending: he gets through, or somebody comes, and it means something. No trick in the last line |
+
+   If a setting does not fit its shape, swap the setting with a later night (plan.md, point 3), not the shape. No animal in the setting: let one that really lives there tell it. Long videos: never the same shape as the long video before.
+3. **Running story.** Every video moves the story in story.md a little and still works alone.
+4. Write the shape and the kind of title into the night's row in log.md.
+
 ## Story rules
+Where these say something else than the variety rules above, the variety rules count.
 - 60 to 75 seconds, about 180 to 205 spoken words, second person, present tense.
-- First sentence = the danger. By second 4 give an order that raises a question ("Do not walk to it."). The answer comes only at the end.
-- Night clock, then "Can you make it to morning?", then two A/B choices with a 3-2-1 timer.
-- End on a twist or eerie question that makes people comment, and that loops into the first line.
+- First sentence = the danger. By second 4 raise a question: an order ("Do not walk to it.") on the "DO NOT" nights, something else on the others. The answer comes only at the end.
+- Night clock and "Can you make it to morning?" in every video. A/B choices with a 3-2-1 timer only on some nights.
+- Classic nights end on a twist or eerie question that makes people comment, and that loops into the first line. The other shapes end the way the table says.
 - A cut every 2 to 4 seconds. New setting, new set pieces and new twist every time: YouTube refuses to monetize repetitive, template-style channels. Do not reuse a setting from log.md.
-- Keep it PG: no gore, no self-harm, no real people, no real disasters with victims, not aimed at small children.
+- Keep it PG: no gore, no self-harm, no real people (true stories: no names, see above), no real disasters with victims, not aimed at small children.
 - Every survival claim must come from an official source opened that day (NWS, CDC, Ready.gov, Red Cross, NPS, Coast Guard and similar). If sources disagree, leave the claim out. A wrong tip can hurt someone.
 
 ## Make it
@@ -38,7 +60,7 @@ L1 and L2 show the files and the pace, not a template: every long video needs it
 
 ## Hand over
 Public file: branch `outbox-w<week>`, see plan.md. Import into vidIQ with `vidiq_video_upload` and the raw.githubusercontent.com URL that uses the commit SHA.
-Title: under 100 characters, the danger first, then #scarystories #survival #animation (swap one for the topic if it scores better). The pattern "If X, DO NOT Y" scored 94 to 98 every time, so one test with vidiq_score_title is enough; use 90 or higher.
+Title: under 100 characters, the danger first, then #scarystories #survival #animation (swap one for the topic if it scores better). "If X, DO NOT Y" only on nights that divide by 3 (variety rules above). It scored 94 to 98, and six titles of other kinds scored 94 to 97 on Dec 26, 2026, so one test with vidiq_score_title is enough; use 90 or higher.
 Description: two-line story hook, the tips, sources with links, "Written, drawn and voiced with AI. In a real emergency, call 911.", then 5 hashtags. Entertainment (24). Realistic-AI question: No (cartoon), as the owner chose. Long videos start with "An animated survival story."
 Tags (vidIQ, Dec 25, 2026): the danger in the words people type, then always `survival animation`, `animated survival story`, `animated survival stories`, `survival story`, `what would you do`: searched a lot, little competition. For long videos also look at `zombie survival` and `bunker survival` as subjects: over a million and half a million searches a month, and we have real rules to tell.
 What breaks out in scary Shorts right now (vidIQ, Dec 25, 2026): one small thing that is wrong in a normal home (an extra toothbrush, 1.5 million views), a rule that everybody follows and nobody explains (step over the salt), a voice that is not who it says. Take the kind of idea, never the story, the picture or the words.
