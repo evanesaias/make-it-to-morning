@@ -28,10 +28,6 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
 |---|---|---|---|
 | Extra 1 (The Ice Hut) | **2026-12-27T01:00:00Z, tonight** | 43ce7e62-3cd0-4749-8cfd-d3d55d29e9c0 | 4a9203d8-747c-457c-a68d-07cc7aec95d6 |
-| Night 19 | 2027-01-02T01:00:00Z | a1e5631f-c126-42e4-97e3-cc79c62d67f7 | df958ce5-ea9b-44db-a9bd-4c77bce519f9 |
-| Night 20 | 2027-01-02T08:00:00Z | 7dd86b08-5adb-4710-8ea7-90e9627707e2 | 1d522b4f-2e9e-48c2-b7bf-e96d787d1764 |
-| Night 21 | 2027-01-03T01:00:00Z | 9db4aa6f-6afa-4d7c-8878-9d1106b9e6e6 | 3bf290b1-7d0d-423e-afaf-814821ec2f7c |
-| Night 22 | 2027-01-03T08:00:00Z | 3010f363-4c03-41d8-8f50-1d1f3264536e | c5679384-a7af-4874-9ff6-121d279656ca |
 | L2 | 2027-01-03T23:00:00Z | 0bb3cdcd-79f4-4129-af9d-757763e02fe7 | 59dbd408-34d1-457c-ab9b-ec35b3f43b72 |
 | Night 23 | 2027-01-04T01:00:00Z | bf3095a8-da9c-47c8-a040-a2ec86bbf53c | a6ef31f0-e821-403e-8b80-8be39079da77 **draft** since Dec 26, 07:48 UTC |
 | Night 24 | 2027-01-04T08:00:00Z | bb64de60-90bb-4141-bf9a-622f3ab67812 | 522575e9-4d0f-4bd4-93cc-1f50ffee03b0 **draft** since Dec 26, 07:48 UTC |
@@ -103,10 +99,10 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
 | 18 | Jan 1, 12:00 AM (TikTok 5:00 AM) | Avalanche buries the trail | scheduled |
-| 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 20 | Jan 2, 12:00 AM (TikTok 5:00 AM) | Alligator by the canal | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 21 | Jan 2, 5:00 PM | Flooded road at night | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 22 | Jan 3, 12:00 AM (TikTok 5:00 AM) | Gas smell in the basement | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | scheduled |
+| 20 | Jan 2, 12:00 AM (TikTok 5:00 AM) | Alligator by the canal | scheduled |
+| 21 | Jan 2, 5:00 PM | Flooded road at night | scheduled |
+| 22 | Jan 3, 12:00 AM (TikTok 5:00 AM) | Gas smell in the basement | scheduled |
 | 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 25 | Jan 4, 5:00 PM | Tornado siren in the dark | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
