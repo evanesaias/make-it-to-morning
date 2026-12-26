@@ -1,0 +1,32 @@
+# Episode 27. Stuck to the chest in a corn bin, in the dark, and a calm voice up at the hatch says exactly the right thing every time. At sunrise the fire chief says the same words in the same voice: the other one is Carl, a crow, and Carl only says what he has heard before. He heard it here, last winter. The last line runs into the first one. {shown|spoken} where the caption differs from the voice, [.3] is a pause. Sources: facts_ep27.md
+N, V, C = 'narrator', 'voice', 'chief'
+CAST = {'narrator': ('am_michael', 1.10, 1.0), 'voice': ('am_onyx+am_fenrir', .94, 1.0), 'chief': ('am_onyx+am_fenrir', .94, 1.0)}
+LINES = [
+ ('hook',  N, "The corn looks solid. [.12] Do not walk on it."),
+ ('call',  N, "It's {5:06 PM,|five oh six PM,} in Iowa. Your corn is stuck, and the machine under it is still running. One little kick should do it."),
+ ('crust', N, "That's not solid. That's a crust, with a hole under it."),
+ ('fast',  N, "In four seconds, you can't get out. In twenty, nobody can see you. [.25] At nineteen, the power goes out."),
+ ('title', N, "Can you make it to morning?"),
+ ('v1',    V, "Stop moving."),
+ ('who',   N, "Somebody's up at the hatch."),
+ ('v2',    V, "Cross your arms."),
+ ('arms',  N, "So you do. Arms across your chest leave you room to breathe. And every time you wiggle, the corn packs tighter."),
+ ('ask',   N, "You ask if he called for help."),
+ ('v3',    V, "Help's on the way."),
+ ('name',  N, "You ask him his name."),
+ ('v4',    V, "Help's on the way."),
+ ('three', N, "At {3 AM,|three AM,} you tell him he's your best friend."),
+ ('v5',    V, "Stop moving."),
+ ('gone',  N, "At five, he just leaves."),
+ ('sun',   N, "{7:44.|Seven forty four.} The sun comes up. And so does the fire chief."),
+ ('c1',    C, "Stop moving."),
+ ('c1b',   C, "Cross your arms."),
+ ('n1',    N, "You tell him the other guy already said that."),
+ ('c2',    C, "What other guy?"),
+ ('v6',    V, "Help's on the way."),
+ ('c3',    C, "That's Carl. He came and got us. He only says what he's heard before."),
+ ('n2',    N, "Heard it where?"),
+ ('c4',    C, "Right here. Last winter."),
+ ('n3',    N, "So what happened to that guy?"),
+ ('end',   V, "Not him again."),
+]
