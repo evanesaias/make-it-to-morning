@@ -40,6 +40,7 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | Night 23 | 2027-01-04T01:00:00Z | bf3095a8-da9c-47c8-a040-a2ec86bbf53c | a6ef31f0-e821-403e-8b80-8be39079da77 **draft** since Dec 26, 07:48 UTC |
 | Night 24 | 2027-01-04T08:00:00Z | bb64de60-90bb-4141-bf9a-622f3ab67812 | 522575e9-4d0f-4bd4-93cc-1f50ffee03b0 **draft** since Dec 26, 07:48 UTC |
 | Night 25 | 2027-01-05T01:00:00Z | d698c74a-e12b-462a-af68-f02da1c29a45 | c6ad74e5-74ad-433b-9bd9-d902d51b3172 **draft** since Dec 26, 07:48 UTC |
+| Night 26 | 2027-01-05T08:00:00Z | b13afddf-373d-48d6-9c77-61a58aed1875 | be81937e-bc59-4da9-b3bf-07c1d6a3d6e0 **draft**: not published yet (Dec 26, 10:20 UTC) |
 | L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 **draft**: nobody has published it yet |
 
 **Changed on Dec 26, 07:48 UTC, because Evan asked for a new Short on every channel to go out next ("I want them to be posted next on the channels").** Extra 1 (posts/extra-1.md) takes tonight's 7:00 PM Central slot. To make room for it and for L1, Nights 23, 24 and 25 were taken out of the line and are drafts now, so exactly ten are waiting. Publish those three (YouTube part only) once L1 AND Extra 1 are up. Night 7 (https://youtu.be/00i5DMpaXhY) moves to Feb 1, 2027, 5:00 PM Pacific (Feb 2, 01:00 UTC): on TikTok that is done; on YouTube it still has the old time on purpose, until Extra 1 is up. The chat that built Extra 1 looks at 18:52 UTC, sets the time of Extra 1 and then moves Night 7. If a run sees after 20:00 UTC that this has not happened, it does both, Extra 1 first. If Extra 1 is not on YouTube by 00:30 UTC, Night 7 stays tonight and Extra 1 takes Feb 2, 01:00 UTC on YouTube.
@@ -109,7 +110,7 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 25 | Jan 4, 5:00 PM | Tornado siren in the dark | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car | building Dec 26, 09:35 UTC |
+| 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car (true story: 34 cars in Maryland) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
 | 27 | Jan 5, 5:00 PM | Swallowed by a grain bin | building Dec 26, 09:35 UTC |
 | 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river | todo |
 | 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats | todo |

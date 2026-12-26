@@ -24,5 +24,5 @@ In Night 1 there was a light on the frozen lake, and bare footprints at his wind
 | Video | What he keeps, or what we learn | Light seen? |
 |---|---|---|
 | Night 1 | A light on the lake, bare footprints at his window. He tied a red ribbon to the antenna | yes |
-| Night 26 | (being built) Somebody with a light walks along the fallen wires, never comes closer, and ties a red ribbon where people have to stop. He keeps the ribbon | yes, far away, late in the film |
+| Night 26 | A light in the field walks up to the fallen wires, stops where one should stop, and ties a red ribbon to the fence post. For a moment the field is the frozen lake of Night 1. He takes the ribbon along: from now on it hangs on his yellow pack (`heropack` in runstory.py) | yes, at two thirds of the film |
 | Night 27 | (being built) The red ribbon hangs on his yellow pack | no |
