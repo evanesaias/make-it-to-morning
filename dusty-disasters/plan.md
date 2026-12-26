@@ -35,7 +35,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 |---|---|---|---|
 | DS03 | Jan 1, 2027, 7:00 PM | Acoustic Kitty, 1960s: the CIA wires a cat | scheduled |
 | DS04 | Jan 5, 2027, 7:00 PM | Mars Bluff, South Carolina, 1958: a bomber drops an unarmed atomic bomb on a family's garden | scheduled |
-| DL02 | Jan 2, 2027, 7:00 PM | Skylab falls on Australia, 1979, and a town sends a littering fine | todo |
+| DL02 | Jan 2, 2027, 7:00 PM | Skylab falls on Australia, 1979, and a town sends a littering fine | building 2026-12-26 07:45 UTC |
 
 ## Week 3: Jan 8, 2027 to Jan 12, 2027
 
