@@ -1,4 +1,4 @@
-"""Scary stories, sample Short: Don't Wave Back. python3 sss01.py info | sheet .3,.8 | at t.. | render out.mp4 [t0 t1]"""
+"""Uneasy Street, first Short: The House Across the Street. python3 sss01.py info | sheet .3,.8 | at t.. | render out.mp4 [t0 t1]"""
 import sys, re
 from ss_kit import *
 PLAN = [('h1', .35, .45), ('h2', .10, .55), ('h3', .10, .85), ('h4', .10, .90), ('h5', .15, .60), ('h6', .10, .50), ('h7', .55, .25), ('h8', .55, 1.0), ('h9', .20, .70), ('h10', .10, .90), ('h11', .35, 2.4)]
@@ -158,8 +158,8 @@ def s12(c, t, u, d):
     """Count the hands."""
     e = since('h11', 'isnt') - 1.35
     if e > 0:
-        rect(c, 0, 0, W, H, (0, 0, 0)); k = ease(ramp(e, .12, .7)); font(c, 104)
-        for i, s in enumerate(("DON'T", 'WAVE BACK')): w = c.text_extents(s)[4]; c.move_to(CX - w / 2, 860 + 126 * i); c.set_source_rgba(*mix(LAMP, (1, 1, 1), .35), k * flick(t)); c.show_text(s)
+        rect(c, 0, 0, W, H, (0, 0, 0)); k = ease(ramp(e, .12, .7)); 
+        for i, s in enumerate(('UNEASY STREET', 'No. 11')): font(c, (104, 72)[i]); w = c.text_extents(s)[4]; c.move_to(CX - w / 2, 860 + 126 * i); c.set_source_rgba(*mix(LAMP, (1, 1, 1), .35), k * flick(t)); c.show_text(s)
         post(c, t + 48, grain=.6); return
     glass(c, t, .55 + .45 * ease(ramp(t, 0, 1.4)), clamp((t - .1) / 1.5), push=ease(ramp(t, 1.0, 4.4))); post(c, t + 48)
 SHOTS = [(0, s1), (A('h1', 'since') - .1, s1b), (S0('h2') - .30, s2), (S0('h3') - .30, s3), (S0('h4') - .45, s4), (S0('h5') - .35, s5), (S0('h6') - .35, s6), (S0('h7') - .75, s7), (S0('h8') - .30, s8), (S0('h9') - .55, s9), (S0('h10') - .30, s10), (A('h10', 'and') - .35, s11), (S0('h11') - .45, s12)]
