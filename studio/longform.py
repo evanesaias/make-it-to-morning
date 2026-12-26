@@ -54,4 +54,4 @@ def stamp(c, s, x, y, size, u, col=EMBER, rot=-.08, ink=INK):
     g = c.pop_group(); c.set_source(g); c.paint_with_alpha(a)
 def chapters_text(marks):
     """marks: [(seconds, name)] -> lines for the YouTube description."""
-    return '\n'.join(f'{int(s) // 60}:{int(s) % 60:02d} {name}' for s, name in marks)
+    return '\n'.join(f'{int(s + .5) // 60}:{int(s + .5) % 60:02d} {name}' for s, name in marks)      # the nearest second, or a chapter starts on the last picture of the one before

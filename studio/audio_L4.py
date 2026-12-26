@@ -33,7 +33,7 @@ def cut_(m, t0, t1, g, a=.10, r=.20):
 night_ = dict(s_fieldn=.35, s_hundred=.5, s_rules0=.15, s_title=.4, s_onehundred=.3, s_weapons=.12, s_electric=.12, s_dinner=.22, s_hum=.20, s_second=.28, s_look=.45, s_flag3=.6, s_pond2=.7, s_lib1=.6, s_mail4=.6, s_song=.55, s_spoon=.15, s_shoe=.15, s_kind=.15, s_next=.5, s_samespot=.22, s_know=.55, s_twenty=.55, s_chew=.55, s_gary=.5, s_grains=.5, s_drawer=.10, s_eat3=.18, s_fridge2=.16, s_window2=.3, s_five2=.55, s_waiting=.6,
               s_lib3=.6, s_go=.5, s_chase=.5, s_tie=.5, s_soup3=.5, s_slip=.5, s_backw=.5, s_trike=.45, s_ten=.4, s_bends=.25, s_over=.4, s_mbx=.5, s_handh=.5, s_quiet=.75, s_hard=.6, s_five3=.5, s_every3=.55, s_read=.15, s_bowl=.5, s_twin=.5, s_pike=.55, s_walter=.55, s_skip=.55, s_carrot4=.5, s_couch=.14, s_twentym=.15, s_pat=.35, s_signs=.45, s_orders=.45, s_humm=.15, s_foll=.6, s_band=.35, s_mid4=.2, s_drumg=.35, s_notime=.3, s_sum=.3, s_stick=.3, s_heads=.55,
               s_last=.25, s_takes=.25, s_upset=.25, s_bandage=.15, s_drumup=.35, s_step=.2, s_forget=.25, s_light=.35, s_ribbon=.45, s_same5=.4, s_nobridge=.4, s_heavy=.2, s_overhill=.12)      # no crickets from the last stroke of the drum until the sun: nothing means nothing
-wind_ = dict(s_hundred=.35, s_title=.5, s_onehundred=.35, s_dontstop=.2, s_look=.25, s_flag3=.35, s_pond2=.3, s_lib1=.35, s_mail4=.25, s_song=.55, s_next=.25, s_know=.25, s_twenty=.25, s_waiting=.4, s_lib3=.3, s_go=.25, s_ten=.4, s_bends=.45, s_mbx=.25, s_handh=.40, s_quiet=.45, s_five3=.3, s_every3=.4, s_pike=.3, s_foll=.35, s_heads=.35, s_stick=.3, s_note5=.25, s_last=.25, s_takes=.25, s_upset=.3, s_light=.40, s_ribbon=.55, s_same5=.45, s_nobridge=.6, s_heavy=.35, s_beat=.3, s_down=.60, s_silence=.34, s_overhill=.30, s_sunup=.15, s_bothfull=.15, s_next6=.25, s_river6=.35, s_week=.12, s_prac6=.12, s_five6=.35)
+wind_ = dict(s_hundred=.35, s_title=.5, s_onehundred=.35, s_dontstop=.2, s_look=.25, s_flag3=.35, s_pond2=.3, s_lib1=.35, s_mail4=.25, s_song=.55, s_next=.25, s_know=.25, s_twenty=.25, s_waiting=.4, s_lib3=.3, s_go=.25, s_ten=.4, s_bends=.45, s_mbx=.25, s_handh=.40, s_quiet=.45, s_five3=.3, s_every3=.4, s_pike=.3, s_foll=.35, s_heads=.35, s_stick=.3, s_note5=.25, s_last=.25, s_takes=.25, s_upset=.3, s_light=.40, s_ribbon=.55, s_same5=.45, s_nobridge=.6, s_heavy=.35, s_beat=.3, s_down=.60, s_silence=.42, s_feet=.34, s_forthem=.24, s_takehand=.2, s_overhill=.30, s_sunup=.15, s_bothfull=.15, s_next6=.25, s_river6=.35, s_week=.12, s_prac6=.12, s_five6=.35)
 river = dict(s_light=.5, s_ribbon=.7, s_same5=.45, s_nobridge=1.0, s_river6=.7, s_pond2=.12)
 moans = dict(s_hundred=1.0, s_rules0=.36, s_every=.14, s_bitten=.0, s_title=.30, s_onehundred=1.0, s_slow=.36, s_dontstop=.32, s_onebite=.10, s_list=.14, s_weapons=.20, s_cans=.10, s_electric=.14, s_dinner=.42, s_wash=.12, s_hum=.14, s_second=.30, s_look=.62, s_flag3=.34, s_pond2=.26, s_lib1=.18, s_mail4=.44, s_song=.26, card2=.0, s_spoon=.24, s_shoe=.24, s_kind=.24, s_next=.40, s_samespot=.16, s_know=.24, s_twenty=.42, s_chew=.10, s_gary=.10, s_pentagon=.0, s_fridge2=.06, s_window2=.20, s_five2=.16, s_waiting=.30,
              s_lib3=.20, s_ab=.04, s_go=.40, s_chase=.42, s_tie=.36, s_soup3=.36, s_slip=.36, s_six=.0, s_backw=.38, s_trike=.38, s_ten=.62, s_bends=.80, s_over=.52, s_mbx=.62, s_handh=.62, s_five3=.44, s_every3=.20, s_bowl=.24, s_twin=.18, s_pike=.12, s_eighty=.10, s_signs=.36, s_orders=.40, s_foll=.08, s_heads=.0)
@@ -51,6 +51,12 @@ def lay(levels, src, g, chunk=20.0, xf=.4):
             y = np.asarray(src((j - i) / SR + .02, k)); y = np.stack([y, np.roll(y, 211)], 1) if y.ndim == 1 else y; y = y[:j - i].astype(np.float32); m = len(y); e = np.ones(m, np.float32); q = int(xf * SR); e[:q] = np.linspace(0, 1, q) if k else 1; e[-q:] *= np.linspace(1, 0, q) if j < n else 1; B.b[i:i + m] += y * (c[i:i + m] * e * g)[:, None]
         a += chunk; k += 1
 u1 = lambda x: x / (np.abs(x).max() + 1e-9)
+def air(g=.0040, chunk=24.0):
+    """A room is never quite silent. Without this there were holes of pure nothing between two phrases, and they sounded like a fault."""
+    a = 0.0; k = 0
+    while a < TOT:
+        i, j = int(a * SR), min(n, int((a + chunk + 1.0) * SR)); y = np.stack([filt(np.random.default_rng(300 + k * 2 + q).normal(0, 1, j - i), [70, 620], 'band') for q in (0, 1)], 1); y = y / y.std(); e = np.clip(np.arange(j - i) / SR, 0, 1) if k else np.ones(j - i); e = e * (np.clip((j - i - np.arange(j - i)) / SR, 0, 1) if j < n else 1); B.b[i:j] += (y * (g * np.sqrt(e))[:, None]).astype(np.float32); a += chunk; k += 1
+air()
 def rustle(d, k):
     """Wind in dry leaves, and now and then one that runs along the road."""
     r = np.random.default_rng(60 + k); m = int(d * SR); tt = np.arange(m) / SR; g = .45 + .35 * np.sin(tt * .8 + k) * np.sin(tt * .31 + 1) + .2 * np.sin(tt * 2.1 + 2 * k); y = filt(r.normal(0, 1, m), [120, 460], 'band') * .32 * g + filt(r.normal(0, 1, m), [1800, 6500], 'band') * .05 * np.clip(g, 0, 1) ** 2
@@ -131,7 +137,7 @@ a, b = st('s_second'); [X.add(heart(), a + .25 + i * .72, .34) for i in range(4)
 a, b = st('s_look')[0], st('s_song')[0]; X.add(rings(.4), a + .03, .11); cloth(a + .02, .14, .5); drone((34, 41, 46, 53), a + .3, S0('n1i'), .065, 1.6, 1.0, 620)
 for w, ms in ((17, (70, 74, 77)), (21, (69, 74)), (25, (65,)), (32, (62, 65, 70, 74))):      # he counts them, and a music box counts along
     for i, m in enumerate(ms): bell_(m + 12, A('n1h', w) - .02 + i * .15, .050, -.3 + .2 * i)
-a, b = st('s_song'); t0 = T_SONG1; band(lambda q: t0 + q * SLOW, -1, 6, -27.0, lambda x: faraway(x, 900), [(t0 - 1.6, -9), (S1('n1i') + .1, -8), (S1('n1i') + 1.0, 0), (b - .5, 0), (b, -14)], a=.4, r=1.0, z=1.0, parts=('trumpet', 'bone', 'sousa', 'clar'), wet=.3)
+a, b = st('s_song'); t0 = T_SONG1; band(lambda q: t0 + q * SLOW, -1, 6, -25.5, lambda x: faraway(x, 900), [(t0 - 1.6, -9), (S1('n1i') + .1, -8), (S1('n1i') + 1.0, 0), (b - .5, 0), (b, -14)], a=.4, r=1.0, z=1.0, parts=('trumpet', 'bone', 'sousa', 'clar'), wet=.3)
 
 # ================ night two ================
 a, b = st('s_spoon'); [X.add(clank(560 + 60 * (i % 3), .3), a + .175 + i * .349, .11, .2) for i in range(5)]; tag_(a + .5, 420, .11, .5); a, b = st('s_shoe'); [X.add(knock(190 + 20 * i, .16), a + q, g, .2) for i, (q, g) in enumerate(((.196, .30), (.589, .10), (.982, .30)))]; X.add(clank(330, .4), a + .196, .08, .2); tag_(a + .15, 380, .11, .5); a, b = st('s_kind'); X.add(shimmer([hz(m) for m in (70, 74, 77, 82, 86)], .07, 1.2), a + .1, .035, .2); tag_(a + .15, 560, .10, .5); X.add(clank(300, .6), b - .30, .045, .2)
@@ -216,7 +222,7 @@ b8 = int(beat_at(S0('n5j') + .4) // 2) * 2; band(pc, bF, b8, -24.5, None, [(pc(b
 bL = int(beat_at(S0('n5k')) // 2) * 2; bM = int(beat_at(S0('n5n') - .1) // 2) * 2; bN = 2 * (len(H_) - 4)
 band(pc, b8, bL, -29.5, lambda x: low_(x, 1500), None, z=.62, parts=('trumpet', 'clar', 'bone', 'althorn', 'sousa'), snare_=.4, wet=.4, r=.3); band(pc, bL, bM, -32.0, lambda x: low_(x, 700), [(S0('n5k'), 0), (S0('n5l'), -4), (S0('n5m'), -4), (S1('n5m') + .3, -1)], z=.8, parts=('trumpet', 'bone', 'sousa'), wet=.5, r=.4); band(pc, bM, bN, -28.0, lambda x: low_(x, 2200), [(S0('n5n') - .2, -4), (S1('n5n'), -1)], z=1.0, parts=('trumpet', 'clar', 'bone', 'sousa'), wet=.25, r=.5)
 a = st('s_step')[0]; [X.add(footfall(np.random.default_rng(170 + i), .60), q, .22, .1) for i, q in enumerate((pc(bT), pc(bT + 1), pc(bT + 2)))]; tag_(a + .15, 300, .10, .5); tag_(A('n5g', 5) + .05, 420, .10, .5); X.add(boing(120, .3), pc(bT) + .02, .03)
-for b_ in range(int(bB), b8): X.add(stomp(b_, 14, .03, .3, .8, .5), pc(b_), .085 if b_ < beat_at(S0('n5h')) else .060)      # their steps, all the way
+for b_ in range(int(bB), b8): X.add(stomp(b_, 16, .20, .4), pc(b_), .085 if b_ < beat_at(S0('n5h')) else .060)      # their steps, all the way
 f = lambda i: A('n5h', i); [tag_(q, 380 + 60 * i, .08, -.3 + .2 * i) for i, q in enumerate((f(4), f(7), f(10), f(12)))]; X.add(meow(500, .6, 7, .3), Z('n5h', 15) + .05, .07)
 f = lambda i: A('n5j', i); [tag_(q - .05, 330 - 40 * i, .10, -.4) for i, q in enumerate((S0('n5j'), f(6), f(13)))]; X.add(chatter(9, .07), f(5), .05); X.add(np.asarray(dtmf(770, 1336, .12)), f(10), .05, .3); [X.add(knock(620 - 90 * i, .08), f(10) + .45 + i * .16, .08, .3) for i in range(5)]; X.add(plip(800, .7), f(15) + .1, .08, .4); X.add(tummy(.7), S1('n5j') + .10, .07); drone((34, 40, 46), S0('n5j'), S0('n5k'), .060, 3.0, .8, 520)
 # the river
@@ -228,7 +234,7 @@ for i in range(3): X.add(boom(1.8, 40), HITS[-3 + i][0], .40 - .06 * i); X.add(h
 # the arm stays down: nothing. For more than two seconds there is only wind
 t = S0('n5p'); X.add(breath_out(1.3), t + 1.9, .035); X.add(knock(240, .12), Z('n5p', 5) - .1, .10); X.add(np.asarray(leaves(.5, 91, 40)), Z('n5p', 5) + 1.0, .05, .4)
 # left. left. left, right, left
-for i, (t, s, g) in enumerate(FEET): j = int(round((t - T_FEET) / STEP)); X.add(stomp(j, 30, .022, .9 if g < .6 else .5, .25 + .75 * g, .6), t, (.20 + .50 * g) if t < S0('n5r') else .30, -.12 if s == 'L' else .12)
+for i, (t, s, g) in enumerate(FEET): j = int(round((t - T_FEET) / STEP)); X.add(stomp(j, int(6 + 24 * g), .072 + .107 * g), t, (.20 + .48 * g) if t < S0('n5r') else .38, -.12 if s == 'L' else .12)
 iG = int(round((T_GARY - T_FEET) / STEP)); fc = lambda q: T_FEET + (iG + (q - 28)) * STEP      # the last note of the tune is there when the last hand is
 NT = [(fc(q) - fc(15), d * STEP, m, 1.0) for q, d, m in TUNE if 14.9 < q < 27.9] + [(fc(28) - fc(15), S0('n6a') - .5 - fc(28), 70, 1.0)]; D_ = NT[-1][0] + NT[-1][1]
 music(choir('L4', NT, D_, 8, 4, .035, .007, .45, 3600), fc(15), D_, -25.0, [(fc(15), -9), (S1('n5r') + .1, -5), (S1('n5r') + .5, -2), (S0('n5s'), -3), (S1('n5s') + .1, -1), (T_GARY, 2), (S0('n6a') - .6, 2)], a=.3, r=.8)
@@ -254,6 +260,8 @@ a, b = st('s_prac6'); f = lambda i: A('n6i', i); tip(a + .1, b - .3, -31.0, .42,
 a = st('s_end')[0]; eb = min(.47, (TOT - 1.15 - (S1('n6j') + .05)) / 13.0); tL = TOT - 1.55; ec = lambda q: tL + (q - 28) * eb; bS = max(16, int(np.ceil(28 - (tL - S1('n6j') - .02) / eb))); keys((46, 53, 58, 62), a + .1, .10, 3.0); keys((43, 55, 58, 65), A('n6j', 5), .10, 2.6)
 band(ec, bS, 29, -22.0, None, [(S1('n6j'), -3), (S1('n6j') + .6, 0)], z=.12, parts=full, drum_=.9, plates=.6, snare_=.7, obl=.5, wet=.2, r=.9); X.add(bassdrum(1.0, 1.4, 2, 1.1), tL, .60); X.add(cymbals(1.4, 2, .4), tL, .08); M.add(pad([hz(m) for m in (34, 46, 53, 58, 62, 65, 70)], 1.5, .02, 1.1, 2200, .004), tL, .22); bell_(82, tL + .02, .06, .2, 1.4)
 
+# the word the scene is about needs a little air
+for m in (X, B): cut_(m, A('n5q', 13) - .08, Z('n5q', 13) + .22, .30, .06, .12)
 # more than two seconds in which nobody does anything
 for m in (M, X): cut_(m, T_STOP + 1.35, T_FEET - .04, .05, .8, .02)
 # fade the very end

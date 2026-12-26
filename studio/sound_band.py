@@ -120,11 +120,22 @@ def choir(ep, notes, D, n=6, seed=2, late=.03, off=.006, wet=.40, cut=4200, firs
     for i in range(first, first + n):
         v, k, o = SINGERS[i % len(SINGERS)]; y = sung(peak1(spoken(ep, f'mo_{k}_{v}', SOUNDS[k], v, .6)), notes, D, o, 1 + r.normal(0, off), i + 1, abs(r.normal(0, late))); q = -.8 + 1.6 * ((i * .37) % 1); g = r.uniform(.6, 1); m = min(len(y), len(out)); out[:m, 0] += y[:m] * g * min(1, 1 - q); out[:m, 1] += y[:m] * g * min(1, 1 + q)
     y = reverb(filt(out.T, cut).T, 1.8, .5, 3600, wet, 74)[:len(out)]; return y / (np.abs(y).max() + 1e-9)
-def stomp(i=0, n=30, tight=.022, near=1.0, many=.4, d=.62):
-    """One step of everybody: a slipper right in front of us, and the whole town behind it. i: the how manieth step (even: the left foot)."""
-    r = np.random.default_rng(900 + i); out = np.zeros((int(d * SR), 2)); L_ = i % 2 == 0; K = [footfall(np.random.default_rng(40 + j + 9 * (i % 4)), .60 + .13 * (j % 6)) for j in range(9)]; a = footfall(np.random.default_rng(3 * 31 + i % 5), .80 if L_ else .96); out[:len(a), 0] += a * near * (1 if L_ else .6); out[:len(a), 1] += a * near * (.6 if L_ else 1); c = np.zeros((int(.5 * SR), 2))
-    for j in range(n): y = resample_poly(K[j % 9], 100, int(100 * r.uniform(.86, 1.2))); q = r.uniform(-.9, .9); k = int(max(0, .035 + r.normal(0, tight)) * SR); m = min(len(y), len(c) - k); g = r.uniform(.3, 1); c[k:k + m, 0] += y[:m] * g * min(1, 1 - q); c[k:k + m, 1] += y[:m] * g * min(1, 1 + q)
-    z = filt(r.normal(0, 1, len(c)), [1200, 6000], 'band') * decay(.5, .06, .02); c += z[:, None] / np.abs(z).max() * np.abs(c).max() * .25; c /= np.abs(c).max(); out[:len(c)] += c * many; lo = thump(58) * .30 * many; k = int(.03 * SR); out[k:k + len(lo)] += lo[:, None]; y = reverb(out, .8, .18, 4200, .14, 75)[:len(out)]; return y / (np.abs(y).max() + 1e-9)
+def foot4(r, side=0):
+    """A slipper on a road: heel, toe, and a little scuff of the sole. From four searches with the sound tagger on the rhythm of the film (left, left, left right left), alone AND with the narrator on top. A sharper step is a hammer as soon as somebody speaks over it, one with more scuff is a whip, many sharp ones together are a firecracker."""
+    n = int(.40 * SR); x = np.zeros(n); u = lambda q: q / (np.abs(q).max() + 1e-9)
+    for g, lo, hi, at, ta, t0 in ((1.0, 184, 816, .024, .010, 0.0), (.511, 444, 4986, .0331, .0297, .1139)):
+        m = int(.26 * SR); a = np.arange(m) / SR; y = filt(r.normal(0, 1, m), [lo * r.uniform(.85, 1.15) * (1 if side else .9), hi * r.uniform(.85, 1.15)], 'band') * np.clip(a / at, 0, 1) * np.exp(-np.clip(a - at, 0, 9) / ta); i = int(t0 * r.uniform(.8, 1.2) * SR); e = min(m, n - i); x[i:i + e] += u(y)[:e] * g * r.uniform(.8, 1)
+    a = np.arange(n) / SR; x += u(filt(r.normal(0, 1, n), [1704, 7944], 'band') * np.clip((a - .0244) / .04, 0, 1) * np.exp(-np.clip(a - .0244, 0, 9) / .0849)) * .090; return u(x)
+def sole4(r, side=0):
+    """The same step from somebody farther back: no click in it. Many hard steps at once are a firecracker, many soft ones are a crowd that walks (from a second search)."""
+    u = lambda q: q / (np.abs(q).max() + 1e-9); n = int(.34 * SR); a = np.arange(n) / SR; y = u(filt(r.normal(0, 1, n), [240 * r.uniform(.85, 1.15) * (1 if side else .9), 1775 * r.uniform(.8, 1.2)], 'band') * np.clip(a / .045, 0, 1) * np.exp(-np.clip(a - .045, 0, 9) / .030)); g = int(.121 * r.uniform(.8, 1.2) * SR); z = np.zeros(n); z[g:] = y[:n - g] * .058
+    return u(y + z + .284 * u(filt(r.normal(0, 1, n), [1500, 5437], 'band') * np.clip(a / .035, 0, 1) * np.exp(-a / .0724)))
+def stomp(i=0, n=8, many=.12, near=.658, tight=.0108, d=.72):
+    """One step of everybody: a slipper right in front of us and the town behind it. i: the how manieth step (even: the left foot), n: how many people, many: how loud they are (.07 a few, .18 a town)."""
+    r = np.random.default_rng(900 + i); s = i % 2; out = np.zeros((int(d * SR), 2)); a = foot4(np.random.default_rng(93 + i % 5), s); m = min(len(a), len(out)); out[:m, 0] += a[:m] * (1 if not s else .6); out[:m, 1] += a[:m] * (.6 if not s else 1); c = np.zeros((int(d * SR), 2)); K = [sole4(np.random.default_rng(40 + j + 9 * (i % 4)), s) for j in range(9)]
+    for j in range(n):
+        y = resample_poly(K[j % 9], 100, int(100 * r.uniform(.82, 1.25))); q = r.uniform(-.9, .9); k = int(max(0, .02 + r.normal(0, tight)) * SR); m = min(len(y), len(c) - k); g = r.uniform(.3, 1); c[k:k + m, 0] += y[:m] * g * min(1, 1 - q); c[k:k + m, 1] += y[:m] * g * min(1, 1 + q)
+    y = reverb(out * near + c / np.abs(c).max() * many, .7, .16, 4500, .217, 75)[:len(out)]; return y / (np.abs(y).max() + 1e-9)
 def pins(d=1.2, seed=5):
     """Ten pins fall over."""
     r = np.random.default_rng(seed); out = np.zeros((int(d * SR), 2)); c = clack_ = None

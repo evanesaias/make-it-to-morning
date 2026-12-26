@@ -18,6 +18,9 @@ def crowd4(c, t, P=HORDE, target=1000, z=1.0, reach=.35, sway=True, **k):
     for i, x, y, s in P: d = 1 if x < target else -1; zed(c, x, y, s, ALL[i], t + i, z, look=(d * 1.0, -.2), arms='reach' if (i * 7 % 10) / 10 < reach else 'hang', face=d, seed=i, **k)
 
 # ---------------- opening ----------------
+def hethere(c, t, look=(-1.0, .1)):
+    """Gary, behind the hedge, from the very first picture on. Nobody mentions him before night two, and what he is waiting for comes out at the very end, so whoever goes back finds him in every wide shot."""
+    zed(c, 1610, YG + 46, 372, FAM['gary'], t, 1, look=look, seed=2, hands=((-.13, .20), (.13, .20)))
 def peek(t, mood='scared', look=(0, .2), k=1.0):
     """For hishouse(him=...): his face in the window, one unit is the height of the window."""
     def f(c): head(c, 0, .16, .30, mood=mood, look=look, halo=False, lw=.036); [(c.new_path(), c.arc(q * .42, .44, .085, 0, 2 * math.pi), fill_stroke(c, EMBER, .030)) for q in (-1, 1)]
@@ -25,7 +28,7 @@ def peek(t, mood='scared', look=(0, .2), k=1.0):
 def s_hundred(c, t, u, d):
     """The first picture is the cover: his face in the window, very small house, very many neighbours. The camera backs off until all hundred are in it."""
     k = ease((u - .15) / 2.3); z = lerp(1.95, .64, k); x = lerp(968, 1100, k); y = lerp(690, 590, k)
-    yard(c, t, 'one', x, y, z, lit=1, him=peek(t, look=(.8 * math.sin(u * 1.6), .1)), front=lambda c: crowd4(c, t, [q for q in HORDE if abs(q[1] - x) < 1100 / z + 120]), fog=.5, fogc='B8A8E0', leaves=8); vignette(c, .5)
+    yard(c, t, 'one', x, y, z, lit=1, him=peek(t, look=(.8 * math.sin(u * 1.6), .1)), garyin=lambda c: hethere(c, t), front=lambda c: crowd4(c, t, [q for q in HORDE if abs(q[1] - x) < 1100 / z + 120 and q[0] != 13]), fog=.5, fogc='B8A8E0', leaves=8); vignette(c, .5)
 def mitts(c, P, r=120, col=EMBER):
     """His hands at the edge of a paper: [(x, y, side)], side -1 comes from the left."""
     for x, y, k in P: line(c, [(x + k * r * 3.2, y + r * 2.2), (x, y)], r * .98, INK); line(c, [(x + k * r * 3.2, y + r * 2.2), (x, y)], r * .70, TEAL); c.save(); c.translate(x, y); c.rotate(k * .6); rr(c, -r * .42, r * .20, r * .84, r * .30, r * .1); fill_stroke(c, PAPER, r * .09); c.restore(); c.new_path(); c.arc(x, y, r * .46, 0, 2 * math.pi); fill_stroke(c, col, r * .10); c.new_path(); c.arc(x - k * r * .42, y - r * .10, r * .20, 0, 2 * math.pi); fill_stroke(c, col, r * .10)
@@ -239,7 +242,7 @@ def curtains(c, t, k=1.0):
 MILL4 = [('mom', 470, YG + 100, 340), ('ben', 660, YG + 96, 340), ('lily', 846, YG + 100, 340), ('tim', 950, YG + 104, 340)]
 def s_look(c, t, u, d):
     T1 = A('n1h', 6) - (t - u); P = [(i, x, y, s) for i, x, y, s in HORDE if i > 32][:34]; still = ease((u - T1 + .5) / .5)
-    yard(c, t, 'one', 1100, 600, .80, lit=0, front=lambda c: [zed(c, x + 30 * (1 - still) * math.sin(i) * 3, y, s, ALL[i], t if still < 1 else t * .4, 1, look=(math.sin(i * 1.7) * .9, 0), seed=i, walk=(t * 4 + i) if still < .98 else None) for i, x, y, s in P], fog=.6, fogc='B8A8E0', leaves=6); wash(c, (.03, .03, .12), .12); curtains(c, t, out_back(u / .5, 1.1)); [(c.new_path(), c.arc(960 + q * 880, 620, 74, 0, 2 * math.pi), fill_stroke(c, EMBER, 15)) for q in (-1, 1)]; vignette(c, .5)
+    yard(c, t, 'one', 1100, 600, .80, lit=0, garyin=lambda c: hethere(c, t), front=lambda c: [zed(c, x + 30 * (1 - still) * math.sin(i) * 3, y, s, ALL[i], t if still < 1 else t * .4, 1, look=(math.sin(i * 1.7) * .9, 0), seed=i, walk=(t * 4 + i) if still < .98 else None) for i, x, y, s in P], fog=.6, fogc='B8A8E0', leaves=6); wash(c, (.03, .03, .12), .12); curtains(c, t, out_back(u / .5, 1.1)); [(c.new_path(), c.arc(960 + q * 880, 620, 74, 0, 2 * math.pi), fill_stroke(c, EMBER, 15)) for q in (-1, 1)]; vignette(c, .5)
 def s_flag3(c, t, u, d):
     lawn4(c, t, 'one', 700, mo=(1480, 200, 80, .8))
     with Look(c, 960, 560, 1.0 + .05 * u / d):
@@ -263,7 +266,7 @@ def slownotes(t, t0=None):
 T_SONG1 = A('n1i', 3) - .2 if len(L) else 0
 def s_song(c, t, u, d):
     """The whole town asleep on its feet, and something comes over the roofs."""
-    k = ease(u / d); yard(c, t * .6, 'one', lerp(1000, 1120, k), lerp(560, 470, k), lerp(.80, .66, k), lit=1, him=peek(t, 'calm', (.8, -.9)), mid=lambda c: standing(c, t, MILL4, look=(-.5, 0)), front=lambda c: [zed(c, x, y, s, ALL[i], t * .5, 1, look=(.3 * math.sin(i), 0), seed=i) for i, x, y, s in HORDE if i > 60 and (x < 380 or x > 1420)], fog=.7, fogc='B8A8E0', leaves=5, wind=.4)
+    k = ease(u / d); yard(c, t * .6, 'one', lerp(1000, 1120, k), lerp(560, 470, k), lerp(.80, .66, k), lit=1, him=peek(t, 'calm', (.8, -.9)), garyin=lambda c: hethere(c, t), mid=lambda c: standing(c, t, MILL4, look=(-.5, 0)), front=lambda c: [zed(c, x, y, s, ALL[i], t * .5, 1, look=(.3 * math.sin(i), 0), seed=i) for i, x, y, s in HORDE if i > 60 and (x < 380 or x > 1420)], fog=.7, fogc='B8A8E0', leaves=5, wind=.4)
     for i, (a, q, m) in enumerate(slownotes(t, T_SONG1)[1:]):
         e = t - a
         if 0 < e < 7: hnote(c, 1780 - 90 * e - 40 * (i % 3), 250 + (70 - m) * 14 + 40 * math.sin(e * .7 + i) + 18 * e, 92, ('C9B0F0', '9CC48A')[i % 2], .9 * ease(e / .5) * (1 - ease((e - 5) / 2)))
@@ -278,7 +281,7 @@ def s_shoe(c, t, u, d):
 def s_kind(c, t, u, d):
     table4(c, t); bust(c, 700, 380, 190, t, hands=((-1.2, 2.3), (1.55, 1.95 + .06 * math.sin(u * 6))), mood='happy', look=(.8, .6), tilt=.12); can4(c, 1080, 880, 300, dent=.7); k = pop(u, .1, .25, 2); [heart_(c, 1230 + 60 * i, 560 - 130 * ((u * .5 + i * .33) % 1) - 60 * i, 70 * k, rgb('F07AA8'), .2 * math.sin(t * 3 + i)) for i in range(3)]; c.save(); c.translate(1080, 610); c.scale(k, k); [(c.new_path(), c.arc(math.cos(a) * 24, math.sin(a) * 24, 20, 0, 2 * math.pi), fill_stroke(c, rgb('F07AA8'), 7)) for a in [i * 2 * math.pi / 5 for i in range(5)]]; c.new_path(); c.arc(0, 0, 14, 0, 2 * math.pi); fill_stroke(c, SUN, 6); c.restore(); tag3(c, 'KINDNESS', 1500, 380, 82, pop(u, .15, .2, 2), INK, PAPER, .04); vignette(c, .4)
 def s_next(c, t, u, d):
-    k = ease(u / d); T1 = A('n2b', 7) - (t - u); yard(c, t, 'twoz', lerp(980, 420, k), 560, 1.05, lit=1, him=peek(t, 'calm', (-1, .1)), mid=lambda c: standing(c, t, MILL4, look=(-.4, 0)), fog=.4, fogc='A8D8C0', leaves=6, mo=(1500, 180, 70, .7)); q = pop(u, T1, .3, 1.6)
+    k = ease(u / d); T1 = A('n2b', 7) - (t - u); yard(c, t, 'twoz', lerp(980, 420, k), 560, 1.05, lit=1, him=peek(t, 'calm', (-1, .1)), garyin=lambda c: (c.save(), c.rectangle(1400, 0, 440, YG - 60), c.clip(), zed(c, 1650, YG + 196, 400, FAM['gary'], t, 1, look=(-1, 0), seed=2), c.restore()), mid=lambda c: standing(c, t, MILL4, look=(-.4, 0)), fog=.4, fogc='A8D8C0', leaves=6, mo=(1500, 180, 70, .7)); q = pop(u, T1, .3, 1.6)
     if q > .02: cloudbubble(c, 1330, 280, 520, 330, (980, 620), q); (c.save(), c.translate(1330, 270), c.scale(q, q), hcan4(c, 0, -26, 190, .35, t, 1), c.restore()) if q > .1 else None
     vignette(c, .4)
 def s_samespot(c, t, u, d):

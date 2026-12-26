@@ -97,7 +97,7 @@ def s_over(c, t, u, d):
     street4(c, t, 'three', 1010, 1.25, 735, mo=(1500, 180, 84, 1), front=fr, leaves=8, fog=.25, fogc='A8C0F0'); tag3(c, 'YOU', 500, 610, 60, pop(u, o(14) - .05, .2, 2), INK, PAPER, -.05); tag3(c, 'GARDEN HOSE', 1500, 610, 60, pop(u, o(17) - .1, .2, 2), INK, PAPER, .04); vignette(c, .45)
 def s_mbx(c, t, u, d):
     """Behind him: the mailbox, and four heads that turn."""
-    k = ease((u - .5) / .45); z = lerp(1.30, 1.75, ease(u / d)); yard(c, t, 'three', lerp(820, 740, ease(u / d)), 690, z, lit=1, mid=lambda c: [zed(c, x, y, s, FAM[n], t, 1, look=(lerp(-.6, 1.05, clamp(k * 1.4 - i * .12)), 0), seed=i) for i, (n, x, y, s) in enumerate(MILL4)], fog=.3, fogc='A8C0F0', leaves=8, mo=(1500, 180, 80, 1.0)); glow(c, 860, 620, 620, rgb('FFE6A8'), .22 * k); vignette(c, .5)
+    k = ease((u - .5) / .45); z = lerp(1.30, 1.75, ease(u / d)); yard(c, t, 'three', lerp(820, 740, ease(u / d)), 690, z, lit=1, eaten=.45, garyin=lambda c: hethere(c, t), mid=lambda c: [zed(c, x, y, s, FAM[n], t, 1, look=(lerp(-.6, 1.05, clamp(k * 1.4 - i * .12)), 0), seed=i) for i, (n, x, y, s) in enumerate(MILL4)], fog=.3, fogc='A8C0F0', leaves=8, mo=(1500, 180, 80, 1.0)); glow(c, 860, 620, 620, rgb('FFE6A8'), .22 * k); vignette(c, .5)
 def bighand(c, x, y, s, rot, col, slv, up=1, plaid=True):
     """A forearm and a hand, close. rot 0: it comes from below."""
     c.save(); c.translate(x, y); c.rotate(rot); line(c, [(0, s * .62), (0, s * 3.4)], s * 1.02, inkk()); line(c, [(0, s * .62), (0, s * 3.4)], s * .84, Q(slv))
@@ -137,7 +137,7 @@ def s_prac(c, t, u, d):
 def s_five3(c, t, u, d):
     """Five who hold hands. And behind them the rest of the town."""
     P = [q for q in horde(21, 40, 900, 2700, (940, 1020), ((44, 262), (100, 300), (170, 340), (246, 380)))]; k = ease(u / d)
-    yard(c, t, 'three', lerp(900, 1240, k), 600, lerp(1.2, .95, k), lit=1, front=lambda c: ([zed(c, x, y, s, ALL[i], t + i, 1, look=(-.6, 0), seed=i) for i, x, y, s in P], millrow(c, t, 260, YG + 120, 340, mood='sleep'), him4(c, 900, YG + 150, 330, t, 1, mood='calm', look=(1, 0))), fog=.35, fogc='A8C0F0', leaves=8, mo=(1500, 180, 80, 1.0)); tag3(c, '95 TO GO', 1330, 260, 100, pop(u, A('n3i', 3) - (t - u) - .05, .22, 2), INK, PAPER, .03); vignette(c, .45)
+    yard(c, t, 'three', lerp(900, 1240, k), 600, lerp(1.2, .95, k), lit=1, eaten=.45, garyin=lambda c: hethere(c, t), front=lambda c: ([zed(c, x, y, s, ALL[i], t + i, 1, look=(-.6, 0), seed=i) for i, x, y, s in P], millrow(c, t, 260, YG + 120, 340, mood='sleep'), him4(c, 900, YG + 150, 330, t, 1, mood='calm', look=(1, 0))), fog=.35, fogc='A8C0F0', leaves=8, mo=(1500, 180, 80, 1.0)); tag3(c, '95 TO GO', 1330, 260, 100, pop(u, A('n3i', 3) - (t - u) - .05, .22, 2), INK, PAPER, .03); vignette(c, .45)
 def s_homew(c, t, u, d):
     """The classroom wall: all of them made one."""
     c.set_source_rgb(*rgb('CFE0D0')); c.paint(); rr(c, 120, 60, 1680, 250, 12); fill_stroke(c, rgb('20443A'), 30, rgb('9A6A44')); text(c, 'HOMEWORK: MAKE A PLAN', 960, 218, 104, rgb('F4F8EE'), font='Schoolbell'); K = ('bowl', 'pike', 'millers', 'twins', 'gary', 'him', 'millers', 'bowl', 'twins')

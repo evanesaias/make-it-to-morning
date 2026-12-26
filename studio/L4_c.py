@@ -361,7 +361,9 @@ NIGHTS5 = (('one', .0), ('twoz', .26), ('three', .45), ('four', .62), ('dusk4', 
 def s_five6(c, t, u, d):
     """Night after night: the hedge gets smaller, and he stands in it and looks at the window. In the window somebody looks the other way."""
     o = lambda i: A('n6g', i) - (t - u); T1 = o(9) - .15; i = min(4, int(max(0, u - .05) / max(.1, (T1 - .1)) * 5)); tod, e = NIGHTS5[i]; v = (max(0, u - .05) / max(.1, (T1 - .1)) * 5) % 1; k = ease((u - T1) / 1.6)
+    gold = SUNNY[0]; SUNNY[0] = 0.0      # those were nights: his head is a moon there
     yard(c, t, tod, lerp(1370, 1420, k), lerp(610, 600, k), lerp(1.55, 1.75, k), lit=1 if tod != 'dusk4' else .6, him=peek(t, 'calm', (-1.0, .2)), eaten=e, garyin=lambda c: zed(c, 1610, YG + 46, 360, FAM['gary'], t, 1, look=(-1.1, .15), seed=2, hands=((-.13, .20), (.13, .20))), mo=(1500, 180, 74, .8) if tod != 'dusk4' else None, sun=None, leaves=5, fog=.25, fogc=dict(one='B8A8E0', twoz='A8D8C0', three='A8C0F0', four='F0B8C8', dusk4='FFD0A8')[tod], solar=False)
+    SUNNY[0] = gold
     if u < T1: tag3(c, f'NIGHT {i + 1}', 960, 210, 92, 1 + .10 * (1 - ease(v / .25)), INK, PAPER, .02 * (-1) ** i)
     glow(c, 1290, 640, 520, rgb('FFE6A8'), .16 * k); vignette(c, .5)
 def s_never(c, t, u, d):
