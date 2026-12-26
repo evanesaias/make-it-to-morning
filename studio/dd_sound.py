@@ -31,3 +31,6 @@ def clucks(f0=496,d=.058,gap=.291,k=2,last=.227,up=1.937,F1=1108,F2=1692,F3=4411
     for i in range(k+1):
         L=last if i==k else d*r.uniform(.8,1.3); t=T(L)/L; f=f0*r.uniform(.9,1.1)*(np.interp(t,[0,.25,1],[1,up,up*fall]) if i==k else np.interp(t,[0,.2,1],[1,1.25,fall])); y=glot(f,seed+i,.02,rough,tilt,noise); y=reson(y,F1,bw)+.8*reson(y,F2,bw*1.3)+.5*reson(y,F3,bw*2); y*=np.interp(t,[0,.08,.5,1],[0,1,.7,0]); q=int(p*SR); y=y/np.abs(y).max()*(1 if i==k else .7); m=min(len(y),len(x)-q); x[q:q+m]+=y[:m]; p+=gap*r.uniform(.75,1.25)
     return x
+def sonic(d=2.6, seed=314):
+    """A big bang and its rumble, all of noise (from audio_ddl02.py; boom() is a drum machine to the tagger)."""
+    q = np.random.default_rng(seed); x = filt(q.normal(0, 1, int(d * SR)), [42.7, 375], 'band') * decay(d, .274, .002); e = int(.105 * SR); x[e:] += .8 * x[:-e].copy(); x += .5 * filt(q.normal(0, 1, int(d * SR)), [40, 160], 'band') * decay(d, .60); return np.tanh(x / np.abs(x).max() * 3)

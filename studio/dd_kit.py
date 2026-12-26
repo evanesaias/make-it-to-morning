@@ -60,8 +60,8 @@ def strip(c, x0, y0, x1, y1, w, col, w1=None, **k):
     cut(c, [(x0 + nx * w / 2, y0 + ny * w / 2), (x0 - nx * w / 2, y0 - ny * w / 2), (x1 - nx * w1 / 2, y1 - ny * w1 / 2), (x1 + nx * w1 / 2, y1 + ny * w1 / 2)], col, **k)
 def pin(c, x, y, r=8):
     """A brass paper pin."""
-    c.arc(x + 1.5, y + 2.5, r, 0, 7); c.set_source_rgba(0, 0, 0, .3); c.fill(); c.arc(x, y, r, 0, 7); c.set_source_rgb(*rgb('C98A1F')); c.fill(); c.arc(x - r * .25, y - r * .3, r * .5, 0, 7); c.set_source_rgb(*rgb('FFE09A')); c.fill()
-def dot(c, x, y, r, col, a=1): c.arc(x, y, max(.1, r), 0, 7); c.set_source_rgba(*col, a); c.fill()
+    c.new_path(); c.arc(x + 1.5, y + 2.5, r, 0, 7); c.set_source_rgba(0, 0, 0, .3); c.fill(); c.arc(x, y, r, 0, 7); c.set_source_rgb(*rgb('C98A1F')); c.fill(); c.arc(x - r * .25, y - r * .3, r * .5, 0, 7); c.set_source_rgb(*rgb('FFE09A')); c.fill()
+def dot(c, x, y, r, col, a=1): c.new_path(); c.arc(x, y, max(.1, r), 0, 7); c.set_source_rgba(*col, a); c.fill()
 def line(c, pts, w, col, a=1, dash=None):
     c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_dash(dash or []); c.new_path(); c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; c.set_source_rgba(*col, a); c.set_line_width(w); c.stroke(); c.set_dash([])
 
@@ -225,9 +225,9 @@ def stage(c, col=NAVY, inner=BROWN, kind='wave', w=30):
     if key not in _frames:
         s, x = surface(W, H, True); r = random.Random(5)
         def ring(m, amp, colr, sh):
-            pts = []; per = 2 * (W + H); n = int(per / (54 if kind == 'wave' else 14 if kind == 'scallop' else 30 if kind == 'notch' else 17 if kind == 'perf' else 72))
+            pts = []; per = 2 * (W + H); n = int(per / (54 if kind == 'wave' else 14 if kind in ('scallop', 'flag') else 30 if kind == 'notch' else 17 if kind == 'perf' else 72))
             for i in range(n):
-                d = per * i / n; k = amp * (math.sin(i * 1.7) * .5 + r.uniform(-.5, .5)) if kind == 'wave' else amp * (1 if i % 5 < 3 else -1) if kind == 'perf' else amp * (1 if i % 2 else -1) if kind == 'zig' else amp * (1.6 * abs(math.sin(math.pi * i / 6)) - .8) if kind == 'scallop' else amp * (1 if i % 4 < 2 else -1) if kind == 'notch' else r.uniform(-3, 3); q = m + k
+                d = per * i / n; k = amp * (math.sin(i * 1.7) * .5 + r.uniform(-.5, .5)) if kind == 'wave' else amp * (1 if i % 5 < 3 else -1) if kind == 'perf' else amp * (1 if i % 2 else -1) if kind == 'zig' else amp * (1.6 * abs(math.sin(math.pi * i / 6)) - .8) if kind == 'scallop' else amp * (2.4 * abs((i % 8) / 4 - 1) - 1.2) if kind == 'flag' else amp * (1 if i % 4 < 2 else -1) if kind == 'notch' else r.uniform(-3, 3); q = m + k
                 pts.append((d, q) if d < W else (W - q, d - W) if d < W + H else (2 * W + H - d, H - q) if d < 2 * W + H else (q, per - d))
             pts = [(min(max(a, m - amp), W - m + amp), min(max(b, m - amp), H - m + amp)) for a, b in pts]
             def path(): x.new_path(); x.rectangle(-60, -60, W + 120, H + 120); x.move_to(*pts[0]); [x.line_to(*p) for p in pts[1:]]; x.close_path()
@@ -236,6 +236,8 @@ def stage(c, col=NAVY, inner=BROWN, kind='wave', w=30):
             path(); x.set_source_rgb(*colr); x.fill()
             x.set_line_width(3); x.new_path(); x.move_to(*pts[0]); [x.line_to(*p) for p in pts[1:]]; x.close_path(); x.set_source_rgba(1, 1, 1, .22); x.stroke()
         ring(w + 20, 9, inner, 1.5); ring(w, 7, col, 1.2); _frames[key] = s
+        if kind == 'holes':         # the edge of an exercise book: punched holes down the left side
+            for i in range(H // 64): dot(x, 17, 40 + 64 * i, 9.5, shade(col, .55)); dot(x, 18.5, 42 + 64 * i, 7.5, INKY)
     c.set_source_surface(_frames[key]); c.paint()
 
 # ---------- cuts ----------
