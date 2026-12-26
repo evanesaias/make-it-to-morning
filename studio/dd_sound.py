@@ -18,3 +18,16 @@ def seq(M, t0, t1, notes, beat, voice, g, pan=0, ring=1.0, off=0):
     return i
 N = {n + str(o): 440 * 2 ** ((i - 9) / 12 + o - 4) for o in range(1, 8) for i, n in enumerate(('C', 'Cs', 'D', 'Ds', 'E', 'F', 'Fs', 'G', 'Gs', 'A', 'As', 'B'))}
 def notes(s): return [(None if w.split(':')[0] == '-' else N[w.split(':')[0]], float(w.split(':')[1]) if ':' in w else 1) for w in s.split()]
+# A cat and a hen, found by a search over their settings with whatis.py as the judge (Dec 25, 2026: Meow .91, Chicken .79). The older meow() is a theremin to it.
+def glot(f, seed, jit, rough, tilt, noise):
+    r=np.random.default_rng(seed); n=len(f); j=np.interp(np.arange(n),np.linspace(0,n,max(4,n//400)),r.normal(0,1,max(4,n//400))); f=f*(1+jit*j); ph=2*np.pi*np.cumsum(f)/SR; x=sum(np.sin(k*ph)*k**-tilt*(k*f<15000) for k in range(1,28)); x=x*(1+rough*np.sin(ph/2)+rough*.5*j); return x+noise*r.normal(0,1,n)
+def catmeow(d=.402,f0=450,pk=1.139,end=.945,at=.464,jit=.02,rough=.346,tilt=.526,noise=.527,A=(666,2749),Bf=(1476,1941),C=(492,916),hi=4963,bw=117,seed=713):
+    t=T(d)/d; f=np.interp(t,[0,at,1],[f0,f0*pk,f0*end]); x=glot(f,seed,jit,rough,tilt,noise); n=len(x)
+    F=lambda p: reson(x,p[0],bw)+.8*reson(x,p[1],bw*1.4)+.4*reson(x,hi,bw*3)
+    w=[np.interp(t,[0,at*.6,at],[1,.6,0]),0,np.interp(t,[at+.1,.9],[0,1])]; w[1]=1-w[0]-w[2]
+    y=F(A)*w[0]+F(Bf)*w[1]+F(C)*w[2]; y*=np.interp(t,[0,.12,at,.75,1],[0,.55,1,.55,0]); return y/np.abs(y).max()
+def clucks(f0=496,d=.058,gap=.291,k=2,last=.227,up=1.937,F1=1108,F2=1692,F3=4411,bw=105,noise=.768,rough=.178,tilt=.24,seed=377,fall=.897):
+    r=np.random.default_rng(seed); x=np.zeros(int((k*gap+last+.1)*SR)); p=0
+    for i in range(k+1):
+        L=last if i==k else d*r.uniform(.8,1.3); t=T(L)/L; f=f0*r.uniform(.9,1.1)*(np.interp(t,[0,.25,1],[1,up,up*fall]) if i==k else np.interp(t,[0,.2,1],[1,1.25,fall])); y=glot(f,seed+i,.02,rough,tilt,noise); y=reson(y,F1,bw)+.8*reson(y,F2,bw*1.3)+.5*reson(y,F3,bw*2); y*=np.interp(t,[0,.08,.5,1],[0,1,.7,0]); q=int(p*SR); y=y/np.abs(y).max()*(1 if i==k else .7); m=min(len(y),len(x)-q); x[q:q+m]+=y[:m]; p+=gap*r.uniform(.75,1.25)
+    return x
