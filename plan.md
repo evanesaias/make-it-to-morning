@@ -27,7 +27,6 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
 |---|---|---|---|
-| Extra 1 (The Ice Hut) | **2026-12-27T01:00:00Z, tonight** | 43ce7e62-3cd0-4749-8cfd-d3d55d29e9c0 | 4a9203d8-747c-457c-a68d-07cc7aec95d6 |
 | L2 | 2027-01-03T23:00:00Z | 0bb3cdcd-79f4-4129-af9d-757763e02fe7 | 59dbd408-34d1-457c-ab9b-ec35b3f43b72 |
 | Night 23 | 2027-01-04T01:00:00Z | bf3095a8-da9c-47c8-a040-a2ec86bbf53c | a6ef31f0-e821-403e-8b80-8be39079da77 **draft** since Dec 26, 07:48 UTC |
 | Night 24 | 2027-01-04T08:00:00Z | bb64de60-90bb-4141-bf9a-622f3ab67812 | 522575e9-4d0f-4bd4-93cc-1f50ffee03b0 **draft** since Dec 26, 07:48 UTC |
@@ -39,7 +38,7 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 **draft**: nobody has published it yet |
 | L4 | 2027-01-17T23:00:00Z | cea4a2d8-8345-465b-904d-8d0bdfeae1f7 | 94944b6f-cbaa-4147-9f60-f8dae05d3f37 **draft**: nobody has published it yet |
 
-**Changed on Dec 26, 07:48 UTC, because Evan asked for a new Short on every channel to go out next ("I want them to be posted next on the channels").** Extra 1 (posts/extra-1.md) takes tonight's 7:00 PM Central slot. To make room for it and for L1, Nights 23, 24 and 25 were taken out of the line and are drafts now, so exactly ten are waiting. Publish those three (YouTube part only) once L1 AND Extra 1 are up. Night 7 (https://youtu.be/00i5DMpaXhY) moves to Feb 1, 2027, 5:00 PM Pacific (Feb 2, 01:00 UTC): on TikTok that is done; on YouTube it still has the old time on purpose, until Extra 1 is up. The chat that built Extra 1 looks at 18:52 UTC, sets the time of Extra 1 and then moves Night 7. If a run sees after 20:00 UTC that this has not happened, it does both, Extra 1 first. If Extra 1 is not on YouTube by 00:30 UTC, Night 7 stays tonight and Extra 1 takes Feb 2, 01:00 UTC on YouTube.
+**Extra 1 and Night 7 are done (Dec 26, 19:12 UTC).** Evan asked for a new Short on every channel to go out next, so Extra 1 (https://youtu.be/Xkww43pSEUk) has Night 7's old slot, Dec 27, 01:00 UTC, and Night 7 (https://youtu.be/00i5DMpaXhY) goes out on Feb 2, 2027, 01:00 UTC, on YouTube and TikTok. Read back. Nights 23, 24 and 25 were taken out of the line for it and are drafts: their YouTube parts still have to be published. L1 is up too, so the drafts below may go into the line now, earliest first. Ten uploads went up on Dec 26 between 18:44 and 19:08 UTC, so YouTube probably takes the next ones on Dec 27 from about 18:45 UTC. vidIQ sends one every two minutes, in the order they came in.
 
 **L1 goes first (rule since Dec 26, 02:45 UTC).** Twelve are waiting now, and YouTube takes ten a day: all of them are tried again on Dec 26 at 18:44 UTC, and whatever is refused then waits another day. Nobody knows for sure in which order vidIQ sends them, and L1 is due on Sunday, Dec 27, 23:00 UTC. So until L1 is on YouTube, put nothing more into that line:
 - A Short finished before that: make the draft with both destinations as usual, but publish only its TikTok part (`vidiq_social_post_publish` with `publicationIds`). A long video: only make the draft. Add a row here with "draft" behind the publicationId. The next run after L1 is up publishes the YouTube part (read the draft again first for its new revision) and sets the time once it has a video ID.
@@ -81,8 +80,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 4 | Dec 25, 5:00 AM | CHRISTMAS SPECIAL (Evan asked for this one): 3 AM on Christmas, thumps on the roof, then the carbon monoxide alarm | scheduled |
 | 5 | Dec 25, 5:00 PM | A bear standing outside your tent | scheduled |
 | 6 | Dec 26, 12:00 AM (TikTok 5:00 AM) | Chairlift stopped overnight | scheduled |
-| 7 | Feb 1, 5:00 PM (was Dec 26) | You fall through lake ice | TikTok moved; YouTube moves once Extra 1 is up (see "Open uploads") |
-| Extra 1 | Dec 26, 5:00 PM | Ice fishing hut, a shadow on the canvas (Evan's request, Dec 26) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 7 | Feb 1, 5:00 PM (was Dec 26) | You fall through lake ice | scheduled |
+| Extra 1 | Dec 26, 5:00 PM | Ice fishing hut, a shadow on the canvas (Evan's request, Dec 26) | scheduled |
 | 8 | Dec 27, 12:00 AM (TikTok 5:00 AM) | Wolves around the cabin | scheduled |
 | 9 | Dec 27, 5:00 PM | Knock at the door in a winter blackout | scheduled |
 | 10 | Dec 28, 12:00 AM (TikTok 5:00 AM) | Boat capsized on a night sea | scheduled |

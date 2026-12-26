@@ -1,6 +1,6 @@
 # Night 7: Which Side of the Ice
 
-- Goes out: Monday, Feb 1, 2027, 5:00 PM Pacific (Feb 2, 01:00 UTC), YouTube and TikTok (moved on Dec 26 for Extra 1; YouTube follows once Extra 1 is up, see "Open uploads" in plan.md)
+- Goes out: Monday, Feb 1, 2027, 5:00 PM Pacific (Feb 2, 01:00 UTC), YouTube and TikTok (moved on Dec 26 for Extra 1)
 - Status: scheduled on YouTube (https://youtube.com/shorts/00i5DMpaXhY) and TikTok since Dec 25, 2026 (Evan's yes of Dec 25)
 - Length: 63.1 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 4f982641-d21f-4f71-9a6f-244404045958 (named "Night 7 - Which Side of the Ice")
