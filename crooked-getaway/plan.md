@@ -39,7 +39,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 |---|---|---|---|
 | CS03 | Dec 31, 2026, 7:00 PM | Dillinger and the pistol that may have been wood, 1934 (sources disagree: say so) | scheduled |
 | CS04 | Jan 4, 2027, 7:00 PM | Mister 880: the worst counterfeiter who could not be caught, 1938 to 1948 | scheduled |
-| CL02 | Jan 9, 2027, 7:00 PM | The escape from Alcatraz, 1962 | building Dec 26 10:40 UTC |
+| CL02 | Jan 9, 2027, 7:00 PM | The escape from Alcatraz, 1962 | scheduled |
 
 ## Week 3: Jan 7, 2027 to Jan 15, 2027
 
