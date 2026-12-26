@@ -133,7 +133,7 @@ def s_phones(c, t, u, d):
     """Behind him, through the window: the neighbours run, and then they walk back, differently."""
     b = u * 2 * math.pi * 1.9; sw = math.sin(b)
     def out(c):
-        yard(c, t, 'dusk4', 800, 560, 1.0, lit=0, mo=None, sun=(300, 600, 80), leaves=4, solar=False, front=lambda c: [zed(c, 1900 - (u - .1 - i * .22) * 1500, YG + 130, 420, ALL[(40, 52)[i]], t, 0, walk=u * 22 + i, face=-1, mood='shock') for i in range(2) if u > .1 + i * .22] + [zed(c, 60 + (u - .55 - i * .28) * 420, YG + 130, 420, ALL[(41, 53, 60)[i]], t, 1, walk=u * 7 + i, arms='reach') for i in range(3) if u > .55 + i * .28])
+        fromhouse4(c, t, 'dusk4', 960, 1.0, 860, mo=None, sun=(300, 600, 80), leaves=4, solar=0, boxes=((760, None, '2BB5A8'),), folk=lambda c: [zed(c, 1960 - (u - .1 - i * .22) * 1500, NEAR + 24, 520, ALL[(40, 52)[i]], t, 0, walk=u * 22 + i, face=-1, mood='shock') for i in range(2) if u > .1 + i * .22] + [zed(c, 330 + (u - .55 - i * .28) * 420, NEAR + 24, 520, ALL[(41, 53, 60)[i]], t, 1, walk=u * 7 + i, arms='reach') for i in range(3) if u > .55 + i * .28])
     def him(c): r = him4(c, 1010 + 26 * sw, 1010 - 14 * abs(math.cos(b)), 560, t, 1, hands=((-.24, .05 + .03 * sw), (.16, .10)), feet=((-.10, 0), (.10 + .04 * sw, -.05 * max(0, sw))), lean=.10 * sw, mood='happy', tilt=.12 * sw); broom4(c, 1010 + 26 * sw + 130, 930, 330, .15 + .12 * sw); phones4(c, r)
     with light_('dayz', .98): kitchen4(c, t, 'his', 900, 540, 1.08, outside=out, actors=him)
     [text(c, '♪' if False else 'la', 1330 + 70 * i + 20 * math.sin(t * 3 + i), 420 - 90 * i - 30 * u, 70 + 10 * i, rgb(('FFC23D', 'F07AA8', '7AC4E8')[i]), stroke=10) for i in range(3) if u > .15 * i]; vignette(c, .28)
@@ -224,7 +224,7 @@ def hnote(c, x, y, s, col, a=1.0, two=False):
 def s_hum(c, t, u, d):
     """He hums the first line. Somebody outside hums the second."""
     v1 = t - H0; v2 = t - H1; now1 = any(a <= t < a + q for a, q, _ in HUM1); z = 1.12 + .05 * u / d; hd = (1000, 660); k2 = ease((v2 + .15) / 1.3)
-    out = lambda c: yard(c, t, 'one', 700, 600, 1.15, lit=0, mid=lambda c: [zed(c, x, YG + 92, 330, FAM[n], t, 1, look=(.6, 0), seed=i, talk=.5 if v2 > 0 and t < H1 + 2.8 else 0) for i, (n, x) in enumerate((('mom', 480), ('ben', 680), ('lily', 850), ('tim', 960)))], leaves=3, solar=False)
+    out = lambda c: fromhouse4(c, t, 'one', 960, 1.0, 860, boxes=mbox2(), folk=lambda c: standing(c, t, near4four(), look=(.3, .1), talk=.5 if v2 > 0 and t < H1 + 2.8 else 0), leaves=3, solar=0)
     def him(c): him4(c, 960, 1030, 560, t, -1, hands=((-.16, .02 + .012 * math.sin(t * 16)), (-.06, .04 - .012 * math.sin(t * 16))), mood='calm' if v2 < .30 else 'shock', look=(-.5, .3) if v2 < .30 else (-1, -.5), talk=.0, tilt=.05 * math.sin(t * 4) * (v2 < 0), blink=1 if now1 and v1 > 0 else 0)
     with light_('one', .92): kitchen4(c, t, 'his', lerp(830, 690, k2), lerp(540, 430, k2), z + .56 * k2, outside=out, actors=him, dark=.42, holes=[(960, 640, 760, .5)])
     for i, (a, q, m) in enumerate(HUM1): e = t - a; hnote(c, 1080 + i * 46 + 70 * e, 470 - (m - 67) * 16 - 120 * e, 62, 'FFC23D', clamp(e / .08) * (1 - ease((e - 1.0) / .7))) if e > 0 else None
@@ -240,9 +240,13 @@ def curtains(c, t, k=1.0):
     """He looks out between them."""
     for q in (-1, 1): x = 960 + q * lerp(80, 830, k); c.new_path(); c.move_to(x, -20); [c.curve_to(x + q * 30 * math.sin(j), j * 220 + 60, x - q * 30 * math.sin(j + 1), j * 220 + 150, x + q * (14 * math.sin(t + j)), j * 220 + 220) for j in range(5)]; c.line_to(960 + q * 1100, 1120); c.line_to(960 + q * 1100, -20); c.close_path(); fill_stroke(c, rgb('1F6E68'), 16); [line(c, [(x + q * w, -10), (x + q * (w + 18), 1100)], 9, INK, .35) for w in (70, 160, 260, 380)]
 MILL4 = [('mom', 470, YG + 100, 340), ('ben', 660, YG + 96, 340), ('lily', 846, YG + 100, 340), ('tim', 950, YG + 104, 340)]
+def mbox2(cx=960): return ((cx - 235, None, '2BB5A8'), (cx + 204, 'MILLER', 'C93A46'))      # seen from inside it is the other way round: his own on the left, theirs on the right
+def near4four(cx=960): return [('mom', cx - 112, NEAR + 18, 520), ('ben', cx + 78, NEAR + 10, 520), ('lily', cx + 322, NEAR + 14, 520), ('tim', cx + 430, NEAR + 22, 520)]      # the four of them around it, faces to the house; the bar of a window fits between two of them
 def s_look(c, t, u, d):
-    T1 = A('n1h', 6) - (t - u); P = [(i, x, y, s) for i, x, y, s in HORDE if i > 32][:34]; still = ease((u - T1 + .5) / .5)
-    yard(c, t, 'one', 1100, 600, .80, lit=0, garyin=lambda c: hethere(c, t), front=lambda c: [zed(c, x + 30 * (1 - still) * math.sin(i) * 3, y, s, ALL[i], t if still < 1 else t * .4, 1, look=(math.sin(i * 1.7) * .9, 0), seed=i, walk=(t * 4 + i) if still < .98 else None) for i, x, y, s in P], fog=.6, fogc='B8A8E0', leaves=6); wash(c, (.03, .03, .12), .12); curtains(c, t, out_back(u / .5, 1.1)); [(c.new_path(), c.arc(960 + q * 880, 620, 74, 0, 2 * math.pi), fill_stroke(c, EMBER, 15)) for q in (-1, 1)]; vignette(c, .5)
+    """Out of his window: the other side of the street. They walk, and then nobody does."""
+    T1 = A('n1h', 6) - (t - u); still = ease((u - T1 + .5) / .5); R = random.Random(8); P = [(33 + i, x, y, s, q) for i, (x, y, s, q) in enumerate([(-120 + 176 * j + R.uniform(-34, 34), YG + 176 + R.uniform(0, 16), 372, 0) for j in range(13)] + [(-40 + 208 * j + R.uniform(-40, 40), YG + 296 + R.uniform(0, 22), 414, 0) for j in range(10)] + [(x, YG + 416, 452, 1) for x in (610, 1500, 1690)])]
+    road = lambda c, q0: [zed(c, x + 90 * (1 - still) * math.sin(i), y, s, ALL[i], t if still < 1 else t * .4, 1, look=(math.sin(i * 1.7) * .9, 0), seed=i, walk=(t * 4 + i) if still < .98 else None) for i, x, y, s, q in P if q == q0]
+    fromhouse4(c, t, 'one', 960, .95, 850, road=road, boxes=mbox2(), folk=lambda c: standing(c, t * .5, near4four(), look=(.1, .1)), gary=0.0, fog=.45, fogc='B8A8E0', leaves=6); wash(c, (.03, .03, .12), .12); curtains(c, t, out_back(u / .5, 1.1)); [(c.new_path(), c.arc(960 + q * 880, 620, 74, 0, 2 * math.pi), fill_stroke(c, EMBER, 15)) for q in (-1, 1)]; vignette(c, .5)
 def s_flag3(c, t, u, d):
     lawn4(c, t, 'one', 700, mo=(1480, 200, 80, .8))
     with Look(c, 960, 560, 1.0 + .05 * u / d):
@@ -398,10 +402,10 @@ def ring_(c, x, y, r, col): oval(c, x, y, r * .82, r * 1.75); c.set_source_rgba(
 def s_window2(c, t, u, d):
     """Out of the Millers' own kitchen window: four of them. The same red pajamas as on the photograph next to it."""
     o = lambda i: A('n2i', i) - (t - u); k = ease((u - o(12) + .5) / 1.3); q = pop(u, o(17), .25, 1.8)
-    out = lambda c: yard(c, t, 'twoz', 600, 640, 1.0, lit=0, mid=lambda c: standing(c, t, MILL4, look=(-.7, 0)), fog=.3, fogc='A8D8C0', leaves=3)
+    out = lambda c: fromhouse4(c, t, 'twoz', 1650, 1.0, 860, boxes=mbox2(1650), folk=lambda c: standing(c, t, near4four(1650), look=(-.3, .1)), fog=.3, fogc='A8D8C0', leaves=3)
     with light_('twoz', .92): kitchen4(c, t, 'miller', lerp(900, 740, k), lerp(540, 330, k), lerp(1.15, 2.5, k), outside=out, tod='twoz', dark=.35 * (1 - k))
     if q > .02:
-        c.save(); c.translate(1530, 420); c.scale(q, q); c.rotate(.05); rr(c, -250, -230, 500, 470, 14); fill_stroke(c, PAPER, 14); c.rectangle(-222, -200, 444, 340); fill_stroke(c, rgb('8FC4E8'), 9); c.save(); c.rectangle(-222, -200, 444, 340); c.clip()
+        c.save(); c.translate(1592, 408); c.scale(q, q); c.rotate(.05); rr(c, -250, -230, 500, 470, 14); fill_stroke(c, PAPER, 14); c.rectangle(-222, -200, 444, 340); fill_stroke(c, rgb('8FC4E8'), 9); c.save(); c.rectangle(-222, -200, 444, 340); c.clip()
         with light_('dayz'): [zed(c, -165 + i * 82, 190, 330, FAM[n], t, 0, mood='happy', seed=i) for i, n in enumerate(('dad', 'mom', 'ben', 'lily', 'tim'))]
         c.restore(); text(c, 'THE MILLERS', 0, 212, 54, INK, font='Patrick Hand'); c.restore()
     vignette(c, .45)

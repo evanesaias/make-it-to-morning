@@ -352,7 +352,7 @@ def s_fridge6(c, t, u, d):
     """A kitchen full of flowers. And then the paper on the fridge: where, and who."""
     o = lambda i: A('n6f', i) - (t - u); k = ease((u - .5) / .9); k2 = ease((u - o(6) + .35) / .5); k3 = ease((u - o(9) + .72) / .6)
     if k2 < .5:
-        with light_('rise', .98): kitchen4(c, t, 'gary', lerp(1000, 1560, k), lerp(540, 590, k), lerp(1.05, 1.75, k), sheet='gary', tod='late4', outside=lambda c: garden(c, t, 1500, 560, 1.0), actors=lambda c: (him4(c, 1180, 1020, 520, t, 1, mood='happy' if u < 1.0 else 'calm', look=(1, 0), hands=((-.12, .16), (.16, .16)))))
+        with light_('rise', .98): kitchen4(c, t, 'gary', lerp(1000, 1560, k), lerp(540, 590, k), lerp(1.05, 1.75, k), sheet='gary', tod='late4', outside=lambda c: garden(c, t, 1190, 560, 1.0), actors=lambda c: (him4(c, 1180, 1020, 520, t, 1, mood='happy' if u < 1.0 else 'calm', look=(1, 0), hands=((-.12, .16), (.16, .16)))))
     else:
         c.set_source_rgb(*rgb('CFE8E0')); c.paint(); glow(c, 960, 500, 1200, rgb('FFF6D8'), .75)
         with Look(c, 960, lerp(500, 985, k3), 1.0, box=(-200, -200, 2120, 1700)): sheet4(c, 960, 760, 1180, 'gary', -.008, 1)
@@ -368,7 +368,7 @@ def s_five6(c, t, u, d):
     glow(c, 1290, 640, 520, rgb('FFE6A8'), .16 * k); vignette(c, .5)
 def s_never(c, t, u, d):
     """Two neighbours at a kitchen table. One of them has just understood something."""
-    with light_('rise', .98): kitchen4(c, t, 'gary', 940, 560, 1.12, tod='late4', outside=lambda c: garden(c, t, 1500, 560, 1.0))
+    with light_('rise', .98): kitchen4(c, t, 'gary', 940, 560, 1.12, tod='late4', outside=lambda c: garden(c, t, 1190, 560, 1.0))
     c.rectangle(-20, 850, W + 40, 400); fill_stroke(c, rgb('A8704A'), 15); bust(c, 610, 470, 185, t, hands=((-1.0, 2.1), (1.0, 2.1)), mood='sad' if u < 1.3 else 'happy', look=(1, 0), blink=0)
     with light_('rise'): zed(c, 1330, 1370, 1080, FAM['gary'], t, 0, look=(-.8, .1), mood='sorry' if u < .9 else 'smile', hands=((-.078, .225), (.078, .225))); c.rectangle(-20, 850, W + 40, 400); fill_stroke(c, rgb('A8704A'), 15); pot4(c, 960, 830, 190, t); [(rr(c, x - 60, 800, 120, 74, 24), fill_stroke(c, PAPER, 11)) for x in (610, 1330)]
     vignette(c, .28)

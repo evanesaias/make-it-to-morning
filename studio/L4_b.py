@@ -155,8 +155,8 @@ def s_every3(c, t, u, d):
 # ---------------- night four ----------------
 def s_read(c, t, u, d):
     k = ease(u / d); T1 = A('n4a', 8) - (t - u)
-    def out(c): yard(c, t, 'four', 900, 560, 1.0, lit=0, solar=False, leaves=4)
-    with light_('four', .95): kitchen4(c, t, 'gary' if False else 'miller', lerp(1240, 1330, k), 560, 1.25, sheet='bowl', tod='four', outside=out, dark=.55, holes=[(1560, 620, 620, .4)], actors=lambda c: (him4(c, 1290, 1030, 600, t, 1, hands=((-.02, .12), (.13, .02)), mood='calm', look=(1, -.1)), lamp4(c, 1290 + 80, 830, 120, 1.2, 1)))
+    def out(c): fromhouse4(c, t, 'four', 3300, 1.0, 860, leaves=4)
+    with light_('four', .95): kitchen4(c, t, 'bowl', lerp(1240, 1330, k), 560, 1.25, sheet='bowl', tod='four', outside=out, dark=.55, holes=[(1560, 620, 620, .4)], actors=lambda c: (him4(c, 1290, 1030, 600, t, 1, hands=((-.02, .12), (.13, .02)), mood='calm', look=(1, -.1)), lamp4(c, 1290 + 80, 830, 120, 1.2, 1)))
     vignette(c, .5)
 def side_sheet(c, u, who, x=330, y=560, w=520, rot=-.04, T0=.0): k = out_back((u - T0) / .3, 1.3); sheet4(c, lerp(-500, x, k), y, w, who, rot, 0) if u > T0 else None
 def s_bowl(c, t, u, d):
@@ -234,7 +234,7 @@ def s_pat(c, t, u, d):
     """The word stays in the room. Then he looks out, and there they are."""
     T1 = A('n4g', 1) - (t - u) - .15
     if u < T1: room4(c, t, 'four', shapes=False); bust(c, 960, 640, 210, t, hands=((-1.1, 2.7), (1.1, 2.7)), mood='calm', look=(0, -.7)); k = pop(u, .02, .3, 1.4); (text(c, 'PATIENTS', 960, 300, 190 * k, rgb('9BE8A0'), stroke=24, track=5) if k > .02 else None); vignette(c, .45); return
-    v = u - T1; k = ease(v / (d - T1)); yard(c, t, 'four', 780, lerp(700, 690, k), lerp(1.5, 1.85, k), lit=0, front=lambda c: millrow(c, t, 540, YG + 118, 350, mood='sleep', look=(0, .3)), fog=.4, fogc='F0B8C8', leaves=9, wind=.5, mo=(1500, 180, 74, .7)); curtains(c, t, 1.0); glow(c, 960, 640, 560, rgb('FFE6A8'), .16); vignette(c, .5)
+    v = u - T1; k = ease(v / (d - T1)); fromhouse4(c, t, 'four', lerp(1000, 1020, k), lerp(1.0, 1.20, k), lerp(870, 965, k), boxes=mbox2(980), road=lambda c, q: chain4(c, [(ALL[i], x, YG + 134, 336) for i, x in ((34, 1215), (45, 1345), (58, 1465))], t, mood='sleep', look=(0, .3)) if q == 0 else None, folk=lambda c: millrow(c, t, 640, NEAR + 26, 540, gap=(0, 196, 402, 596, 766), mood='sleep', look=(0, .3)), fog=.4, fogc='F0B8C8', leaves=9, wind=.5, mo=(1500, 180, 74, .7)); curtains(c, t, 1.0); glow(c, 960, 640, 560, rgb('FFE6A8'), .16); vignette(c, .5)
 def s_field4(c, t, u, d):
     T1 = A('n4h', 11) - (t - u); k = ease(u / 1.6); map4(c, t, x=lerp(700, 1330, k), y=lerp(560, 430, k), z=lerp(1.25, 1.35, k), labels=1, only=(('PARK', 830, 536), ('FOOTBALL FIELD', 1665, 456)), k1=0); [ring_(c, 0, 0, 0, PAPER) for _ in ()]; q = pop(u, T1 - .05, .22, 2); tag3(c, '2 MILES', 960, 250, 120, q, PAPER, 'E8354A', -.03); wash(c, (.10, .03, .25), .12); vignette(c, .32)
 def s_with1(c, t, u, d):
@@ -259,7 +259,7 @@ def s_humm(c, t, u, d):
     T1 = A('n4i', 13) - (t - u); room4(c, t, 'four', shapes=False); k = ease((u - .2) / .4); bust(c, 700, 480, 230, t, hands=((-1.1, 2.6), (1.1, 2.6)), mood='calm' if u < T1 else 'shock', look=(.7, -.7), spark=ease((u - T1) / .2) if u > T1 else None)
     if k > .02:
         cloudbubble(c, 1420, 400, 760, 520, (880, 560), k); c.save(); c.translate(1420, 400); c.scale(.30 * k, .30 * k); c.rectangle(-820, -600, 1640, 1200); c.save(); c.clip(); c.translate(-960, -540)
-        with light_('one', .92): kitchen4(c, t, 'his', 760, 380, 1.5, outside=lambda c: yard(c, t, 'one', 700, 600, 1.15, lit=0, mid=lambda c: standing(c, t, MILL4, look=(.6, 0)), leaves=0, solar=False))
+        with light_('one', .92): kitchen4(c, t, 'his', 760, 380, 1.5, outside=lambda c: fromhouse4(c, t, 'one', 960, 1.0, 860, boxes=mbox2(), folk=lambda c: standing(c, t, near4four(), look=(.3, .1)), leaves=0, solar=0))
         c.restore(); c.rectangle(-820, -600, 1640, 1200); c.set_source_rgb(*INK); c.set_line_width(40); c.stroke(); c.restore()
     [hnote(c, 1180 + 130 * i + 20 * math.sin(t * 2 + i), 760 - 90 * ((u * .7 + i * .3) % 1) - 40 * (i % 2), 70, ('FFC23D', '9CC48A')[i % 2], .95 * (u > .6)) for i in range(5)]; vignette(c, .45)
 def s_foll(c, t, u, d):

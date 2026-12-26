@@ -196,7 +196,8 @@ def note4(c, x, y, w, rot=0.0, k=1.0):
     c.save(); c.translate(x, y); c.rotate(rot); z = w / 1000 * k; c.scale(z, z); rr(c, -490, -340, 1000, 700, 10); fillc(c, (0, 0, 0), .25); rr(c, -500, -350, 1000, 700, 10); fill_stroke(c, rgb('FFF3A8'), 14, INK); g = lambda c: (crtext(c, 'GONE TO THE', 0, -170, 140, '2A4A9A', seed=1), crtext(c, 'FOOTBALL FIELD', 0, -10, 128, 'D83A46', seed=2), crtext(c, 'ALL 101 OF US', 0, 160, 132, '2A4A9A', seed=3), crtext(c, 'PLEASE BRING DOCTORS', 0, 285, 76, '2A8A4A', seed=4)); waxed(c, g); [(c.save(), c.translate(a, b), c.rotate(d), c.rectangle(-80, -28, 160, 56), fillc(c, 'DDE6F0', .85), c.restore()) for a, b, d in ((-470, -330, -.7), (470, -330, .7))]; c.restore()
 
 # ---------------- kitchens ----------------
-KIT = dict(his=dict(wall='E8D2A8', cab='3FA79C', top='F4EFE6', floor='C98A5A', fr='F2F0E8', cur='E2572E'), miller=dict(wall='B8CCE8', cab='F4F1E8', top='8A5A4A', floor='7A8AB8', fr='F7E2B0', cur='C93A46'), gary=dict(wall='D8E8B8', cab='8A6A4A', top='F4EFE6', floor='A8784E', fr='CFE8E0', cur='E8B03C'))
+KIT = dict(his=dict(wall='E8D2A8', cab='3FA79C', top='F4EFE6', floor='C98A5A', fr='F2F0E8', cur='E2572E'), miller=dict(wall='B8CCE8', cab='F4F1E8', top='8A5A4A', floor='7A8AB8', fr='F7E2B0', cur='C93A46'), gary=dict(wall='D8E8B8', cab='8A6A4A', top='F4EFE6', floor='A8784E', fr='CFE8E0', cur='E8B03C'),
+           bowl=dict(wall='F2DCC0', cab='5F86B0', top='F4EFE6', floor='B07A5A', fr='E87A5E', cur='3F8A4C'))      # the bowling team lives here
 FX, FY, FW, FH = 1640, 930, 330, 660      # the fridge: middle of its foot, width, height
 def kitchen_still(kind):
     P = KIT[kind]
@@ -225,7 +226,7 @@ def kitchen4(c, t, kind='his', x=960, y=540, z=1.0, rot=0.0, outside=None, actor
         if outside: c.save(); c.translate(wx + ww / 2, wy + wh / 2); q = max(ww / W, wh / H) * 1.06; c.scale(q, q); c.translate(-W / 2, -H / 2); outside(c); c.restore()
         else: grad(c, 0, wy, 0, wy + wh, ((0, OC[tod]['sky'][1]), (1, OC[tod]['sky'][3]))); c.paint(); (c.save(), c.translate(wx + ww / 2, wy + wh), c.scale(.42, .42), blit(c, far4(tod), -1500, -560), c.restore())
         c.restore(); c.rectangle(-40, -40, 2380, 48); fillc(c, Q(KIT[kind]['wall'])); c.rectangle(-40, 1070, 2380, 60); fillc(c, Q(KIT[kind]['floor'])); blit(c, kitchen_still(kind), 0, 0)
-        if sheet: sheet4(c, FX + 14, FY - FH * .38, 236, sheet, .03, {'his': 2, 'miller': 0, 'gary': 1}[kind])
+        if sheet: sheet4(c, FX + 14, FY - FH * .38, 236, sheet, .03, {'his': 2, 'miller': 0, 'gary': 1, 'bowl': 3}[kind])
         for s_ in sheets: s_(c)
         if actors: actors(c)
         if dark: night(c, dark, holes, (.02, .02, .09))

@@ -212,6 +212,31 @@ def street4(c, t, tod, cx=960, z=1.0, y=560, rot=0.0, main=(), mid=None, front=N
     if leaves:
         with light_(tod): leaves4(c, t, leaves, wind)
 
+# ---------------- what one sees from INSIDE a house ----------------
+NEAR = YG + 474      # where people stand who are on this side of the street, at the end of the lawn; they are one and a half times as big as the ones in yard()
+def near4(tod, w=1280, h=760):
+    """This side of the street from the inside: sidewalk, then lawn. A strip that repeats every 1280, to blit at YG + 330."""
+    def draw(c):
+        R = random.Random(77)
+        with light_(tod):
+            ink = inkk(); c.rectangle(0, 0, w, 24); fillc(c, Q('9A94A4')); c.rectangle(0, 24, w, 78); fillc(c, Q('C9C2C8')); [line(c, [(q, 26), (q + 20, 102)], 5, ink, .5) for q in range(100, w, 213)]; [line(c, [(0, y), (w, y)], q, ink) for y, q in ((2, 6), (24, 6), (102, 7))]
+            grad(c, 0, 100, 0, h, ((0, Q('7DB552')), (.5, Q('5E9A48')), (1, Q('4A8240')))); c.rectangle(0, 105, w, h - 105); c.fill()
+            for _ in range(150): x, y = R.uniform(8, w - 8), R.uniform(122, h); line(c, [(x, y), (x + R.uniform(-8, 8), y - R.uniform(13, 27))], 5, mix(Q('3F7A3C'), Q('CFE08A'), R.random() * .5), .8)
+            [leaf4(c, R.uniform(20, w - 20), R.uniform(126, h), R.uniform(12, 21), R.uniform(0, 6), R.choice(LEAF), .13) for _ in range(30)]
+    return once(('near4', tod), w, h, draw)
+def fromhouse4(c, t, tod, cx=960, z=.95, y=810, road=None, folk=None, boxes=(), gary=None, mo=(1540, 190, 74, .8), sun=None, clouds=(), fog=0.0, fogc='CFE0E0', leaves=8, wind=1.0, solar=2):
+    """What somebody sees who stands INSIDE one of the three houses and looks out: the houses across the street, the road, the sidewalk on this side, and the end of the lawn with the mailboxes. Never yard() for that: nobody sees his own house through his own window.
+    road(c): people on the road (YG + 170 to 320, size about 380) or on the sidewalk (YG + 420, 450); folk(c): on the lawn (NEAR, 510). boxes: (x, name, color); name None is his own with the sun. gary: how much of the hedge is eaten, then it stands on the left with Gary in it."""
+    def mid(c):
+        hw = W / 2 / z + 90
+        if road: road(c, 0)
+        [blit(c, near4(tod), i * 1280, YG + 330) for i in range(math.floor((cx - hw) / 1280), math.floor((cx + hw) / 1280) + 1)]
+        if road: road(c, 1)
+        if gary is not None: zed(c, cx - 640, NEAR + 96, 590, FAM['gary'], t, 1, look=(.9, .1), seed=2, hands=((-.13, .20), (.13, .20))); hedge4(c, cx - 1300, cx - 470, NEAR + 110, 262, gary, t)
+        [mbox4(c, x, NEAR - 6, 262, n, col, 0.0 if n is None else 1.0, sun=n is None) for x, n, col in boxes]
+        if folk: folk(c)
+    street4(c, t, tod, cx, z, y, mid=mid, mo=mo, sun=sun, clouds=clouds, fog=fog, fogc=fogc, leaves=leaves, wind=wind, solar=solar)
+
 # ---------------- places all over town ----------------
 def lawn4(c, t, tod, hz=700, mo=(1500, 200, 76, .8), sun=None, clouds=(), px=0, trees=((-40, 700, 0, 3), (1960, 760, 2, 4)), leaves=10, path=False, y1=1080):
     """A piece of park: the ground for everything that is not a street."""
