@@ -3,8 +3,8 @@
 # The spooky song in the dark is the school band's happy march, four times too slow, because nobody is left to play the drum (audio_L4.py).
 N, R, D, G, Z = 'narrator', 'radio', 'doctor', 'gary', 'zgary'
 H = 'hush'      # the narrator again, slower
-CAST = {'narrator': ('am_michael', 1.06, 1.0), 'hush': ('am_michael', 0.94, 1.0), 'radio': ('bm_george', 1.0, 1.0), 'doctor': ('af_heart', 1.0, 1.0), 'gary': ('am_puck', 0.94, 1.0), 'zgary': ('am_puck', 0.62, 0.80)}
-SAYS = {"millers'": ('mˈɪlɚz', 'M IH L ER Z'), 'hummed': ('hˈʌmd', 'HH AH M D')}
+CAST = {'narrator': ('am_michael', 1.10, 1.0), 'hush': ('am_michael', 0.95, 1.0), 'radio': ('bm_george', 1.0, 1.0), 'doctor': ('af_heart', 1.0, 1.0), 'gary': ('am_puck', 0.94, 1.0), 'zgary': ('am_puck', 0.62, 0.80)}
+SAYS = {"millers'": ('mˈɪlɚz', 'M IH L ER Z'), 'hummed': ('hˈʌmd', 'HH AH M D'), 'letteray': ('ˈeɪ', 'EY')}
 LINES = [
  ('h1',    N, "There are a hundred zombies outside your house. [.25] And the government has real rules for that."),
  ('h2',    N, "The {CDC|c d c} wrote them in {2011.|twenty eleven.} So many people wanted to read them, the website crashed."),
@@ -14,7 +14,7 @@ LINES = [
  ('n1a',   N, "Night one. On Monday, somebody in your town sneezed. By Tuesday, everybody who could leave, had left. [.35] You had your headphones in."),
  ('n1b',   N, "So now it's you, and a hundred zombies. The good news: they're slow. [.25] The bad news: they don't stop."),
  ('n1c',   N, "And one bite is enough. You don't turn right away. [.25] It takes until sunrise."),
- ('n1d',   N, "So you get out the list. Water. One gallon, per person, per day. A flashlight. A radio. A whistle, to call for help. And soap. [.35] You look for the part about weapons. [.6] There's a towel."),
+ ('n1d',   N, "So you get out the list. Water. One gallon, per person, per day. A flashlight. A radio. A whistle, to call for help. And a bar of soap. [.35] You look for the part about weapons. [.6] There's a towel."),
  ('n1e',   N, "And food that you don't have to cook. You've got thirty cans of soup. [.15] And one can opener. [.75] It's electric."),
  ('n1f',   N, "So dinner is a glass of water. But first, you wash your hands. Twenty seconds. The {CDC|c d c} says: hum the birthday song, twice. [.2] So you hum."),
  ('n1g',   N, "That second part, [.2] wasn't you."),
@@ -22,7 +22,7 @@ LINES = [
  ('n1i',   N, "And far away, something is playing a song. [.5] Very, [.5] very slowly."),
 
  ('n2a',   N, "Night two. You've tried to open the soup with a spoon. With a shoe. [.3] With kindness."),
- ('n2b',   N, "The Millers next door must have a can opener. And you've noticed something. All day long, the zombies wander around. But when it gets dark, everybody goes back to the same spot. [.2] So at night, you know exactly where they are."),
+ ('n2b',   N, "The Millers next door must have a can opener. And you've noticed something. When it gets dark, every zombie goes back to the same spot. [.2] So at night, you know exactly where they are."),
  ('n2c',   N, "Twenty feet. [.35] Fine. [.6] Nineteen feet. [.9] Not fine."),
  ('n2d',   N, "Halfway across the lawn, something's chewing. [.6] It's Gary, your other neighbor. [.2] He's eating your hedge."),
  ('n2e',   N, "The Pentagon has a zombie plan, too. It was only for practice. But it lists eight kinds of zombies, and one of them is vegetarian. [.25] It even tells you what they say. It isn't brains."),
@@ -33,14 +33,14 @@ LINES = [
  ('n2i',   N, "There are five names on it. [.4] You look out of the window. Four zombies, at the mailbox. [.35] Same pajamas. [.7] And on the library steps, all alone, [.3] number five."),
  ('n2j',   H, "They're not waiting for you. [.7] They're waiting for each other."),
 
- ('n3a',   N, "Night three. You're going to bring Mr. Miller home. And there's only one way to get a zombie from point A to point B. [.4] He has to want to eat you."),
+ ('n3a',   N, "Night three. You're going to bring Mr. Miller home. And there's only one way to get a zombie from point {A|letteray} to point B. [.4] He has to want to eat you."),
  ('n3b',   N, "Nineteen feet. [.7] And go. [.6] Not so fast."),
  ('n3c',   N, "It's the slowest chase in the history of the world. You stop to tie your shoe. You stop for soup. He loses a slipper, and you go back, and throw it to him."),
  ('n3d',   N, "It's six blocks. It takes four hours. And you walk backwards, all the way, so you can keep an eye on him. [.4] Which is why you don't see the tricycle."),
  ('n3e',   N, "Ten feet. [.5] Five feet. [.7] He bends down. [.9] And then, he steps right over you. [.3] Like you're a garden hose."),
  ('n3f',   N, "Because behind you, [.2] is the mailbox."),
  ('n3g',   N, "The smallest Miller holds out a hand. [1.3] And just like that, it's quiet. No moaning. No biting. [.3] It's hard to bite somebody, when you're holding hands."),
- ('n3h',   N, "So the plan was good. They just never tried it out. Dad ran to place number two, and everybody else ran to place number one. [.25] That's a real rule, too. Practice."),
+ ('n3h',   N, "So the plan was good. They just never tried it out. Dad ran to place number two, everybody else to place number one. [.25] That's a real rule, too. Practice."),
  ('n3i',   N, "So that's five. {Ninety-five|Ninety five} to go. [.4] And the plan was homework. The whole school did it. [.35] There's one on every fridge in town."),
 
  ('n4a',   N, "Night four. Other people run away from zombies. You read their refrigerators."),
@@ -63,7 +63,7 @@ LINES = [
  ('n5b',   N, "Six o'clock. You give Gary one last carrot. [1.0] Gary takes the carrot. [.6] And a little bit of you."),
  ('n5c',   N, "Nobody's more upset about it than Gary."),
  ('n5d',   N, "You look it up. The real rules have one line about this. [.5] You're a goner."),
- ('n5e',   N, "So you wash it. Soap, and warm running water, for three to five minutes. Then a clean bandage. And then, you see a doctor. That goes for any human bite. [.35] The doctor gets here at sunrise. [.4] And at sunrise, you're a zombie. [.35] So it's going to be close."),
+ ('n5e',   N, "So you wash it. Soap, and warm running water, for three to five minutes. A clean bandage. And then, a doctor. That goes for any human bite. [.35] The doctor gets here at sunrise. [.4] And at sunrise, you're a zombie. [.35] So it's going to be close."),
  ('n5f',   N, "You pick up the drum."),
  ('n5g',   N, "The tuba takes a step. [.3] The trombones take a step. [.5] And for the first time in five days, the song gets faster."),
  ('n5h',   N, "On Maple Street, the Millers fall in. The bowling team. The twins. Mrs. Pike, and Walter. They have no idea where they're going. [.3] But everybody knows what to do with a parade."),
