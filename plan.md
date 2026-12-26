@@ -42,6 +42,7 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | Night 25 | 2027-01-05T01:00:00Z | d698c74a-e12b-462a-af68-f02da1c29a45 | c6ad74e5-74ad-433b-9bd9-d902d51b3172 **draft** since Dec 26, 07:48 UTC |
 | Night 26 | 2027-01-05T08:00:00Z | b13afddf-373d-48d6-9c77-61a58aed1875 | be81937e-bc59-4da9-b3bf-07c1d6a3d6e0 **draft**: not published yet (Dec 26, 10:20 UTC) |
 | Night 27 | 2027-01-06T01:00:00Z | 14f3994f-d127-4d52-8f48-007715a43ef2 | 05680cdd-6eb3-4799-aed9-0a4fb1dde3dd **draft**: not published yet (Dec 26, 10:41 UTC) |
+| Night 28 | 2027-01-06T08:00:00Z | 96b2945d-b973-40cc-ad0b-b2bf633fc54a | 6b74db2c-5da3-452c-9b87-a2c269958e1f **draft**: not published yet (Dec 26, 18:18 UTC) |
 | L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 **draft**: nobody has published it yet |
 | L4 | 2027-01-17T23:00:00Z | cea4a2d8-8345-465b-904d-8d0bdfeae1f7 | 94944b6f-cbaa-4147-9f60-f8dae05d3f37 **draft**: nobody has published it yet |
 
@@ -114,7 +115,7 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 25 | Jan 4, 5:00 PM | Tornado siren in the dark | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car (true story: 34 cars in Maryland) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
 | 27 | Jan 5, 5:00 PM | Swallowed by a grain bin (Carl) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
-| 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river | building 2026-12-26 17:21 UTC |
+| 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river (the beaver) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
 | 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats | building 2026-12-26 17:21 UTC |
 | 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | todo |
 | 31 | Jan 7, 5:00 PM | Lightning on an open ridge | todo |
