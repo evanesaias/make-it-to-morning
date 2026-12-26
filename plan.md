@@ -43,6 +43,7 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | Night 26 | 2027-01-05T08:00:00Z | b13afddf-373d-48d6-9c77-61a58aed1875 | be81937e-bc59-4da9-b3bf-07c1d6a3d6e0 **draft**: not published yet (Dec 26, 10:20 UTC) |
 | Night 27 | 2027-01-06T01:00:00Z | 14f3994f-d127-4d52-8f48-007715a43ef2 | 05680cdd-6eb3-4799-aed9-0a4fb1dde3dd **draft**: not published yet (Dec 26, 10:41 UTC) |
 | L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 **draft**: nobody has published it yet |
+| L4 | 2027-01-17T23:00:00Z | cea4a2d8-8345-465b-904d-8d0bdfeae1f7 | 94944b6f-cbaa-4147-9f60-f8dae05d3f37 **draft**: nobody has published it yet |
 
 **Changed on Dec 26, 07:48 UTC, because Evan asked for a new Short on every channel to go out next ("I want them to be posted next on the channels").** Extra 1 (posts/extra-1.md) takes tonight's 7:00 PM Central slot. To make room for it and for L1, Nights 23, 24 and 25 were taken out of the line and are drafts now, so exactly ten are waiting. Publish those three (YouTube part only) once L1 AND Extra 1 are up. Night 7 (https://youtu.be/00i5DMpaXhY) moves to Feb 1, 2027, 5:00 PM Pacific (Feb 2, 01:00 UTC): on TikTok that is done; on YouTube it still has the old time on purpose, until Extra 1 is up. The chat that built Extra 1 looks at 18:52 UTC, sets the time of Extra 1 and then moves Night 7. If a run sees after 20:00 UTC that this has not happened, it does both, Extra 1 first. If Extra 1 is not on YouTube by 00:30 UTC, Night 7 stays tonight and Extra 1 takes Feb 2, 01:00 UTC on YouTube.
 
@@ -68,7 +69,7 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | YouTube waits in vidIQ, first in line (see "Open uploads") |
 | L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | YouTube waits in vidIQ (see "Open uploads") |
 | L3 | Jan 10 | Life raft: 6 nights on the open ocean, and every night the same ship comes back ("The Same Ship") | finished; its YouTube upload is a draft at vidIQ and waits until L1 is up (see "Open uploads") |
-| L4 | Jan 17 | Zombie week: 5 nights with the government's own zombie rules (the CDC really wrote some, as a joke with real advice; check that an official page or archive is still there, or swap back) | building 2026-12-26 13:27 UTC |
+| L4 | Jan 17 | Zombie week: 5 nights with the government's own zombie rules, which the CDC really wrote in 2011 ("The Slowest Parade") | finished; its YouTube upload is a draft at vidIQ and waits until L1 is up (see "Open uploads") |
 | L5 | Jan 24 | Lost in the desert: 4 nights to the highway | todo |
 | L6 | Jan 31 | The light in the blizzard: the whole story behind Night 1 | todo |
 
