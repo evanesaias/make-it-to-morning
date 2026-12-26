@@ -225,9 +225,9 @@ def stage(c, col=NAVY, inner=BROWN, kind='wave', w=30):
     if key not in _frames:
         s, x = surface(W, H, True); r = random.Random(5)
         def ring(m, amp, colr, sh):
-            pts = []; per = 2 * (W + H); n = int(per / (54 if kind == 'wave' else 14 if kind == 'scallop' else 30 if kind == 'notch' else 72))
+            pts = []; per = 2 * (W + H); n = int(per / (54 if kind == 'wave' else 14 if kind == 'scallop' else 30 if kind == 'notch' else 17 if kind == 'perf' else 72))
             for i in range(n):
-                d = per * i / n; k = amp * (math.sin(i * 1.7) * .5 + r.uniform(-.5, .5)) if kind == 'wave' else amp * (1 if i % 2 else -1) if kind == 'zig' else amp * (1.6 * abs(math.sin(math.pi * i / 6)) - .8) if kind == 'scallop' else amp * (1 if i % 4 < 2 else -1) if kind == 'notch' else r.uniform(-3, 3); q = m + k
+                d = per * i / n; k = amp * (math.sin(i * 1.7) * .5 + r.uniform(-.5, .5)) if kind == 'wave' else amp * (1 if i % 5 < 3 else -1) if kind == 'perf' else amp * (1 if i % 2 else -1) if kind == 'zig' else amp * (1.6 * abs(math.sin(math.pi * i / 6)) - .8) if kind == 'scallop' else amp * (1 if i % 4 < 2 else -1) if kind == 'notch' else r.uniform(-3, 3); q = m + k
                 pts.append((d, q) if d < W else (W - q, d - W) if d < W + H else (2 * W + H - d, H - q) if d < 2 * W + H else (q, per - d))
             pts = [(min(max(a, m - amp), W - m + amp), min(max(b, m - amp), H - m + amp)) for a, b in pts]
             def path(): x.new_path(); x.rectangle(-60, -60, W + 120, H + 120); x.move_to(*pts[0]); [x.line_to(*p) for p in pts[1:]]; x.close_path()

@@ -1,0 +1,87 @@
+# Dusty Disasters DL02. Skylab, 1973 to 1979, told as five bets on a betting shop's board. Four are lost, one is won. {shown|spoken}, [.3] is a pause. Sources: facts_ddl02.md
+N, SUN, CTL, DIR, RAN, PM = 'narrator', 'sunman', 'houston', 'director', 'rancher', 'premier'
+LANG = 'en-gb'
+LANGS = {SUN: 'en-us', CTL: 'en-us', DIR: 'en-us'}
+CAST = {N: ('bm_george', 1.12, 1.0), SUN: ('am_eric', 1.0, 1.0), CTL: ('af_kore', 1.0, 1.0), DIR: ('am_echo', 1.0, .97), RAN: ('bm_lewis', 1.0, 1.0), PM: ('bm_daniel', 1.0, 1.0)}
+SAYS = {'skylab': ('skˈaɪlab', 'S K AY L AE B'), 'parasol': ('pˈæɹəsˌɒl', 'P EH R AH S AO L'), 'esperance': ('ˈɛspəɹəns', 'EH S P ER AH N S')}
+LINES = [
+ ('open1', N, "In {1979,|nineteen seventy nine,} a ranger in a small Australian town hands a ticket to NASA. The {offence:|offense:} littering. The fine: four hundred dollars."),
+ ('open2', N, "The litter was a space station."),
+ ('open3', N, "Now, the ticket was a joke. The space station was not. It weighed {77|seventy seven} tons, and it had just come down in the middle of the night, in hundreds of burning pieces."),
+ ('open4', N, "Nobody meant to drop it there. But nobody had built a way to steer it down, either."),
+ ('open5', N, "So this is a story about betting. As I count them, NASA made five bets on that space station. It lost four. [.35] The other one is the only one that mattered."),
+ # 1
+ ('one1', N, "The space station was called Skylab. It was America's first, and it went up in May {1973,|nineteen seventy three,} on the last of the giant moon rockets."),
+ ('one2', N, "{63|Sixty three} seconds into the flight, a piece fell off. [.3] That isn't one of the five bets. That's just how it started."),
+ ('one3', N, "The piece was a shield, and it was also the {sunshade.|sun shade.} By the time Skylab reached orbit, one of its two solar wings was gone, and the other was jammed. Inside, it was heading for {130|a hundred and thirty} degrees."),
+ ('one4', N, "So the first crew brought a parasol. They pushed it out through a little hatch, and opened it. And then two of them went outside, and pulled on the stuck wing until it snapped open."),
+ ('one5', N, "It worked. Three crews lived up there, {171|a hundred and seventy one} days in all. In February {1974,|nineteen seventy four,} the last one closed the hatch, and went home."),
+ ('one6', N, "Which left an empty space station, going round and round, with no engine that could bring it down. Years later, the head of NASA was asked why nobody had built one in. It had seemed too expensive."),
+ ('one7', N, "So that's bet number one. Something will turn up."),
+ # 2
+ ('two1', N, "And there was plenty of time. By NASA's sums, Skylab would stay up for nine years. Until {1983.|nineteen eighty three.} That's bet number two."),
+ ('two2', N, "But space isn't quite empty up there. There's still a little bit of air, thin as a rumour. And on every lap, it slows you down. By almost nothing."),
+ ('two3', N, "Unless the sun gets restless. Then the air heats up, and swells. And a space station that was flying above it is suddenly flying through it."),
+ ('two4', N, "And the sun was getting very restless. In {1977,|nineteen seventy seven,} a government sunspot forecaster warned that this was going to be a big one. If NASA was counting on its schedule, he said, it was..."),
+ ('sun1', SUN, "In a pile of trouble."),
+ ('two6', N, "I love this part. Skylab had been built to look at the sun. [.4] The sun looked back."),
+ ('two7', N, "Bet number two. Lost."),
+ # 3
+ ('thr1', N, "But, something had turned up! The space shuttle. It would carry a little tug into orbit. The tug would grab Skylab, and push it up, out of harm's way."),
+ ('thr2', N, "It was a lovely plan, on paper. And on paper is where it stayed. The shuttle was late. And then it was later."),
+ ('thr3', N, "The head of NASA told the Senate what the odds were, that Skylab would still be up there when the shuttle was ready. {Fifty-fifty.|Fifty fifty.}"),
+ ('thr4', N, "That's not a rescue plan. That's a coin."),
+ ('thr5', N, "Then, in January {1978,|nineteen seventy eight,} a Soviet satellite fell on the north of Canada, with a nuclear reactor on board. Skylab carried nothing like that. But now, everybody was looking up."),
+ ('thr6', N, "So a small team went to Bermuda, pointed an antenna at the sky, and called. Skylab had been alone in the dark for four years. [.35] And it answered. For two minutes. Then it fell silent again."),
+ ('thr7', N, "They charged its batteries. They turned it end on, like an arrow, so that the air would slow it down less. And that bought them three and a half months."),
+ ('thr8', N, "It wasn't enough. In December, they cancelled the rescue. When the first shuttle finally flew, in {1981,|nineteen eighty one,} there was nothing left to rescue."),
+ ('thr9', N, "Bet number three. Lost. And there goes number one."),
+ # 4
+ ('fou1', N, "So it was coming down. The question was: on whom?"),
+ ('fou2', N, "NASA did the sums. The chance that it would hurt somebody, anybody, on the whole planet, was one in {152.|a hundred and fifty two.}"),
+ ('fou3', N, "That's bet number four. And it isn't a bad bet. Play it {152|a hundred and fifty two} times, and you should win {151.|a hundred and fifty one.}"),
+ ('fou4', N, "But nobody hears the {151.|hundred and fifty one.} They hear the one."),
+ ('fou5', N, "So in the summer of {1979,|nineteen seventy nine,} people went slightly mad. There were {T-shirts|tee shirts} with targets on them. There were plastic helmets. There was Skylab repellent, in a can."),
+ ('fou6', N, "A hotel in Charlotte declared itself an official crash zone, and threw a disco party by the pool."),
+ ('fou7', N, "A group in Massachusetts tried to lift Skylab back up, by meditating. [.3] The radar noticed no difference."),
+ ('fou8', N, "Two computer experts in Washington started a company called Chicken Little Associates. For a fee, they would work out your personal odds."),
+ ('fou9', N, "And a newspaper in San Francisco offered {10,000|ten thousand} dollars for the first piece to reach its office, within three days of the crash. It must have looked like a safe offer. Because the plan was the ocean."),
+ # 5
+ ('fiv1', N, "Which is bet number five. It'll land in the sea."),
+ ('fiv2', N, "Wednesday, the eleventh of July, before dawn. The flight director has a problem. If they stick to the plan, a few pieces could come down on North America."),
+ ('fiv3', N, "He can't steer it. But there is one thing he can do. He can make it tumble. If it tumbles early, it comes down later, and further along."),
+ ('fiv4', N, "So a flight controller in Houston, {27|twenty seven} years old, picks up the phone to a station in Chile, and reads out a code."),
+ ('ctl1', CTL, "Load mark. One, zero, six, two."),
+ ('fiv5', N, "And {77|seventy seven} tons of space station go head over heels. The target is a big empty piece of ocean, south of Africa. It's hard to miss an ocean."),
+ ('fiv6', N, "Then it comes round for the last time. By now, it should be breaking up. [.3] It isn't. It sails right past the place where it was supposed to fall apart, still sending data. The flight director said afterwards:"),
+ ('dir1', DIR, "I got to thinking that we couldn't kill the thing."),
+ ('fiv7', N, "South of Africa, the signal stops. NASA announces that it's down, in the Indian Ocean."),
+ ('fiv8', N, "But they had got the tumbling slightly wrong. By four per cent. [.4] On a map, four per cent is Australia."),
+ # 6
+ ('six1', N, "There, it's just after half past twelve at night. On a lonely sheep station, a noise wakes a rancher and his wife. They run outside."),
+ ('ran1', RAN, "It was an incredible sight. Hundreds of shining lights, dropping all around the homestead."),
+ ('six2', N, "The horses ran in circles. The dogs went wild. The house shook three times. And afterwards, he said, there was a burning smell."),
+ ('six3', N, "In the little town of Esperance, the radio had said half past ten. So by midnight, most people had given up, and gone to bed. Then the windows started to rattle."),
+ ('six4', N, "A few had stayed up. A farmer watched it from his porch. The best fireworks you would ever see, he called it."),
+ ('six5', N, "It was scattered over hundreds of miles of farms and desert. One of the oxygen tanks wasn't found until {1993,|nineteen ninety three,} when a couple spotted it from their own little plane."),
+ ('six6', N, "And then, everybody started to count. Not the pieces. The people."),
+ ('six7', N, "Nobody had been hit. Not one person, on the whole planet."),
+ ('six8', N, "Bet number five, the sea. Lost. [.3] Bet number four, the one in {152.|a hundred and fifty two.} [.35] Won."),
+ # 7
+ ('sev1', N, "In Esperance, a {17-year-old|seventeen year old} had a look around behind his house. And there were these small, black lumps."),
+ ('sev2', N, "And he thought of that newspaper. Three days, to get to the other side of the world. A radio station and an airline helped him out. He flew to San Francisco with bits of a space station in a sandwich bag, and made it with eight hours to spare."),
+ ('sev3', N, "NASA's laboratory took a look. It was burnt balsa wood. Insulation, from Skylab. He got his {10,000|ten thousand} dollars."),
+ ('sev4', N, "That same month, the Miss Universe contest was being held in Perth. So, naturally, a large piece of Skylab was put on show there, too."),
+ ('sev5', N, "The American president wrote to the prime minister, to say he was concerned. And the prime minister wrote back, about the pieces."),
+ ('pm1', PM, "I shall happily trade them for additions to the beef quota."),
+ ('sev6', N, "And in Esperance, somebody wrote a ticket."),
+ # end
+ ('end1', N, "NASA never paid. It was a joke, after all, and the town wrote it off. Thirty years later, a radio host in California passed the hat around among his listeners, and settled it. Four hundred dollars."),
+ ('end2', N, "But I think the ticket got something right. A ticket doesn't ask if it all went well in the end. It asks who left this here."),
+ ('end3', N, "Afterwards, the flight director said that with the same numbers, they would do the same thing again. And then he said:"),
+ ('dir2', DIR, "We were very lucky."),
+ ('end4', N, "And that's the trouble with a bet you win. It looks exactly like a plan."),
+ ('end5', N, "There's a much bigger space station up there now. More than five times as heavy. And one day, after {2030,|twenty thirty,} it has to come down, too."),
+ ('end6', N, "But this time, nobody is waiting for something to turn up. NASA has ordered a machine to take it down, into an empty part of the ocean. The contract is worth up to {843|eight hundred and forty three} million dollars."),
+ ('end7', N, "So that's the price of a way down. [.4] Not having one costs four hundred. [.6] If you're lucky."),
+]
