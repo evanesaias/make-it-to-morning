@@ -518,7 +518,7 @@ def s_finger(c, t, u, d):
     with light_('six', .74 + .15 * e):
         c.set_source_rgb(*Q('9A5E3E')); c.paint(); [line(c, [(xx, 0), (960 + (xx - 960) * 1.5, 1100)], 8, inkk(), .4) for xx in range(100, 1900, 200)]; c.rectangle(0, 0, W, H); c.set_source_rgba(*Q('4FA8E0'), .74); c.fill()
         for i in range(12): yy = 120 + i * 84; xx = 960 + 620 * math.sin(i * 2.1 + t * .3); w_ = 130 + 70 * math.sin(i); c.new_path(); c.move_to(xx - w_, yy); c.curve_to(xx - w_ * .3, yy - 16, xx + w_ * .3, yy + 14, xx + w_, yy); c.set_source_rgba(1, 1, 1, .40); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
-        soundrings(c, 960, 640, u, [(T1 + .15 + i * .32, .8) for i in range(4)], 20, 330, 1.4, (1, 1, 1), 9, .8, .36); hy = lerp(-160, 420, k); c.save(); c.translate(960, hy); line(c, [(130, -700), (10, 40)], 190, inkk()); line(c, [(130, -700), (10, 40)], 150, Q(TEAL)); rr(c, -92, 10, 190, 70, 26); fsq(c, PAPER, 16); oval(c, 0, 130, 96, 84); fsq(c, EMBER, 20); line(c, [(-14, 170), (-14, 250)], 70, inkk()); line(c, [(-14, 170), (-14, 248)], 44, Q(EMBER)); c.restore(); glow(c, 260, 260, 1100, rgb('FFD66A'), .26 * e)
+        soundrings(c, 960, 640, u, [(T1 + .15 + i * .32, .8) for i in range(4)], 20, 330, 1.4, (1, 1, 1), 9, .8, .36); hy = lerp(-330, 420, k); c.save(); c.translate(960, hy); line(c, [(130, -700), (10, 40)], 190, inkk()); line(c, [(130, -700), (10, 40)], 150, Q(TEAL)); rr(c, -92, 10, 190, 70, 26); fsq(c, PAPER, 16); oval(c, 0, 130, 96, 84); fsq(c, EMBER, 20); line(c, [(-14, 170), (-14, 250)], 70, inkk()); line(c, [(-14, 170), (-14, 248)], 44, Q(EMBER)); c.restore(); glow(c, 260, 260, 1100, rgb('FFD66A'), .26 * e)
     vignette(c, .46)
 def s_salty(c, t, u, d):
     f = lambda i: A('n6k', i) - (t - u); T1, T2 = f(13) - .05, f(14) - .1; k = ease((u - T2) / .4); e = swing(t, 2.4, .7)
@@ -665,8 +665,10 @@ def s_month(c, t, u, d):
     for i in range(9): P.append((P[-1][0] + R.uniform(20, 210), min(760, max(190, P[-1][1] + R.uniform(-240, 240)))))
     PP = []
     for a, b, c_, d_ in zip([P[0]] + P[:-2], P[:-1], P[1:], P[2:] + [P[-1]]): PP += bez([b, ((b[0] + (c_[0] - a[0]) / 6, b[1] + (c_[1] - a[1]) / 6), (c_[0] - (d_[0] - b[0]) / 6, c_[1] - (d_[1] - b[1]) / 6), c_)], 10)
-    k = ease((u - T1) / 3.2); day = int(1 + 30 * k)
-    with Chart(c, t, 960, 540, 1.0 + .03 * u / d): q = dotted(c, PP, 10, 'E8445A', max(.001, k)); crossmark(c, 420, 560, 30); miniship(c, q[0], q[1] - 6, 130, INK, 1, 0, True)
+    k = ease((u - T1) / 3.2); day = int(1 + 30 * k); k0 = ease((u - f(7) + .35) / 1.0); w_ = pop(u, f(2) - .05, .28, 1.9) * (1 - ease((u - f(7) + .25) / .25))
+    with Chart(c, t, lerp(520, 960, k0), lerp(500, 540, k0), lerp(2.25 + .05 * u, 1.0 + .03 * u / d, k0)):
+        q = dotted(c, PP, 10, 'E8445A', max(.001, k)); (crossmark(c, 420, 560, 30) if u > T1 - .1 else None); miniship(c, q[0], q[1] - 6 + 2.5 * math.sin(t * 2.4) * (1 - k0), 130, INK, 1, 0, True)
+        if w_ > .02: c.save(); c.translate(622, 520); c.rotate(.07 * math.sin(t * 3)); c.scale(w_, w_); text(c, '?', 0, 60, 190, EMBER, stroke=26, stroke_col=PAPER); c.restore()
     tag3(c, f'DAY {day}', 1500, 230, 90, pop(u, T1 - .1, .22, 1.6), PAPER, 'E8445A'); fact_tag(c, t, A('n7d', 12), A('n7d', 19) - .1, 'IT HAPPENED: U.S. COAST GUARD, 2018', x=60, y=880); vignette(c, .28)
 def s_sixnights(c, t, u, d):
     """And where this one went."""
