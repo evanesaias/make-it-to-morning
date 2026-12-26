@@ -19,7 +19,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 - Nobody looks at a video between the run that makes it and the public, so the checks in GUIDE.md are the last ones. If something is not good enough, leave it `todo`.
 - If the time of a video has passed or is less than an hour away, use the next free time and write it here. If YouTube refuses more uploads that day, do the earliest first and finish in the next run.
 - If he asks for a change to the look or the voice, write it in GUIDE.md and use it in every later video.
-- To check once, by the first run after DS01 (Dec 25, 7:00 PM Central): is it public, and does `vidiq_video_comments` answer? An error means comments are off, which usually means the channel is set as made for kids, and then it cannot earn from most ads. In that case tell Evan in one sentence: YouTube Studio, Settings, Channel, Advanced settings, "No, set this channel as not made for kids". Write the answer here and delete this line.
+- Checked Dec 26, 2026: DS01 is public and `vidiq_video_comments` answers (no comments yet), so the channel is not set as made for kids.
 
 ## Week 1: Dec 25, 2026 to Dec 29, 2026
 
@@ -36,7 +36,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 |---|---|---|---|
 | DS03 | Jan 1, 2027, 7:00 PM | Acoustic Kitty, 1960s: the CIA wires a cat | scheduled |
 | DS04 | Jan 5, 2027, 7:00 PM | Mars Bluff, South Carolina, 1958: a bomber drops an unarmed atomic bomb on a family's garden | scheduled |
-| DL02 | Jan 2, 2027, 7:00 PM | Skylab falls on Australia, 1979, and a town sends a littering fine | building 2026-12-26 07:45 UTC |
+| DL02 | Jan 2, 2027, 7:00 PM | Skylab falls on Australia, 1979, and a town sends a littering fine | scheduled |
 
 ## Week 3: Jan 8, 2027 to Jan 12, 2027
 
