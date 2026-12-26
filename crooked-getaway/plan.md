@@ -45,8 +45,8 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
-| CS05 | Jan 7, 2027, 7:00 PM | Jack Sheppard, London, 1724: the man no jail could hold | building 2026-12-26 18:38 UTC |
-| CS06 | Jan 11, 2027, 7:00 PM | Goya's Duke of Wellington vanishes, 1961 | building 2026-12-26 18:38 UTC |
+| CS05 | Jan 7, 2027, 7:00 PM | Jack Sheppard, London, 1724: the man no jail could hold | ready |
+| CS06 | Jan 11, 2027, 7:00 PM | Goya's Duke of Wellington vanishes, 1961 | ready |
 | CL03 | Jan 16, 2027, 7:00 PM | Colonel Blood and the Crown Jewels, 1671 | todo |
 
 ## Week 4: Jan 14, 2027 to Jan 22, 2027
