@@ -261,7 +261,7 @@ def s_spy(c, t, u, d):
             sky3(c, 'blue', 500, t); q = math.sin(u * 2.2)
             def obj(c): wh, fr = him_in(t, (q * 1.2, -.4) if u < T2 else (1.2, .5), 'happy' if T1 < u < T1 + .7 else ('smug' if u < T3 else 'calm')); raft3(c, 760, y + 46, s, t, a * .6, wh, front=fr)
             w.draw(c, t, [(8, obj), (8, lambda c: dinner(c, 1500, w.at(8, 1500, t) - 74, 430, t, -1, 'flat' if u < T3 + .2 or True else 'calm', (.5, -.3), tilt=.50, swim=.3, blink=1 if (u % 2.1) < .12 else 0))])
-    if u > T2: [tag3(c, 'BLUE', x_, y_, 66, pop(u, T2 + .15 + i * .10, .2, 1.8) * (1 - ease((u - T3 + .1) / .2)), INK, rgb('8FD0FF'), r_) for i, (x_, y_, r_) in enumerate(((420, 230, -.08), (1330, 200, .06), (1680, 470, -.05), (300, 640, .07)))]
+    if u > T2: [tag3(c, 'BLUE', x_, y_, 66, pop(u, T2 + .15 + i * .10, .2, 1.8) * (1 - ease((u - T3 + .1) / .2)), INK, rgb('8FD0FF'), r_) for i, (x_, y_, r_) in enumerate(((420, 230, -.08), (1330, 200, .06), (300, 640, .07)))]
     if u > T3 - .35: k = pop(u, T3 - .35, .25, 1.6); c.save(); c.translate(1660, 400); c.scale(k, k); rr(c, -120, -90, 240, 170, 60); fill_stroke(c, PAPER, 13); poly(c, [(-70, 70), (-10, 74), (-100, 140)]); fillc(c, PAPER); text(c, 'RED?', 0, 24, 84, INK); c.restore()
     vignette(c, .26)
 

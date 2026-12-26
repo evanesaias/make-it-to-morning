@@ -25,7 +25,7 @@ CH = caption_chunks(L)
 
 # ---------------- what pictures and sound share ----------------
 BELL = []      # (time, loudness 0..1): in the rhythm of her name, pe-NEL-o-pe
-def rings(t0, a=.5, n=4, tag=None): BELL.extend((t0 + d, a * k, tag) for d, k in list(zip((0, .34, .92, 1.26), (.7, 1, .72, .62)))[:n])
+def rings(t0, a=.5, n=4, tag=None): BELL.extend((t0 + d, a * k, tag) for d, k in list(zip((0, .31, .93, 1.24), (.7, 1, .72, .62)))[:n])
 rings(S1('n1m') + 1.05, .30, tag='n1'); rings(A('n2c', 7) - .20, .40, tag='n2'); rings(S1('n4b') + .10, .55, tag='n4'); rings(A('n6h', 9) + 1.05, 1.0, tag='up'); rings(A('n7c', 21) - .05, .75, tag='tow'); rings(S1('n7f') + .75, .85, tag='end')
 T_BANG = S1('n1c') + .12
 EYE = [(A('n3g', 10) - .05, A('n3g', 11) - .05), (A('n3g', 12) - .05, CS[4] - .35)]      # when the window is lit on night three
@@ -93,6 +93,7 @@ def tag3(c, s, x, y, size, k=1.0, col=INK, bg=PAPER, rot=0.0, lw=11):
     w = tw(s, size) + size * .9
     with Cam(c, k, x, y, rot=rot): rr(c, x - w / 2, y - size * .72, w, size * 1.44, size * .36); fill_stroke(c, bg if not isinstance(bg, str) else rgb(bg), lw); text(c, s, x, y + size * .35, size, col if not isinstance(col, str) else rgb(col))
 def big_time(c, hm, ap, x, y, z=1.0):
+    if z < .02: return
     w1, w2 = tw(hm, 110), tw(ap, 46); w = w1 + 14 + w2; c.save(); c.translate(x, y); c.scale(z, z); rr(c, -w / 2 - 44, -74, w + 88, 148, 74); c.set_source_rgba(*INK, .88); c.fill(); text(c, hm, -w / 2, 39, 110, PAPER, align='l'); text(c, ap, -w / 2 + w1 + 14, 37, 46, SUN, align='l'); c.restore()
 def soundrings(c, x, y, t, times, r0=40, v=620, life=1.5, col=PAPER, w=7, a=.7, flat=1.0, arc=(0, 2 * math.pi)):
     """Rings that leave a sounding thing: times = [(when, loudness)]."""

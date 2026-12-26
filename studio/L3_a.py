@@ -335,7 +335,7 @@ def s_sinks(c, t, u, d):
     ex, ey = (hx, hy) if not loose else (hx - 60 * min(1, q * 2), lerp(hy, y0 - 16, ease((u - T2) / (T3 + .45 - T2)))); on = clamp((u - T4 + .1) / .2) * (.55 + .45 * math.sin(t * 14)); beacon3(c, ex, ey, 125, on, t, not loose)
     if u > T4 - .1:
         for i in range(4): z = ((t * .9 + i / 4) % 1); c.new_path(); c.arc(ex, ey - 60, 60 + 560 * z, -2.5, -.64); c.set_source_rgba(*rgb('FFD66A'), .9 * (1 - z)); c.set_line_width(12); c.stroke()
-        k = pop(u, T4 + .1, .25); c.save(); c.translate(1500, 220); c.rotate(.35); c.scale(k, k); [(rr(c, s_ * 150 - 95, -48, 190, 96, 8), fill_stroke(c, rgb('8FD0FF'), 10), [line(c, [(s_ * 150 - 95 + j * 48, -48), (s_ * 150 - 95 + j * 48, 48)], 5, INK) for j in (1, 2, 3)]) for s_ in (-1, 1)]; rr(c, -56, -66, 112, 132, 16); fill_stroke(c, PAPER, 11); line(c, [(0, 66), (0, 104)], 12, INK); c.arc(0, 112, 26, 0, math.pi); fill_stroke(c, PAPER, 9); c.restore()
+        k = pop(u, T4 + .1, .25); c.save(); c.translate(1500, 220); c.rotate(.35); c.scale(max(.01, k), max(.01, k)); [(rr(c, s_ * 150 - 95, -48, 190, 96, 8), fill_stroke(c, rgb('8FD0FF'), 10), [line(c, [(s_ * 150 - 95 + j * 48, -48), (s_ * 150 - 95 + j * 48, 48)], 5, INK) for j in (1, 2, 3)]) for s_ in (-1, 1)]; rr(c, -56, -66, 112, 132, 16); fill_stroke(c, PAPER, 11); line(c, [(0, 66), (0, 104)], 12, INK); c.arc(0, 112, 26, 0, math.pi); fill_stroke(c, PAPER, 9); c.restore()
     for w_, x, y, a in (('SINKS', 1180, 800, T1), ('LETS GO', 240, 690, T2), ('FLOATS UP', 215, 300, T3), ('CALLS FOR HELP', 1440, 400, T4)): tag3(c, w_, x, y, 60, pop(u, a, .2, 1.8), rot=-.03)
     vignette(c, .36)
 def s_wait(c, t, u, d):

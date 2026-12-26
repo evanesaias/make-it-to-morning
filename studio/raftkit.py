@@ -193,7 +193,7 @@ def raft3(c, x, y, s, t=0.0, tilt=0.0, who=None, door=1.0, lamp=0.0, name=True, 
     if name: arctext(c, 'PENELOPE', .02, -.165, .405 - .10 * sag, -.96, .96, .068, Q(PAPER, max(.6, AMB[0])), .0085, 1.0, ink=ink)
     # rings of air
     h = .125; f = 1 - .52 * flat
-    rr(c, -.497, .040 - h * f, .994, h * f, h * f / 2); fs(RUB_D); rr(c, -.478, -.080 - h + .012 + (1 - f) * .02, .956, h, h / 2); fs(RUB); c.save(); rr(c, -.478, -.080 - h + .012 + (1 - f) * .02, .956, h, h / 2); c.clip(); line(c, [(-.44, -.163), (.44, -.163)], .016, Q('9FAAE6'), .75); c.restore()
+    rr(c, -.497, -.085 + (1 - f) * .04, .994, h * f, h * f / 2); fs(RUB_D); rr(c, -.478, -.080 - h + .012 + (1 - f) * .02, .956, h, h / 2); fs(RUB); c.save(); rr(c, -.478, -.080 - h + .012 + (1 - f) * .02, .956, h, h / 2); c.clip(); line(c, [(-.44, -.163), (.44, -.163)], .016, Q('9FAAE6'), .75); c.restore()
     for xx in (-.36, .31): rr(c, xx, -.158, .085, .030, .008); c.set_source_rgb(*Q('F2F4FF')); c.fill()
     # grab line in loops
     for i in range(6): a = -.42 + i * .14; c.new_path(); c.move_to(a, -.120); c.curve_to(a + .025, -.058, a + .115, -.058, a + .14, -.120); c.set_source_rgb(*ink); c.set_line_width(.017); c.stroke_preserve(); c.set_source_rgb(*Q('F6E3B0')); c.set_line_width(.008); c.stroke()
@@ -536,7 +536,7 @@ def cabin3(c, t, x=1100, y=540, z=1.0, rot=0.0, lamp_=1.0, flood=0.0, melon='she
         for i in range(4): yy = 520 + i * 118; rr(c, 100 - i * 6, yy, 420 + i * 12, 44, 10); fsq(c, 'C98A5A', 13); (c.rectangle(130, yy + 44, 360, 74), fillc(c, Q('5E3426'))) if i < 3 else None
         # kitchen: shelf, window, counter, tap
         for i in range(11): xx = 640 + (i % 6) * 62 + (31 if i > 5 else 0); yy = 330 - (72 if i > 5 else 0); rr(c, xx, yy - 72, 54, 70, 8); fsq(c, ('E8445A', '3FBF7A', '2F9ED8')[i % 3], 8); rr(c, xx + 6, yy - 50, 42, 28, 4); fillc(c, Q(PAPER)); text(c, 'BEANS', xx + 27, yy - 30, 14, INK)
-        if melon == 'shelf': melon3(c, *(melonpos or (1130, 262)), 82, .08 * math.sin(t * 1.6) * sway + (melonpos[2] if melonpos and len(melonpos) > 2 else 0))
+        if melon == 'shelf': melon3(c, *(melonpos or (1130, 262))[:2], 82, .08 * math.sin(t * 1.6) * sway + (melonpos[2] if melonpos and len(melonpos) > 2 else 0))
         rr(c, 612, 330, 640, 24, 8); fsq(c, 'B9784A', 12); [line(c, [(xx, 330), (xx, 300)], 9, inkk()) for xx in (620, 1004, 1244)]; line(c, [(620, 318), (1004, 318)], 8, inkk())
         c.arc(1440, 268, 92, 0, 2 * math.pi); fsq(c, 'F2B63C', 14); c.save(); c.arc(1440, 268, 66, 0, 2 * math.pi); c.clip(); grad(c, 0, 150, 0, 330, [(i / 3, q) for i, q in enumerate(OC[sky]['sky'])]); c.paint(); c.rectangle(1300, 296, 300, 100); fillc(c, OC[sky]['sea'][1]); c.restore(); c.arc(1440, 268, 66, 0, 2 * math.pi); c.set_source_rgb(*inkk()); c.set_line_width(12); c.stroke()
         # the water pipe: from the tank behind the steps along the wall to the tap
@@ -553,13 +553,14 @@ def cabin3(c, t, x=1100, y=540, z=1.0, rot=0.0, lamp_=1.0, flood=0.0, melon='she
         radio3(c, 1760, 300, 200, t, radio_, talk); rr(c, 1500, 700, 900, 300, 40); fsq(c, 'B9784A', 14); rr(c, 1530, 640, 900, 110, 50); fsq(c, 'FFF3E0', 13); rr(c, 1690, 622, 760, 150, 50); fsq(c, '4C7BD8', 13); [line(c, [(xx, 640), (xx - 14, 760)], 10, Q('FFD66A'), .9) for xx in range(1800, 2440, 130)]; rr(c, 1540, 596, 150, 90, 40); fsq(c, 'FFFFFF', 12)
         # lamp
         sw_ = .20 * math.sin(t * 1.6) * sway; c.save(); c.translate(1330, 84); c.rotate(sw_); line(c, [(0, 0), (0, 96)], 8, inkk()); poly(c, [(-54, 168), (54, 168), (26, 96), (-26, 96)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fsq(c, 'E8445A', 12); c.arc(0, 172, 26, 0, math.pi); c.close_path(); fill_stroke(c, mix(Q('8E8A98'), rgb('FFF3B0'), lamp_), 9, inkk()); (glow(c, 0, 186, 420, rgb('FFE08A'), .55 * lamp_) if lamp_ > .02 else None); c.restore()
-        if melon == 'floor' and flood < .05: melon3(c, *(melonpos or (1330, 880)), 82, melonpos[2] if melonpos and len(melonpos) > 2 else .3)
+        if melon == 'floor' and flood < .05: melon3(c, *(melonpos or (1330, 880))[:2], 82, melonpos[2] if melonpos and len(melonpos) > 2 else .3)
         if actors: actors(c)
         if flood > .01:
             y0 = lerp(990, 820, flood); fy = lambda x_: y0 + 9 * math.sin(x_ / 130 + t * 1.7) + 5 * math.sin(x_ / 53 - t * 2.3)
-            if melon == 'floor': melon3(c, 1330 + 14 * math.sin(t * .8), fy(1330) + 6, 82, .3 + .12 * math.sin(t * 1.1))
+            mx_ = melonpos[0] if melonpos else 1330
+            if melon == 'floor': melon3(c, mx_ + 14 * math.sin(t * .8), fy(mx_) + 6, 82, .3 + .12 * math.sin(t * 1.1))
             c.new_path(); c.move_to(-500, 1600); [c.line_to(x_, fy(x_)) for x_ in range(-500, 2821, 30)]; c.line_to(2820, 1600); c.close_path(); c.set_source_rgba(*Q('4FA8E0'), .72); c.fill_preserve(); c.set_source_rgba(*Q('DFF6FF'), .9); c.set_line_width(7); c.stroke()
-            if book: c.save(); c.translate(720 + 10 * math.sin(t * .7), fy(720)); c.rotate(.10 * math.sin(t * 1.3)); poly(c, [(-70, 0), (0, 12), (70, 0), (70, -22), (0, -10), (-70, -22)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fsq(c, 'FFF6E4', 9); c.restore(); c.save(); c.translate(1560, fy(1560) + 4); c.rotate(1.2 + .1 * math.sin(t)); rr(c, -27, -35, 54, 70, 8); fsq(c, '3FBF7A', 8); c.restore()
+            if book: c.save(); c.translate(720 + 10 * math.sin(t * .7), fy(720)); c.rotate(.10 * math.sin(t * 1.3)); poly(c, [(-70, 0), (0, 12), (70, 0), (70, -22), (0, -10), (-70, -22)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fsq(c, 'FFF6E4', 9); c.restore(); c.save(); bx_ = 566 if melonpos else 1560; c.translate(bx_, fy(bx_) + 4); c.rotate(1.2 + .1 * math.sin(t)); rr(c, -27, -35, 54, 70, 8); fsq(c, '3FBF7A', 8); c.restore()
         if front: front(c)
         if dark > .01: night(c, dark, holes, mix((.02, .02, .08), AMB[1], .2))
 
@@ -740,7 +741,12 @@ def harborman(c, x, y, r, t=0.0, talk=0.0, look=(0, 0), mood='smile'):
     folk(c, x, y, r, 'E9B08E', 'D9DCE8', 'short', beard='big', look=look, mood=mood, talk=talk, extra=hat)
 def knot3(c, x, y, s, k=1.0, col=ROPE):
     """The two cut ends, tied together. k: how tight."""
-    c.save(); c.translate(x, y); g = lerp(1.5, 1.0, k); w = s * .12
-    rope(c, bez([(-3.4 * s, .15 * s), ((-2.0 * s, .1 * s), (-1.2 * s, -.35 * s * g), (-.1 * s, -.42 * s * g)), ((.75 * s * g, -.46 * s * g), (.80 * s * g, .42 * s * g), (.05 * s, .36 * s * g)), ((-.5 * s, .32 * s), (-.8 * s, .45 * s), (-1.15 * s, .80 * s))], 14), w, col, cut=True)
-    rope(c, bez([(3.4 * s, -.1 * s), ((2.0 * s, -.05 * s), (1.2 * s, .36 * s * g), (.1 * s, .40 * s * g)), ((-.75 * s * g, .44 * s * g), (-.80 * s * g, -.40 * s * g), (-.05 * s, -.34 * s * g)), ((.5 * s, -.30 * s), (.8 * s, -.45 * s), (1.15 * s, -.80 * s))], 14), w, col, cut=True)
-    rope(c, bez([(-1.05 * s, -.20 * s * g), ((-.7 * s, -.36 * s * g), (-.4 * s, -.42 * s * g), (-.1 * s, -.42 * s * g)), ((.5 * s * g, -.44 * s * g), (.62 * s * g, -.1 * s), (.56 * s * g, .06 * s))], 10), w, col); c.restore()
+    g = lerp(1.7, 1.0, ease(k)); w = s * .135; o = lerp(.55, 0, ease(k))
+    A_ = bez([(-3.9 * s, .10 * s), ((-2.3 * s, .10 * s), (-1.5 * s, -.30 * s * g), (-.35 * s, -.40 * s * g)), ((.70 * s * g, -.48 * s * g), (.98 * s * g, .10 * s), (.52 * s * g, .30 * s * g)), ((.10 * s, .48 * s * g), (-.55 * s, .30 * s), (-1.25 * s, .86 * s))], 22)
+    B_ = bez([(3.9 * s, -.10 * s), ((2.3 * s, -.10 * s), (1.5 * s, .30 * s * g), (.35 * s, .40 * s * g)), ((-.70 * s * g, .48 * s * g), (-.98 * s * g, -.10 * s), (-.52 * s * g, -.30 * s * g)), ((-.10 * s, -.48 * s * g), (.55 * s, -.30 * s), (1.25 * s, -.86 * s))], 22)
+    c.save(); c.translate(x, y); c.rotate(-.03); c.save(); c.translate(-o * s, 0); rope(c, A_, w, col, cut=True); c.restore(); c.save(); c.translate(o * s, 0); rope(c, B_, w, col, cut=True); c.restore()
+    c.restore()
+def sunicon(c, x, y, r, k=1.0, t=0.0):
+    """A small sun with a dark outline: one night is done."""
+    if k < .02: return
+    c.save(); c.translate(x, y); c.scale(k, k); [line(c, [(r * 1.38 * math.cos(a), r * 1.38 * math.sin(a)), (r * 1.80 * math.cos(a), r * 1.80 * math.sin(a))], w, q) for w, q in ((r * .52, INK), (r * .24, SUN)) for a in [i * math.pi / 4 + .15 * math.sin(t) for i in range(8)]]; c.arc(0, 0, r, 0, 2 * math.pi); fill_stroke(c, SUN, r * .26); c.arc(-r * .3, -r * .3, r * .28, 0, 2 * math.pi); fillc(c, (1, 1, 1), .6); c.restore()

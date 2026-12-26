@@ -5,14 +5,14 @@ from L3_b import nightcard, cardroom, steprow, porthole, cyanlit, burning, comet
 
 # ---------------- night four: fog ----------------
 def card4(c, t, u, d):
-    nightcard(c, t, u, d, 4, 'fog', 760, None, sx=1430, row=3, col=(.95, 1, 1), soft_='DDF0EE'); 
+    nightcard(c, t, u, d, 4, 'fog', 760, None, rx=1350, sx=1430, row=3, col=(.95, 1, 1), soft_='DDF0EE'); 
 def fogfront(c, t, a=.5, y0=560): fogs(c, t, a, y0, 1040, 5, 'C4D4D4', 9, 34)
 def dottedfish(c, x, y, s, a=1.0):
     c.save(); c.translate(x, y); c.scale(-s, s); c.new_path(); c.move_to(-.355, -.04); c.curve_to(-.2, -.145, -.02, -.235, .16, -.248); c.curve_to(.33, -.255, .425, -.155, .432, -.01); c.curve_to(.436, .06, .415, .115, .355, .15); c.curve_to(.2, .215, -.1, .15, -.355, .05); c.curve_to(-.45, .10, -.52, .2, -.58, .235); c.curve_to(-.5, .1, -.5, -.1, -.58, -.235); c.curve_to(-.52, -.2, -.45, -.1, -.355, -.04); c.close_path(); c.set_source_rgba(1, 1, 1, .85 * a); c.set_line_width(.022); c.set_dash([.05, .045]); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); c.set_dash([]); c.restore()
 def s_fog(c, t, u, d):
     T1 = A('n4a', 8) - (t - u); T2 = A('n4a', 12) - (t - u) - .05
     with Look(c, CX, 540, 1.0 + .05 * u / d):
-        sea3(c, t, 'fog', 500, [raft_on(8, 760, 900, t, look=(1.1, .5) if u < T1 else (1.2, .9), mood='scared' if u > T1 else 'calm', tk=.6)], tw=0); fogs(c, t, .75, 300, 1050, 9); k = pop(u, T2 - .1, .3, 1.4)
+        sea3(c, t, 'fog', 500, [raft_on(8, 760, 900, t, look=(1.1, .5) if u < T1 else (1.2, .9), mood='scared' if u > T1 else 'calm', tk=.6)], tw=0); g = cairo.LinearGradient(0, 420, 0, 1080); fc = rgb('A9BDBF'); [g.add_color_stop_rgba(q, *fc, a) for q, a in ((0, 0), (.34, .34), (.62, .90), (1, .97))]; c.set_source(g); c.rectangle(-300, 380, 2600, 900); c.fill(); fogs(c, t, .95, 360, 1050, 12, 'DCE8E8', 4, 40); k = pop(u, T2 - .1, .3, 1.4)
         if k > .02: dottedfish(c, 1500, 690 + 8 * math.sin(t * 2), 420 * k)
     if k > .02: tag3(c, 'DINNER?', 1500, 520, 70, k, rot=.05)
     vignette(c, .45, (.05, .08, .11))
@@ -60,7 +60,7 @@ def s_roof(c, t, u, d):
     """He knows that name."""
     T1 = A('n4d', 4) - (t - u); k = ease((u - T1 + .5) / 1.1); e = .35 + .65 * swing(t, 2.6, .6)
     with light_('fog', .60):
-        tent3(c, t, 'fog', out3(t, 'fog', 560, tw=0, extra=lambda c, w: fogs(c, t, .8, 100, 800, 6)), 960, lerp(700, 330, k), lerp(1.5, 1.12, k), letters=lerp(.3, 1, k), eye=e * k, actors=lambda c: sitv(c, 960, 1010, 540, t, mood='scared' if k < .5 else 'shock', look=(0, lerp(0, -1.4, ease((u - T1 + .7) / .5))), tilt=-.04 * k), cardon=k > .2, card=(1, 1, 0, 1, 1, 1, 1), dark=.32, holes=((960, 330, 900, .8),), chute_=False)
+        tent3(c, t, 'fog', out3(t, 'fog', 560, tw=0, extra=lambda c, w: fogs(c, t, .8, 100, 800, 6)), 960, lerp(700, 425, k), lerp(1.5, 1.10, k), letters=lerp(.3, 1, k), eye=e * k, actors=lambda c: sitv(c, 960, 1010, 540, t, mood='scared' if k < .5 else 'shock', look=(0, lerp(0, -1.4, ease((u - T1 + .7) / .5))), tilt=-.04 * k), cardon=k > .2, card=(1, 1, 0, 1, 1, 1, 1), dark=.32, holes=((960, 330, 900, .8),), chute_=False)
         if k > .3: [glow(c, 960 + 560 * math.sin(a), 640 - 470 * math.cos(a), 170, rgb('FFD66A'), .20 * e * k) for a in (-.7, -.35, 0, .35, .7)]
     vignette(c, .52)
 def cardback(c, x, y, w, sx=1.0):
@@ -101,8 +101,8 @@ def s_pullin(c, t, u, d):
     k = ease((u - .15) / 1.7); o = 1 - ease((u - .1) / .6); tug = .5 + .5 * math.sin(u * 11)
     with light_('fog', .82):
         with Look(c, CX, 560, 1.02):
-            sky3(c, 'fog', 180, t); w = Water('fog', 180, bottom=360, rows=7); w.draw(c, t); sy = deep(c, t, 'fog', 285, amp=11, rays=.25); x = 1420; a = .03 * math.sin(t * 1.5); belly(c, x, sy(x), 620, t, a); wh, fr = him_in(t, (-1.2, .8), 'cross', dx=-.03 * tug); raft3(c, x, sy(x), 620, t, a, wh, front=fr, anchor=False); fogs(c, t, .6, 0, 300, 4)
-            chute(c, lerp(640, 1060, k), lerp(720, 330, k), 420, t, max(.18, o), (x - 270, sy(x) - 20))
+            sky3(c, 'fog', 180, t); w = Water('fog', 180, bottom=360, rows=7); w.draw(c, t); sy = deep(c, t, 'fog', 330, amp=11, rays=.25); x = 960; a = .03 * math.sin(t * 1.5); belly(c, x, sy(x), 620, t, a); wh, fr = him_in(t, (-1.2, .8), 'cross', dx=-.03 * tug); raft3(c, x, sy(x), 560, t, a, wh, front=fr, anchor=False); fogs(c, t, .6, 0, 300, 4)
+            chute(c, lerp(560, 640, k), lerp(840, 410, k), 420, t, max(.18, o), (x - 250, sy(x) - 20))
     vignette(c, .45, (.04, .07, .10))
 def s_pump4(c, t, u, d):
     p = .5 + .5 * math.sin(u * 17)
@@ -119,10 +119,10 @@ def s_hat(c, t, u, d):
             def obj(c):
                 raft3(c, x, y + 40, s, t, a * .6 + .05, None, anchor=False); r = 92; hx, hy = x + 10, y - 300 + 8 * math.sin(t * 7)
                 [line(c, [(hx - 200 - i * 70, y + 20 + 26 * (i % 2)), (hx - 420 - i * 90, y + 30 + 26 * (i % 2))], 9, rgb('E6F2F0'), .6) for i in range(3)]
-                bustv(c, hx, hy - 60, r, t, hands=((-2.15, 1.0 + .12 * math.sin(t * 13)), (2.15, 1.0 - .12 * math.sin(t * 13))), bends=(1, -1), mood='scared' if u < T1 else 'smug', look=(-1.0, 0) if u < T1 else (.6, 0), lit=.9, tilt=.08); c.save(); c.translate(x, y + 40); c.rotate(a * .6 + .05); c.scale(s, s); rr(c, -.478, -.193, .956, .125, .0625); fsq(c, RUB, .0125); line(c, [(-.44, -.163), (.44, -.163)], .016, Q('9FAAE6'), .75); c.restore()
+                c.save(); c.rectangle(-400, -400, 2800, y + 40 - .13 * s + 400); c.clip(); bustv(c, hx, hy - 60, r, t, hands=((-2.15, 1.0 + .12 * math.sin(t * 13)), (2.15, 1.0 - .12 * math.sin(t * 13))), bends=(1, -1), mood='scared' if u < T1 else 'smug', look=(-1.0, 0) if u < T1 else (.6, 0), lit=.9, tilt=.08); c.restore(); c.save(); c.translate(x, y + 40); c.rotate(a * .6 + .05); c.scale(s, s); rr(c, -.478, -.193, .956, .125, .0625); fsq(c, RUB, .0125); line(c, [(-.44, -.163), (.44, -.163)], .016, Q('9FAAE6'), .75); c.restore()
             w.draw(c, t, [(8, obj)])
             for i in range(9): xx = -400 + (t * 1500 + i * 610) % 2900; yy = 150 + i * 74; line(c, [(xx, yy), (xx + 330, yy + 6 * math.sin(i))], 9, (1, 1, 1), .42)
-    fogs(c, t, .45, 500, 1050, 6, speed=240); tag3(c, 'SAIL', x + 380, 620, 76, pop(u, T1, .2, 2), rot=.05); tag3(c, 'HAT', x + 330, 310, 76, pop(u, T2, .2, 2), PAPER, 'E8445A', -.05); vignette(c, .45, (.04, .07, .10))
+    fogs(c, t, .45, 500, 1050, 6, speed=240); tag3(c, 'SAIL', x + 470, 640, 76, pop(u, T1, .2, 2), rot=.05); tag3(c, 'HAT', x + 270, 470, 76, pop(u, T2, .2, 2), PAPER, 'E8445A', -.05); vignette(c, .45, (.04, .07, .10))
 def s_away(c, t, u, d):
     f = lambda i: A('n4h', i) - (t - u); T3 = f(10) - .05; k = ease((u - T3) / .4)
     with Look(c, CX, 540, 1.05 - .05 * ease(u / d)):
@@ -138,14 +138,15 @@ def s_floor(c, t, u, d):
     vignette(c, .36 + .2 * k)
 
 # ---------------- night five: water ----------------
-def card5(c, t, u, d): nightcard(c, t, u, d, 5, 'rain', 1000, None, rx=1230, sx=1470, row=4, col=(.93, 1, 1), amp=1.5, sharp=.3, foam=.3, soft_='CFE2E2', wob=1.8, clouds=((-200, 250, 900, 110, 2, 20), (700, 180, 1100, 130, 4, 14))); rainy(c, t, .28 * ease((u - .8) / 1.2), .2, 90)
+def card5(c, t, u, d): nightcard(c, t, u, d, 5, 'rain', 1000, None, rx=1360, sx=1470, row=4, col=(.93, 1, 1), amp=1.5, sharp=.3, foam=.3, soft_='CFE2E2', wob=1.8, clouds=((-200, 250, 900, 110, 2, 20), (700, 180, 1100, 130, 4, 14))); rainy(c, t, .28 * ease((u - .8) / 1.2), .2, 90)
 def sock(c, x, y, s, t=0.0, wet=0.0):
     """A sock where a tongue should be."""
-    c.save(); c.translate(x, y); c.rotate(.06 * math.sin(t * 2)); c.scale(s, s); c.new_path(); c.move_to(-.22, 0); c.line_to(.22, 0); c.line_to(.20, .72); c.curve_to(.24, .92, .56, .92, .60, 1.12); c.curve_to(.60, 1.34, .24, 1.36, .02, 1.28); c.curve_to(-.20, 1.20, -.24, 1.0, -.22, .72); c.close_path(); fsq(c, 'E86A8A', .055); c.save(); c.clip(); [(c.rectangle(-.4, .16 + i * .24, 1.2, .10), fillc(c, Q(PAPER))) for i in range(4)]; c.restore(); c.new_path(); c.move_to(-.22, 0); c.line_to(.22, 0); c.line_to(.20, .72); c.curve_to(.24, .92, .56, .92, .60, 1.12); c.curve_to(.60, 1.34, .24, 1.36, .02, 1.28); c.curve_to(-.20, 1.20, -.24, 1.0, -.22, .72); c.close_path(); c.set_source_rgb(*inkk()); c.set_line_width(.055); c.stroke(); c.restore()
+    def P(): c.new_path(); c.move_to(-.22, 0); c.line_to(.22, 0); c.line_to(.20, .72); c.curve_to(.24, .92, .56, .92, .60, 1.12); c.curve_to(.60, 1.34, .24, 1.36, .02, 1.28); c.curve_to(-.20, 1.20, -.24, 1.0, -.22, .72); c.close_path()
+    c.save(); c.translate(x, y); c.rotate(.06 * math.sin(t * 2)); c.scale(s, s); P(); fsq(c, 'F2607E', .06); c.save(); P(); c.clip(); [(c.rectangle(-.5, .10 + i * .24, 1.4, .11), fillc(c, Q(PAPER))) for i in range(3)]; c.arc(.52, 1.18, .24, 0, 2 * math.pi); fillc(c, Q(PAPER)); c.arc(-.16, 1.16, .20, 0, 2 * math.pi); fillc(c, Q(PAPER)); c.restore(); P(); c.set_source_rgb(*inkk()); c.set_line_width(.06); c.stroke(); c.restore()
 def s_sock(c, t, u, d):
     f = lambda i: A('n5a', i) - (t - u); T1, T2 = f(12) - .1, f(15) - .30; k = pop(u, T1, .25, 1.6) * (1 - ease((u - T2 - .3) / .2)); hx, hy, r = 960, 470, 235; rain_ = ease((u - T2 - .35) / .5)
     with light_('rain', .86):
-        with Look(c, CX, 540, 1.0 + .06 * u / d): sky3(c, 'rain', 640, t, [(-200, 240, 900, 110, 2, 20), (700, 180, 1100, 130, 4, 14)]); Water('rain', 640).draw(c, t); bustv(c, hx, hy, r, t, mood='tired' if u < T2 + .1 else ('shock' if u < T2 + .8 else 'happy'), look=(0, 0) if u < T2 else (0, -1.3), lit=.9, talk=0); (sock(c, hx, hy + .50 * r, .62 * r * k, t) if k > .02 else None)
+        with Look(c, CX, 540, 1.0 + .06 * u / d): sky3(c, 'rain', 640, t, [(-200, 240, 900, 110, 2, 20), (700, 180, 1100, 130, 4, 14)]); Water('rain', 640).draw(c, t); bustv(c, hx, hy, r, t, mood='tired' if u < T2 + .1 else ('shock' if u < T2 + .8 else 'happy'), look=(0, 0) if u < T2 else (0, -1.3), lit=.9, talk=0); (sock(c, hx - .02 * r, hy + .47 * r, 1.12 * r * k, t) if k > .02 else None)
         v = (u - T2 + .35) / .45
         if 0 < v < 1: yy = lerp(-60, hy + .20 * r, v * v); oval(c, hx + 6, yy, 13, 24); fsq(c, 'BFE9FF', 7)
         if 1 <= v < 2.4: gush(c, hx + 6, hy + .2 * r, 150, (v - 1) * .45, 10)
@@ -189,11 +190,11 @@ def s_fill(c, t, u, d):
         with Look(c, CX, 560, 1.0 + .04 * u / d):
             c.set_source_rgb(*Q('5C6FA8')); c.paint(); sky3(c, 'rain', 520, t); Water('rain', 520, bottom=760, rows=8).draw(c, t); rr(c, -200, 730, 2320, 150, 75); fsq(c, RUB, 18); line(c, [(-160, 768), (2080, 768)], 15, Q('9FAAE6'), .7); rr(c, -200, 868, 2320, 320, 60); fsq(c, RUB_D, 18)
             for i, x in enumerate((480, 960, 1430)):
-                k = pop(u, .05 + i * .08, .22, 1.5); h = 8 * math.sin(t * 24) * (0 < u - T_[i] < .75)
+                k = max(.02, pop(u, .05 + i * .08, .22, 1.5)); h = 8 * math.sin(t * 24) * (0 < u - T_[i] < .75)
                 if i == 0: bucket3(c, x + h, 748, 330 * k, 0, fl[0])
                 else: boot3(c, x + 30 + h, 748, 330 * k, 0, fl[i] if fl[i] > .05 else 0)
                 if 0 < u - T_[i] < .8: line(c, [(x, -40), (x + (0 if i == 0 else 8), 430)], 34, Q('8FD8FA'), .9); [puff(c, x + 60 * math.cos(j * 1.3 + t * 9), 440 + 26 * math.sin(j * 2.1 + t * 7), 11, Q('BFE9FF', .95), .9) for j in range(7)]
-    [tag3(c, w_, x, 300, 66, pop(u, a + .05, .2, 1.8), rot=.03 * (i - 1)) for i, (w_, x, a) in enumerate((('BUCKET', 480, T_[0]), ('LEFT BOOT', 960, T_[1]), ('RIGHT BOOT', 1450, T_[2])))]; rainy(c, t, .7, .10, 150); vignette(c, .38)
+    [tag3(c, w_, x, 842, 60, pop(u, a + .05, .2, 1.8), rot=.02 * (i - 1)) for i, (w_, x, a) in enumerate((('BUCKET', 480, T_[0]), ('LEFT BOOT', 1000, T_[1]), ('RIGHT BOOT', 1475, T_[2])))]; rainy(c, t, .7, .10, 150); vignette(c, .38)
 def s_best(c, t, u, d):
     """He dances. Then the clock runs out."""
     f = lambda i: A('n5c', i) - (t - u); T1 = f(7) - .05; dark = ease((u - T1 - .55) / 1.0); w = Water('rain', 560, amp=1.0 + 1.0 * dark, sharp=.5 * dark, foam=.5 * dark); x, s = 800, 760; y, a = float_(w, 8, x, t); y += 30; beat = u * 7.2; hop = abs(math.sin(beat))
@@ -221,9 +222,9 @@ def s_steady(c, t, u, d):
     f = lambda i: A('n5d', i) - (t - u); T2 = f(16) - .1
     with light_('storm', .82):
         for i in (0, 1):
-            c.save(); c.rectangle(i * 960, 0, 960, H); c.clip(); sky3(c, 'storm', 260, t); sy = deep(c, t * 1.5, 'storm', 420, amp=52, rays=.2, motes=26); x = 520 + i * 960; a = (.05 if i == 0 else .42) * math.sin(t * 2.3 + i) + (0 if i == 0 else .12); y = sy(x); belly(c, x, y, 440, t, a); wh, fr = him_in(t, (0, 0), 'happy' if i == 0 else 'shock'); raft3(c, x, y, 440, t, a, wh, front=fr, anchor=False); (chute(c, 210, 800, 330, t, 1, (x - 200, y - 10)) if i == 0 else None); c.restore()
+            c.save(); c.rectangle(i * 960, 0, 960, H); c.clip(); sky3(c, 'storm', 380, t); sy = deep(c, t * 1.5, 'storm', 500, amp=52, rays=.2, motes=26); x = 540 + i * 920; a = (.05 if i == 0 else .42) * math.sin(t * 2.3 + i) + (0 if i == 0 else .12); y = sy(x); belly(c, x, y, 440, t, a); wh, fr = him_in(t, (0, 0), 'happy' if i == 0 else 'shock'); raft3(c, x, y, 440, t, a, wh, front=fr, anchor=False); (chute(c, 470, 830, 300, t, 1, (x - 200, y - 10)) if i == 0 else None); c.restore()
         line(c, [(960, 0), (960, H)], 16, INK)
-    for i, (w_, x) in enumerate((('WITH', 480), ('WITHOUT', 1440))): tag3(c, w_, x, 210, 78, pop(u, .15 + i * .25, .22, 1.6), PAPER, ('39C46D', 'E8445A')[i])
+    for i, (w_, x, yy) in enumerate((('WITH', 730, 800), ('WITHOUT', 1460, 800))): tag3(c, w_, x, yy, 78, pop(u, .15 + i * .25, .22, 1.6), PAPER, ('39C46D', 'E8445A')[i])
     rainy(c, t, .3, .5, 80, speed=3000); vignette(c, .45)
 def s_floor5(c, t, u, d):
     with light_('storm', .72): tent3(c, t, 'storm', out3(t, 'storm', 480, amp=2.4, sharp=.6, foam=.6, speed=1.7), 1330, 880, 1.9, .06 * math.sin(t * 2.4), chute_=True, card=(1, 1, 0, 1, 1, 1, 1), letters=.3, pocket=False, flood=.55, sway=4, cardon=False)
@@ -267,16 +268,16 @@ def s_pullstrap(c, t, u, d):
     rainy(c, t, .6, .7, 170, speed=3200); [tag3(c, w_, x_, y_, 66, pop(u, a_, .2), rot=r_) for w_, x_, y_, a_, r_ in (('STRAP', 560, 420, T1, -.05), ('LEAN BACK', 1560, 300, T2, .05))]; vignette(c, .5)
 def s_clear(c, t, u, d):
     """It comes over. He is not under it."""
-    TR = T_RIGHT - (t - u); q = u - TR; w = Water('storm', 520, amp=1.7, sharp=.5, speed=1.5, foam=.6); x0, s = 860, 820; y, _ = float_(w, 8, x0, t); v = clamp((u - TR + .75) / .95); an = lerp(math.pi - .12, 0, ease(v)); lift = 230 * math.sin(math.pi * ease(v)); bob = 26 * math.exp(-max(0, q - .2) * 3) * math.sin(max(0, q - .2) * 14)
+    TR = T_RIGHT - (t - u); q = u - TR; w = Water('storm', 520, amp=1.7, sharp=.5, speed=1.5, foam=.6); x0, s = 860, 820; y, _ = float_(w, 6, x0, t); v = clamp((u - TR + .75) / .95); an = lerp(math.pi - .12, 0, ease(v)); lift = 230 * math.sin(math.pi * ease(v)); bob = 26 * math.exp(-max(0, q - .2) * 3) * math.sin(max(0, q - .2) * 14)
     with Look(c, CX, 540, 1.0 + .03 * u / d):
         with light_('storm', .78):
             sky3(c, 'storm', 520, t)
             def obj(c):
-                c.save(); c.translate(x0 + 60 * math.sin(math.pi * v), y + 34 - lift + bob); c.rotate(an); raft3(c, 0, 0, s, t, 0, None, anchor=False, wet=1); c.restore(); j = clamp((u - TR + .45) / .70); hx = lerp(1240, 1610, ease(j)); hy = lerp(y - 210, y - 20, j) - 250 * math.sin(math.pi * j)
+                c.save(); c.translate(x0 + 60 * math.sin(math.pi * v), y + 30 - lift + bob); c.rotate(an); raft3(c, 0, 0, s, t, 0, None, anchor=False, wet=1); c.restore(); j = clamp((u - TR + .45) / .70); hx = lerp(1240, 1610, ease(j)); hy = lerp(y - 210, y - 20, j) - 250 * math.sin(math.pi * j)
                 if j < 1: c.save(); c.translate(hx, hy); c.rotate(.9 * j); herov(c, 0, 180, 380, feet=((-.12, .02), (.12, -.05)), hands=((-.24, -.12), (.26, -.10)), mood='shock', look=(-1, 0), lit=.88); c.restore()
-                else: head(c, 1610, w.at(8, 1610, t) - 26 + 8 * math.sin(t * 3), 74, mood='happy' if q > 1.4 else 'shock', look=(-1.2, -.1), halo=False)
+                else: head(c, 1610, w.at(6, 1610, t) - 26 + 8 * math.sin(t * 3), 74, mood='happy' if q > 1.4 else 'shock', look=(-1.2, -.1), halo=False)
                 gush(c, 1610, y, 360, u - TR - .25, 24); gush(c, x0, y + 20, 520, q - .18, 34, seed=5)
-            w.draw(c, t, [(8, obj)])
+            w.draw(c, t, [(6, obj)])
     rainy(c, t, .6, .7, 170, speed=3200); vignette(c, .5)
 def s_boots(c, t, u, d):
     """One boot is empty."""
@@ -328,16 +329,16 @@ HIT = [S0('n5k') + .35 + i * 1.95 for i in range(5)]
 def s_shelter(c, t, u, d):
     """She stands between him and the wind."""
     k = ease(u / d); w = Water('storm', 560, amp=.8, sharp=.2, speed=1.1, foam=.25); wx = 800; 
-    with Look(c, lerp(900, 960, k), 540, lerp(1.10, 1.0, k), box=SBOX):
+    with Look(c, lerp(1010, 960, k), 540, lerp(1.07, 1.0, k), box=SBOX):
         with light_('storm'):
-            sky3(c, 'storm', 560, t); c.save(); c.rectangle(-260, 0, 1000, H); c.clip(); w2 = Water('storm', 470, amp=2.6, sharp=.7, speed=2.0, foam=.9); w2.draw(c, t); billow(c, t * 1.3, 'storm', 120 + 90 * math.sin(t * 1.61), 330, 520, 860, .3); c.restore(); w.draw(c, t, upto=6)
-            for i, h in enumerate(HIT): breaker(c, wx - 330, w.at(5, 500, t) - 60, 560, t - h, 5 + i)
+            sky3(c, 'storm', 560, t); w.draw(c, t, upto=6); c.push_group(); w2 = Water('storm', 500, amp=2.6, sharp=.7, speed=2.0, foam=.9); w2.draw(c, t); billow(c, t * 1.3, 'storm', 120 + 90 * math.sin(t * 1.61), 330, 520, 860, .3); g = c.pop_group(); m = cairo.LinearGradient(420, 0, 900, 0); m.add_color_stop_rgba(0, 0, 0, 0, 1); m.add_color_stop_rgba(1, 0, 0, 0, 0); c.set_source(g); c.mask(m)
+            for i, h in enumerate(HIT): breaker(c, wx - 430, w.at(5, 400, t) + 20, 760, t - h, 5 + i)
             jolt = sum(math.exp(-(t - h) * 4) * math.sin((t - h) * 16) for h in HIT if t > h)
             with light_('storm', .10, .10): penelope(c, wx, w.at(6, wx, t) + 60, 1250, t, -.05 + .035 * jolt + .02 * math.sin(t), rag=1, name=False, ring=False, win=.0)
-            w.draw(c, t, start=7, ins=[(8, lambda c: raftn(c, t, w, 1500, 430))])
+            [breaker(c, wx - 600, w.at(6, 260, t) + 60, 420, t - h - .06, 15 + i) for i, h in enumerate(HIT)]; w.draw(c, t, start=7, ins=[(8, lambda c: raftn(c, t, w, 1655, 430))])
     c.save(); c.rectangle(0, 0, 760, H); c.clip(); rainy(c, t, .7, 1.0, 190, speed=3400); c.restore(); rainy(c, t, .14, .2, 60); vignette(c, .52)
 def raftn(c, t, w, x, s):
-    y, a = float_(w, 8, x, t); wh, fr = him_in(t, (-1.2, -.7), 'shock', dy=0); 
+    y, a = float_(w, 8, x, t); y -= 40; wh, fr = him_in(t, (-1.2, -.7), 'shock', dy=0); 
     with light_('storm', .82): raft3(c, x, y + 26, s, t, a * .5 + .05, wh, front=fr, flat=.8, sag=.25, anchor=False)
 def s_lee(c, t, u, d):
     """From above: the waves end at her side."""
@@ -360,13 +361,13 @@ def s_safe5(c, t, u, d):
     rainy(c, t, .10, .1, 40); vignette(c, .55)
 
 # ---------------- night six: step three ----------------
-def card6(c, t, u, d): nightcard(c, t, u, d, 6, 'six', 1750, (560, 320, 72, .92), rx=1330, sx=1500, row=5, rs=330, eye_=swing(t, 2.4), rag=1)
+def card6(c, t, u, d): nightcard(c, t, u, d, 6, 'six', 1750, (560, 346, 66, .92), rx=1400, sx=1500, row=5, rs=330, eye_=swing(t, 2.4), rag=1)
 def s_feet(c, t, u, d):
     """A whole day goes by in three seconds. Then his feet are wet."""
     T1 = A('n6a', 8) - (t - u); T2 = A('n6a', 13) - (t - u) - .1; v = clamp(u / T1); tods = ('pink', 'blue', 'dusk', 'six'); q = v * 3; i = min(2, int(q)); fr_ = ease(clamp((q - i) * 1.6 - .3)); tod = tods[i] if fr_ < .5 else tods[i + 1]; wake = u > T2 + .1; fl = lerp(.05, .62, ease((u - .5) / (T2 - .3)))
     with light_(tod, lerp(.95, .62, v)):
         def act(c): c.save(); c.translate(960, 1010); sitv(c, 0, 0, 540, t, mood='tired' if not wake else 'shock', blink=0 if wake else 1, look=(0, 1.2), knees=.75, tilt_=0 if wake else .06); c.restore(); (None if wake else [text(c, 'Z', 1130 + 60 * k_, 560 - 90 * k_ - 20 * math.sin(t * 2), 60 + 24 * k_, PAPER, stroke=9) for k_ in range(3)])
-        sunx = lerp(300, 1600, clamp(v * 1.3)); tent3(c, t, tod, out3(t, tod, 560, sun=(sunx, 420 - 160 * math.sin(math.pi * clamp(v * 1.3)), 60) if tod in ('pink', 'blue', 'dusk') else None), 960, lerp(620, 700, ease((u - T1) / .6)), lerp(1.10, 1.34, ease((u - T1) / .6)), actors=act, card=(1, 1, 0, 1, 1, 1, 1), letters=.3, flood=fl, sag=.35, pocket=False, eye=swing(t, 2.4) * .8 if tod == 'six' else 0)
+        sunx = lerp(300, 1600, clamp(v * 1.3)); tent3(c, t, tod, out3(t, tod, 560, sun=(sunx, 420 - 160 * math.sin(math.pi * clamp(v * 1.3)), 60) if tod in ('pink', 'blue', 'dusk') else None), 960, lerp(620, 800, ease((u - T1) / .6)), lerp(1.10, 1.36, ease((u - T1) / .6)), actors=act, cardon=False, letters=.3, flood=fl, sag=.35, pocket=False, eye=swing(t, 2.4) * .8 if tod == 'six' else 0)
     vignette(c, .42)
 def sixsea(c, t, ins, hz=540, **k): return sea3(c, t, 'six', hz, ins, **k)
 def hullnear(t, x=150, s=2500, dx=0.0, row=6, e=None, **k):
@@ -377,8 +378,8 @@ def hullnear(t, x=150, s=2500, dx=0.0, row=6, e=None, **k):
     return row, fn
 def s_soft(c, t, u, d):
     f = lambda i: A('n6a', i) - (t - u); T1, T2 = f(18) - .05, f(23) - .05
-    with Look(c, CX, 540, 1.0 + .05 * u / d): sixsea(c, t, [hullnear(t, -560, 2300, 0, 5), raft_on(8, 1130, 900, t, look=(0, .8), mood='sad', flat=1, sag=lerp(.5, .9, ease(u / d)), anchor=False, tk=.6)], moon=(1640, 230, 66, .92))
-    tag3(c, 'FLAT', 560, 860, 72, pop(u, T1, .2, 1.8), PAPER, 'E8445A', -.04); tag3(c, 'GOING SOFT', 1590, 640, 72, pop(u, T2, .2, 1.8), rot=.05); vignette(c, .48)
+    with Look(c, CX, 540, 1.0 + .05 * u / d): sixsea(c, t, [hullnear(t, -560, 2300, 0, 5), raft_on(7, 1130, 900, t, look=(0, .8), mood='sad', flat=1, sag=lerp(.5, .9, ease(u / d)), anchor=False, tk=.6)], moon=(1640, 230, 66, .92))
+    tag3(c, 'FLAT', 540, 800, 72, pop(u, T1, .2, 1.8), PAPER, 'E8445A', -.04); tag3(c, 'GOING SOFT', 1640, 420, 72, pop(u, T2, .2, 1.8), rot=.05); vignette(c, .48)
 def s_pumping(c, t, u, d):
     """Ten and ten. Five and five. Then only one of the two is left."""
     f = lambda i: A('n6a', i) - (t - u); T1, T2, T3 = f(30) - .1, f(35) - .1, f(37) - .1; st = 0 if u < T2 else (1 if u < T3 else 2); rate = (9, 13, 19)[st]; rest = (T1 < u < T2 - .25); p = .5 + .5 * math.sin(u * rate) if not rest else .1
@@ -394,8 +395,8 @@ def s_bump(c, t, u, d):
     """It does not have to come any closer."""
     j = sum(math.exp(-(t - b) * 5) * math.cos((t - b) * 20) for b in BUMPS if t > b); near = ease((t - BUMPS[0] + .9) / .9); push = -26 * j
     with Look(c, lerp(1060, 1000, ease(u / d)), 540, 1.0 + .05 * u / d + .01 * abs(j), box=SBOX):
-        sixsea(c, t, [hullnear(t, lerp(20, 130, near) - 14 * j, 2500, 0, 6), raft_on(8, 1450 - push * .6, 640, t, look=(-1.1, -1.0), mood='scared' if t < BUMPS[0] else 'shock', flat=1, sag=.7, anchor=False, him=dict(shiver=.5))], moon=(1690, 210, 62, .92))
-    for i, b in enumerate(BUMPS): q = t - b; (stamp(c, 'BUMP', 1240 + 40 * i, 420 - 90 * i, 104 + 14 * i, q, PAPER, -.08 + .1 * i) if 0 < q < .75 else None)
+        sixsea(c, t, [hullnear(t, lerp(140, 240, near) - 14 * j, 2500, 0, 6), raft_on(8, 1560 - push * .6, 640, t, look=(-1.1, -1.0), mood='scared' if t < BUMPS[0] else 'shock', flat=1, sag=.7, anchor=False, him=dict(shiver=.5))], moon=(1500, 240, 62, .92))
+    for i, b in enumerate(BUMPS): q = t - b; (stamp(c, 'BUMP', 1330 + 40 * i, 480 - 90 * i, 104 + 14 * i, q, PAPER, -.08 + .1 * i) if 0 < q < .75 else None)
     vignette(c, .5)
 def ropeclose(c, t, e):
     with light_('six', .34 + .35 * e, .16): c.set_source_rgb(*Q(HULLC)); c.paint(); c.rectangle(0, 700, W, 500); fillc(c, Q(STRIPE)); line(c, [(-20, 700), (W + 20, 690)], 12, inkk(), .6); [line(c, [(-20, yy), (W + 20, yy)], 6, inkk(), .28) for yy in (330, 520)]; line(c, [(-40, 90), (W + 40, 90)], 74, inkk()); line(c, [(-40, 90), (W + 40, 90)], 44, Q(WOODC)); glow(c, 60, 260, 1200, rgb('FFD66A'), .42 * e)
@@ -429,8 +430,8 @@ def s_checks(c, t, u, d):
     if u > T3: hi = 3
     k = ease((u - T3 + .1) / .9)
     with light_('six', .80):
-        cardroom(c); card7(c, 960, lerp(575, 740, k), lerp(720, 1180, k), t, (1, 1, 0, 1, 1, 1, 1), .012 * math.sin(t), hi, pulse=1 if u > T3 else 0); night(c, .42 * (1 - .8 * e), ((960, 520, 760, .9, .7),), (.05, .04, .16)); glow(c, 260, 300, 1300, rgb('FFD66A'), .26 * e)
-        if u < T3 - .1: bustv(c, 240, 640, 150, t, mood='shock', look=(1.2, -.1), lit=.85)
+        cardroom(c); card7(c, 960, lerp(500, 740, k), lerp(590, 1180, k), t, (1, 1, 0, 1, 1, 1, 1), .012 * math.sin(t), hi, pulse=1 if u > T3 else 0); night(c, .42 * (1 - .8 * e), ((960, 520, 760, .9, .7),), (.05, .04, .16)); glow(c, 260, 300, 1300, rgb('FFD66A'), .26 * e)
+        if u < T3 - .1: bustv(c, 330, 600, 165, t, mood='shock', look=(1.2, -.1), lit=.85)
     foot(c, .5); vignette(c, .46)
 def s_best6(c, t, u, d):
     """The same sentence, slowly."""
@@ -439,7 +440,7 @@ def s_best6(c, t, u, d):
         cardroom(c); card7(c, 960, 660, 1560, t, (1, 1, 0, 1, 1, 1, 1), .012, 3); z = 1 + .03 * ease(u / d)
         with Cam(c, z, 960, 560):
             rr(c, 200, 330, 1520, 520, 46); fill_stroke(c, PAPER, 18); c.arc(320, 452, 66, 0, 2 * math.pi); fillc(c, STEPC[2]); text(c, '3', 320, 488, 98, PAPER); text(c, 'SHELTER', 418, 490, 106, INK, align='l'); stepicon(c, 3, 1590, 452, 138, INK); o = L['n6e']; w1 = o.words[:6]; w2 = o.words[6:]
-            for ws, yy, sz in ((w1, 640, 84), (w2, 770, 84)):
+            for ws, yy, sz in ((w1, 640, 77), (w2, 770, 77)):
                 x = 280
                 for (w_, a, b) in ws: s_ = w_.upper(); on = t > a - .03; col = mix(INK, EMBER, 1 if (a - .03 <= t < b + .1) else 0) if on else mix(PAPER, INK, .16); text(c, s_, x, yy, sz, col, align='l'); x += tw(s_ + ' ', sz) + tw(' ', sz) * .2
         night(c, .34 * (1 - .8 * e), ((960, 560, 900, .9, .7),), (.05, .04, .16)); glow(c, 200, 300, 1300, rgb('FFD66A'), .24 * e)
@@ -457,29 +458,29 @@ def s_floats(c, t, u, d):
             y0 = 540 - py * s + 12; w = Water('six', y0 - 330, amp=.6, rows=11); w.draw(c, t, start=6)
     glow(c, 960 + (-.095 - px) * s, 540 + (-.195 - py) * s, 900, rgb('FFD66A'), .35 * e); vignette(c, .5 - .1 * k)
 def paperboat(c, x, y, s, sink=0.0, water=0.0, t=0.0):
-    """Penelope as a clean cut-out for the rule. sink: how deep she lies; water: how full she is."""
+    """Penelope as a clean cut-out for the rule. sink: how deep she lies."""
     c.save(); c.translate(x, y + s * .16 * sink); c.rotate(-.10 * sink); AMB[:] = [1.0, rgb('4A2A5E'), .16]; penelope(c, 0, 0, s, t, 0, sails=0, name=True, ring=False, beacon=False); c.restore()
 def s_rule(c, t, u, d):
     """Down is wrong. Up is right."""
-    f = lambda i: A('n6g', i) - (t - u); T1, T2 = f(5) - .1, f(12) - .1; T3 = f(17) - .1
-    for i, (x0, a) in enumerate(((0, .0), (960, T2))):
-        k = ease((u - a) / .35) if i else 1
-        if k < .02: continue
-        c.save(); c.rectangle(x0 + (1 - k) * 960, 0, 960, H); c.clip(); c.translate(x0, 0); c.set_source_rgb(*rgb(('CFE3F2', 'D9F0DC')[i])); c.paint(); wl = 700; w_ = lambda x: wl + 8 * math.sin(x / 80 + t * 2.4); snk = 0 if i == 0 else ease((u - T2 - .2) / 1.0) * 1.35
-        paperboat(c, 300, wl + 14, 900, snk, 0, t); rx = 735; raft3(c, rx, wl + 10, 330, t, 0, None, painter=False, anchor=False, name=False)
-        c.new_path(); c.move_to(-20, H + 20); [c.line_to(x, w_(x)) for x in range(-20, 1000, 20)]; c.line_to(1000, H + 20); c.close_path(); c.set_source_rgba(*rgb('4A9CD4'), .72); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke()
-        q = clamp((u - (T1 if i == 0 else T3)) / .6); hx, hy0, hy1 = lerp(560, 700, q), (548 if i == 0 else 640 + 0), (655 if i == 0 else 560); herov(c, 545 if i == 0 else 520, 566 if i == 0 else 690, 250, mood='scared' if i == 0 else 'calm', look=(1, .8) if i == 0 else (1, -.2))
+    f = lambda i: A('n6g', i) - (t - u); T1, T2 = f(5) - .1, f(12) - .1; T3 = f(17) - .1; k2 = ease((u - T2) / .4); AMB[:] = [1.0, rgb('4A2A5E'), .16]
+    for i in (0, 1):
+        if i and k2 < .01: continue
+        x0 = 0 if i == 0 else lerp(1920, 960, k2); ox = lerp(480, 0, k2) if i == 0 else 0; col = ('E8445A', '39C46D')[i]
+        c.save(); c.rectangle(x0, 0, W - x0 if i else lerp(1920, 960, k2), H); c.clip(); c.translate(x0 + ox, 0); c.set_source_rgb(*rgb(('CFE3F2', 'D9F0DC')[i])); c.paint(); wl = 700; w_ = lambda x: wl + 8 * math.sin(x / 80 + t * 2.4); snk = 0 if i == 0 else ease((u - T2 - .2) / 1.0) * 1.35; S = 700; bx = 345
+        paperboat(c, bx, wl + 14, S, snk, 0, t); rx = 770; raft3(c, rx, wl + 10, 330, t, 0, None, painter=False, anchor=False, name=False)
+        c.new_path(); c.move_to(-520, H + 20); [c.line_to(x, w_(x)) for x in range(-520, 1500, 20)]; c.line_to(1500, H + 20); c.close_path(); c.set_source_rgba(*rgb('4A9CD4'), .72); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke()
+        q = clamp((u - (T1 if i == 0 else T3)) / .6); fy = wl + 14 + S * .16 * snk - .150 * S - math.sin(.10 * snk) * 200; herov(c, bx + 200, fy, 240, mood='scared' if i == 0 else 'calm', look=(1, .8) if i == 0 else (1, -.2))
         if q > .02:
-            P = [(610, 420), (700, 380), (720, 470)] if i == 0 else [(560, 520), (610, 420), (700, 440)]; P = bez([P[0], (P[1], P[1], P[2])], 12); n = max(2, int(len(P) * q)); line(c, P[:n], 34, INK); line(c, P[:n], 18, rgb(('E8445A', '39C46D')[i])); an = math.atan2(P[n - 1][1] - P[n - 2][1], P[n - 1][0] - P[n - 2][0]); c.save(); c.translate(*P[n - 1]); c.rotate(an); poly(c, [(44, 0), (-14, -34), (-14, 34)]); fill_stroke(c, rgb(('E8445A', '39C46D')[i]), 11); c.restore()
-        c.save(); c.translate(480, 215); z = pop(u, T1 + .2 if i == 0 else T3 + .2, .25, 1.8); c.scale(max(.01, z), max(.01, z)); tag3(c, ('STEP DOWN', 'STEP UP')[i], 0, 0, 88, 1, PAPER, ('E8445A', '39C46D')[i]); c.restore(); c.restore()
-    if u > T2: line(c, [(960 + (1 - ease((u - T2) / .35)) * 960, 0), (960 + (1 - ease((u - T2) / .35)) * 960, H)], 16, INK)
+            P = [(bx + 262, fy - 150), (720, fy - 190), (rx - 20, wl - 180)] if i == 0 else [(bx + 262, fy - 60), (bx + 300, fy - 190), (rx - 60, wl - 90)]; P = bez([P[0], (P[1], P[1], P[2])], 14); n = max(2, int(len(P) * q)); line(c, P[:n], 34, INK); line(c, P[:n], 18, rgb(col)); an = math.atan2(P[n - 1][1] - P[n - 2][1], P[n - 1][0] - P[n - 2][0]); c.save(); c.translate(*P[n - 1]); c.rotate(an); poly(c, [(44, 0), (-14, -34), (-14, 34)]); fill_stroke(c, rgb(col), 11); c.restore()
+        z = pop(u, T1 + .2 if i == 0 else T3 + .2, .25, 1.8); (tag3(c, ('STEP DOWN', 'STEP UP')[i], 480, 215, 88, z, PAPER, col) if z > .02 else None); c.restore()
+    if k2 > .01: x_ = lerp(1920, 960, k2); line(c, [(x_, 0), (x_, H)], 16, INK)
     vignette(c, .22)
 def s_half(c, t, u, d):
     f = lambda i: A('n6g', i) - (t - u); T1, T2 = f(26) - .1, f(30) - .1; c.set_source_rgb(*rgb('FFE9C4')); c.paint(); wl = 690; k = ease((u - T1) / .9)
     c.save(); c.translate(640, wl + 40 + 40 * k); c.rotate(-.05 * k); AMB[:] = [1.0, rgb('4A2A5E'), .16]; penelope(c, 0, 0, 1050, t, 0, sails=0, name=True, ring=False, beacon=False); HP = [(-.478, -.145), ((-.30, -.125), (.18, -.125), (.515, -.205)), ((.500, -.13), (.43, -.02), (.330, .035)), ((.10, .062), (-.28, .062), (-.445, .035)), ((-.462, -.02), (-.474, -.08), (-.478, -.145))]; c.scale(1050, 1050); curved(c, HP); c.save(); c.clip(); c.rectangle(-.6, lerp(.07, -.050, k), 1.2, .3); c.set_source_rgba(*rgb('3E9CE0'), .80); c.fill(); line(c, [(x / 50, lerp(.07, -.050, k) + .004 * math.sin(x * 1.3 + t * 3)) for x in range(-30, 31)], .010, (1, 1, 1), .9); c.restore(); c.restore()
     raft3(c, 1500, wl + 14, 380, t, .02 * math.sin(t * 2), None, painter=False, anchor=False, name=False); c.new_path(); c.move_to(-20, H + 20); [c.line_to(x, wl + 8 * math.sin(x / 80 + t * 2.4)) for x in range(-20, 1960, 20)]; c.line_to(1960, H + 20); c.close_path(); c.set_source_rgba(*rgb('4A9CD4'), .55); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke()
     z = pop(u, T2, .25, 1.8)
-    if z > .02: c.save(); c.translate(640, 230); c.scale(z, z); c.arc(-190, 0, 66, 0, 2 * math.pi); fill_stroke(c, rgb('39C46D'), 12); tick(c, -190, 0, 72, 1, 'FFF6E9'); text(c, 'SAFER', 60, 40, 118, INK); c.restore()
+    if z > .02: c.save(); c.translate(330, 300); c.scale(z, z); c.rotate(-.04); rr(c, -250, -80, 500, 160, 40); fill_stroke(c, PAPER, 15); c.arc(-165, 0, 52, 0, 2 * math.pi); fill_stroke(c, rgb('39C46D'), 11); tick(c, -165, 0, 58, 1, 'FFF6E9'); text(c, 'SAFER', 60, 36, 100, INK); c.restore()
     fact_tag(c, t, A('n6g', 21), S1('n6g') + .3, 'RNLI, U.S. COAST GUARD', y=880); vignette(c, .22, (.4, .25, .1))
 def s_jumped(c, t, u, d):
     """Six nights ago."""
@@ -490,25 +491,25 @@ def s_stepup(c, t, u, d):
     with light_('six', .74):
         with Look(c, CX, cam, 1.0, box=(-250, -400, W + 250, 1500)):
             c.save(); c.translate(0, -300); sky3(c, 'six', 880, t); c.restore(); c.set_source_rgb(*rgb(OC['six']['sky'][0])); c.rectangle(-300, -900, 2600, 620); c.fill(); stars(c, W, 100, 40, 9, .8); w = Water('six', 580, bottom=1400, amp=.7)
-            w.draw(c, t, upto=5); c.save(); c.translate(840, 800); c.rotate(.008 * math.sin(t * 1.1)); penelope(c, 0, 0, 2300, t, 0, rag=1, win=e, rope_=False, name=True, ring=True, bell=bellswing(t)); c.restore()
-            rx = 1130; ry = w.at(6, rx, t) + 150; raft3(c, rx, ry, 640, t, .04 * math.sin(t * 1.4) - .06 * (1 - v), None, anchor=False, flat=1, sag=.85); fx, fy = lerp(1130, 1010, v), lerp(ry - 130, 800 - .150 * 2300, v) - 60 * math.sin(math.pi * v); st = 440
-            herov(c, fx, fy, st, feet=((-.08, 0), (.16 * math.sin(math.pi * v) + .06, -.24 * math.sin(math.pi * v))), hands=((-.10, -.24 + .30 * v), (.18, -.20 + .30 * v)), lean=-.10 * math.sin(math.pi * v), facing=-1, mood='calm' if q < .3 else 'happy', look=(-.4, -.8) if q < .2 else (0, 0), lit=.9); w.draw(c, t, start=8)
+            w.draw(c, t, upto=4); c.save(); c.translate(840, 800); c.rotate(.008 * math.sin(t * 1.1)); penelope(c, 0, 0, 2300, t, 0, rag=1, win=e, rope_=False, name=True, ring=True, bell=bellswing(t)); c.restore()
+            w.draw(c, t, start=5, upto=6); rx = 1130; ry = w.at(6, rx, t) + 120; raft3(c, rx, ry, 640, t, .04 * math.sin(t * 1.4) - .06 * (1 - v), None, anchor=False, flat=1, sag=.85); fx, fy = lerp(1130, 1010, v), lerp(ry - 130, 800 - .150 * 2300, v) - 60 * math.sin(math.pi * v); st = 440
+            herov(c, fx, fy, st, feet=((-.08, 0), (.16 * math.sin(math.pi * v) + .06, -.24 * math.sin(math.pi * v))), hands=((-.10, -.24 + .30 * v), (.18, -.20 + .30 * v)), lean=-.10 * math.sin(math.pi * v), facing=-1, mood='calm' if q < .3 else 'happy', look=(-.4, -.8) if q < .2 else (0, 0), lit=.9); w.draw(c, t, start=7)
         glow(c, 620, 380, 900, rgb('FFD66A'), .22 * e)
-    if q > .1: soundrings(c, 390, 170 - (cam - 420), t, [b for b in BELL if b[2] == 'up'], 40, 760, 1.6, rgb('FFE9B0'), 9, .8)
+    if q > .1: soundrings(c, 376, 268 - (cam - 420), t, [b for b in BELL if b[2] == 'up'], 40, 760, 1.6, rgb('FFE9B0'), 9, .8)
     vignette(c, .42)
 
 # ---------------- on board: everything has a reason ----------------
 def wetcabin(c, t, x, y, z, fr, actors=None, front=None, lamp_=.0, dark=.42, holes=None, talk=0.0, **k):
-    with light_('six', .70): cabin3(c, t, x, y, z, lamp_=lamp_, flood=.55, melon='floor', fr=fr, broken=1, sky='six', dark=dark, holes=holes or ((935, 720, 900, .9),), actors=actors, front=front, talk=talk, **k)
+    with light_('six', .70): cabin3(c, t, x, y, z, lamp_=lamp_, flood=.55, melon='floor', fr=fr, broken=1, sky='six', melonpos=(1505, 880, .3), dark=dark, holes=holes or ((935, 720, 900, .9),), actors=actors, front=front, talk=talk, **k)
 def s_fridge6(c, t, u, d):
     """The eye. He shuts it. It opens."""
     f = lambda i: A('n6i', i) - (t - u); T1, T2 = f(8) - .35, f(12) + .05; o = 1 if u < T1 else (1 - ease((u - T1 - .08) / .14) if u < T2 else ease((u - T2) / .35)); kick = math.exp(-((u - T1 - .10) / .12) ** 2); far_ = 1 - ease((u - .2) / 1.1)
     wetcabin(c, t, lerp(1010, 900, far_), lerp(690, 640, far_), lerp(1.62, 1.12, far_), o, actors=lambda c: herov(c, 1330, 1010, 540, feet=((-.08, 0), (.08 - .40 * kick, -.12 * kick)), hands=((-.14, .19), (.16, .19)), facing=-1, mood='shock' if u < f(6) else ('smug' if u < T2 + .15 else 'happy'), look=(-1.0, .6), lit=.9), dark=.50 - .1 * o)
-    tag3(c, 'FRIDGE', 1560, 330, 82, pop(u, f(7) - .05, .22, 1.8) * (1 - ease((u - T1 + .1) / .2)), rot=.05); vignette(c, .46)
+    tag3(c, 'FRIDGE', 470, 640, 82, pop(u, f(7) - .05, .22, 1.8) * (1 - ease((u - T1 + .1) / .2)), rot=.05); vignette(c, .46)
 def s_replay(c, t, u, d):
     """Night one again, this time from the inside."""
     f = lambda i: A('n6j', i) - (t - u); T1, T2 = f(6) - .1, f(14) - .15; v = clamp((u - T1) / (T2 - T1)); roll = ease(clamp((u - .9) / (T1 - .9))); X = lerp(1130, 1262, roll); fall = clamp((u - T1) / (T2 - T1 + .02)); y = 262 if u < T1 else lerp(262, 470, fall ** 2); q = u - T2; mx = X + 0; hit = q > 0; my = y if not hit else lerp(470, 880, clamp(q / .35) ** 1.6); mx = X - (110 * fall if u > T1 else 0) + (150 * ease(clamp(q / .45)) if hit else 0)
-    with light_('black', .74): cabin3(c, t, lerp(1130, 1120, v), lerp(330, 560, ease(clamp((u - T1 + .2) / (T2 - T1 + .4)))), lerp(2.0, 1.36, ease(clamp((u - T1 + .2) / (T2 - T1 + .4)))), .05 * math.sin(t * 2.3) + (.02 * math.sin(q * 40) * math.exp(-q * 5) if hit else 0), lamp_=.8 if not hit else .25 + .2 * math.sin(t * 30) * math.exp(-q * 3), melon='shelf' if not hit else 'floor', melonpos=(mx, my, 5 * roll + 7 * fall + (3 * clamp(q / .45) if hit else 0)), broken=1 if hit else 0, spray=1 if hit else 0, sky='black', sway=3)
+    with light_('black', .74): cabin3(c, t, lerp(1130, 1120, v), lerp(330, 540, ease(clamp((u - T1 + .2) / (T2 - T1 + .4)))), lerp(2.0, 1.36, ease(clamp((u - T1 + .2) / (T2 - T1 + .4)))), .05 * math.sin(t * 2.3) + (.02 * math.sin(q * 40) * math.exp(-q * 5) if hit else 0), lamp_=.8 if not hit else .25 + .2 * math.sin(t * 30) * math.exp(-q * 3), melon=None, front=lambda c: melon3(c, mx, my, 82, .08 * math.sin(t * 5) * (1 - roll) + 5 * roll + 7 * fall + (3 * clamp(q / .45) if hit else 0)), broken=1 if hit else 0, spray=1 if hit else 0, sky='black', sway=3)
     if hit and q < .7: k = 1 + .9 * (1 - out_cubic(q / .12)); c.save(); c.translate(1250, 330); c.rotate(-.10); c.scale(k * .72, k * .72); c.new_path(); [c.line_to(math.cos(i * math.pi / 11) * (380 if i % 2 == 0 else 245), math.sin(i * math.pi / 11) * (230 if i % 2 == 0 else 145)) for i in range(22)]; c.close_path(); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, SUN, 18); text(c, 'BANG!', 0, 62, 178, EMBER, stroke=18, stroke_col=PAPER); c.restore()
     memory(c, .5); big = pop(u, .15, .2); (tag3(c, 'NIGHT 1', 330, 180, 72, big, SUN, INK) if big > .02 else None); vignette(c, .3)
 def s_finger(c, t, u, d):
@@ -554,7 +555,7 @@ def s_radio6(c, t, u, d):
     vignette(c, .46)
 def nameline(c, t, a, i):
     u = t - a
-    if 0 <= u < 4.6 - i * 1.1: k = pop(u, 0, .2, 1.4); text(c, 'PENELOPE', 470, 560 + i * 110, 92 * max(.02, k), rgb('9FF0D8'), stroke=13)
+    if 0 <= u < 4.6 - i * 1.1: k = pop(u, 0, .2, 1.4); text(c, 'PENELOPE', 1560, 520 + i * 112, 96 * max(.02, k), rgb('9FF0D8'), stroke=14)
 def s_threetimes(c, t, u, d):
     """The same voice, in the fog and on the wall."""
     f = lambda i: A('n6n', i) - (t - u); T1 = f(3) - .1; T2 = f(11) - .05
@@ -592,7 +593,7 @@ def s_sun(c, t, u, d):
         w = sea3(c, t, 'sun', 590, [(4, lambda c, w: rope(c, sagline((620, w.at(4, 620, t) - 100), (330, w.at(7, 330, t) - 20), 30), 7)), ship_on(5, 1010, 860, t, rag=1, who=helm(t, 'happy', (.6, -.2)), rope_=False, tk=.4), raft_on(7, 300, 300, t, hero_=False, anchor=False, flat=1, sag=.6, painter=False)], sun=(1500, lerp(640, 470, k), 110), glit=(1500, .9, .9), clouds=[(-50, 380, 620, 66, 3, 8), (620, 250, 520, 54, 5, 6), (1250, 330, 420, 46, 7, 7)])
     for i in range(6):
         q = pop(u, T1 - .35 + i * .09, .2, 2); 
-        if q > .02: sun3(c, 660 + i * 120, 210, 30 * q, 'FFFDF0', 'FFE9A8', .55)
+        sunicon(c, 150 + i * 92, 212, 25, q, t + i)
     vignette(c, .28); fade_in(c, u, .4, (1, .9, .75))
 def s_breakfast(c, t, u, d):
     """Breakfast."""
@@ -608,7 +609,7 @@ def s_captain(c, t, u, d):
     """She has a face, and it is the voice from the fog."""
     tk = talk_amt(L['r2'], t) if L['r2'].t0 < t < L['r2'].t1 else 0; w = Water('blue', 520)
     with light_('blue'):
-        with Look(c, CX, 540, 1.0 + .04 * u / d): sky3(c, 'blue', 520, t, [(100, 280, 520, 60, 3, 9), (1100, 220, 620, 66, 6, 7)]); w.draw(c, t, upto=8); y = 900 + 8 * math.sin(t * 1.5); c.save(); c.translate(0, y - 900); officer3(c, 1080, 430, 175, t, tk, (-.9, .1), 'smile' if tk < .1 else 'smile', 1 if (t % 2.7) < .1 else 0); P = [(300, 830), (1000, 800), (2100, 760)]; line(c, P, 190, inkk()); line(c, P, 152, Q('FF6A2E')); line(c, [(p[0], p[1] - 40) for p in P], 20, Q('FFB07A'), .8); c.rectangle(200, 890, 2000, 400); fsq(c, 'E6ECF8', 18); text(c, 'COAST GUARD', 1180, 1030, 130, Q('27356F'), track=8); c.restore()
+        with Look(c, CX, 540, 1.0 + .04 * u / d): sky3(c, 'blue', 520, t, [(100, 280, 520, 60, 3, 9), (1100, 220, 620, 66, 6, 7)]); w.draw(c, t, upto=8); y = 900 + 8 * math.sin(t * 1.5); c.save(); c.translate(0, y - 900); officer3(c, 1080, 430, 175, t, tk, (-.9, .1), 'smile' if not L['r2'].t0 < t < L['r2'].t1 else 'stern', 1 if (t % 2.7) < .1 else 0); P = [(300, 830), (1000, 800), (2100, 760)]; line(c, P, 190, inkk()); line(c, P, 152, Q('FF6A2E')); line(c, [(p[0], p[1] - 40) for p in P], 20, Q('FFB07A'), .8); c.rectangle(200, 890, 2000, 400); fsq(c, 'E6ECF8', 18); c.restore()
     vignette(c, .28)
 def s_nothanks(c, t, u, d):
     """He thinks about it for as long as it takes to chew."""
@@ -632,13 +633,21 @@ def parade(c, t, x=960, z=1.0, wink=None, glowk=1.0, w=None, moonk=True, wave=Fa
     w.draw(c, t, [(5, far_), (6, her), (7, raft_), (8, fish_)], over=wakes)
 def s_tow(c, t, u, d):
     k = ease(u / d)
-    with Look(c, lerp(1250, 960, k), lerp(600, 540, k), lerp(1.45, 1.0, k), box=(0, 0, W, H)): parade(c, t, wave=u > 2.2)
-    T1 = A('n7c', 8) - (t - u); [tag3(c, str(i + 1), x, y, 70, pop(u, T1 + i * .18, .2, 2) * (1 - ease((u - T1 - 1.4) / .3)), INK, SUN) for i, (x, y) in enumerate(((650, 330), (900, 180), (150, 760)))]; vignette(c, .4)
+    T1 = A('n7c', 8) - (t - u)
+    with Look(c, lerp(1250, 960, k), lerp(600, 540, k), lerp(1.45, 1.0, k), box=(0, 0, W, H)):
+        parade(c, t, wave=u > 2.2)
+        for i, (x, y) in enumerate(((520, 560), (900, 850), (165, 905))): q = pop(u, T1 + (0, .22, .46)[i], .2, 2); (tag3(c, str(i + 1), x, y, 62, q, INK, SUN) if q > .02 else None)
+    vignette(c, .4)
+def tinyparade(c, w):
+    """All of them, a long way off, with their lights on."""
+    t = 3.0 + .001 * w.at(1, 960, 0); y = w.at(1, 960, 0) + 4
+    with light_('home', .70): rescue3(c, 1085, y, 74, t, 1, 1); penelope(c, 960, y + 2, 118, t, 0, rag=1, win=1, bulbs=1, bell=0, rope_=False); raft3(c, 868, y, 34, t, 0, None, door=0, glowin=1, anchor=False, painter=False, lamp=1, name=False)
+    for x, r, col in ((950, 120, 'FFD66A'), (1085, 60, '8FD0FF'), (868, 40, 'FFB070')): glow(c, x, y - 14, r, rgb(col), .5)
 def s_bell7(c, t, u, d):
     """The same dark, the same water, the same bell."""
     f = lambda i: A('n7c', i) - (t - u); T1 = f(20) - .1
     if u < T1:
-        with Look(c, CX, 540, 1.0 + .05 * u / d): sea3(c, t, 'home', 520, [], crest=1.2)
+        with Look(c, CX, 540, 1.0 + .05 * u / d): sea3(c, t, 'home', 520, [(1, tinyparade)], crest=1.2)
         [puff(c, (i * 173 + t * 20) % 1960, 560 + (i * 97) % 460, 3 + (i % 3), rgb('8FF6F0'), .7 * max(0, math.sin(t * 2 + i))) for i in range(50)]; vignette(c, .46); return
     b = bellswing(t)
     with light_('home', .86):
@@ -652,19 +661,19 @@ def s_light7(c, t, u, d):
     vignette(c, .40)
 def s_month(c, t, u, d):
     """Where an empty boat goes."""
-    f = lambda i: A('n7d', i) - (t - u); T1 = f(11) - .2; R = random.Random(8); P = [(420, 640)]
-    for i in range(9): P.append((P[-1][0] + R.uniform(20, 210), min(860, max(190, P[-1][1] + R.uniform(-240, 240)))))
+    f = lambda i: A('n7d', i) - (t - u); T1 = f(11) - .2; R = random.Random(8); P = [(420, 560)]
+    for i in range(9): P.append((P[-1][0] + R.uniform(20, 210), min(760, max(190, P[-1][1] + R.uniform(-240, 240)))))
     PP = []
     for a, b, c_, d_ in zip([P[0]] + P[:-2], P[:-1], P[1:], P[2:] + [P[-1]]): PP += bez([b, ((b[0] + (c_[0] - a[0]) / 6, b[1] + (c_[1] - a[1]) / 6), (c_[0] - (d_[0] - b[0]) / 6, c_[1] - (d_[1] - b[1]) / 6), c_)], 10)
     k = ease((u - T1) / 3.2); day = int(1 + 30 * k)
-    with Chart(c, t, 960, 540, 1.0 + .03 * u / d): q = dotted(c, PP, 10, 'E8445A', max(.001, k)); crossmark(c, 420, 640, 30); miniship(c, q[0], q[1] - 6, 130, INK, 1, 0, True)
+    with Chart(c, t, 960, 540, 1.0 + .03 * u / d): q = dotted(c, PP, 10, 'E8445A', max(.001, k)); crossmark(c, 420, 560, 30); miniship(c, q[0], q[1] - 6, 130, INK, 1, 0, True)
     tag3(c, f'DAY {day}', 1500, 230, 90, pop(u, T1 - .1, .22, 1.6), PAPER, 'E8445A'); fact_tag(c, t, A('n7d', 12), A('n7d', 19) - .1, 'IT HAPPENED: U.S. COAST GUARD, 2018', x=60, y=880); vignette(c, .28)
 def s_sixnights(c, t, u, d):
     """And where this one went."""
-    f = lambda i: A('n7d', i) - (t - u); T1 = f(28) - .35; X, Y = 960, 560
+    f = lambda i: A('n7d', i) - (t - u); T1 = f(26) - .30; X, Y = 960, 500
     with Chart(c, t, 960, 540, 1.0 + .04 * u / d):
         for i in range(6):
-            k = ease((u - T1 - i * .20) / .55); a = -2.6 + i * .95; x0, y0 = X + 780 * math.cos(a), Y + 420 * math.sin(a); m = ((x0 + X) / 2 + 160 * math.sin(a), (y0 + Y) / 2 - 160 * math.cos(a)); PP = bez([(x0, y0), (m, m, (X + 95 * math.cos(a), Y + 70 * math.sin(a)))], 18)
+            k = ease((u - T1 - i * .20) / .55); a = -2.6 + i * .95; x0, y0 = X + 780 * math.cos(a), Y + 330 * math.sin(a); m = ((x0 + X) / 2 + 160 * math.sin(a), (y0 + Y) / 2 - 160 * math.cos(a)); PP = bez([(x0, y0), (m, m, (X + 95 * math.cos(a), Y + 70 * math.sin(a)))], 18)
             if k > .01: q = dotted(c, PP, 9, '27356F', k); miniship(c, q[0], q[1], 84, rgb('27356F'), 1); c.arc(x0, y0, 34, 0, 2 * math.pi); fillc(c, '27356F'); text(c, str(i + 1), x0, y0 + 16, 46, PAPER)
         miniraft(c, X, Y, 150)
     vignette(c, .28)
@@ -685,7 +694,7 @@ def s_end(c, t, u, d):
     """She never left him. She winks."""
     k = ease(u / 5.0); e = 1 - ease((t - T_WINK) / .16) * (1 - ease((t - T_WINK - .42) / .18)); z = lerp(1.42, 1.0, k)
     with Look(c, lerp(860, 960, k), lerp(560, 540, k), z, box=(0, 0, W, H)): parade(c, t, wink=e, wave=t > S1('n7f') + 1.0)
-    soundrings(c, lerp(660, 735, k), lerp(400, 420, k), t, [b for b in BELL if b[2] == 'end'], 20, 420, 1.6, rgb('FFE9B0'), 6, .7); vignette(c, .40); fade_out(c, u, d, .9)
+    soundrings(c, lerp(782, 735, k), lerp(725, 690, k), t, [b for b in BELL if b[2] == 'end'], 20, 420, 1.6, rgb('FFE9B0'), 6, .7); vignette(c, .40); fade_out(c, u, d, .9)
 
 f = lambda k, i, o=0.0: A(k, i) + o
 SHOTS_C = [(CS[4], card4), (f('n4a', 3, -.10), s_fog), (S0('n4b') - .12, s_noise), (f('n4b', 19, -.12), s_whistle), (f('n4b', 27, -.14), s_scared), (S0('n4c') - .12, s_voice), (S0('n4d') - .15, s_roof), (S0('n4e') - .12, s_nostep), (S0('n4f') - .12, s_lost), (f('n4f', 14, -.14), s_coming4), (S0('n4g') - .12, s_outswim), (f('n4g', 10, -.12), s_pullin), (f('n4g', 16, -.12), s_pump4), (f('n4g', 22, -.12), s_hat), (S0('n4h') - .14, s_away), (f('n4h', 13, -.30), s_floor),
