@@ -114,8 +114,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 25 | Jan 4, 5:00 PM | Tornado siren in the dark | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car (true story: 34 cars in Maryland) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
 | 27 | Jan 5, 5:00 PM | Swallowed by a grain bin (Carl) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
-| 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river | todo |
-| 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats | todo |
+| 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river | building 2026-12-26 17:21 UTC |
+| 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats | building 2026-12-26 17:21 UTC |
 | 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | todo |
 | 31 | Jan 7, 5:00 PM | Lightning on an open ridge | todo |
 
