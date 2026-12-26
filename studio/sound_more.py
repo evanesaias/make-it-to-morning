@@ -1067,3 +1067,56 @@ def gull24(n=4, seed=41, f=1455.0):
     q = []; r = np.random.default_rng(seed)
     for i in range(n): d = r.uniform(.123, .155); t = T(d) / d; fr = f * (1 + .392 * np.sin(np.pi * np.clip(t * 1.3, 0, 1)) - .011 * t) * r.uniform(.94, 1.06) * (1 + .036 * np.sin(2 * np.pi * 38 * T(d))); ph = 2 * np.pi * np.cumsum(fr) / SR; y = np.tanh(sum(np.sin(ph * m) / m ** 1.245 for m in range(1, 9)) * 1.63) + .128 * r.normal(0, 1, len(t)); y = reson(y, 1850, 450) + .104 * reson(y, 2747, 630) + .15 * y; q += [y / np.abs(y).max() * adsr(d, .02, .08) * (1 - .12 * i), np.zeros(int(r.uniform(.6, 1.4) * .131 * SR))]
     return reverb(filt(np.concatenate(q), [770, 4260], 'band'), 1.4, .4, 5200, .316, 17)
+
+# ---------- a tornado night (night 25) ----------
+LULL = ((587.3, 2), (440.0, 1), (523.3, 2), (440.0, 1), (466.2, 1), (440.0, 1), (392.0, 1), (440.0, 3), (587.3, 2), (440.0, 1), (523.3, 2), (349.2, 1), (392.0, 1), (349.2, 1), (329.6, 1), (293.7, 3))      # our own: a slow lullaby in three, D minor
+LULLB = ((73.4, 174.6, 220.0), (87.3, 174.6, 261.6), (98.0, 196.0, 233.1), (110.0, 220.0, 277.2), (73.4, 174.6, 220.0), (87.3, 174.6, 261.6), (110.0, 196.0, 277.2), (73.4, 174.6, 220.0))
+def _maj(f): return f * 1.05946 if min(abs(f / q - 1) for q in (174.6, 349.2, 523.3, 261.6, 466.2, 233.1)) < .004 else f      # the same tune in D major, for the morning
+def lull25(beat=.36, k0=0, k1=16, voice='mbox', major=False, shift=1.0, comp=0.0, ring=1.8):
+    """The lullaby, from note k0 to note k1. voice: mbox, glass, epiano, vibes. comp: how loud the left hand is."""
+    N = LULL[k0:k1]; p0 = sum(b for _, b in LULL[:k0]); d = sum(b for _, b in N) * beat; x = np.zeros(int((d + ring + .2) * SR)); up = (lambda f: _maj(f)) if major else (lambda f: f)
+    def put(y, t, g): k = int(t * SR); m = min(len(y), len(x) - k); x[k:k + max(0, m)] += y[:max(0, m)] * g
+    t = 0.0
+    for f, b in N: f = up(f) * shift; put({'mbox': lambda: mbox(f * 2, ring), 'glass': lambda: glass(f, ring), 'epiano': lambda: epiano(f, ring), 'vibes': lambda: vibes(f, ring)}[voice](), t, 1); t += b * beat
+    if comp:
+        for q in range(int(p0), int(p0 + d / beat + .01)):
+            lo, a, c_ = LULLB[(q // 3) % 8]; tt = (q - p0) * beat
+            if tt >= 0: (put(pluck(up(lo) * 2 * shift, .8, 900), tt, .8 * comp) if q % 3 == 0 else [put(mbox(up(v) * 2 * shift, .8), tt, .22 * comp) for v in (a, c_)])
+    return x
+def windsing25(notes, bw=15.0, glide=.16, seed=1, air=.35):
+    """Wind that howls a tune. notes: (frequency, seconds). A narrow band of noise that slides from note to note."""
+    d = sum(b for _, b in notes); n = int(d * SR); r = np.random.default_rng(seed); f = np.concatenate([np.full(int(b * SR) + 1, float(q)) for q, b in notes])[:n]; f = np.resize(f, n) if len(f) < n else f; k = max(1, int(glide * SR)); ff = np.exp(smooth(np.log(f), glide / 2)) * (1 + .010 * np.sin(2 * np.pi * .9 * np.arange(n) / SR + seed)); ph = 2 * np.pi * np.cumsum(ff) / SR
+    a, b = filt(r.normal(0, 1, n), bw), filt(r.normal(0, 1, n), bw); y = a * np.cos(ph) + b * np.sin(ph); a, b = filt(r.normal(0, 1, n), bw * 1.6), filt(r.normal(0, 1, n), bw * 1.6); y = y / y.std() + .30 * (lambda z: z / z.std())(a * np.cos(2 * ph) + b * np.sin(2 * ph)); w = filt(r.normal(0, 1, n), [260, 1500], 'band'); y = y + air * w / w.std(); return y / 6 * np.clip(np.arange(n) / SR / .12, 0, 1) * np.clip((n - np.arange(n)) / SR / .20, 0, 1)
+def hum25(notes, beat=.42, seed=1, size=1.0, breath=.05):
+    """Somebody very large hums with closed lips. notes: (frequency, beats); a pair of frequencies slides from the first to the second."""
+    out = np.zeros(int((sum(b for _, b in notes) * beat + 1.4) * SR)); t0 = 0.0; r = np.random.default_rng(seed)
+    for q, b in notes:
+        d = b * beat * .97 + .10; t = T(d); f0, f1 = q if isinstance(q, tuple) else (q, q); fr = np.interp(t, [0, d * .35, d * .85], [f0, f0, f1]) * (1 - .05 * np.exp(-t / .05)) * (1 + .009 * np.sin(2 * np.pi * 4.4 * t + seed) * np.clip(t / .3, 0, 1)); ph = 2 * np.pi * np.cumsum(fr) / SR
+        s = sum(np.sin(ph * k + k * .7) / k ** 1.15 for k in range(1, 26)) + breath * 6 * filt(r.normal(0, 1, len(t)), 900); y = reson(s, 235 / size, 90) * 1.0 + reson(s, 1050 / size, 160) * .10 + reson(s, 2200 / size, 260) * .035 + filt(s, 170) * .8; y = y / np.abs(y).max() * np.clip(t / .09, 0, 1) * np.clip((d - t) / .14, 0, 1); i = int(t0 * SR); m = min(len(y), len(out) - i); out[i:i + m] += y[:m]; t0 += b * beat
+    return reverb(out / (np.abs(out).max() + 1e-9), 2.2, .55, 1900, .42, 9)
+def stormsiren25(d, up=0.0, down=0.0, f=466.0, turn=2.1, phase=0.0, far=.5, seed=4):
+    """The big yellow horn on the pole: two choppers a minor third apart, turning. up / down: seconds it takes to start and to run out. far: 1 is the next town."""
+    n = int(d * SR); t = np.arange(n) / SR; fr = np.full(n, 1.0)
+    if up: fr = np.minimum(fr, 1 - .82 * np.exp(-t / (up * .36)))
+    if down: q = np.clip((t - (d - down)) / down, 0, 1); fr = fr * (1 - .80 * q ** .8)
+    ph = 2 * np.pi * np.cumsum(f * fr) / SR; x = sum(np.sin(ph * k) * a for k, a in ((1, 1), (2, .42), (3, .40), (4, .16), (5, .17), (7, .08))) + .62 * sum(np.sin(ph * 1.1875 * k) * a for k, a in ((1, 1), (2, .36), (3, .34), (5, .12))); x = np.tanh(x * .7); rot = (.5 + .5 * np.cos(turn * t + phase)); am = .34 + .66 * rot ** 1.6; lvl = np.clip(fr * 1.25 - .12, 0, 1); cut = 2600 - 1500 * far; y = filt(x, cut) * am * lvl
+    y = reverb(y, 1.9, .42 + .3 * far, cut, .34 + .35 * far, seed); e = np.zeros_like(y); k = int(.31 * SR); e[k:] = y[:-k] * .30 * (.4 + far); y = y + e; return y / np.abs(y).max() * np.clip(np.arange(len(y)) / SR / .04, 0, 1)[:, None]
+def shh25(d=.9, seed=2): r = np.random.default_rng(seed); t = T(d); n = r.normal(0, 1, len(t)); return peak1(filt(n, [2300, 7200], 'band') + .30 * filt(n, [500, 1600], 'band')) * np.clip(t / .10, 0, 1) * np.clip((d - t) / (d * .55), 0, 1) ** 1.3      # the wind says shh
+def giantstep25(d=2.4, seed=3, size=1.0):
+    """A foot as wide as a house comes down in a field. No melody in it, only weight, and the ground after it."""
+    r = np.random.default_rng(seed); t = T(d); a = filt(r.normal(0, 1, len(t)), [24, 95], 'band') * np.exp(-t / (.34 * size)) * 5.5; b = filt(r.normal(0, 1, len(t)), [90, 420], 'band') * np.exp(-t / .13) * 2.0; c = filt(r.normal(0, 1, len(t)), [300, 2600], 'band') * np.exp(-t / .05) * .7; g = filt(r.normal(0, 1, len(t)), [35, 160], 'band') * np.exp(-t / .75) * 1.5 * (.55 + .45 * np.sin(2 * np.pi * 9 * t + 1)); k = np.sin(2 * np.pi * np.cumsum(46 * np.exp(-t / .5) + 27) / SR) * np.exp(-t / .30) * 1.1; return peak1(np.tanh((a + b + c + g + k) * .9)) * np.clip(t / .004, 0, 1) * np.clip((d - t) / .3, 0, 1)
+def lampsout25(n=8, gap=.17, seed=6):
+    """Lamp after lamp goes out along a road."""
+    r = np.random.default_rng(seed); x = np.zeros(int((n * gap + .5) * SR))
+    for i in range(n): y = click(700 * 2 ** (-i * .10)) * .9 + (sweep(210 * .93 ** i, 70, .03) * decay(.03, .012)); k = int((i * gap + r.uniform(-.02, .02) + .03) * SR); x[k:k + len(y)] += y; z = filt(tone(120, .12, (1, .5, .4, .3)), 900) * decay(.12, .035) * .35; x[k:k + len(z)] += z
+    return x
+def ftrain25(d, per=1.175, lo=50.2, mid=1122.6, hi=2027.2, roar=3.142, rum=.357, clk=.659, res=877.7, q=.081, am=.132, seed=24):
+    """A freight train that goes by right outside (settings found by a search: the tagger says "Train" .77 and "Clickety-clack" .38; rails() alone is only a "Vehicle")."""
+    n = int(d * SR); r = np.random.default_rng(seed); w = r.normal(0, 1, n); e, x = np.zeros(n), np.zeros(n); L_ = int(.16 * SR); s = np.arange(L_) / SR; k0 = 0
+    while k0 * per < d:
+        for j, p in enumerate((0, .12, .5, .62)):
+            k = int((k0 + p) * per * SR)
+            if k >= n: continue
+            b = filt(r.normal(0, 1, L_), [res * .45, res * 2.6], 'band') * np.exp(-s / q) * 2 + np.sin(2 * np.pi * res * .31 * s) * np.exp(-s / (q * 1.6)) * .5 + filt(r.normal(0, 1, L_), [60, 200], 'band') * np.exp(-s / .05) * 3; m = min(L_, n - k); x[k:k + m] += b[:m] * (1, .75, .95, .7)[j] * r.uniform(.8, 1.1); e[k:k + m] += np.exp(-s / .10)[:m]
+        k0 += 1
+    y = filt(w, [lo * .6, lo * 3.2], 'band') * 2.6 * rum + filt(w, [lo * 3.2, mid], 'band') * 1.1 * roar + filt(w, [mid, hi], 'band') * .55 * roar; return peak1(np.tanh((y * (1 - am + am * 2 * np.clip(e, 0, 1)) + x * clk) * .5))
