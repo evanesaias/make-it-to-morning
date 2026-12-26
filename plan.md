@@ -61,7 +61,7 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 |---|---|---|---|
 | L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | YouTube waits in vidIQ, first in line (see "Open uploads") |
 | L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | YouTube waits in vidIQ (see "Open uploads") |
-| L3 | Jan 10 | Life raft: 6 nights on the open ocean | todo |
+| L3 | Jan 10 | Life raft: 6 nights on the open ocean | building 2026-12-26 04:25 UTC |
 | L4 | Jan 17 | Zombie week: 5 nights with the government's own zombie rules (the CDC really wrote some, as a joke with real advice; check that an official page or archive is still there, or swap back) | todo |
 | L5 | Jan 24 | Lost in the desert: 4 nights to the highway | todo |
 | L6 | Jan 31 | The light in the blizzard: the whole story behind Night 1 | todo |
