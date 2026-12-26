@@ -986,3 +986,84 @@ def footsteps(d, rate=3.6, seed=1, jit=.10, low=1.0, wet=.22, many=1):
         while t < d: y = footfall(r, low * r.uniform(.94, 1.06)); k = int(t * SR); n = min(len(y), len(x) - k); x[k:k + n] += y[:n] * r.uniform(.7, 1); t += r.uniform(1 - jit, 1 + jit) / rate
     return reverb(x / (np.abs(x).max() + 1e-9), 1.4, .32, 4660, wet, 65)
 def pushbar(): a, b = clank(420, .5), knock(170, .2); x = np.zeros((max(len(a), int(.09 * SR) + len(b)), 2)); x[:len(a)] += a * .5; k = int(.09 * SR); x[k:k + len(b)] += b[:, None]; return x      # the bar of an emergency exit
+
+# ---------- a beach where somebody waves back (night 24) ----------
+def surfbed(d, seed=24, per=5.2, near=1.0, lo=90, hi=1500, hiss=.55, up=1.5, down=1.9, base=.30, rum=.8, fl=1900, fh=9000):
+    """Real surf: every few seconds a wave stands up (a low rumble that grows), falls over (a broad crash) and runs up the sand (hiss that thins out)."""
+    r = np.random.default_rng(seed); n = int(d * SR); out_ = np.zeros((n, 2)); tt = np.arange(n) / SR
+    for ch in (0, 1): out_[:, ch] += base * (filt(r.normal(0, 1, n), [120, 1100], 'band') + .25 * filt(r.normal(0, 1, n), [1500, 6000], 'band')) * (.75 + .25 * np.sin(tt * .7 + ch))
+    t = -r.uniform(0, per)
+    while t < d:
+        L_ = up + down + 1.2; m = int(L_ * SR); u = np.arange(m) / SR; g = r.uniform(.6, 1.0); pan = r.uniform(-.5, .5)
+        e1 = np.where(u < up, (u / up) ** 2.2, np.exp(-(u - up) / (down * .45))); e2 = np.where(u < up * .92, (u / up) ** 5 * .6, np.exp(-np.maximum(0, u - up * .92) / (down * .62))) * np.clip((L_ - u) / .8, 0, 1)
+        for ch in (0, 1):
+            w = r.normal(0, 1, m); x = rum * filt(w, [lo, 420], 'band') * e1 * 1.3 + filt(w, [300, hi], 'band') * e1 + hiss * filt(r.normal(0, 1, m), [fl, fh], 'band') * e2; x *= g * (1 - pan if ch == 0 else 1 + pan); i = int(t * SR); a = max(0, -i); k = min(m, n - i)
+            if k > a: out_[i + a:i + k, ch] += x[a:k]
+        t += per * r.uniform(.75, 1.25)
+    if near < 1: out_ = np.stack([filt(out_[:, c], 700 + 5000 * near) for c in (0, 1)], 1)
+    return out_ / (np.abs(out_).max() + 1e-9)
+def steel(notes, vib=5.24, depth=.0075, glide=.16, bright=.72, damp=.9984, tail=.9, seed=1, drive=1.5, body=(720, 2960)):
+    """A Hawaiian steel guitar. notes: (frequency, seconds) or (frequency, seconds, from); 0 is a rest. A real plucked string, whose pitch is then bent like with a steel bar."""
+    D = sum(q[1] for q in notes) + tail; n = int(D * SR); out_ = np.zeros(n); t = 0.0; last = None; N_ = list(notes)
+    for i, q in enumerate(N_):
+        f, b = q[0], q[1]; fr = q[2] if len(q) > 2 else last
+        if f:
+            L_ = b + (tail if i == len(N_) - 1 else .05); m = int(L_ * SR); k = np.arange(m) / SR; fr = fr or f * .94; g = np.clip(k / glide, 0, 1); g = g * g * (3 - 2 * g); fq = fr * (f / fr) ** g * (1 + depth * np.sin(2 * np.pi * vib * k) * np.clip((k - .12) / .25, 0, 1)); base = f; x0 = string(base, L_ * 1.35 + .2, bright, damp, seed + i); pos = np.cumsum(fq / base); y = np.interp(pos, np.arange(len(x0)), x0)
+            y = np.tanh(y * (1 + drive)) / np.tanh(1 + drive); y = y + .4 * reson(y, body[0], 200) + .25 * reson(y, body[1], 300); y *= np.clip((L_ - k) / (.05 if i < len(N_) - 1 else tail * .8), 0, 1); j = int(t * SR); m = min(m, n - j); out_[j:j + m] += y[:m] / np.abs(y).max(); last = f
+        t += b
+    return out_ / (np.abs(out_).max() + 1e-9)
+def uke(f, d=.9, seed=1):
+    """One nylon string of a ukulele: short, round, with the little box behind it."""
+    y = string(f, d, .28, .985, seed); y = y + .55 * reson(y, 310, 90) + .35 * reson(y, 560, 140); y = filt(y, 5200); return y / np.abs(y).max() * np.exp(-T(d)[:len(y)] / .34)
+def strum(chord, d=.9, down=True, gap=.016, seed=1):
+    x = np.zeros(int((d + gap * 4 + .05) * SR)); Q = chord if down else chord[::-1]
+    for i, f in enumerate(Q): y = uke(f, d, seed + i); k = int(i * gap * SR); x[k:k + len(y)] += y * (1 - .10 * i)
+    return x / np.abs(x).max()
+def yoohoo(up=1.0, d=.30, tail=.7, wet=.32, far=0.0, seed=1):
+    """Two notes that everybody knows from across the street, on a steel guitar: somebody out there says hello."""
+    y = steel([(784.0 * up, d, 720.0 * up), (659.3 * up, d * 1.2)], tail=tail, seed=seed); y = under(y, 1500) * .8 if far > .5 else y; return reverb(y, 1.6, .45, 4600, wet + .3 * far, 71)
+UKE = {'C': (392.0, 261.6, 329.6, 523.3), 'F': (440.0, 261.6, 349.2, 440.0), 'G7': (392.0, 293.7, 349.2, 493.9), 'Am': (440.0, 261.6, 329.6, 440.0), 'Dm': (440.0, 293.7, 349.2, 440.0), 'E7': (415.3, 293.7, 329.6, 493.9)}
+UKEB = {'C': (65.4, 98.0), 'F': (87.3, 65.4), 'G7': (98.0, 73.4), 'Am': (110.0, 82.4), 'Dm': (73.4, 110.0), 'E7': (82.4, 61.7)}
+BEACHN = (('Am', 'Dm', 'Am', 'E7', 'Am', 'F', 'E7', 'Am'), ((440.0, 0, 1.5), (523.3, 1.5, 1.5), (659.3, 3, 3), (587.3, 6, 1), (523.3, 7, 1), (587.3, 8, 3), (440.0, 11, 1), (698.5, 12, 2), (659.3, 14, 1), (587.3, 15, 1), (523.3, 16, 1.5), (493.9, 17.5, 1.5), (440.0, 19, 3), (329.6, 22, 1), (440.0, 23, 1), (493.9, 24, 3), (587.3, 27, 1), (415.3, 28, 3),
+          (440.0, 32, 1.5), (523.3, 33.5, 1.5), (659.3, 35, 2), (784.0, 37, 1), (880.0, 38, 2), (880.0, 40, 1), (784.0, 41, 1), (698.5, 42, 2), (523.3, 44, 2), (698.5, 46, 2), (659.3, 48, 2), (587.3, 50, 1), (523.3, 51, 1), (493.9, 52, 2), (329.6, 54, 1), (415.3, 55, 1), (440.0, 56, 5)))      # our own, eight bars: by night in A minor
+BEACHD = (('C', 'F', 'C', 'G7', 'C', 'F', 'G7', 'C'), ((523.3, 0, 1.5), (659.3, 1.5, 1.5), (784.0, 3, 3), (698.5, 6, 1), (659.3, 7, 1), (880.0, 8, 3), (698.5, 11, 1), (880.0, 12, 2), (784.0, 14, 1), (698.5, 15, 1), (659.3, 16, 1.5), (587.3, 17.5, 1.5), (523.3, 19, 3), (392.0, 22, 1), (523.3, 23, 1), (587.3, 24, 3), (698.5, 27, 1), (493.9, 28, 3),
+          (523.3, 32, 1.5), (659.3, 33.5, 1.5), (784.0, 35, 2), (880.0, 37, 1), (1046.5, 38, 2), (1046.5, 40, 1), (880.0, 41, 1), (698.5, 42, 2), (659.3, 44, 2), (698.5, 46, 2), (784.0, 48, 2), (698.5, 50, 1), (659.3, 51, 1), (587.3, 52, 2), (392.0, 54, 1), (493.9, 55, 1), (523.3, 56, 5)))      # and the same way of walking in C, once the sun is up
+def beachtune(k0=0, k1=64, eighth=.195, major=False, lead='steel', low=1.0, comp=1.0, beat=0.0, shift=1.0):
+    """From eighth k0 to k1. lead: steel, surf (picked twice as fast, on a wet electric guitar), uke, whistle or None. beat: drums for a match on the beach."""
+    ch, mel = BEACHD if major else BEACHN; x = np.zeros((int(((k1 - k0) * eighth + 2.0) * SR), 2))
+    def put(y, k, g=1.0, pan=0.0):
+        i = int((k - k0) * eighth * SR); m = min(len(y), len(x) - i)
+        if m > 0 and i >= 0: (x.__setitem__(slice(i, i + m), x[i:i + m] + y[:m] * g) if y.ndim == 2 else (x.__setitem__((slice(i, i + m), 0), x[i:i + m, 0] + y[:m] * g * min(1, 1 - pan)), x.__setitem__((slice(i, i + m), 1), x[i:i + m, 1] + y[:m] * g * min(1, 1 + pan))))
+    for c in range(k0 // 64, -(-k1 // 64)):
+        prev = None
+        for f, p, n in mel:
+            if lead and k0 <= c * 64 + p < k1:
+                d = n * eighth
+                if lead == 'steel': put(steel([(f * shift, d, (prev or f * .94) * shift)], tail=.35, glide=min(.14, d * .4)), c * 64 + p, .62, .12)
+                elif lead == 'surf': [put(np.tanh(string(f * shift, eighth * .8, .8, .995, 5 + j) * 1.8) * (1 if j % 2 == 0 else .62), c * 64 + p + j * .5, .34, .12) for j in range(int(n * 2))]
+                elif lead == 'uke': put(uke(f * shift, max(.5, d)), c * 64 + p, .62, .12)
+                else: put(globals()['whistle'](f * shift, d, 3), c * 64 + p, .20, .12)
+            prev = f
+    for b in range(k0 // 8, -(-k1 // 8)):
+        h = ch[b % 8]; B_ = UKEB[h]
+        for q, i, w in ((0, 0, 1.0), (3, 0, .5), (4, 1, .85), (7, 0, .45)) if not beat else ((0, 0, 1.0), (2, 0, .7), (4, 1, .95), (6, 1, .7)):
+            if low and k0 <= b * 8 + q < k1: put(upright(B_[i] * shift, .5), b * 8 + q, .62 * w * low, -.05)
+        for q, dn, w in ((0, 1, .9), (2, 1, .8), (3, 0, .6), (5, 0, .75), (6, 1, .85), (7, 0, .55)):
+            if comp and k0 <= b * 8 + q < k1: put(strum([f * shift for f in UKE[h]], .55, bool(dn), .010, b), b * 8 + q, .30 * w * comp, -.25)
+        if beat:
+            for q, w in ((0, 1.0), (4, .9), (5, .6)): put(thump(66), b * 8 + q, .55 * w * beat) if k0 <= b * 8 + q < k1 else None
+            for q, w in ((2, 1.0), (6, .9), (7, .55)): put(filt(white(.16), [900, 7000], 'band') * decay(.16, .045) + tone(210, .16) * decay(.16, .03) * .5, b * 8 + q, .22 * w * beat, .1) if k0 <= b * 8 + q < k1 else None
+    if beat: y = shaker((k1 - k0) * eighth, eighth, (1, .5, .8, .5)); x[:len(y)] += y[:, None] * .12 * beat * np.array([1.0, .7])
+    return x
+def slosh(d=.9, seed=3, big=1.0):
+    """Water in something, looking for a way over the edge."""
+    r = np.random.default_rng(seed); n = int(d * SR); t = np.arange(n) / SR; w = r.normal(0, 1, n); e = (np.sin(2 * np.pi * (2.3 / big) * t) ** 2) * np.exp(-t / (d * .55)); x = filt(w, [260, 1500], 'band') * e + .35 * filt(w, [1500, 5200], 'band') * e ** 2; y = bubbling(d, int(14 * big), 220 / big, 760 / big, seed); return np.stack([x, np.roll(x, 200)], 1) * .8 + y * .6
+def incoming_(d=1.0, f0=1500.0, f1=420.0): t = T(d); u = t / d; fr = f0 * (f1 / f0) ** (u ** 1.3) * (1 + .012 * np.sin(2 * np.pi * 9 * t)); ph = 2 * np.pi * np.cumsum(fr) / SR; return (np.sin(ph) + .2 * np.sin(2 * ph)) * np.clip(u / .25, 0, 1) * (.25 + .75 * u) * np.clip((d - t) / .03, 0, 1)      # something falls out of the sky and takes its time
+def tweet(d=.70):
+    """A lifeguard's whistle: a short one and a long one. (One long note alone was a cricket to the tagger.)"""
+    k = dict(f=3084.0, trill=44.4, seed=39, breath=.109, glide=.249, fm=.0255, two=.144); return reverb(np.concatenate([peawhistle(.18, **k), np.zeros(int(.05 * SR)), peawhistle(d, **k)]), 1.0, .3, 7000, .16, 12)
+def gull24(n=4, seed=41, f=1455.0):
+    """A sea bird that the sound tagger takes for a bird (it called the older gull() a siren)."""
+    q = []; r = np.random.default_rng(seed)
+    for i in range(n): d = r.uniform(.123, .155); t = T(d) / d; fr = f * (1 + .392 * np.sin(np.pi * np.clip(t * 1.3, 0, 1)) - .011 * t) * r.uniform(.94, 1.06) * (1 + .036 * np.sin(2 * np.pi * 38 * T(d))); ph = 2 * np.pi * np.cumsum(fr) / SR; y = np.tanh(sum(np.sin(ph * m) / m ** 1.245 for m in range(1, 9)) * 1.63) + .128 * r.normal(0, 1, len(t)); y = reson(y, 1850, 450) + .104 * reson(y, 2747, 630) + .15 * y; q += [y / np.abs(y).max() * adsr(d, .02, .08) * (1 - .12 * i), np.zeros(int(r.uniform(.6, 1.4) * .131 * SR))]
+    return reverb(filt(np.concatenate(q), [770, 4260], 'band'), 1.4, .4, 5200, .316, 17)
