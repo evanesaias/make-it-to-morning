@@ -96,8 +96,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 21 | Jan 2, 5:00 PM | Flooded road at night | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 22 | Jan 3, 12:00 AM (TikTok 5:00 AM) | Gas smell in the basement | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | todo |
-| 25 | Jan 4, 5:00 PM | Tornado siren in the dark | todo |
+| 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | building 2026-12-26 01:22 UTC |
+| 25 | Jan 4, 5:00 PM | Tornado siren in the dark | building 2026-12-26 01:22 UTC |
 | 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car | todo |
 | 27 | Jan 5, 5:00 PM | Swallowed by a grain bin | todo |
 | 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river | todo |
