@@ -50,9 +50,9 @@ a, b = at('s_gone'); [X.add(flaps(7, .06, 700), a + .1 + .35 * i, .10, -.3 + .4 
 # ---- nine years later ----
 a, b = at('s_again'); X.add(paper(.4), a, .22); X.add(tap(230), again.at(1), .22); pen_(again.at(4), .18); [M.add(string(N[k], 1.6, .5, .996), a + .1 + .55 * i, .19) for i, k in enumerate(('A3', 'G3', 'F3', 'E3', 'D3'))]
 a, b = at('s_tally'); sea(a, at('s_dug')[1], 1.1); [M.add(string(N[k], 2.6, .4, .997), a + .05 + .8 * i, .18) for i, k in enumerate(('D3', 'A2', 'E3'))]; [X.add(scribble(.05), a + .16 * i, .05) for i in range(8)]
-a, b = at('s_dug'); X.add(paper(.2), a, .12); pen_(again.at(17), .2); pen_(again.at(17) + .2, .2); q = again.at(20) - .1; [X.add(scrape_snow(.3, 2 + i), q + .05 + .30 * i, .13, -.4 + .4 * i) for i in range(3)]; pen_(q + .12, .14); X.add(ding(N['C6']), q + .42, .10); school(q + .25, TOT - .9, .8, .38)
+a, b = at('s_dug'); X.add(paper(.2), a, .12); pen_(again.at(17), .2); pen_(again.at(17) + .2, .2); q = again.at(20) - .1; [X.add(scrape_snow(.3, 2 + i), again.t1 - .12 + .26 * i, .13, -.4 + .4 * i) for i in range(3)]; pen_(q + .12, .14); X.add(ding(N['C6']), again.t1 + .1, .10); school(again.t1 + .02, TOT - .9, .8, .38)
 # ---- the last lesson ----
 a, b = at('s_learn'); X.add(paper(.26), a, .2); pen_(a + .7, .16)
 a, b = at('s_there'); sea(a, TOT, .8); X.add(pop(480), end.at(10) + .05, .10, -.3); X.add(tap(250), end.at(12) - .08, .22)
 a, b = at('s_parked'); X.add(blip(1250, .08), a + .10, .05); X.add(blip(1250, .08), a + .24, .05); X.add(slide_whistle(1900, 1450, b - a - .1), a + .15, .026)
-clear_words(E, V, M, X, B, music=.88, more={'hook': 10, 'end': 10, 'sum': 9, 'rain': 10, 'marks': 9, 'again': 9, 'q1': 9, 'q2': 9, 'q3': 9}); shot_levels(E, V, M, X, B); mixdown(E, 'dds05', V, M, X, B, music=.88)
+clear_words(E, V, M, X, B, music=.88, more={'hook': 10, 'end': 10, 'sum': 11, 'rain': 11, 'marks': 9, 'again': 12, 'q1': 9, 'q2': 9, 'q3': 9}); shot_levels(E, V, M, X, B); mixdown(E, 'dds05', V, M, X, B, music=.88)

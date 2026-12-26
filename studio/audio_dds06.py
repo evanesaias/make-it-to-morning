@@ -36,7 +36,7 @@ a, b = at('s_notout'); X.add(tap(170), a, .3); X.add(plip(900), a + .5, .07, -.3
 # ---- the riot ----
 a, b = at('s_wagons'); X.add(paper(.2), a, .1); galop(a + .02, at('s_phew')[0], 1.0, .235); mob(a, at('s_phew')[1], 1.0); X.add(creak(.5, 240, 420), a + .2, .14, -.3); drop_(a + .70, 1.1, -.3); X.add(dishes(.8, 20, 7), a + .72, .16, -.3)
 a, b = at('s_top'); X.add(whoosh(.8), riot.at(6) - .1, .22); X.add(tear(.6), riot.at(6), .10); drop_(riot.at(6) + .5, .8); fire_(riot.at(8), b, 1.3)
-a, b = at('s_lake'); steps_(a, b, 1.2, .115); [X.add(splashing(1.0, 1.0, 2 + i), a + q, .26, .1 + .2 * i) for i, q in enumerate((.45, .90, 1.32, 1.74))]; X.add(honk(523, .13), a + .5, .06)
+a, b = at('s_lake'); steps_(riot.at(11), b, 1.2, .115); [X.add(splashing(1.0, 1.0, 2 + i), a + q, .26, .1 + .2 * i) for i, q in enumerate((.45, .90, 1.32, 1.74))]; X.add(honk(523, .13), a + .5, .06)
 a, b = at('s_mayor'); fire_(a, at('s_phew')[1], .7); [X.add(squeak(.12, 700 + 60 * i), riot.at(23) + .10 * i, .035) for i in range(4)]; X.add(whoosh(.2), riot.at(25) + .1, .14); X.add(clank(1040, .5), riot.at(25) + .25, .08)
 a, b = at('s_phew'); [M.add(pizz(N[k], .5), a + .1 + .30 * i, .30) for i, k in enumerate(('D4', 'Cs4', 'C4', 'B3', 'As3'))]; X.add(small_yawn(.5), a + 1.2, .05, -.2)
 # ---- the parade ----
@@ -54,4 +54,4 @@ a, b = at('s_new'); X.add(paper(.2), a, .1); X.add(tear(.3), sack.at(20) - .1, .
 # ---- the same men ----
 a, b = at('s_fifty'); X.add(paper(.26), a, .2); [X.add(pop(330 + 6 * i), a + .02 + .0157 * i, .035, -.5 + .02 * i) for i in range(51)]; X.add(tap(230), end.at(3) - .04, .26); [X.add(pop(500), end.at(3) - .02 + .04 * i, .05) for i in range(3)]; tiptoe(a + .9, end.at(14), .9)
 a, b = at('s_tash'); X.add(tap(210), a, .22); X.add(tap(240), end.at(12) - .08, .2); X.add(slide_whistle(620, 300, .45), end.at(14) - .06, .03); X.add(boing(160, .5), end.t1 + .06, .06); [M.add(organ(N[k], d), end.t1 + q, .14) for k, d, q in (('G5', .10, .20), ('D5', .10, .33), ('G4', .22, .46))]; M.add(tuba(N['G2'], .25), end.t1 + .46, .26)
-clear_words(E, V, M, X, B, music=.88, more={'hook': 10, 'end': 10, 'night': 9, 'won': 9, 'next': 9, 'riot': 10, 'court': 9, 'lodge': 9, 'sack': 9}); shot_levels(E, V, M, X, B); mixdown(E, 'dds06', V, M, X, B, music=.88)
+clear_words(E, V, M, X, B, music=.88, more={'hook': 10, 'end': 10, 'night': 9, 'won': 9, 'next': 9, 'riot': 12, 'court': 9, 'lodge': 9, 'sack': 9}); shot_levels(E, V, M, X, B); mixdown(E, 'dds06', V, M, X, B, music=.88)
