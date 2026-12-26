@@ -13,6 +13,6 @@
 | It sounds like a freight train | Ready.gov (above); CDC, https://www.cdc.gov/tornadoes/safety/stay-safe-during-a-tornado-safety.html | "a loud roar like a freight train"; "Loud roar that sounds like a freight train" |
 | The siren stops, that is not the all clear | NWS Quad Cities, https://www.weather.gov/media/dvn/Brochures/backgrounder_DVN_QCMetro_Sirens.pdf | "There is no all-clear signal from sirens." |
 
-Not in the video, but good to know: the CDC says that there is no research on how well helmets work in a tornado (it does not advise against them). Sirens are made for people who are outside, so indoors one needs a phone alert or a weather radio (same brochure). Do not waste time opening windows (NWS Mobile).
+Not in the video, but good to know: the CDC says that there is no research on how well helmets work in a tornado (it does not advise against them). Sirens are made for people who are outside; "For alerts indoors, every home and business should have a NOAA Weather Radio All-Hazards." and when one hears them, "go inside and tune into local media" (same brochure). At night: "Ensure wireless emergency alerts are enabled on your cell phone." (NWS Louisville, above). Do not waste time opening windows (NWS Mobile).
 The clock: 1:52 AM to 6:52 AM, sunrise in Birmingham, Alabama, on January 5, 2027. The moon that night is a thin waning crescent that rises shortly before dawn: a full moon over the house cannot be the moon. That is one of the clues.
 Tornadoes left and right of a house at the same time, footprints and a garden gnome are made up.

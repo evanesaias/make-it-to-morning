@@ -62,7 +62,7 @@ def s_day(c, t, u, d):
     vignette(c, .10)
 def s_night(c, t, u, d):
     """The same place, the same tornado."""
-    noon_(c, t); y = lerp(-60, H, out_cubic(ramp(u, .02, .24))); c.rectangle(-10, -10, W + 20, y + 10); fillc(c, '03050F', .985); c.rectangle(-10, y - 14, W + 20, 14); fillc(c, '1B2650')
+    noon_(c, t); y = lerp(-60, H + 20, out_cubic(ramp(u, .02, .24))); c.rectangle(-10, -10, W + 20, y + 10); fillc(c, '03050F', .985); c.rectangle(-10, y - 14, W + 20, 14); fillc(c, '1B2650')
     if u > .22: hd = (330, 1196 - .32 * 440 - .24 * 440 - .185 * 440); eyes25(c, hd[0] + 6, hd[1], 81, t, 0, 0, .15, .9, (.9 * math.sin(t * 5), -.2)); text(c, '?', 760, 800, 260 * out_back(ramp(u, .40, .58), 2), SUN_L, stroke=16) if u > .42 else None
 def s_nobody(c, t, u, d):
     """Something goes by, and one only notices that the lights are gone."""

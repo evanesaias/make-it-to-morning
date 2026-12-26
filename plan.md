@@ -19,7 +19,7 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - Subscribers are the slow part (19 from about 20,000 views). Give people a reason to come back for the next night, without breaking the loop.
 
 ## Open uploads (first thing in every run after Dec 26, 2026, 18:45 UTC, 10:45 AM Pacific)
-YouTube takes 10 uploads a day from a channel that is not verified by phone, and on Dec 25 that was reached after Night 15. The ten videos below are waiting at vidIQ (status `submitted`, `waitingUntil` 2026-12-26 18:44 UTC). They go up by themselves then, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
+YouTube takes 10 uploads a day from a channel that is not verified by phone, and on Dec 25 that was reached after Night 15. The videos below (ten since Dec 25, Nights 24 and 25 since Dec 26, 02:41 UTC) are waiting at vidIQ (status `submitted`, `waitingUntil` 2026-12-26 18:44 UTC). They go up by themselves then, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
 1. `vidiq_social_post_list` (free): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each). Send the tags from the post file in the same call, and for L1 and L2 also the description (`python3 studio/post_texts.py long-L1` writes it to a file): both were improved after the upload was handed in. The earliest first: L1 is due on Sunday, Dec 27.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (Tags missing: `python3 studio/post_texts.py night-016` prints them; send them with the time.) Then set the status in the tables to `scheduled` and delete the row here.
@@ -37,8 +37,13 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | Night 22 | 2027-01-03T08:00:00Z | 3010f363-4c03-41d8-8f50-1d1f3264536e | c5679384-a7af-4874-9ff6-121d279656ca |
 | L2 | 2027-01-03T23:00:00Z | 0bb3cdcd-79f4-4129-af9d-757763e02fe7 | 59dbd408-34d1-457c-ab9b-ec35b3f43b72 |
 | Night 23 | 2027-01-04T01:00:00Z | bf3095a8-da9c-47c8-a040-a2ec86bbf53c | fa9c1771-2e06-4df1-af76-112366812caf |
+| Night 24 | 2027-01-04T08:00:00Z | bb64de60-90bb-4141-bf9a-622f3ab67812 | aed46502-d6d9-4804-a8a0-f20f41adaa8d |
+| Night 25 | 2027-01-05T01:00:00Z | d698c74a-e12b-462a-af68-f02da1c29a45 | 27ab7543-c346-4e76-9080-2b34f1e1e81e |
 
-These ten use up the day until Dec 27, about 18:45 UTC. A video finished before that: make its draft the same way (`allowDeferral` true), publish it, and add a row here. It waits in line by itself.
+**L1 goes first (rule since Dec 26, 02:45 UTC).** Twelve are waiting now, and YouTube takes ten a day: all of them are tried again on Dec 26 at 18:44 UTC, and whatever is refused then waits another day. Nobody knows for sure in which order vidIQ sends them, and L1 is due on Sunday, Dec 27, 23:00 UTC. So until L1 is on YouTube, put nothing more into that line:
+- A Short finished before that: make the draft with both destinations as usual, but publish only its TikTok part (`vidiq_social_post_publish` with `publicationIds`). A long video: only make the draft. Add a row here with "draft" behind the publicationId. The next run after L1 is up publishes the YouTube part (read the draft again first for its new revision) and sets the time once it has a video ID.
+- The Shorts run that starts on Dec 26 at 9:17 AM Pacific is still working at 10:45 AM: look at this list again at the end of it. If L1 was refused that day, it is tried again on Sunday, Dec 27, about 18:45 UTC (10:45 AM Pacific), so a run has to set its time between then and 3:00 PM Pacific. Too late for that: next free time, and note it in the table.
+- After that ten a day are enough for everything (about 135 uploads until January 17), as long as each run looks here first.
 
 ## How a building run works
 1. Pull `main`. Take the two lowest nights with status `todo` (or `building` for more than 3 hours). Set them to `building <UTC time>` and push at once. If the push is refused, pull and pick again: another run may be working.
@@ -97,8 +102,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 21 | Jan 2, 5:00 PM | Flooded road at night | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 22 | Jan 3, 12:00 AM (TikTok 5:00 AM) | Gas smell in the basement | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | building 2026-12-26 01:22 UTC |
-| 25 | Jan 4, 5:00 PM | Tornado siren in the dark | building 2026-12-26 01:22 UTC |
+| 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 25 | Jan 4, 5:00 PM | Tornado siren in the dark | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car | todo |
 | 27 | Jan 5, 5:00 PM | Swallowed by a grain bin | todo |
 | 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river | todo |
