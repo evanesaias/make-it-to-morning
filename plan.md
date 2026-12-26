@@ -28,10 +28,6 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
 |---|---|---|---|
 | Extra 1 (The Ice Hut) | **2026-12-27T01:00:00Z, tonight** | 43ce7e62-3cd0-4749-8cfd-d3d55d29e9c0 | 4a9203d8-747c-457c-a68d-07cc7aec95d6 |
-| L1 | 2026-12-27T23:00:00Z | d3f128dc-1dbd-419e-8118-740048fe51a9 | ecd4f7b3-aa8c-47c3-8f93-55be41738908 |
-| Night 16 | 2026-12-31T08:00:00Z | 149c86b4-e47b-43ef-a00f-ac8c5acb817f | aac56e38-c7ce-4f96-b20c-c07db0aabd2a |
-| Night 17 | 2027-01-01T01:00:00Z | e84c01ff-f9ff-4a97-97b8-d1f993ae7201 | 90f7d0e5-e224-43d7-80c0-261bdd742061 |
-| Night 18 | 2027-01-01T08:00:00Z | e96df70d-e0c9-47c9-9567-f32de355edd1 | e0009f6b-c20a-4209-b0fd-44aeafcdb2ba |
 | Night 19 | 2027-01-02T01:00:00Z | a1e5631f-c126-42e4-97e3-cc79c62d67f7 | df958ce5-ea9b-44db-a9bd-4c77bce519f9 |
 | Night 20 | 2027-01-02T08:00:00Z | 7dd86b08-5adb-4710-8ea7-90e9627707e2 | 1d522b4f-2e9e-48c2-b7bf-e96d787d1764 |
 | Night 21 | 2027-01-03T01:00:00Z | 9db4aa6f-6afa-4d7c-8878-9d1106b9e6e6 | 3bf290b1-7d0d-423e-afaf-814821ec2f7c |
@@ -43,6 +39,7 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 | Night 26 | 2027-01-05T08:00:00Z | b13afddf-373d-48d6-9c77-61a58aed1875 | be81937e-bc59-4da9-b3bf-07c1d6a3d6e0 **draft**: not published yet (Dec 26, 10:20 UTC) |
 | Night 27 | 2027-01-06T01:00:00Z | 14f3994f-d127-4d52-8f48-007715a43ef2 | 05680cdd-6eb3-4799-aed9-0a4fb1dde3dd **draft**: not published yet (Dec 26, 10:41 UTC) |
 | Night 28 | 2027-01-06T08:00:00Z | 96b2945d-b973-40cc-ad0b-b2bf633fc54a | 6b74db2c-5da3-452c-9b87-a2c269958e1f **draft**: not published yet (Dec 26, 18:18 UTC) |
+| Night 29 | 2027-01-07T01:00:00Z | 078816ba-87ac-4016-9cb4-9b51f29ebede | e87e34f7-c9ee-46ef-88bd-096d0641e6f2 **draft**: not published yet (Dec 26, 18:53 UTC) |
 | L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 **draft**: nobody has published it yet |
 | L4 | 2027-01-17T23:00:00Z | cea4a2d8-8345-465b-904d-8d0bdfeae1f7 | 94944b6f-cbaa-4147-9f60-f8dae05d3f37 **draft**: nobody has published it yet |
 
@@ -67,7 +64,7 @@ YouTube takes 10 uploads a day from a channel that is not verified by phone, and
 
 | No. | Sunday | Story | Status |
 |---|---|---|---|
-| L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | YouTube waits in vidIQ, first in line (see "Open uploads") |
+| L1 | Dec 27 | Snowed in at a mountain cabin: 7 nights until the road opens | scheduled |
 | L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | YouTube waits in vidIQ (see "Open uploads") |
 | L3 | Jan 10 | Life raft: 6 nights on the open ocean, and every night the same ship comes back ("The Same Ship") | finished; its YouTube upload is a draft at vidIQ and waits until L1 is up (see "Open uploads") |
 | L4 | Jan 17 | Zombie week: 5 nights with the government's own zombie rules, which the CDC really wrote in 2011 ("The Slowest Parade") | finished; its YouTube upload is a draft at vidIQ and waits until L1 is up (see "Open uploads") |
@@ -98,14 +95,14 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 13 | Dec 29, 5:00 PM | Train dead in a tunnel | scheduled |
 | 14 | Dec 30, 12:00 AM (TikTok 5:00 AM) | Moose blocking the trail | scheduled |
 | 15 | Dec 30, 5:00 PM | Flashlight dies deep in a cave | scheduled |
-| 16 | Dec 31, 12:00 AM (TikTok 5:00 AM) | New Year's Eve firework that did not go off | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 17 | Dec 31, 5:00 PM | Car stalled on the railroad tracks after midnight | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 16 | Dec 31, 12:00 AM (TikTok 5:00 AM) | New Year's Eve firework that did not go off | scheduled |
+| 17 | Dec 31, 5:00 PM | Car stalled on the railroad tracks after midnight | scheduled |
 
 ## Week 2: Jan 1 to Jan 7
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 18 | Jan 1, 12:00 AM (TikTok 5:00 AM) | Avalanche buries the trail | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 18 | Jan 1, 12:00 AM (TikTok 5:00 AM) | Avalanche buries the trail | scheduled |
 | 19 | Jan 1, 5:00 PM | House fire and the door handle is hot | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 20 | Jan 2, 12:00 AM (TikTok 5:00 AM) | Alligator by the canal | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 21 | Jan 2, 5:00 PM | Flooded road at night | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
@@ -116,7 +113,7 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car (true story: 34 cars in Maryland) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
 | 27 | Jan 5, 5:00 PM | Swallowed by a grain bin (Carl) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
 | 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river (the beaver) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
-| 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats | building 2026-12-26 17:21 UTC |
+| 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats (the long way) | TikTok scheduled, YouTube is a draft at vidIQ (see "Open uploads") |
 | 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | todo |
 | 31 | Jan 7, 5:00 PM | Lightning on an open ridge | todo |
 
