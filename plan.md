@@ -109,8 +109,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 25 | Jan 4, 5:00 PM | Tornado siren in the dark | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car | todo |
-| 27 | Jan 5, 5:00 PM | Swallowed by a grain bin | todo |
+| 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car | building Dec 26, 09:35 UTC |
+| 27 | Jan 5, 5:00 PM | Swallowed by a grain bin | building Dec 26, 09:35 UTC |
 | 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river | todo |
 | 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats | todo |
 | 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | todo |
