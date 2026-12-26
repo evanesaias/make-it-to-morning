@@ -27,6 +27,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 |---|---|---|---|
 | DS01 | Dec 25, 2026, 7:00 PM | Lake Peigneur, Louisiana, 1980: an oil rig drills into a salt mine and the lake drains like a bathtub | scheduled |
 | DS02 | Dec 29, 2026, 7:00 PM | The Great Michigan Pizza Funeral, 1973: thousands of frozen pizzas get a burial | scheduled |
+| DS53 | Dec 26, 2026, 6:00 PM | EXTRA (Evan, Dec 26): mad honey, a Greek army and then a Roman one, 400 and 65 B.C. | scheduled |
 | DL01 | Dec 26, 2026, 7:00 PM | The Vasa, 1628: the pride of Sweden sails for about twenty minutes | scheduled |
 
 ## Week 2: Jan 1, 2027 to Jan 5, 2027

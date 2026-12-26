@@ -30,6 +30,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 |---|---|---|---|
 | CS01 | Dec 25, 2026, 7:00 PM | The Mona Lisa walks out of the Louvre, 1911 (Evan's approved thumbnail STOLEN! belongs to this one) | scheduled |
 | CS02 | Dec 28, 2026, 7:00 PM | Victor Lustig sells the Eiffel Tower, 1925 (told as an audit: nobody can show a record of the sale) | scheduled |
+| CS53 | Dec 26, 2026, 7:00 PM | EXTRA (Evan, Dec 26): Yoshie Shiratori and the miso soup, four escapes, 1936 to 1947 | scheduled |
 | CL01 | Jan 2, 2027, 7:00 PM | The Great Diamond Hoax of 1872 (told with a scale and an ant) | scheduled |
 
 ## Week 2: Dec 31, 2026 to Jan 8, 2027
