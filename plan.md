@@ -129,8 +129,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 32 | Jan 8, 12:00 AM (TikTok 5:00 AM) | Tsunami siren at a beach motel | todo |
-| 33 | Jan 8, 5:00 PM | Earthquake while you sleep | todo |
+| 32 | Jan 8, 12:00 AM (TikTok 5:00 AM) | Tsunami siren at a beach motel | building 2026-12-27 09:23 UTC |
+| 33 | Jan 8, 5:00 PM | Earthquake while you sleep | building 2026-12-27 09:23 UTC |
 | 34 | Jan 9, 12:00 AM (TikTok 5:00 AM) | Eye of the hurricane | todo |
 | 35 | Jan 9, 5:00 PM | Snakebite far from the road | todo |
 | 36 | Jan 10, 12:00 AM (TikTok 5:00 AM) | Cut off by the tide in a sea cave | todo |
