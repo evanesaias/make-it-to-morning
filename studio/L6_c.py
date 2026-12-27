@@ -687,7 +687,7 @@ def s_plowthere(c, t, u, d):
     with Look(c, cam(u, d, 960, 1000), 540, cam(u, d, 1.0, 1.10)):
         lake6(c, t, 'home6', hz=420, seed=3, sun=(300, 210, 56)); shore6(c, 'home6', 810, 30, 3)
         with light_('home6'):
-            plow_front(c, 1560, 830, 620, t, .4); stand6(c, 330, 880, 640, t, None, lan=1, lanlit=0, tie=1); hand_ = ((-.20, .10), (.20, .10)) if b > .02 else None; driver6(c, 1130, 960, 560, t, hands=hand_, look=(-.7, 0), mood='calm'); (c.save(), c.translate(1130, 800), c.scale(b, b), bootbox6(c, 0, 0, 250), c.restore(), [(c.new_path(), c.arc(1130 + j * 128, 762, 24, 0, 7), fill_stroke(c, Q('7A5646'), 11, inkk())) for j in (-1, 1)]) if b > .02 else None; keep6(c, 760, 965, 480, t, 1, bare=True, mood='calm' if t < A('e1', 8) else 'shock', look=(.8, 0))
+            plow_front(c, 1560, 830, 620, t, .4); stand6(c, 330, 880, 640, t, None, lan=1, lanlit=0, tie=1); hand_ = ((-.229, .285), (.229, .285)) if b > .02 else None; driver6(c, 1130, 960, 560, t, hands=hand_, look=(-.7, 0), mood='calm'); (c.save(), c.translate(1130, 800), c.scale(b, b), bootbox6(c, 0, 0, 250), c.restore(), [(c.new_path(), c.arc(1130 + j * 128, 762, 24, 0, 7), fill_stroke(c, Q('7A5646'), 11, inkk())) for j in (-1, 1)]) if b > .02 else None; keep6(c, 760, 965, 480, t, 1, bare=True, mood='calm' if t < A('e1', 8) else 'shock', look=(.8, 0))
     vignette(c, .25)
 def s_boots10(c, t, u, d):
     """The same orange. This time new."""

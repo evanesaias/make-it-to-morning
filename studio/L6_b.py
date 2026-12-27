@@ -122,8 +122,8 @@ from assets import phone as phone1
 def s_911(c, t, u, d):
     c.set_source_rgb(*rgb('3A2E50')); c.paint(); glow(c, 620, 540, 900, rgb('7EA8FF'), .5); glow(c, 1500, 900, 900, SUN, .20)
     with Look(c, 960, 540, cam(u, d, 1.0, 1.04)):
-        bust(c, 1380, 430, 186, t, mood='scared', look=(-.8, .2), hands=((-1.0, 3.2), (1.0, 3.2)), shiver=.15); phone1(c, 640, 560 + 8 * math.sin(t * 2.2), .80 * punch(u, .08), -.05, lambda c: screen911(c, t, S0('p1') - .05, A('p1', 3), '91%'))
-        with light_('home6'): c.save(); c.translate(860, 800); c.rotate(.35); c.new_path(); c.arc(0, 0, 100, 0, 7); fill_stroke(c, EMBER, 20); rr(c, -40, 60, 260, 150, 50); fill_stroke(c, TEAL, 20); c.restore()
+        b = 8 * math.sin(t * 2.2); phone1(c, 640, 560 + b, .80 * punch(u, .08), -.05, lambda c: screen911(c, t, S0('p1') - .05, A('p1', 3), '91%'))      # he holds it himself: he has two hands
+        bust(c, 1300, 430, 186, t, mood='scared', look=(-.8, .2), hands=((-2.30, 1.94 + b / 186), (1.0, 3.2)), shiver=.15)
     vignette(c, .45)
 def map6(c, t, a, b, e, x0=0.0):
     """The map of Night 1: his car, the snow on the road, a plow that waits, the sun."""

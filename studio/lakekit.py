@@ -360,7 +360,7 @@ def dhead6(c, x, y, r, mood='calm', look=(0, 0), talk=0.0, blink=0.0, young=0.0,
         else: c.new_path(); c.arc(px, py, r * .115, 0, 2 * math.pi); fillc(c, ink); c.new_path(); c.arc(px + r * .035, py - r * .04, r * .035, 0, 2 * math.pi); fillc(c, (1, 1, 1))
         dy = (.10 if mood == 'grim' else -.10 if wide or mood == 'smile' else -.02) * r; line(c, [(px - k * r * .18, py - r * .27 + dy), (px + k * r * .2, py - r * .27 - dy * .3)], lw * 1.35, bd)
     c.new_path(); c.move_to(x - r * 1.02, y - r * .24); c.curve_to(x - r * 1.05, y - r * 1.02, x - r * .55, y - r * 1.26, x, y - r * 1.26); c.curve_to(x + r * .55, y - r * 1.26, x + r * 1.05, y - r * 1.02, x + r * 1.02, y - r * .24); c.close_path(); fill_stroke(c, Q('3F62D8'), lw, ink); c.new_path(); c.move_to(x - r * 1.10, y - r * .22); c.curve_to(x - r * .6, y - r * .46, x + r * .6, y - r * .46, x + r * 1.10, y - r * .22); c.curve_to(x + r * .7, y - r * .02, x - r * .7, y - r * .02, x - r * 1.10, y - r * .22); c.close_path(); fill_stroke(c, Q('2D48A8'), lw, ink)
-    rr(c, x - r * .38, y - r * .98, r * .76, r * .42, r * .1); fill_stroke(c, Q(PAPER), lw * .7, ink); text(c, 'PLOW', x, y - r * .68, r * .27, ink); c.restore()
+    rr(c, x - r * .45, y - r * .98, r * .90, r * .42, r * .1); fill_stroke(c, Q(PAPER), lw * .7, ink); text(c, 'PLOW', x, y - r * .685, r * .255, ink); c.restore()
 def dbust6(c, x, y, r, t=0.0, hands=None, bends=(1, -1), front=(True, True), young=0.0, **face):
     """The driver from the waist up. hands: from his head, in r."""
     ink = inkk(); lw = r * .115; body = Q('35427E' if young < .5 else '7A3E34'); A = [(x - r * 1.0, y + r * 1.8), (x + r * 1.0, y + r * 1.8)]; hands = hands or (None, None)
@@ -418,16 +418,19 @@ def bliz6(c, t, k=1.0, wind=1.0, haze=.0, col='AEBDD2', layers=(0, 1, 2), a=1.0)
 def incar6(c, t, tod='year6', fr=.3, light=None, who=None, gap=0.0, warm=0.0, sn=1.0, splat=0.0, gifts=True, wheel=True, dark=0.0, clock_=None, vent=0.0, over=None, hz=330, dawn=0.0, out=None, drip=1.0, blow=0.0):
     """Inside his car, looking across the driver's seat at the window. He sits at about (960, 500), r 150. light: (x, y, size) out there; fr: ice flowers; gap: how far the window is open; splat: a snowball has hit it; over(c): in front of him."""
     m = lambda a, b: mix(rgb(a), rgb(b), warm); c.set_source_rgb(*m('1B1845', '4A2B4E')); c.paint(); x, y, w, h = WIN6; P = OC[tod]
-    def pane(x, y, w, h, r_, fr_, fx=0):
+    def glass(x, y, w, h, r_, gp):      # what is on the glass goes down with it
+        rr(c, x, y, w, h, r_); c.clip()
+        if gp > .5: c.rectangle(x, y + gp, w, h); c.clip(); c.translate(0, gp)
+    def pane(x, y, w, h, r_, fr_, fx=0, gp=0.0):
         c.save(); rr(c, x, y, w, h, r_); c.clip(); c.save(); c.translate(0, 40); lake6(c, t, tod, hz=hz, px=fx, cover=1.0, seed=4); c.restore()
         if out: out(c)
         if light: far_light(c, light[0], light[1], light[2], t)
         if sn > .01: c.save(); c.rectangle(x, y, w, h); c.clip(); t2 = math.floor(t * 15) / 15; snow(c, t2, .9, .6, .8 * sn, (0, 1), .85); c.restore()
-        g = cairo.LinearGradient(x, y, x + w, y + h); [g.add_color_stop_rgba(p, 1, 1, 1, a) for p, a in ((0, .12), (.32, .02), (.5, .08), (.72, 0))]; c.set_source(g); c.paint(); c.restore(); frost6(c, x, y, w, h, fr_, 3 + int(fx))
+        c.restore(); c.save(); glass(x, y, w, h, r_, gp); g = cairo.LinearGradient(x, y, x + w, y + h); [g.add_color_stop_rgba(p, 1, 1, 1, a) for p, a in ((0, .12), (.32, .02), (.5, .08), (.72, 0))]; c.set_source(g); c.paint(); frost6(c, x, y, w, h, fr_, 3 + int(fx)); c.restore()
     pane(-60, 130, 440, 470, 90, min(1, fr * 1.15 + .05), 300); rr(c, -60, 130, 440, 470, 90); c.set_source_rgb(*INK); c.set_line_width(34); c.stroke_preserve(); c.set_source_rgb(*m('3A3478', '7A4660')); c.set_line_width(13); c.stroke()
-    pane(x, y, w, h, 100, fr)
-    if splat > .02: c.save(); rr(c, x, y, w, h, 100); c.clip(); splat6(c, x + w * .70, y + h * .42, 118, splat, t, drip=drip); c.restore()
-    if gap > .5: c.save(); rr(c, x, y, w, h, 100); c.clip(); c.rectangle(x, y, w, gap); fillc(c, mix(rgb(P['sky'][0]), (1, 1, 1), .06)); c.rectangle(x, y + gap - 6, w, 9); fillc(c, (.92, .97, 1), .9); c.restore()
+    pane(x, y, w, h, 100, fr, gp=gap)
+    if splat > .02: c.save(); glass(x, y, w, h, 100, gap); splat6(c, x + w * .70, y + h * .42, 118, splat, t, drip=drip); c.restore()
+    if gap > .5: c.save(); rr(c, x, y, w, h, 100); c.clip(); c.rectangle(x, y + gap - 9, w, 14); fillc(c, INK, .75); c.rectangle(x, y + gap - 5, w, 7); fillc(c, (.92, .97, 1), .95); c.restore()
     rr(c, x, y, w, h, 100); c.set_source_rgb(*INK); c.set_line_width(40); c.stroke_preserve(); c.set_source_rgb(*m('3A3478', '7A4660')); c.set_line_width(16); c.stroke()
     c.rectangle(-10, y + h + 26, W + 20, H); fillc(c, m('2B2664', '5E3654')); c.rectangle(-10, y + h + 26, W + 20, 15); fillc(c, INK); rr(c, 1120, 800, 260, 60, 26); fill_stroke(c, m('3F3888', '7E4660'), 12); rr(c, 1330, 742, 96, 30, 14); fill_stroke(c, rgb('8E97C4'), 10)
     if gifts: gift(c, 60, 640, 230, rgb('39A96B'), SUN); gift(c, 250, 740, 270, rgb('E9E2F5'), rgb('F0283C'), bow=1 if gifts != 'open' else .02)
