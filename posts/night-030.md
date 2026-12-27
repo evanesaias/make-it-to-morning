@@ -1,7 +1,7 @@
 # Night 30: Shh
 
 - Goes out: Thursday, Jan 7, 2027, 12:00 AM Pacific (2027-01-07 08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok
-- Status: TikTok scheduled, YouTube waits at vidIQ since Dec 27, 02:27 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: TikTok scheduled, YouTube waits at vidIQ since Dec 27, 02:20 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 63.0 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 392ad04d-d5ad-4ea9-89a6-4aea3c9e8220 (named "Night 30 - Shh")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/7e52fbb6ec189209bfd7c42bfbbf55f611a0f12c/night-030.mp4 (branch outbox-w2, night-030.mp4)
