@@ -9,10 +9,10 @@ Place: made up, a city on hills by the sea. Clock: early April, sunrise about 6:
 | Broken glass on the floor | CDC: https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html ("less likely to be injured staying where you are", broken glass has injured people who got out); USGS safety actions, copy: https://www.wpi.edu/sites/default/files/inline-image/USGS-Recommended_Earthquake_Safety_Actions_0.pdf |
 | An official rule for almost every place | the same USGS sheet: in bed, high-rise, store, outdoors, driving, stadium or theater, near the shore, below a dam, in a wheelchair |
 | Outside: away from buildings, trees and power lines | USGS sheet; Earthquake Country Alliance: "avoid power lines, trees, signs, buildings, vehicles": https://www.earthquakecountry.org/putting-down-roots/step5/ |
-| Driving: pull over and set the parking brake | Earthquake Country Alliance, same page: "Pull over to the side of the road, stop, and set the parking brake"; CDC, same page |
+| Driving: pull over and set the parking brake (then: "Beds don't have one") | Earthquake Country Alliance, same page: "Pull over to the side of the road, stop, and set the parking brake"; CDC, same page |
 | In a theater: stay in your seat | Earthquake Country Alliance, same page: "Stay at your seat and protect your head and neck with your arms" |
 | Shoes and a flashlight next to the bed | Earthquake Country Alliance, Step 2: "Keep shoes and a working flashlight next to each bed": https://geauxguard.la.gov/wp-content/uploads/2018/09/Plan-to-be-Safe-Step-2.pdf ; Red Cross: a "Bed-Kit", a bag of supplies attached to the bed |
-| Near the shore: high ground, right away | Ready.gov ("go inland or to higher ground immediately after the shaking stops"); USGS sheet (do not wait for a warning) |
+| Near the shore: go to high ground, right away | Ready.gov ("go inland or to higher ground immediately after the shaking stops"); USGS sheet (do not wait for a warning) |
 | Keep your head covered | all of the above |
 | The wheels | For wheelchairs and walkers with wheels: lock the wheels (USGS sheet, Red Cross). For a bed there is no official line, so the film says none: it only asks |
 

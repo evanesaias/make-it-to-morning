@@ -33,10 +33,10 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
 ## Open uploads (first thing in every run after Dec 27, 2026, 19:00 UTC, 11:00 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone, and on Dec 26 that was reached at 19:08 UTC. The ones below were handed in after that (Nights 23 to 29, L3 and L4 on Dec 26, 19:09 UTC, Night 30 on Dec 27, 02:20 UTC, Night 31 on Dec 27, 02:50 UTC, L5 on Dec 27, 06:27 UTC, Night 32 on Dec 27, 10:33 UTC) and wait at vidIQ (status `submitted`, `waitingUntil` 2026-12-27 18:59 UTC). Ten of them go up on Dec 27, the others a day later, which is early enough. They go up by themselves then, one every two minutes (a long video takes five), in the order they came in, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone, and on Dec 26 that was reached at 19:08 UTC. The ones below were handed in after that (Nights 23 to 29, L3 and L4 on Dec 26, 19:09 UTC, Night 30 on Dec 27, 02:20 UTC, Night 31 on Dec 27, 02:50 UTC, L5 on Dec 27, 06:27 UTC, Night 32 on Dec 27, 10:33 UTC, Night 33 on Dec 27, 11:42 UTC) and wait at vidIQ (status `submitted`, `waitingUntil` 2026-12-27 18:59 UTC). Ten of them go up on Dec 27, the others a day later, which is early enough. They go up by themselves then, one every two minutes (a long video takes five), in the order they came in, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-023` prints them). The earliest first.
-3. One `vidiq_user_videos` at the end: are all times and tags there? Then set the status in the tables to `scheduled` and delete the row here.
+3. One `vidiq_user_videos` at the end: are all times and tags there? (On Dec 27 this is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
 4. If one still waits, leave it. If one says `failed` with `limitReached`: send that destination again with all its settings and `allowDeferral` true (see "Posting" in log.md). Never a new draft.
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
@@ -51,6 +51,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | Night 30 | 2027-01-07T08:00:00Z | 64f513b8-5c31-4cac-ac26-6f9b90c06857 | 140f519c-d720-4535-84f7-399dd950e5d9 |
 | Night 31 | 2027-01-08T01:00:00Z | aafac713-a3c3-4434-a992-eac9d8d340fa | 775e321b-e812-4e9d-b273-b02325e535eb |
 | Night 32 | 2027-01-08T08:00:00Z | cd779093-4b7a-45b1-9783-89f8618440ee | e7b8812f-fcdc-4dac-9acf-052ff6f72e43 |
+| Night 33 | 2027-01-09T01:00:00Z | c5055d9f-f39c-4c1e-b61c-ce4133618570 | 7b4e2147-6027-416e-a38b-411bf0b04fb6 |
 | L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 |
 | L4 | 2027-01-17T23:00:00Z | cea4a2d8-8345-465b-904d-8d0bdfeae1f7 | 94944b6f-cbaa-4147-9f60-f8dae05d3f37 |
 | L5 | 2027-01-24T23:00:00Z | 1f496313-e6c6-4a9a-8596-940b7051eb23 | ac9dc86e-bcef-42c4-bce7-3e572b58a34f |
@@ -64,7 +65,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 2. NEW RULE from Evan, Dec 25, 2026: everything through July 4, 2027 (Night 123, L28) must be ready by January 17, 2027, so ALL weeks are open now. Build in order, lowest number first. The rest of this point no longer applies. (Old rule: Never build past the week that is open. A week opens on the Thursday eight days before it starts (week 1 and week 2: Dec 24; week 3: Dec 31; week 4: Jan 7; week 5: Jan 14; week 6: Jan 21). If nothing in an open week is left, stop.)
 3. Settings are a plan, not a promise. From week 2 on, look at the results in log.md and swap a setting if something else is clearly holding viewers better. Write the swap here. If a setting has no good official source, swap it.
 4. Follow GUIDE.md. From Night 26 and L4 on, "Evan's variety rules" there decide the kind of title and the shape of the story by the night number, and story.md holds the running story (Evan, Dec 26, 2026). Stories must not feel like one template: change the structure as well as the scenery (no A/B cards some nights, a different narrator problem, a choice where both are wrong, a story told backwards from sunrise). Read the last ten rows of log.md for twists already used.
-5. Push the finished mp4 (under 95 MB) to branch `outbox-w<week>` as `night-004.mp4`, adding to the branch and keeping what is there. Import it into vidIQ with `vidiq_video_upload`.
+5. Push the finished mp4 (under 95 MB) to branch `outbox-w<week>` as `night-004.mp4`, adding to the branch and keeping what is there (`sh studio/outbox.sh outbox-w3 "studio/out/Night 33 - Name.mp4" night-033.mp4 "Night 33: video"` does it without fetching the other videos). Import it into vidIQ with `vidiq_video_upload`.
 6. Write `posts/night-004.md`: title (score 90 or more), description with sources, tags, vidIQ uploadId, raw URL with commit SHA, length. Set status `ready`. Add the row to log.md.
 7. Schedule it (Evan's decisions of Dec 25, above), set the status in the table, in the post file and in log.md. Do not message him about single videos.
 8. When every video of a week has been public for two days, delete that week's outbox branch.
@@ -131,7 +132,7 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
 | 32 | Jan 8, 12:00 AM (TikTok and Instagram 5:00 AM) | A 1,578-foot wave in Alaska (true story, August 10, 2025: one tent, and the water stops inches from it). Swapped on Dec 27 for "Tsunami siren at a beach motel": 32 is a true-story night, and this one is true | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 33 | Jan 8, 5:00 PM | Earthquake while you sleep | building 2026-12-27 09:23 UTC |
+| 33 | Jan 8, 5:00 PM | Earthquake while you sleep (the bed has wheels) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 34 | Jan 9, 12:00 AM (TikTok 5:00 AM) | Eye of the hurricane | todo |
 | 35 | Jan 9, 5:00 PM | Snakebite far from the road | todo |
 | 36 | Jan 10, 12:00 AM (TikTok 5:00 AM) | Cut off by the tide in a sea cave | todo |
