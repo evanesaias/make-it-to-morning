@@ -1,5 +1,7 @@
 # Crooked Getaway: plan, Dec 25, 2026 to Jun 25, 2027
 
+**PAUSED on Dec 27, 2026, 3:22 AM Central. Evan: "These funny videos is what we need to do more instead of the crime channel we need to rebrand."** The channel becomes a comedy channel in low-poly 3D: one small problem, and every fix makes it worse. No new crime videos. The scheduled task is turned off. The crime videos that are already scheduled stay until he decides about them. The new kit: studio/g3d.py (3D), studio/gg_cast.py (cast and props), studio/gg01.py with script and audio (the sample, "The Sign"), studio/fin3d.sh. He wants cussing: spoken words plain, captions and signs with a star, never in titles or thumbnails (YouTube's ad rules). The look, cast and stories are our own; his example video from TikTok is only the kind of video, not something to copy. New name: open. The sample is not posted.
+
 Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (extended Dec 25, 2026), made in advance. Finished videos are scheduled right away (his decision of Dec 25, see below). YouTube only for now (no TikTok account is connected for this channel).
 
 ## How a building run works
