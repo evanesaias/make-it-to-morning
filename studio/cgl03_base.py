@@ -36,7 +36,7 @@ def saylabel(c, key, word, s, x, y, size=54, n=1, rot=0, **k):
     if q > .01:
         with At(c, x, y, q): label(c, s, 0, 0, size, rot=rot, **k)
 class At:
-    def __init__(s, c, x, y, z=1.0, rot=0, sx=None): z = max(.01, z); s.a = (c, x, y, z, rot, sx)
+    def __init__(s, c, x, y, z=1.0, rot=0, sx=None): z = max(.01, z); sx = sx if sx is None or abs(sx) > .01 else .01; s.a = (c, x, y, z, rot, sx)
     def __enter__(s): c, x, y, z, r, sx = s.a; c.save(); c.translate(x, y); c.rotate(r); c.scale(sx if sx else z, z); return c
     def __exit__(s, *a): s.a[0].restore()
 class Clip:
@@ -82,7 +82,7 @@ def book(c, t, n, lines, plate, key, u=1.0, red=False):
         q = since(key, w, k)
         if q > -.05: fell(c, s, 548, y, sz, RED if s is lines[-1][0] and red else INK, sc=True)
         y += 112
-    flower(c, 548, 790, .8); fell(c, str(2 * n + 5), 250, 880 - 50, 30, align='l'); fell(c, str(2 * n + 6), 1670, 830, 30, align='r')
+    flower(c, 548, 790, .8)
     with Clip(c, box4(1062, 118, 1683, 824)): rect(c, 1062, 118, 1683, 824, PAPER); plate(c)
     k = clamp((t - .02) / .46)
     if k < 1:                                                       # the leaf that is being turned
@@ -94,7 +94,7 @@ def gloveskey(c, x, y, s=1.0, t=0, pose='open', col=PAPER, gap=170, rot=.0, bow=
 
 # ---------- the gloves ----------
 F0 = [(-52, -58, 108), (-18, -76, 128), (18, -74, 122), (50, -54, 96)]
-POSE = dict(open=([(-.20, 1), (-.06, 1), (.08, 1), (.24, 1)], (-.95, 1)), point=([(-.03, 1.12), (.10, .30), (.14, .28), (.2, .26)], (-.35, .62)), pinch=([(-.42, .86), (.12, .50), (.16, .46), (.22, .42)], (-.02, 1.15)), walk=([(-.22, 1.05), (.22, 1.05), (.12, .28), (.2, .26)], (-.4, .55)),
+POSE = dict(open=([(-.20, 1), (-.06, 1), (.08, 1), (.24, 1)], (-.95, 1)), point=([(-.03, 1.12), (.10, .30), (.14, .28), (.2, .26)], (-.35, .62)), pinch=([(-.16, .82), (.08, .66), (.14, .58), (.22, .50)], (-.05, 1.42)), walk=([(-.22, 1.05), (.22, 1.05), (.12, .28), (.2, .26)], (-.4, .55)),
             fist=([(0, .28), (.02, .30), (.04, .28), (.06, .26)], (.5, .75)), pray=([(.0, 1), (.0, 1), (.0, 1), (.03, 1)], (-.25, .95)), limp=([(-.05, .95), (.03, 1), (.10, .95), (.2, .9)], (-.42, .95)), wave=([(-.28, 1), (-.09, 1), (.10, 1), (.30, 1)], (-1.1, 1)))
 def glove(c, x, y, s=1.0, rot=0, pose='open', flip=False, col=PAPER, step=0, thumb=1.0, cuff=RED, bend=0):
     """A white glove with nobody in it. x, y: the middle of the palm; the fingers point up. step: swings the two walking fingers. thumb: 1 as it should be, 2 twice that."""
@@ -323,11 +323,11 @@ def paperslip(c, x, y, w, h, lines, rot=0, size=56, k=1.0, seal=False, torn=Fals
         yy = -h / 2 + size * 1.5
         for s in lines:
             it = s.startswith('/'); r_ = s.startswith('!'); fell(c, s.lstrip('/!'), 0, yy, size, RED if r_ else INK, it=it); yy += size * 1.22
-        if seal: disc(c, w * .32, h * .34, 52, RED, lw=6); star5(c, w * .32, h * .34, 26)
+        if seal: disc(c, w * .38, h * .38, 50, RED, lw=6); star5(c, w * .38, h * .38, 25)
 def star5(c, x, y, r, col=PAPER): flat(c, [(x + (r if i % 2 == 0 else r * .42) * math.sin(i * math.pi / 5), y - (r if i % 2 == 0 else r * .42) * math.cos(i * math.pi / 5)) for i in range(10)], col)
 
 # ---------- the plan of the Tower ----------
-WAYOUT = [(1330, 250), (1210, 360), (1010, 430), (930, 560), (900, 668), (640, 676), (420, 690), (330, 760), (420, 838), (800, 846), (1200, 842), (1500, 838), (1640, 820), (1730, 740)]
+WAYOUT = [(1330, 250), (1240, 400), (1110, 560), (960, 600), (900, 668), (640, 676), (420, 690), (330, 760), (420, 838), (800, 846), (1200, 842), (1500, 838), (1640, 820), (1730, 740)]
 def plan(c, t=0, names=True):
     """The fortress from above: two walls, the moat, the wharf and the river. North is up."""
     rect(c, 0, 0, W, H, INK); rect(c, 0, 878, W, H, INK); [line(c, [(x + (t * 24) % 120 - 60, 914 + 30 * j), (x + 60 + (t * 24) % 120 - 60, 914 + 30 * j)], 5, PAPER) for j in range(5) for x in range(-60 + 50 * (j % 2), W + 60, 170)]
@@ -338,4 +338,4 @@ def plan(c, t=0, names=True):
     disc(c, 1306, 224, 54, RED, lw=8); slab(c, 800, 330, 1040, 510, PAPER, d=(-10, -10), lw=8); [disc(c, x, y, 24, PAPER, lw=5) for x in (800, 1040) for y in (330, 510)]
     slab(c, 280, 716, 380, 804, PAPER, d=None, lw=6); [line(c, [(286, 730 + 14 * i), (374, 730 + 14 * i)], 4, INK) for i in range(6)]
     [slab(c, x, y, x + 60, y + 46, PAPER, d=(-7, -7), lw=5) for x, y in ((1690, 640), (1780, 690), (1700, 560), (1800, 590))]; slab(c, 1584, 786, 1606, 890, RED, d=None, lw=5)
-    if names: put(c, 'WHITE TOWER', 920, 430, 34, INK); label(c, 'THE CROWN', 1500, 200, 38, col=PAPER, paper=RED); label(c, 'DRAWBRIDGE', 150, 752, 32); label(c, 'WHARF', 760, 842, 32); label(c, 'IRON GATE', 1560, 740, 30); label(c, "ST KATHARINE'S", 1770, 500, 32); put(c, 'RIVER THAMES', 420, 960, 40, PAPER)
+    if names: put(c, 'WHITE TOWER', 920, 430, 34, INK); label(c, 'THE CROWN', 1500, 200, 38, col=PAPER, paper=RED); label(c, 'DRAWBRIDGE', 215, 670, 34); label(c, 'WHARF', 1010, 906, 32); label(c, 'IRON GATE', 1490, 742, 32); label(c, "ST KATHARINE'S", 1705, 490, 34); label(c, 'THAMES', 170, 950, 34)

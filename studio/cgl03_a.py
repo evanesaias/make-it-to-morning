@@ -14,11 +14,11 @@ def a2(c, t, u, d):
         bust(c, 'parson', 960, 250, 150, eyes='dot', look=.5 * math.sin(t * 3), armL=(30, 100), armR=(30, 100)); [ink(c, [(960 + q * 40, 470), (960 + q * lerp(200, 420, k), 520), (960 + q * lerp(250, 620, k), 900), (960 + q * 60, 1080)] if False else [(960 + q * lerp(10, 210, k), 430), (960 + q * lerp(300, 560, k), 520), (960 + q * lerp(330, 640, k), 1100), (960 + q * lerp(0, 300, k), 1100)], INK, d=(-20, -14), lw=9) for q in (-1, 1)]
         if k > .3: crown(c, 960, 800, 1.0 * k, flat_=1, lost=False)
     else:
-        rect(c, 0, 0, W, H, RED); rays(c, 960, 520, 22, 0, 1500, INK, k=.4); j = math.exp(-max(0, h) * 8); crown(c, 960, 640 - 60 * j, 2.2, rot=.05 * math.sin(h * 30) * j, flat_=1); big(c, 'FLAT', 960, 330, 260, k=out_back(clamp((h + .12) / .25)), drop=INK)
+        rect(c, 0, 0, W, H, RED); rays(c, 960, 520, 22, 0, 1500, INK, k=.4); j = math.exp(-max(0, h) * 8); crown(c, 960, 730 - 60 * j, 2.1, rot=.05 * math.sin(h * 30) * j, flat_=1); big(c, 'FLAT', 960, 320, 260, k=out_back(clamp((h + .12) / .25)), drop=INK)
 def a3(c, t, u, d):
     """The mallet."""
     night(c, 960, 560, 900, .8); slab(c, 330, 760, 1590, 830, PAPER, d=(0, -18), lw=9); q = (t * 1.6) % 1; hit = q > .55; f = min(1, int(t * 1.6 + .45) / 3); crown(c, 960, 720, 1.5, flat_=f)
-    a = lerp(-.95, 0, ease(clamp((q - .30) / .25))) if q < .62 else lerp(0, -.95, ease((q - .62) / .38)); 
+    a = lerp(.75, 0, ease(clamp((q - .30) / .25))) if q < .62 else lerp(0, .75, ease((q - .62) / .38)); 
     with At(c, 1560, 330 + 120 * f, 1, a): mallet(c, -560, 110, 1.35, rot=math.pi * .5 - math.pi); hand(c, -90, 116, .8, rot=-1.57 + .0, pose='grip', sleeve=INK)
     if .55 < q < .72: rays(c, 960, 520, 13, 260, 420, RED, k=.3)
 def padlock(c, x, y, s=1.0): 
@@ -50,13 +50,13 @@ def a6(c, t, u, d):
 def throne(c, x, y, s=1.0):
     with At(c, x, y, s): ink(c, [(-250, 0), (-270, -640), (-200, -760), (0, -840), (200, -760), (270, -640), (250, 0)], RED, d=(-22, -16), lw=10); ink(c, [(-190, -40), (-200, -600), (0, -720), (200, -600), (190, -40)], GOLD, d=(-14, -10), lw=7); ink(c, [(-150, -60), (-160, -580), (0, -670), (160, -580), (150, -60)], INK, d=None, lw=6); crown(c, 0, -860, .52)
 def curtains(c, col=RED): 
-    for k in (-1, 1): x = 960 + k * 960; ink(c, [(x, -20), (x - k * 430, -20), (x - k * 330, 240), (x - k * 190, 470), (x - k * 230, 1100), (x, 1100)], col, d=(-20, 0), lw=9); [line(c, [(x - k * (70 + 70 * i), 0), (x - k * (50 + 46 * i), 420), (x - k * (40 + 40 * i), 1090)], 5, INK, smooth=True) for i in range(5)]; slab(c, x - k * 240 - 30, 440, x - k * 160 + 60, 490, GOLD, d=None, lw=6)
+    for k in (-1, 1): x = 960 + k * 960; ink(c, [(x, -20), (x - k * 430, -20), (x - k * 330, 240), (x - k * 190, 470), (x - k * 230, 1100), (x, 1100)], col, d=(-20, 0), lw=9); [line(c, [(x - k * (70 + 70 * i), 0), (x - k * (50 + 46 * i), 420), (x - k * (40 + 40 * i), 1090)], 5, INK, smooth=True) for i in range(5)]
 def court(c, t, king=True, **k):
-    rect(c, 0, 0, W, H, INK); halftone(c, 'court', lambda X, Y: .5 * np.clip(1 - np.hypot(X - 960, Y - 420) / 1000, 0, 1), PAPER); curtains(c); ground(c, 880); boards(c, 890, n=11); throne(c, 960, 930, .95)
+    rect(c, 0, 0, W, H, INK); halftone(c, 'court', lambda X, Y: .5 * np.clip(1 - np.hypot(X - 960, Y - 420) / 1000, 0, 1), PAPER); curtains(c); ground(c, 880); boards(c, 890, n=11); throne(c, 960, 960, .84)
     if king: k.setdefault('armL', (20, 26)); k.setdefault('armR', (20, 26)); return folk(c, 'king', 960, 1020, 800, **k)
 def a7(c, t, u, d):
     """The King finds out, and pays."""
-    g = on('open4', 'gave', d=.6); court(c, t, eyes='wide' if g < .1 and since('open4', 'found') > -.1 else 'dot', armL=(20 + 40 * g, 30), look=-.4 * g); spaniel(c, 1330, 1000, 1.1, t, True)
+    g = on('open4', 'gave', d=.6); court(c, t, eyes='wide' if g < .1 and since('open4', 'found') > -.1 else 'dot', armL=(20 + 40 * g, 30), look=-.4 * g); spaniel(c, 1450, 1000, 1.1, t, True)
     if since('open4', 'king') > -.4: folk(c, 'blood', lerp(-200, 470, on('open4', 'king', d=.5, lead=.4)), 1060, 860, look=.6, armR=(40 + 20 * g, 60))
     if g > 0: purse(c, lerp(840, 650, g), 640 - 120 * math.sin(math.pi * g), .9); saylabel(c, 'open4', '500' if False else 'five', '£500 A YEAR', 960, 130, 100, rot=-.02, col=PAPER, paper=RED)
 def a7b(c, t, u, d):
@@ -72,8 +72,8 @@ def r1(c, t, u, d):
     book(c, t, 1, [('Always', 'always', 1), ('Bring Your', 'bring', 1), ('Wife', 'wife', 1)], P, 'wife1')
 def b2(c, t, u, d):
     """People may come and look."""
-    panels(c, 780); niche(c, 960, 400, 1.12, shut=True); r = [(330, 'man2', 0), (640, 'miss', 0), (1290, 'man3', 0), (1600, 'maid', 0)]; [folk(c, n, x, 1130, 700 + 20 * (i % 2), back=True) for i, (x, n, _) in enumerate(r)]
-    saylabel(c, 'wife2', 'tower', 'MARTIN TOWER', 960, 60, 50, rot=-.01)
+    panels(c, 780); niche(c, 960, 470, 1.08, shut=True); r = [(330, 'man2', 0), (640, 'miss', 0), (1290, 'man3', 0), (1600, 'maid', 0)]; [folk(c, n, x, 1130, 700 + 20 * (i % 2), back=True) for i, (x, n, _) in enumerate(r)]
+    saylabel(c, 'wife2', 'tower', 'MARTIN TOWER', 960, 96, 46, rot=-.01)
 def b3(c, t, u, d):
     paperroom(c); window(c, 1640, 110, 260, 380); family(c, 1010, 730, t, (560, 1040, 1390)); saylabel(c, 'wife2', 'talbot', 'TALBOT EDWARDS, KEEPER', 560, 130, 56, rot=-.015); saylabel(c, 'wife2', 'seventyseventh', 'AGED 76', 250, 420, 66, rot=-.04, col=PAPER, paper=RED)
 def b4(c, t, u, d):
@@ -139,9 +139,10 @@ def c2(c, t, u, d):
 def c3(c, t, u, d):
     """Land, given and taken back."""
     night(c, 1350, 420, 850, .6); bust(c, 'blood', 1420, 390, 205, look=-.4, mouth='flat'); g = since('gift3', 'land'); k = ease((g + .3) / .4) if g > -.3 else 0; z = since('gift3', 'gone')
+    if k <= 0: saylabel(c, 'gift3', 'irishman', 'IRISH', 470, 250, 90, rot=-.03); saylabel(c, 'gift3', 'fifty', 'PAST FIFTY', 560, 450, 90, rot=.02); saylabel(c, 'gift3', 'cromwells', "CROMWELL'S MAN", 520, 660, 84, rot=-.02, col=PAPER, paper=RED)
     if k > 0:
         x = 520; q = ease((z + .15) / .5) if z > -.15 else 0
-        with At(c, x - 900 * q, 440 - 100 * q, k, -.04 - .4 * q): sheet(c, 0, 0, 760, 620); [line(c, [(-330, -120 + 110 * i + 20 * math.sin(i)), (-60, -150 + 100 * i), (330, -100 + 120 * i)], 7, INK, smooth=True) for i in range(4)]; [line(c, [(-160 + 160 * i, -240), (-190 + 180 * i, 260)], 7, INK) for i in range(3)]; [ink(c, [(a, b), (a - 26, b - 50), (a, b - 90), (a + 26, b - 50)], RED, d=None, lw=5) for a, b in ((-240, 0), (240, 40), (60, 210), (-60, 60), (-260, 220))]; put(c, 'LAND IN IRELAND', 0, -230, 60, INK, font='Anton')
+        with At(c, x - 900 * q, 440 - 100 * q, k, -.04 - .4 * q): sheet(c, 0, 0, 760, 620); [line(c, [(-330, -120 + 110 * i + 20 * math.sin(i)), (-60, -150 + 100 * i), (330, -100 + 120 * i)], 7, INK, smooth=True) for i in range(4)]; [line(c, [(-160 + 160 * i, -190), (-190 + 180 * i, 260)], 7, INK) for i in range(3)]; [ink(c, [(a, b), (a - 26, b - 50), (a, b - 90), (a + 26, b - 50)], RED, d=None, lw=5) for a, b in ((-240, 0), (240, 40), (60, 210), (-60, 60), (-260, 220))]; put(c, 'LAND IN IRELAND', 0, -230, 60, INK, font='Anton')
         if q > 0: hand(c, x - 900 * q + 330, 460, 1.1, rot=1.45, pose='grip', sleeve=RED, cuff=PAPER) if q < 1 else None
 def c3b(c, t, u, d):
     """The rank, pinned on by himself."""
@@ -163,7 +164,7 @@ def c5(c, t, u, d):
     else: folk(c, 'duke', x - 330 * k, 820 + 130 * k - 200 * math.sin(math.pi * k), 440, lean=-2.0 * k if k < 1 else -.2, eyes='slit', armL=(130, 10), armR=(130, 10))
     saylabel(c, 'gift5', 'tyburn', 'TYBURN', 1500, 130, 80, rot=.02)
 def c6(c, t, u, d):
-    night(c, 960, 450, 950, .8); k = ease(t / .25); paperslip(c, 960, 440, 780, 800, ['Reward', '!£1000', '/for the persons who', '/did assault the Duke', '/of ORMOND,', '/names not known'][:6], rot=lerp(.3, -.03, k), size=92)
+    night(c, 960, 450, 950, .8); k = ease(t / .25); paperslip(c, 960, 460, 800, 770, ['Reward', '!£1000', '/for the persons who', '/did assault the Duke', '/of ORMOND,', '/names not known'][:6], rot=lerp(.3, -.03, k), size=84)
 def c7(c, t, u, d):
     """Both sides of one door."""
     rect(c, 0, 0, W, H, INK)
@@ -172,7 +173,7 @@ def c7(c, t, u, d):
     panel(c, [(30, 30), (985, 30), (925, H - 30), (30, H - 30)], left); panel(c, [(1005, 30), (W - 30, 30), (W - 30, H - 30), (945, H - 30)], right)
 # ---- rule 3 ----
 def r3(c, t, u, d):
-    def P(c): tablecloth(c, 1090, 1655, 640, 170, PAPER); plate(c, 1372, 640, 1.2, bird); [goblet(c, x, 650, 1.1) for x in (1180, 1570)]; [candle(c, x, 640, 1.1, t) for x in (1262, 1486)]; q = .06 * math.sin(t * 3); glove(c, 1322, 330, 1.05, rot=.12 + q, pose='pray'); glove(c, 1424, 330, 1.05, rot=-.12 - q, pose='pray', flip=True)
+    def P(c): tablecloth(c, 1090, 1655, 640, 170, PAPER); plate(c, 1372, 640, 1.2, bird); [goblet(c, x, 650, 1.1) for x in (1180, 1570)]; [candle(c, x, 640, 1.1, t) for x in (1262, 1486)]; q = .06 * math.sin(t * 3); glove(c, 1336, 350, .82, rot=.12 + q, pose='pray'); glove(c, 1410, 350, .82, rot=-.12 - q, pose='pray', flip=True)
     book(c, t, 3, [('Be Good', 'be', 1), ('Company', 'company', 1)], P, 'grace1')
 def d2(c, t, u, d):
     with Cam(c, 1.04, 1000, 420, dx=-20 * u): dinner(c, t, pray=True)
@@ -195,7 +196,7 @@ def d5(c, t, u, d):
     parlour(c, t, False); folk(c, 'keeper', 1500, 1130, 840, flip=True, armR=(50, 70), look=.6); folk(c, 'parson', 420, 1130, 900, look=.7, armR=(34, 60)); pistol(c, 560, 690, .9, -.1); pistol(c, 600, 790, .9, .06); coin(c, 1250, 600, 40); coin(c, 1190, 640, 40); stamp(c, 'SOLD', 960, 310, 190, PAPER, k=clamp(t / .18), rot=-.08)
 def d6(c, t, u, d):
     """An old man, a cupboard full of gold, and no pistols."""
-    night(c, 1230, 430, 800, .5); niche(c, 1260, 420, 1.2); folk(c, 'keeper', 620, 1090, 820, look=.2, eyes='dot', mouth='flat' if u > .6 else 'smile'); saylabel(c, 'grace4', 'salary', 'NO SALARY', 330, 180, 64, rot=-.03); saylabel(c, 'grace4', 'gold', 'GOLD', 1260, 60, 70, col=INK, paper=GOLD); saylabel(c, 'grace4', 'pistols', 'NO PISTOLS', 330, 320, 64, rot=.03, col=PAPER, paper=RED)
+    night(c, 1230, 430, 800, .5); niche(c, 1260, 400, 1.08); folk(c, 'keeper', 620, 1090, 820, look=.2, eyes='dot', mouth='flat' if u > .6 else 'smile'); saylabel(c, 'grace4', 'salary', 'NO SALARY', 330, 180, 64, rot=-.03); saylabel(c, 'grace4', 'gold', 'GOLD', 1260, 800, 76, col=INK, paper=GOLD); saylabel(c, 'grace4', 'pistols', 'NO PISTOLS', 330, 320, 64, rot=.03, col=PAPER, paper=RED)
 def d7(c, t, u, d):
     """He goes home, with the guns."""
     day(c, (1560, 200)); fortress(c, 560, 700, .8, PAPER, lit=()); ground(c, 706, PAPER); x = lerp(900, 1420, u); hs = folk(c, 'parson', x, 1040, 720, back=False, walk=.7 * math.sin(t * 8), look=.8, armL=(60 + 10 * math.sin(t * 9), 100), armR=(24, 60), mouth='smile'); pistol(c, x + 120, 720, .7, .4); pistol(c, x + 90, 780, .7, .5)
@@ -203,7 +204,7 @@ def d7(c, t, u, d):
 q = A
 SHOTS_a = [(0, a1), (q('open1', 'under') - .1, a2), (S0('open2') - .08, a3), (q('open2', 'but') - .1, a4), (q('open2', 'invited') - .75, a5), (S0('open3') - .08, a6), (S0('open4') - .08, a7b), (q('open4', 'oddest') - .1, a7), (S0('open5') - .08, a8),
  (S0('wife1') - .55, r1), (S0('wife2') - .08, b2), (q('wife2', 'keeper') - .15, b3), (S0('wife3') - .08, b4), (q('wife3', 'so') - .1, b5), (S0('wife4') - .08, b6), (q('wife4', 'lady', 2) - .15, b7), (S0('wife5') - .08, b8), (q('wife5', 'and', 2) - .1, b9), (S0('wife6') - .08, b10),
- (S0('gift1') - .55, r2), (S0('gift2') - .08, c2), (S0('gift3') - .08, c3), (q('gift3', 'he', 4) - .1, c3b), (S0('gift5') - .08, c4), (q('gift5', 'take') - .15, c5), (q('gift5', 'there') - .1, c6), (S0('gift6') - .08, c7),
+ (S0('gift1') - .55, r2), (S0('gift2') - .08, c2), (S0('gift3') - .08, c3), (q('gift3', 'he', 2) - .1, c3b), (S0('gift5') - .08, c4), (q('gift5', 'take') - .15, c5), (q('gift5', 'there') - .1, c6), (S0('gift6') - .08, c7),
  (S0('grace1') - .55, r3), (S0('grace2') - .08, d2), (q('grace2', 'king') - .3, d3), (S0('grace3') - .08, d4), (q('grace3', 'mr', 2) - .15, d5), (S0('grace4') - .08, d6), (q('grace4', 'im') - .15, d7)]
 TURNS_a = dict(a5='ink', a7b='left', a8='ink', b4='left', b6='down', b9='up', c3='left', c4='ink', c7='left', d4='right', d7='left')
 BARE_a = ['c7']

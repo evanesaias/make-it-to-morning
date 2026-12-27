@@ -3,7 +3,7 @@ N, G, K, D, E_, M, Y = 'narrator', 'guest', 'king', 'duke', 'keeper', 'miss', 'd
 LANG = 'en-gb'
 CAST = {N: ('bf_emma', 1.10, 1.0), G: ('bm_fable', 1.02, .96), K: ('bm_george', 1.0, 1.0), D: ('bm_lewis', 1.04, 1.0), E_: ('bm_daniel', 1.02, .92), M: ('bf_isabella', 1.06, 1.04), Y: ('bm_daniel', 1.0, 1.0)}
 SAYS = {'tyburn': ('tˈaɪbɜːn', 'T AY B ER N'), 'battersea': ('bˈatəsi', 'B AE T ER S IY'), 'ormond': ('ˈɔːmənd', 'AO R M AH N D'), 'beckman': ('bˈɛkmən', 'B EH K M AH N'), 'edwardses': ('ˈɛdwədzɪz', 'EH D W ER D Z IH Z'), 'breeches': ('bɹˈɪtʃɪz', 'B R IH CH IH Z'),
- 'sceptre': ('sˈɛptə', 'S EH P T ER'), "katharine's": ('kˈaθɹɪnz', 'K AE TH R IH N Z'), 'evelyn': ('ˈiːvlɪn', 'IY V L IH N'), 'endeavour': ('ɛndˈɛvə', 'EH N D EH V ER'), 'howsoever': ('hˌaʊsəʊˈɛvə', 'HH AW S OW EH V ER'), 'maddox': ('mˈadəks', 'M AE D AH K S')}
+ 'qualm': ('kwˈɑːm', 'K W AA M'), 'soever': ('səʊˈɛvə', 'S OW EH V ER'), 'romford': ('ɹˈɒmfəd', 'R AA M F ER D'), 'sceptre': ('sˈɛptə', 'S EH P T ER'), "katharine's": ('kˈaθɹɪnz', 'K AE TH R IH N Z'), 'evelyn': ('ˈiːvlɪn', 'IY V L IH N'), 'endeavour': ('ɛndˈɛvə', 'EH N D EH V ER'), 'howsoever': ('hˌaʊsəʊˈɛvə', 'HH AW S OW EH V ER'), 'maddox': ('mˈadəks', 'M AE D AH K S')}
 LINES = [
  ('open1', N, "On the ninth of May, {1671,|sixteen seventy one,} a clergyman came out of the Tower of London, in rather a hurry. Under his cloak, he had the King's crown. [.2] It was flat."),
  ('open2', N, "He'd done that himself, with a wooden mallet. But he hadn't broken in. He hadn't climbed a wall, or picked a lock. [.3] He had been invited."),
@@ -45,7 +45,7 @@ LINES = [
  ('port2', N, "The orb is a ball of gold, with a cross on it. One of them put that down his breeches. [.35] I have nothing to add to that."),
  ('port3', N, "And the sceptre was too long. So they'd brought a file, and one of them began to cut it in half. And that takes a while."),
  ('port4', N, "They'd thought of everything. The wife, the gloves, the pistols, the file. But no plan could have had this in it. [.2] The Edwardses had a son, abroad. He hadn't been in England for ten years. And that morning, he came home."),
- ('port5', N, "He walked past the good-looking young man at the door, and went up to say hello to his mother."),
+ ('port5', N, "He walked past the {good-looking|good looking} young man at the door, and went up to say hello to his mother."),
  ('port6', N, "The lookout gave the alarm. They dropped the file, left the sceptre, and ran. And on the floor behind them, the dead man took the gag out of his mouth."),
  ('q1', E_, "Treason! Murder!"),
  ('port7', N, "And then his daughter was out on the parade ground, and she wasn't thinking about the nephew."),

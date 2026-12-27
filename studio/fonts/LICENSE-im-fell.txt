@@ -1,0 +1,1 @@
+IM FELL English, IM FELL English Italic and IM FELL Double Pica SC: The Fell Types, digitally reproduced by Igino Marini (www.iginomarini.com). SIL Open Font License 1.1 (https://openfontlicense.org). Taken from the npm packages @fontsource/im-fell-english and @fontsource/im-fell-double-pica-sc.

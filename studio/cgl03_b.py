@@ -18,7 +18,7 @@ def e2(c, t, u, d):
     if g > 0: oval(c, 1290, 460, .80 * out_back(g), nephew)
     saylabel(c, 'kids2', 'two', '£200 OR £300 A YEAR', 1290, 830, 60, rot=-.02, col=PAPER, paper=RED)
 def e3(c, t, u, d):
-    rect(c, 0, 0, W, H, INK); g = since('kids3', 'exist'); pool(c, 960, 430, 800, top=.8); oval(c, 960, 430, 1.05, lambda c: nephew(c, 1 if g < -.02 else 0)); 
+    rect(c, 0, 0, W, H, INK); g = since('kids3', 'exist'); pool(c, 960, 430, 800, top=.8); oval(c, 960, 440, .98, lambda c: nephew(c, 1 if g < -.02 else 0)); 
     if g < 0: saylabel(c, 'kids3', 'everything', 'HAIR', 420, 260, 80, rot=-.05); saylabel(c, 'kids3', 'everything', 'LAND', 1500, 330, 80, rot=.04); saylabel(c, 'kids3', 'nephew', 'TEETH', 440, 610, 80, rot=.04)
     else: big(c, 'POOF', 1540, 330, 190, k=out_back(min(1, (g + .02) / .25)), rot=.06)
 def e4(c, t, u, d):
@@ -28,11 +28,11 @@ def e4(c, t, u, d):
         with At(c, 1300, 430, .95 * out_back(k), .02):
             slab(c, -330, -300, 330, 300, RED, d=(-14, -12), lw=9); slab(c, -290, -260, 290, 260, PAPER, d=None, lw=6); f = popin('kids4', 'ninth')
             for x in range(-260, 270, 40): [line(c, a, 5, RED) for y in (-230, 230) for a in ([(x - 11, y - 11), (x + 11, y + 11)], [(x - 11, y + 11), (x + 11, y - 11)])]
-            fell(c, 'The', 0, -120, 80, it=True); (fell(c, '9th', 0, 60, 200 * max(.05, min(1.1, f)), RED, sc=True), fell(c, 'of May', 0, 170, 100, sc=True)) if f > .01 else None
+            (fell(c, 'The', 0, -120, 80, it=True), fell(c, '9th', 0, 60, 200 * max(.05, min(1.1, f)), RED, sc=True), fell(c, 'of May', 0, 170, 100, sc=True)) if f > .01 else (fell(c, 'Save', 0, -60, 120, sc=True), fell(c, 'the', 0, 40, 80, it=True), fell(c, 'Date', 0, 160, 120, sc=True))
 def e5(c, t, u, d):
     """Who else will come."""
     g = since('kids4', 'crown'); stonewall(c); rect(c, 0, 0, W, 880, INK); [folk(c, n, x, 1060, s, look=0, eyes='slit', **({'mouth': 'smile'})) for n, x, s in (('thief', 420, 780), ('parson', 760, 860), ('lookout', 1100, 780), ('thief2', 1450, 780))]
-    if g > -.1: k = popin('kids4', 'crown'); (rect(c, 0, 0, W, 0, INK), rays(c, 960, 150, 14, 0, 330, GOLD, k=.4, a=min(1, k)), crown(c, 960, 210, .62 * k, .04 * math.sin(t * 3)))
+    if g > -.1: k = popin('kids4', 'crown'); (rect(c, 0, 0, W, 0, INK), rays(c, 960, 150, 14, 0, 235, GOLD, k=.4, a=min(1, k)), crown(c, 960, 190, .46 * k, .04 * math.sin(t * 3)))
     saylabel(c, 'kids4', 'nephew', 'NEPHEW', 1100, 830, 46, rot=.02); saylabel(c, 'kids4', 'friends', 'FRIEND', 420, 830, 46, rot=-.02); saylabel(c, 'kids4', 'friends', 'FRIEND', 1450, 830, 46, rot=.02)
 # ---- rule 5: the ninth of May ----
 def cock(c, x, y, s=1.0, crow=0):
@@ -98,16 +98,18 @@ def g3(c, t, u, d):
 def g4(c, t, u, d):
     night(c, 960, 520, 950, .75); q = 60 * math.sin(t * 11); cut = clamp(u * .7); slab(c, 200, 700, 1720, 770, PAPER, d=(0, -16), lw=9); sceptre(c, 900, 600, 1.35, 0, cut); file_(c, 1040 + q, 560 - 6, 1.0, -.5); hand(c, 1330 + q, 420, .8, rot=-2.05, pose='grip', sleeve=PAPER); r = random.Random(int(t * 12)); [dot(c, 1050 + r.uniform(-60, 60), 640 + r.uniform(0, 60), r.uniform(3, 7), GOLD) for _ in range(12)]
     n = int(t * 1.9) % 4; big(c, 'SCRAPE' + ' .' * n, 560, 330, 150, rot=-.03); saylabel(c, 'port3', 'takes', 'A WHILE', 1480, 240, 90, rot=.04, col=PAPER, paper=RED)
+def lady_card(c):
+    with Clip(c, box4(-174, -264, 174, 150)): bust(c, 'lady', 0, -90, 88)
 def g5(c, t, u, d):
     """Everything they had thought of, laid out."""
     rect(c, 0, 0, W, H, RED); halftone(c, 'cloth', lambda X, Y: .30 + .55 * np.clip(np.hypot((X - 960) / 1.5, Y - 460) / 640, 0, 1), INK, 17); it = [('wife', 330), ('gloves', 750), ('pistols', 1180), ('file', 1600)]
     for i, (w, x) in enumerate(it):
         k = popin('port4', w)
         if k > .01:
-            with At(c, x, 420, k): slab(c, -180, -270, 180, 250, PAPER, d=(-12, -10), lw=8, rim=False); [lambda: bust(c, 'lady', 0, -60, 90), lambda: glove(c, 0, -30, 1.15, rot=.1), lambda: pistol(c, -40, -20, .70, -.5), lambda: file_(c, -10, 0, .58, -.6)][i](); put(c, w.upper(), 0, 220, 72, INK, font='Anton')
+            with At(c, x, 420, k): slab(c, -180, -270, 180, 250, PAPER, d=(-12, -10), lw=8, rim=False); [lambda: lady_card(c), lambda: glove(c, 0, -40, .86, rot=.1), lambda: pistol(c, -40, -20, .70, -.5), lambda: file_(c, -10, 0, .58, -.6)][i](); put(c, w.upper(), 0, 220, 72, INK, font='Anton')
 def g6(c, t, u, d):
     """A man with a bag, home after ten years."""
-    day(c, (1500, 210)); fortress(c, 1250, 700, .8, PAPER, lit=()); river(c, 760, t, PAPER); slab(c, -20, 700, 1240, 800, INK, d=None, lw=6); x = lerp(120, 560, u); folk(c, 'son', x, 1000, 760, walk=.7 * math.sin(t * 8), look=.6, armL=(30, 120), armR=(12, 20)); ink(c, [(x - 170, 330), (x - 60, 310), (x - 30, 420), (x - 110, 500), (x - 200, 440)], COAL, d=(-12, -10), lw=8)
+    day(c, (1500, 210)); fortress(c, 1250, 700, .8, PAPER, lit=()); river(c, 720, t, PAPER); slab(c, -20, 706, 1000, 1120, INK, d=(-10, -8), lw=8); [line(c, [(0, y), (990, y)], 4, PAPER, dash=[90, 26]) for y in (780, 860, 940)]; x = lerp(120, 560, u); line(c, [(x - 250, 390), (x - 60, 480)], 12, INK); folk(c, 'son', x, 1000, 760, walk=.7 * math.sin(t * 8), look=.6, armL=(40, 95), armR=(12, 20)); ink(c, [(x - 330, 400), (x - 250, 370), (x - 190, 420), (x - 200, 540), (x - 280, 590), (x - 360, 540)], RED, d=(-12, -10), lw=8)
     saylabel(c, 'port4', 'ten', '10 YEARS', 700, 160, 100, rot=-.03, col=PAPER, paper=RED); saylabel(c, 'port4', 'home', 'HOME!', 1250, 330, 120, rot=.03)
 def g7(c, t, u, d):
     """Past the lookout."""
@@ -116,7 +118,7 @@ def g7(c, t, u, d):
 def g8(c, t, u, d):
     """The alarm."""
     g = since('port6', 'dropped'); panels(c, 780); slab(c, 830, 100, 1090, 800, INK, d=None, lw=8, rim=True) if g < -.1 else niche(c, 960, 380, 1.0, crown_=False, orb_=False, sc=False)
-    if g < -.1: j = 8 * math.sin(t * 30); folk(c, 'lookout', 960 + j, 1040, 820, eyes='wide', mouth='o', armL=(130, 20), armR=(130, 20)); big(c, 'HE HAS A SON!', 960, 160, 150, k=out_back(t / .2), rot=-.02, col=RED, drop=PAPER)
+    if g < -.1: j = 8 * math.sin(t * 30); folk(c, 'lookout', 960 + j, 1040, 820, eyes='wide', mouth='o', armL=(130, 20), armR=(130, 20)); big(c, 'SOMEBODY', 420, 360, 150, k=out_back(t / .2), rot=-.05, col=RED, drop=PAPER); big(c, 'IS HERE!', 1510, 400, 150, k=out_back(t / .2), rot=-.02, col=RED, drop=PAPER)
     else:
         k = ease((g + .1) / .8); [folk(c, n, x + 1300 * k * k, 1080, 860, walk=.9 * math.sin(t * 14 + i), look=.8, lean=.12, eyes='wide', armL=(60, 60), armR=(60, 60)) for i, (n, x) in enumerate((('thief', 500), ('parson', 800), ('thief2', 1120)))]; sceptre(c, 640, 960, .85, .06, .6); file_(c, 1260, 900 - 200 * max(0, .5 - g), .7, .3 + 4 * max(0, .5 - g))
 def g9(c, t, u, d):
@@ -135,23 +137,23 @@ def g11(c, t, u, d):
 def h1(c, t, u, d):
     """The warder on the drawbridge."""
     day(c); bricks(c, 0, 20, W, 600, INK, 8, .2); river(c, 760, t, PAPER); slab(c, 300, 690, 1700, 760, RED, d=(0, -14), lw=9); [line(c, [(300, 700), (180, -20)], 14, INK), line(c, [(1700, 700), (1820, -20)], 14, INK)]; g = since('run1', 'fired'); f = since('run1', 'fell'); k = ease((f + .1) / .4) if f > -.1 else 0; z = since('run1', 'ran'); 
-    if k < 1: folk(c, 'warder', 1330 + 60 * k, 720, 560, lean=1.35 * k * k, eyes='wide' if g > 0 else 'dot', armL=(80, 20), armR=(80, 20), mouth='o' if g > 0 else 'flat')
-    else: c.save(); c.translate(1390, 700); c.rotate(1.45); folk(c, 'warder', 0, 0, 560, eyes='shut', armL=(20, 10), armR=(20, 10)); c.restore()
-    kk = ease((z + .2) / 1.0) if z > -.2 else 0; a = folk(c, 'parson', lerp(560, 2200, kk), 720, 640, look=.8, armR=(82, 8), walk=.8 * math.sin(t * 13) * (kk > 0), eyes='slit', lean=.06); pistol(c, lerp(560, 2200, kk) + 300, 430, .62, 0, fire=max(0, 1 - g / .25) if g > 0 else 0); folk(c, 'thief2', lerp(300, 1950, kk), 720, 600, look=.8, walk=.8 * math.sin(t * 13 + 1) * (kk > 0), armR=(30, 60), eyes='wide')
+    if k < 1: folk(c, 'warder', 1370 - 60 * k, 720, 500, lean=1.35 * k * k, eyes='wide' if g > 0 else 'dot', armL=(80, 20), armR=(80, 20), mouth='o' if g > 0 else 'flat')
+    else: c.save(); c.translate(1300, 706); c.rotate(1.45); folk(c, 'warder', 0, 0, 470, eyes='shut', armL=(20, 10), armR=(20, 10)); c.restore()
+    kk = ease((z + .2) / 1.0) if z > -.2 else 0; a = folk(c, 'parson', lerp(560, 2200, kk), 720, 640, look=.8, armR=(82, 8), walk=.8 * math.sin(t * 13) * (kk > 0), eyes='slit', lean=.06); pistol(c, a[1][0] + 92, a[1][1] - 34, .62, 0, fire=max(0, 1 - g / .25) if g > 0 else 0); folk(c, 'thief2', lerp(300, 1950, kk), 720, 600, look=.8, walk=.8 * math.sin(t * 13 + 1) * (kk > 0), armR=(30, 60), eyes='wide')
     if 0 < g < .7: big(c, 'BANG!', 900, 230, 200, rot=-.05, k=out_back(min(1, g / .15)))
     saylabel(c, 'run1', 'missed', 'MISSED', 1500, 170, 90, rot=.04)
 def h2(c, t, u, d):
-    with Cam(c, 1.0 + .06 * u, 960, 760): plan(c, t); trace(c, WAYOUT, clamp(.12 + .76 * u), 16, dash=None)
+    plan(c, t); trace(c, WAYOUT, clamp(.12 + .80 * u), 16, dash=None)
 def runner(c, name, x, y, s, t, **k): folk(c, name, x, y - 26 * abs(math.sin(t * 9)), s, walk=1.0 * math.sin(t * 13), lean=k.pop('lean', .12), armL=(50 + 26 * math.sin(t * 13), 70), armR=(50 - 26 * math.sin(t * 13), 70), look=.8, **k)
 def wharf(c, t, v=0):
     day(c); [slab(c, x, 300 - 40 * (i % 3), x + 210, 640, PAPER, d=(-14, -10), lw=7) or [rect(c, x + 40 + 70 * q, 380, x + 74 + 70 * q, 440, INK) for q in range(2)] for i in range(12) for x in [((i * 236 - v) % 2832) - 400]]; river(c, 840, t, PAPER); slab(c, -20, 640, W + 20, 850, PAPER, d=(0, -14), lw=9); [line(c, [(((i * 170 - v) % 2210) - 120, 650), (((i * 170 - v) % 2210) - 160, 846)], 5, INK) for i in range(13)]; [slab(c, x - 26, 780, x + 26, 900, RED, d=(-9, -7), lw=7) for i in range(4) for x in [((i * 640 - v) % 2560) - 200]]
 def h3(c, t, u, d):
-    v = t * 700; wharf(c, t, v); runner(c, 'captain', 980 + 60 * u, 830, 680, t, eyes='dot'); runner(c, 'son', 470, 830, 640, t + .1, eyes='dot'); saylabel(c, 'run3', 'beckman', 'CAPTAIN BECKMAN', 1250, 150, 70, rot=-.02); [line(c, [(x, y), (x - 200, y)], 7, INK) for x, y in ((420, 300), (300, 420), (720, 380))]
+    v = t * 700; wharf(c, t, v); runner(c, 'captain', 980 + 60 * u, 830, 680, t, eyes='dot'); runner(c, 'son', 470, 830, 640, t + .1, eyes='dot'); saylabel(c, 'run3', 'beckman', 'CAPTAIN BECKMAN', 1500, 130, 64, rot=.015); [line(c, [(x, y), (x - 200, y)], 7, INK) for x, y in ((420, 300), (300, 420), (720, 380))]
 def h4(c, t, u, d):
     """It took a moment to go off."""
     g = since('run3', 'go'); k = since('run3', 'ducked'); q = ease((k + .12) / .16) if k > -.12 else 0; rect(c, 0, 0, W, H, RED); halftone(c, 'daytop2', lambda X, Y: .6 * np.clip(np.hypot(X - 960, Y - 460) / 1150, 0, 1), INK, 17); f = max(0, 1 - max(0, k) / .3) if k > 0 else 0
     if f > 0: line(c, [(1010, 372), (W + 50, 372)], 14, PAPER)
-    bust(c, 'captain', 1420 + 90 * q, 400 + 360 * q, 180, look=-.6, eyes='wide', tilt=.35 * q, mouth='o'); bust(c, 'parson', 300, 420, 190, look=.7, eyes='slit', beard=False, armR=(80, 6), armL=(8, 4)); pistol(c, 760, 400, 1.15, 0, fire=f); hand(c, 610, 480, .8, rot=1.3, pose='grip', sleeve=INK)
+    bust(c, 'captain', 1420 + 90 * q, 400 + 360 * q, 180, look=-.6, eyes='wide', tilt=.35 * q, mouth='o'); bust(c, 'parson', 300, 420, 190, look=.7, eyes='slit', beard=False, armR=(6, 4), armL=(8, 4)); pistol(c, 760, 400, 1.15, 0, fire=f); hand(c, 610, 480, .8, rot=1.3, pose='grip', sleeve=INK)
     if g > -.1 and k < -.12: [dot(c, 760 + 34 * i, 210, 13, PAPER) for i in range(1 + int((t * 4) % 4))]; put(c, 'CLICK', 620, 240, 90, PAPER, font='Anton')
 def h5(c, t, u, d):
     """A captain, a clergyman, a crown."""
@@ -159,8 +161,8 @@ def h5(c, t, u, d):
     r = random.Random(6)
     for i in range(9): q = ((t * .8 + i / 9) % 1); x = 970 + (i - 4) * 90 * q * 1.4; y = 430 - 190 * q + 620 * q * q; (jewel if i % 2 else lambda c, x, y, r, col: disc(c, x, y, r, col, lw=4))(c, x, y, 17, (PAPER, RED)[i % 2])
 def h6(c, t, u, d):
-    rect(c, 0, 0, W, H, INK); pool(c, 960, 430, 1000, top=.75); g = since('q3', 'crown'); folk(c, 'warder', 430, 1160, 930, look=.5, armR=(60, 30)); folk(c, 'captain', 1500, 1160, 930, flip=True, look=.5, armR=(60, 30)); bust(c, 'blood', 960, 380, 190, mouth='talk' if math.sin(t * 15) > 0 and since('q3') > 0 and NOW[0] < S1('q3') else 'smile', eyes='slit', tilt=.05, armL=(8, -20), armR=(8, -20)); saybig(c, 'q3', 'gallant', 'A GALLANT ATTEMPT', 960, 130, 120, rot=-.015)
-    if g > -.1: crown(c, 960, 800, .75 * popin('q3', 'crown'), flat_=1, lost=True)
+    rect(c, 0, 0, W, H, INK); pool(c, 960, 430, 1000, top=.75); g = since('q3', 'crown'); folk(c, 'warder', 430, 1160, 930, look=.5, armR=(60, 30)); folk(c, 'captain', 1500, 1160, 930, flip=True, look=.5, armR=(60, 30)); bust(c, 'blood', 960, 450, 165, mouth='talk' if math.sin(t * 15) > 0 and since('q3') > 0 and NOW[0] < S1('q3') else 'smile', eyes='slit', tilt=.05, armL=(8, -20), armR=(8, -20)); saybig(c, 'q3', 'gallant', 'A GALLANT ATTEMPT', 960, 190, 120, rot=-.015)
+    if g > -.1: crown(c, 960, 830, .72 * popin('q3', 'crown'), flat_=1, lost=True)
 def h7(c, t, u, d):
     """Found."""
     paperroom(c); folk(c, 'thief2', 800, 1100, 980, eyes='shut', mouth='flat', armL=(120, 40), armR=(120, 40), long_=False, look=0); k = ease((t - .3) / .5); x, y = lerp(850, 1330, k), lerp(780, 420, k); orb(c, x, y, lerp(.9, 1.2, k), .3 * (1 - k)); hand(c, x + 90, y + 110, 1.0, rot=-.7, pose='pinch', sleeve=RED); label(c, 'FOUND', 1500, 760, 90, rot=.04, col=PAPER, paper=RED) if k > .9 else None
@@ -169,29 +171,29 @@ def h8(c, t, u, d):
     day(c); ground(c, 840, PAPER); boards(c, 850, INK, 11); g = since('run5', 'knocked'); k = ease((g + .1) / .6) if g > -.1 else 0; hx = lerp(-100, 760, clamp(t / max(.5, A('run5', 'knocked') - a0_('h8')))) + 900 * k * k
     with At(c, 1500, 900, 1): line(c, [(-520, -330), (60, -230)], 30, INK); line(c, [(-520, -330), (60, -230)], 18, PAPER); slab(c, 0, -330, 420, -190, RED, d=(-12, -12), lw=9); ring(c, 220, -110, 110, 26, INK); ring(c, 220, -110, 110, 13, PAPER); [line(c, [(220, -110), (220 + math.cos(a) * 105, -110 + math.sin(a) * 105)], 9, INK) for a in [i * math.pi / 4 for i in range(8)]]; [disc(c, 90 + 90 * i, -370, 60, PAPER, 44, lw=7) for i in range(4)]
     horse(c, hx, 920, 1.0, t, 1, COAL, rider=saddle('lookout', eyes='wide') if k <= 0 else None)
-    if k > 0: folk(c, 'lookout', 830 - 300 * k, 760 + 190 * k - 260 * math.sin(math.pi * k), 520, lean=-1.5 * k, eyes='wide', mouth='o', armL=(130, 20), armR=(130, 20)); (big(c, 'OOF', 480, 260, 230, rot=-.07, k=out_back(min(1, max(.01, g / .2)))) if g > 0 else None)
+    if k > 0: folk(c, 'lookout', 1000 - 240 * k, 760 + 190 * k - 260 * math.sin(math.pi * k), 520, lean=-1.5 * k, eyes='wide', mouth='o', armL=(130, 20), armR=(130, 20)); (big(c, 'OOF', 480, 260, 230, rot=-.07, k=out_back(min(1, max(.01, g / .2)))) if g > 0 else None)
 def a0_(n): return next(a for a, f in SHOTS_b if f.__name__ == n)
 def h9(c, t, u, d):
     """What fell off."""
     rect(c, 0, 0, W, H, PAPER); r = random.Random(9); [ink(c, [(x, y), (x + 170, y - 12), (x + 190, y + 80), (x + 10, y + 92)], PAPER, d=(-8, -8), lw=5) for j in range(11) for i in range(11) for x, y in [(-120 + 196 * i + 90 * (j % 2), 10 + 100 * j)]]; pts = along([(-60, 860), (420, 660), (900, 640), (1300, 420), (1990, 240)], 15)
     for i, (x, y) in enumerate(pts):
         if i / 15 < u * 1.7: (jewel(c, x, y + 30 * math.sin(i * 2), 26 + 8 * (i % 3), RED) if i % 3 else disc(c, x, y, 26, GOLD if i % 2 else PAPER, lw=6))
-    x = lerp(-300, 2100, u); flat(c, [(x + a, 300 + b) for a, b in ((-200, 0), (-60, -110), (140, -90), (260, 40), (300, 700), (-260, 760))], INK, True, a=.28)
+    x = lerp(-300, 2100, u); flat(c, [(x + a, 300 + b) for a, b in ((-200, 0), (-60, -110), (140, -90), (260, 40), (300, 700), (-260, 760))], INK, True) if False else tint(c, [(x + a, 300 + b) for a, b in ((-200, 0), (-60, -110), (140, -90), (260, 40), (300, 700), (-260, 760))], INK, 'dots', .34, 12, True)
 def h10(c, t, u, d):
     """The woman with the broom."""
     day(c); bricks(c, 0, 20, W, 700, INK, 4, .18); ground(c, 800, PAPER); boards(c, 810, INK, 11); g = on('run7', 'pearl', d=.6, lead=-.3); q = 24 * math.sin(t * 5) * (1 - g); a = folk(c, 'broom', 760, 1040, 860, look=.5, armR=(34, 46), armL=(26, 60), eyes='wide' if g > .3 else 'dot', mouth='o' if g > .3 else 'smile')
     with At(c, 960 + q, 560, 1, -.35 + q * .004): slab(c, -13, -330, 13, 270, PAPER, d=(-5, 0), lw=7); ink(c, [(-44, 260), (44, 260), (110, 460), (-110, 460)], GOLD, smooth=False, d=(-12, 0), lw=7); [line(c, [(-70 + 28 * i, 450), (-30 + 12 * i, 270)], 4, INK) for i in range(6)]
-    k = ease(g); rays(c, 1420, 520, 13, 60, 60 + 230 * k, RED, k=.4, turn=t * .1) if k > 0 else None; disc(c, 1420, lerp(960, 520, k), 40 + 50 * k, PAPER, lw=8, d=(-24, -22)); saylabel(c, 'run7', 'pearl', 'THE GREAT PEARL', 1420, 200, 70, rot=.02)
+    k = ease(g); rays(c, 1420, 520, 13, 60, 60 + 230 * k, RED, k=.4, turn=t * .1) if k > 0 else None; disc(c, 1420, lerp(960, 520, k), 40 + 50 * k, PAPER, lw=8, d=(-10 - 14 * k, -9 - 13 * k)); saylabel(c, 'run7', 'pearl', 'THE GREAT PEARL', 1420, 200, 70, rot=.02)
 def h11(c, t, u, d):
     """The barber's boy."""
     day(c); ground(c, 800, PAPER); slab(c, 160, 100, 620, 800, INK, d=(-14, -12), lw=9); window(c, 390, 170, 330, 330); c.save(); c.translate(760, 90); [slab(c, -26, 60 * i, 26, 60 * i + 60, (RED, PAPER)[i % 2], d=(-7, 0), lw=6) for i in range(9)]; dot(c, 0, -14, 32, GOLD); c.restore(); put(c, 'BARBER', 390, 610, 90, PAPER, font='Anton'); folk(c, 'boy', 1050, 1040, 760, look=.5, armR=(70, 60), eyes='wide', mouth='o'); rays(c, 1440, 430, 14, 80, 250, RED, k=.4, turn=t * .12); jewel(c, 1440, 430, 92, PAPER); saylabel(c, 'run7', 'diamond', 'A GREAT DIAMOND', 1440, 170, 70, rot=-.02)
 def h12(c, t, u, d):
     """Two hands, and a cushion."""
-    rect(c, 0, 0, W, H, INK); pool(c, 960, 520, 900, top=.8); k = ease((t - .2) / .7); ink(c, [(560, 760), (500, 660), (600, 610), (960, 640), (1320, 610), (1420, 660), (1360, 760), (1400, 850), (960, 830), (520, 850)], RED, d=(-20, -18), lw=10); [ink(c, [(x, 660), (x - 26 * s_, 740), (x + 4 * s_, 790), (x + 30 * s_, 740)], GOLD, d=None, lw=6) for x, s_ in ((500, 1), (1420, -1))]; y = lerp(200, 560, k); disc(c, 800, y, 74, PAPER, lw=8, d=(-22, -20)); jewel(c, 1120, y, 80, PAPER); q = lerp(0, 90, k); hand(c, 800 - 40 - q * 2, y - 90 - q, .85, rot=2.6, pose='pinch', sleeve=COAL); hand(c, 1120 + 40 + q * 2, y - 90 - q, .85, rot=-2.6, pose='pinch', sleeve=PAPER, flip=True); saybig(c, 'run7', 'back', 'GIVEN BACK', 960, 250, 170, rot=-.02) if k > .95 else None
+    rect(c, 0, 0, W, H, INK); pool(c, 960, 520, 900, top=.8); k = ease((t - .2) / .7); ink(c, [(560, 760), (500, 660), (600, 610), (960, 640), (1320, 610), (1420, 660), (1360, 760), (1400, 850), (960, 830), (520, 850)], RED, d=(-20, -18), lw=10); [ink(c, [(x, 660), (x - 26 * s_, 740), (x + 4 * s_, 790), (x + 30 * s_, 740)], GOLD, d=None, lw=6) for x, s_ in ((500, 1), (1420, -1))]; y = lerp(200, 596, k); disc(c, 800, y, 74, PAPER, lw=8, d=(-22, -20)); jewel(c, 1120, y, 80, PAPER); q = lerp(0, 90, k); hand(c, 800 - 40 - q * 2, y - 90 - q, .85, rot=2.6, pose='pinch', sleeve=COAL); hand(c, 1120 + 40 + q * 2, y - 90 - q, .85, rot=-2.6, pose='pinch', sleeve=PAPER, flip=True); saybig(c, 'run7', 'back', 'GIVEN BACK', 960, 250, 170, rot=-.02) if k > .95 else None
 q = A
 SHOTS_b = [(S0('kids1') - .55, r4), (S0('kids2') - .08, e2), (S0('kids3') - .08, e3), (S0('kids4') - .08, e4), (q('kids4', 'parson') - .15, e5), (S0('early1') - .55, r5), (S0('early2') - .08, f2), (S0('early3') - .08, f3), (q('early3', 'and', 1) - .1, f4), (q('early3', 'it') - .12, f5), (S0('early4') - .12, f6),
  (S0('early5') - .08, f7), (q('early5', 'he', 2) - .1, f8), (S0('early6') - .1, f9), (q('early6', 'theres') - .1, f10),
  (S0('port1') - .3, g1), (q('port1', 'so', 2) - .1, g2), (S0('port2') - .08, g3), (S0('port3') - .08, g4), (S0('port4') - .08, g5), (q('port4', 'but') - .1, g6), (S0('port5') - .08, g7), (S0('port6') - .08, g8), (q('port6', 'and', 2) - .1, g9), (S0('q1') - .1, g10), (S0('port7') - .08, g11),
- (S0('run1') - .1, h1), (S0('run2') - .08, h2), (S0('run3') - .08, h3), (q('run3', 'so') - .1, h4), (S0('run4') - .08, h5), (q('run4', 'and', 2) - .1, h6), (S0('run5') - .08, h7), (q('run5', 'and') - .1, h8), (S0('run6') - .08, h9), (S0('run7') - .08, h10), (q('run7', 'a', 2) - .1, h11), (q('run7', 'it') - .1, h12)]
+ (S0('run1') - .1, h1), (S0('run2') - .08, h2), (S0('run3') - .08, h3), (q('run3', 'so') - .1, h4), (S0('run4') - .08, h5), (q('run4', 'and', 3) - .1, h6), (S0('run5') - .08, h7), (q('run5', 'and') - .1, h8), (S0('run6') - .08, h9), (S0('run7') - .08, h10), (q('run7', 'a', 2) - .1, h11), (q('run7', 'it') - .1, h12)]
 TURNS_b = dict(e3='ink', e5='left', f2='left', f6='left', g1='ink', g3='up', g5='down', h1='ink', h2='down', h4='left', h7='left', h9='up')
 BARE_b = []
