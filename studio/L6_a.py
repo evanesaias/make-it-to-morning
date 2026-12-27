@@ -141,7 +141,7 @@ def s_slides(c, t, u, d):
     with light_('four6', .86): line(c, [(1640, 700), (1420, 560 + 200 * p)], 16, inkk()); line(c, [(1640, 700), (1420, 560 + 200 * p)], 7, Q('C99A6A'))
     bust(c, 1740, 590, 104, t, hands=((-1.0, 1.15), (1.0, 3.3)), mood='smug', look=(-.8, -.2))
     import assets_ridge as RG, assets_bin as BI
-    with light_('mid6', .55): RG.dogback31(c, 330, 960, 128, t, .55); BI.crowhead27(c, 1330, 975, 92, t, talk=talk('n4c', t) * .8, lit=.62, face=-1)
+    with light_('mid6', .55): RG.dogback31(c, 330, 960, 128, t, .55); BI.crowhead27(c, 1460, 985, 92, t, talk=talk('n4c', t) * .8, lit=.62, face=-1)
     vignette(c, .4)
 def s_four(c, t, u, d, T4=None, still=False):
     """Around four, something hits the window."""

@@ -349,7 +349,7 @@ def s_when(c, t, u, d):
     for i, (w, _) in enumerate(SIGNS):
         v = (u + .25 - i * .62) / 1.15
         if -.05 < v < 1.05:
-            z = .35 + 1.9 * v ** 2; x = 960 + (1 if i % 2 else -1) * (190 + 900 * v ** 1.8); y = 640 + 330 * v ** 2; a = min(1, v * 2.4) * (1 - ease((v - .82) / .2)); c.push_group(); c.save(); c.translate(x, y); c.scale(z, z)
+            v = max(0.0, v); z = .35 + 1.9 * v ** 2; x = 960 + (1 if i % 2 else -1) * (190 + 900 * v ** 1.8); y = 640 + 330 * v ** 2; a = min(1, v * 2.4) * (1 - ease((v - .82) / .2)); c.push_group(); c.save(); c.translate(x, y); c.scale(z, z)
             with light_('white6', .92): line(c, [(0, 60), (0, -230)], 26, inkk()); line(c, [(0, 60), (0, -230)], 12, Q('C99A6A')); rr(c, -210, -330, 420, 130, 18); fill_stroke(c, Q('2B7FD0'), 14, inkk()); text(c, w, 0, -238, 82, Q(PAPER)); heap6(c, -205, 205, -330, 30, i, None, 7)
             c.restore(); g = c.pop_group(); c.set_source(g); c.paint_with_alpha(clamp(a) * .92)
     with light_('white6', .92): kaway6(c, 960, 1040, 560, t * 6, t, None, lan=1); bliz6(c, t, 1.0, 1.3, .22); vignette(c, .25)

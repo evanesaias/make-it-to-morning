@@ -34,7 +34,7 @@ Z = lambda k, i: L[k].words[i][2]    # when word i of line k ends
 S0 = lambda k: L[k].t0
 S1 = lambda k: L[k].t1
 CS = {4: S0('n4a') - CARD, 3: S0('n3a') - CARD, 2: S0('n2a') - CARD, 1: S0('n1a') - CARD}   # when each number is hung up
-CH = caption_chunks(L)
+CH = recut(caption_chunks(L), dict(h1={11: 9}, n4d={5: 4}, n3a={35: 34}, n3f={13: [13, 15]}, n3g={6: 4}, n1b={19: 18}, n1e={14: 13}, w2={16: 18}, w4={11: 9}, x4={23: [22, 25]}, y1={12: 10, 26: 24}, m1={25: 23}))      # so that every piece can stand alone
 
 # ---------------- what pictures and sound share ----------------
 # the first wave, and the same one again, slower: the light is always first

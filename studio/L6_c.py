@@ -12,7 +12,7 @@ def ribleft(t):
     return 0
 def rgauge6(c, t):
     v = ribleft(t); x1 = W - 44; w = 300; rr(c, x1 - w, 34, w, 68, 34); c.set_source_rgba(*INK, .82); c.fill(); [(oval(c, x1 - w + 46 + d_, 68, 8, 23), fillc(c, 'E9C79A')) for d_ in (-14, 14)]; h = lerp(3, 17, v / 500); c.rectangle(x1 - w + 32, 68 - h, 28, 2 * h); fillc(c, 'F0283C'); k = t > T_TWANG and int(t * 5) % 2 == 0; text(c, f'{int(v)}', x1 - 116, 83, 42, rgb('FF6A5A') if k else PAPER, align='r'); text(c, 'YARDS', x1 - 26, 82, 28, SUN, align='r')
-CARE = {'s_onestep', 's_dooropens', 's_between', 's_goback', 's_headdown', 's_turnon', 's_headup', 's_watch', 's_engine', 's_digs', 's_ribbon3', 's_freeze', 's_engineon', 's_smokestops', 's_buried', 's_nothing', 's_edge', 's_prints2', 's_walkice', 's_dig2', 's_notwake', 's_hand', 's_wakes2'}
+CARE = {'s_onestep', 's_dooropens', 's_goback', 's_headdown', 's_turnon', 's_headup', 's_watch', 's_engine', 's_digs', 's_ribbon3', 's_freeze', 's_key', 's_engineon', 's_smokestops', 's_buried', 's_nothing', 's_edge', 's_prints2', 's_walkice', 's_dig2', 's_notwake', 's_hand', 's_wakes2'}
 def awake6(t): return not (T_DOWN + .1 < t < T_UP or A('y3', 30) < t < T_THUMP + .1)
 def incar_ok(t): return not (T_OPEN < t < T_SHUT + .1)
 def pipe_ok(t): return not (A('z2', 1) < t < T_FREE)
@@ -45,7 +45,7 @@ def s_solift(c, t, u, d):
     with Look(c, cam(u, d, 960, 900), 540, cam(u, d, 1.0, 1.08)):
         field6(c, t)
         with light_('year6', lerp(.80, .92, k)):
-            ribtaut(c, 720, 742, t); swan6(c, 1330, 930, 600, 7, t, None, .6, lan=None if take else .05 * math.sin(t * 3), hook=True, facing=1); h = lerp(.20, .17, k), lerp(.06, -.36, k); keep6(c, 780, 930, 540, t, 1, hands=((-.17, .17), h) if take else ((-.17, .17), lerp2((.20, .16), (.34, -.06), ease((t - T_LIFT + 1.3) / .5))), lan=1 if take else None, mood='calm', look=(.6, -.3), bare=True)
+            ribtaut(c, 720, 742, t); swan6(c, 1330, 930, 600, 7, t, None, .6, lan=None if take else .05 * math.sin(t * 3), hook=True, facing=1); h = lerp(.22, .30, k), lerp(.06, -.33, k); keep6(c, 780, 930, 540, t, 1, hands=((-.17, .17), h) if take else ((-.17, .17), lerp2((.20, .16), (.34, -.06), ease((t - T_LIFT + 1.3) / .5))), lan=1 if take else None, mood='calm', look=(.6, -.3), bare=True)
         bliz6(c, t, 1.0, 1.0, .10); glow(c, 870, 330, 1100 * math.exp(-max(0, t - T_LIFT - .2) * 3), SUN_L, .5 * math.exp(-max(0, t - T_LIFT - .2) * 3)) if t > T_LIFT + .2 else None
     vignette(c, .42)
 def lerp2(a, b, k): return lerp(a[0], b[0], k), lerp(a[1], b[1], k)
@@ -105,7 +105,7 @@ def s_dangerous(c, t, u, d):
     k = ease((t - A('x4', 25)) / .3); sw = .06 * math.sin(t * 2.7)
     with Look(c, cam(u, d, 960, 900), 540, cam(u, d, 1.0, 1.14)):
         field6(c, t, hz=360)
-        with light_('year6', .96): X, Y, r = 1180, 440, 190; kbust6(c, X, Y, r, t, hands=((-2.35, .95), (1.05, 3.3)), bends=(-1, -1), mood='calm' if k < .5 else 'sad', look=(-1.0, .5), spark=None); lantern6(c, X - 2.35 * r, Y + .98 * r, 420, 1, t, sw); c.new_path(); c.arc(X - 2.35 * r, Y + .98 * r, 56, 0, 7); fill_stroke(c, Q(EMBER), 18, inkk())
+        with light_('year6', .96): X, Y, r = 1180, 440, 190; kbust6(c, X, Y, r, t, hands=((-2.35, .30), (1.05, 3.3)), bends=(-1, -1), mood='calm' if k < .5 else 'sad', look=(-1.0, .5), spark=None); lantern6(c, X - 2.35 * r, Y + .33 * r, 380, 1, t, sw); c.new_path(); c.arc(X - 2.35 * r, Y + .33 * r, 56, 0, 7); fill_stroke(c, Q(EMBER), 18, inkk())
         bliz6(c, t, .8, 1.0, .06)
     vignette(c, .5)
 def s_goback(c, t, u, d):
@@ -120,7 +120,7 @@ def s_fine(c, t, u, d):
     on = lampon(t); X, Y, r = 1060, 450, 200
     with Look(c, 960, 540, cam(u, d, 1.0, 1.06)):
         field6(c, t, 'year6' if on > .5 else 'mid6', hz=360)
-        with light_('year6', lerp(.60, .96, on)): kbust6(c, X, Y, r, t, hands=((-1.75, 1.30), (-1.05, 2.05)), bends=(-1, 1), mood='smug' if on > .5 else 'calm', look=(-.9, .5) if on > .5 else (.8, 0)); lx, ly = X - 1.75 * r, Y + 1.34 * r; lantern6(c, lx, ly, 300, on, t, .03 * math.sin(t * 3)); c.new_path(); c.arc(lx, ly, 54, 0, 7); fill_stroke(c, Q(EMBER), 18, inkk())
+        with light_('year6', lerp(.60, .96, on)): kbust6(c, X, Y, r, t, hands=((-1.75, 1.10), (1.05, 3.3)), bends=(-1, -1), mood='smug' if on > .5 else 'calm', look=(-.9, .5) if on > .5 else (.8, 0)); lx, ly = X - 1.75 * r, Y + 1.13 * r; lantern6(c, lx, ly, 300, on, t, .03 * math.sin(t * 3)); c.new_path(); c.arc(lx, ly, 54, 0, 7); fill_stroke(c, Q(EMBER), 18, inkk())
         bliz6(c, t, .8, 1.0, .06)
     c.set_source_rgba(.01, .01, .05, .34 * (1 - on)); c.paint(); vignette(c, .5)
 def windowshot(c, t, u, d, tod, dy, dark=0.0, light=0.0, z=(3.4, 3.9), smoke=0.0, fr=0.0, **face):
@@ -144,7 +144,7 @@ def s_turnon(c, t, u, d):
     on = lampon(t); X, Y, r = 1060, 450, 200
     with Look(c, 960, 540, cam(u, d, 1.02, 1.08)):
         field6(c, t, 'mid6' if on < .5 else 'year6', hz=360)
-        with light_('year6', lerp(.60, .96, on)): kbust6(c, X, Y, r, t, hands=((-1.75, 1.30), (-1.05, 2.05)), bends=(-1, 1), mood='scared' if on < .5 else 'calm', look=(.9, 0)); lx, ly = X - 1.75 * r, Y + 1.34 * r; lantern6(c, lx, ly, 300, on, t, .03 * math.sin(t * 3)); c.new_path(); c.arc(lx, ly, 54, 0, 7); fill_stroke(c, Q(EMBER), 18, inkk())
+        with light_('year6', lerp(.60, .96, on)): kbust6(c, X, Y, r, t, hands=((-1.75, 1.10), (1.05, 3.3)), bends=(-1, -1), mood='scared' if on < .5 else 'calm', look=(.9, 0)); lx, ly = X - 1.75 * r, Y + 1.13 * r; lantern6(c, lx, ly, 300, on, t, .03 * math.sin(t * 3)); c.new_path(); c.arc(lx, ly, 54, 0, 7); fill_stroke(c, Q(EMBER), 18, inkk())
         bliz6(c, t, .8, 1.0, .06); (glow(c, lx, ly + 180, 1500 * math.exp(-(t - T_ON) * 5), SUN_L, .7 * math.exp(-(t - T_ON) * 5)) if t > T_ON else None)
     c.set_source_rgba(.01, .01, .05, .34 * (1 - on)); c.paint(); vignette(c, .5)
 def s_headup(c, t, u, d):
@@ -161,6 +161,8 @@ def s_core(c, t, u, d):
                 c.new_path(); c.set_dash([44, 30], t * 20); c.arc(cx, cy, r * (.96 + .04 * min(1, max(e, on))), 0, 7); c.set_source_rgba(*col, .95 if on > .05 else .45); c.set_line_width(13 if on > .05 else 8); c.stroke(); c.set_dash([])
             c.save(); c.new_path(); c.arc(cx, cy, R2, 0, 7); c.new_sub_path(); c.arc(cx, cy, R1, 0, 7); c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.set_source_rgba(*SUN, .16 + .06 * math.sin(t * 4)); c.fill(); c.restore(); cartop6(c, cx, cy, 330, math.pi * .02)
         glow(c, x, cy + 20, 420, SUN, .75); glow(c, x, cy + 20, 150, SUN_L, .9); (glow(c, x, cy + 20, 500, rgb('FF3A2A'), .5 * near) if near > .02 else None); himtopcoat(c, x, cy + 20, 118, 0, t)
+        for k_, X_, w, col in ((near, cx, 'HE COMES OUT', rgb('FF5A4A')), (farr, cx, 'HE FALLS ASLEEP', rgb('BFD0FF'))):
+            if k_ > .02: c.save(); c.translate(X_, cy + 235); c.scale(k_, k_); text(c, w, 0, 0, 74, col, stroke=15); c.restore()
         for q, X, Y, w, ic in ((pop(t, A('x7', 10) - .25), 620, 176, 'AWAKE', 'eye'), (pop(t, A('x7', 17) - .15), 1300, 176, 'IN THE CAR', 'car')):
             if q > .02: c.save(); c.translate(X, Y); c.scale(q, q); wd = tw(w, 64) + 150; rr(c, -wd / 2, -58, wd, 116, 58); fill_stroke(c, rgb('1F8A50'), 11, INK); line(c, [(-wd / 2 + 40, 2), (-wd / 2 + 58, 22), (-wd / 2 + 92, -20)], 15, PAPER); text(c, w, 44, 23, 64, PAPER); c.restore()
     vignette(c, .35)
@@ -268,7 +270,7 @@ def s_slides2(c, t, u, d):
     with light_('four6', .86): p = .04 * math.sin(t * 5); line(c, [(1640, 700), (1420, 560 + 200 * p)], 16, inkk()); line(c, [(1640, 700), (1420, 560 + 200 * p)], 7, Q('C99A6A'))
     bust(c, 1740, 590, 104, t, hands=((-1.0, 1.15), (1.0, 3.3)), mood='smug' if i == 0 else 'shock' if i == 1 else 'happy', look=(-.8, -.2) if i < 2 else (0, 0), blink=0)
     import assets_ridge as RG, assets_bin as BI
-    with light_('mid6', .55): RG.dogback31(c, 330, 960, 128, t, .55, .25 * ease((t - a) / .3) * (1 - ease((t - e - .5) / .4))); BI.crowhead27(c, 1330, 975, 92, t, talk=talk('y3', t) * .8 if t < a else 0, lit=.62, face=-1, tilt=-.3 * ease((t - a) / .3))
+    with light_('mid6', .55): RG.dogback31(c, 330, 960, 128, t, .55, .25 * ease((t - a) / .3) * (1 - ease((t - e - .5) / .4))); BI.crowhead27(c, 1460, 985, 92, t, talk=talk('y3', t) * .8 if t < a else 0, lit=.62, face=-1, tilt=-.3 * ease((t - a) / .3))
     vignette(c, .4)
 def sleeper(t, y=545, tilt=.34, br=1.0): return lambda c: bust(c, 960 + 10, y + 7 * math.sin(t * 1.7) * br, 148, t, mood='woozy', blink=1, tilt=tilt, look=(.3, .9), hands=((-.7, 2.5), (.6, 2.5)))
 def s_asleep(c, t, u, d):
@@ -282,6 +284,11 @@ def s_freeze(c, t, u, d):
     k = ease(ramp(t, S0('z1') - .1, A('z1', 8) + .3))
     with Look(c, cam(u, d, 900, 820), cam(u, d, 480, 420), cam(u, d, 1.10, 1.35)): incar6(c, t, 'three6', lerp(.45, 1.0, k), (690, 300, 1.0 - .95 * k), sleeper(t), sn=.7 * (1 - .8 * k), clock_='3:55', dark=.18)
     vignette(c, .58)
+def s_key(c, t, u, d):
+    """Four o'clock: his hand knows the way to the key. The rest of him does not wake up."""
+    k = ease((t - T_ENG + .75) / .5) * (1 - ease((t - T_ENG - .25) / .4)); on = t > T_ENG; j = 2.4 * math.sin(t * 61) * on; half = T_ENG - .55 < t < T_ENG + .2
+    with Look(c, cam(u, d, 980, 1040), 540 + j, cam(u, d, 1.04, 1.12)): incar6(c, t, 'three6', 1.0, None, lambda c: bust(c, 970, 543 - 8 * k, 148, t, mood='woozy', blink=0 if half else 1, tilt=lerp(.34, .12, k), look=(.8, .8), hands=((-.7, 2.5), (lerp(.6, 3.6, k), lerp(2.5, 2.05, k)))), sn=.1, clock_='4:00', dark=.18)
+    vignette(c, .55)
 def s_engineon(c, t, u, d):
     """Ten. Twenty. Thirty. Nobody turns it off."""
     j = 2.2 * math.sin(t * 61) * (t > T_ENG); T3 = (A('z1', 17) - .05, A('z1', 19) - .05, A('z1', 20) - .05); n = sum(1 for a in T3 if t > a); v = sum(10 * ease((t - a) / .35) for a in T3); col = (rgb('39C46D'), rgb('39C46D'), SUN, rgb('F0384A'))[n]
@@ -359,15 +366,18 @@ def s_nothing(c, t, u, d):
     vignette(c, .45)
 def icecut6(c, t, y=600, thin=78, tod='three6', on=None, dark=1.0):
     """The ice from the side, so near that one sees how thin it is, and the water that runs under it."""
-    field6(c, t, tod, hz=250); P = OC[tod]; grad(c, 0, y, 0, H, ((0, '1C5A84'), (.4, '0E3560'), (1, '051430'))); c.rectangle(-60, y, W + 120, H); c.fill(); R = random.Random(6)
+    field6(c, t, tod, hz=250); P = OC[tod]; grad(c, 0, y, 0, H, ((0, '1C5A84'), (.4, '0E3560'), (1, '051430'))); c.rectangle(-320, y, W + 640, H); c.fill(); R = random.Random(6)
     for i in range(26): v = (t * .55 * R.uniform(.7, 1.3) + R.random()) % 1; x = lerp(W + 200, -300, v); yy = y + 120 + 330 * R.random() + 30 * math.sin(v * 5 + i); L_ = R.uniform(110, 260); line(c, [(x, yy), (x - L_ * .5, yy + 9 * math.sin(i + t * 3)), (x - L_, yy + 4)], 8, (.80, .97, 1), .45 * math.sin(math.pi * v))
-    top = [(x, y + 2 * math.sin(x * .02)) for x in range(-60, W + 81, 20)]; bot = [(x, y + thin + 6 * math.sin(x * .017 + 1) + 4 * math.sin(x * .05)) for x in range(-60, W + 81, 20)]; poly(c, top + bot[::-1]); g = cairo.LinearGradient(0, y, 0, y + thin); g.add_color_stop_rgb(0, *rgb('CFEAF8')); g.add_color_stop_rgb(1, *rgb('5C9AC0')); c.set_source(g); c.fill(); [line(c, [(x, y + R.uniform(8, thin * .7)), (x + R.uniform(30, 80), y + R.uniform(8, thin * .7))], 5, (1, 1, 1), .4) for x in [R.uniform(0, W) for _ in range(16)]]; line(c, top, 13, INK); line(c, bot, 10, INK, .85)
+    top = [(x, y + 2 * math.sin(x * .02)) for x in range(-320, W + 341, 20)]; bot = [(x, y + thin + 6 * math.sin(x * .017 + 1) + 4 * math.sin(x * .05)) for x in range(-320, W + 341, 20)]; poly(c, top + bot[::-1]); g = cairo.LinearGradient(0, y, 0, y + thin); g.add_color_stop_rgb(0, *rgb('CFEAF8')); g.add_color_stop_rgb(1, *rgb('5C9AC0')); c.set_source(g); c.fill(); [line(c, [(x, y + R.uniform(8, thin * .7)), (x + R.uniform(30, 80), y + R.uniform(8, thin * .7))], 5, (1, 1, 1), .4) for x in [R.uniform(0, W) for _ in range(16)]]; line(c, top, 13, INK); line(c, bot, 10, INK, .85)
     if on: on(c)
+def shin6(c, a, b, w):
+    """A leg from the hem down: rolled-up trousers, and then only skin."""
+    ink = inkk(); sk = mix((.05, .06, .2), mix(MOON, GOLD, SUNNY[0]), AMB[0] * .35 + .65); m = lerp2(a, b, .56); line(c, [a, b], w * .82, ink); line(c, [a, b], w * .54, sk); line(c, [a, m], w * 1.04, ink); line(c, [a, m], w * .72, Q('3A3F70')); line(c, [lerp2(a, b, .52), m], w * 1.14, ink); line(c, [lerp2(a, b, .53), m], w * .80, mix(Q('3A3F70'), (1, 1, 1), .18))
 def legs_big(c, x, y, s, t, toes=0.0, step=0.0, tod='three6'):
     """Two bare feet and the hem of the coat, very near."""
     ink = inkk()
     for j, dx in ((0, -.34), (1, .30)):
-        lift = step if j else 0; fx, fy = x + dx * s + lift * s * .5, y - 46 - lift * s * .5; line(c, [(x + dx * s * .7, y - s * 2.3), (fx - 10, fy - 10)], s * .42, ink); line(c, [(x + dx * s * .7, y - s * 2.3), (fx - 10, fy - 10)], s * .28, Q('3A3F70')); foot29(c, fx, fy + s * .05, s * .36, -.10 * lift, .92, 1)
+        lift = step if j else 0; fx, fy = x + dx * s + lift * s * .5, y - 46 - lift * s * .5; shin6(c, (x + dx * s * .7, y - s * 2.3), (fx - 4, fy - 10), s * .42); bfoot6(c, fx, fy + s * .05, s * .36, -.10 * lift)
     c.new_path(); c.move_to(x - s * .95, y - s * 1.55); c.line_to(x - s * .70, y - s * 3.4); c.line_to(x + s * .70, y - s * 3.4); c.line_to(x + s * .95, y - s * 1.55); c.curve_to(x + s * .4, y - s * 1.42, x - s * .4, y - s * 1.42, x - s * .95, y - s * 1.55); c.close_path(); fill_stroke(c, Q(COAT), s * .10, ink)
 def s_edge(c, t, u, d):
     """Where the snow ends."""
@@ -396,7 +406,7 @@ def s_walkice(c, t, u, d):
                 for ca, ck in CRACKS:
                     if t > ca: i = [j for j, q in enumerate(STEPSZ) if q <= ca][-1]; cracks6(c, 330 + 250 * i, 640, 300 * ck, clamp((t - ca) / .25), i + 3, 7, .22, 7)
                 bx = x + 60; ink = inkk(); lift = math.sin(math.pi * clamp((v - .35) / .6)) * (n < 7)
-                for X, L_ in ((330 + 250 * n, 0), (330 + 250 * n + 250 * ease(clamp((v - .35) / .6)) * (n < 7) if v > .35 else 330 + 250 * max(0, n - 1) + 250 * clamp(v / .35) * (n > 0), lift)): line(c, [(bx, 600 - 420), (X - 6, 600 - 40 - 70 * L_)], 84, ink); line(c, [(bx, 600 - 420), (X - 6, 600 - 40 - 70 * L_)], 56, Q('3A3F70')); foot29(c, X, 566 - 70 * L_, 70, -.25 * L_, .92, 1)
+                for X, L_ in ((330 + 250 * n, 0), (330 + 250 * n + 250 * ease(clamp((v - .35) / .6)) * (n < 7) if v > .35 else 330 + 250 * max(0, n - 1) + 250 * clamp(v / .35) * (n > 0), lift)): shin6(c, (bx, 600 - 420), (X - 4, 600 - 60 - 70 * L_), 84); bfoot6(c, X, 572 - 70 * L_, 70, -.25 * L_)
                 c.new_path(); c.move_to(bx - 200, 270); c.line_to(bx - 150, -100); c.line_to(bx + 150, -100); c.line_to(bx + 200, 270); c.curve_to(bx + 80, 300, bx - 80, 300, bx - 200, 270); c.close_path(); fill_stroke(c, Q(COAT), 20, ink)
         icecut6(c, t, 600, 78, on=on); bliz6(c, t, .6, 1.0, .05, layers=(0, 1))
     vignette(c, .5)
@@ -421,16 +431,16 @@ def dooroutside(c, t, open_, fr, who, below=None, x=420, y=1090, s=880, z=1.0, z
         field6(c, t, tod, hz=300)
         with light_(tod, .90): splitdoor6(c, x, y, s, t, tod, who, below, open_, fr, 1.0, lit)
         bliz6(c, t, storm, 1.0, .07)
-def s_notwake(c, t, u, d): dooroutside(c, t, 0, .62, inwindow(t), z=cam(u, d, 1.0, 1.08), zy=lerp(540, 440, u / d), zx=lerp(960, 900, u / d)); vignette(c, .5)
+def s_notwake(c, t, u, d): dooroutside(c, t, 0, .62, inwindow(t), y=1500, z=cam(u, d, 1.0, 1.10), zy=cam(u, d, 540, 480), zx=cam(u, d, 960, 930)); vignette(c, .5)
 def mitt6(c, x, y, r, a=(0, 0), col=COAT):
     """A hand in a red mitten with a sleeve that comes from a."""
     line(c, [a, (x, y)], r * 2.4, inkk()); line(c, [a, (x, y)], r * 1.72, Q(col)); d_ = math.atan2(y - a[1], x - a[0]); c.save(); c.translate(x, y); c.rotate(d_); rr(c, -r * 1.30, -r * 1.05, r * .74, r * 2.1, r * .28); fill_stroke(c, Q(FURC), r * .28, inkk()); c.new_path(); c.arc(0, 0, r, 0, 7); fill_stroke(c, Q(EMBER), r * .30, inkk()); c.new_path(); c.arc(-r * .25, -r * .78, r * .40, 0, 7); fill_stroke(c, Q(EMBER), r * .26, inkk()); c.restore()
 def s_hand(c, t, u, d):
     """Up goes the hand. And there it stays."""
-    a = A('z7', 7) - .15; stop = A('z7', 14) - .02; k = ease((t - a) / .7); sh = .5 * math.sin(t * 8) * (t < stop); hx, hy = lerp(1500, 1150, k), lerp(1240, 520, k) - (18 * max(0, math.sin((t - a - .7) * 6)) if a + .7 < t < stop else 0)
-    with Look(c, 930, 470, cam(u, d, 1.08, 1.16)):
+    a = A('z7', 7) - .15; stop = A('z7', 14) - .02; k = ease((t - a) / .7); sh = .5 * math.sin(t * 8) * (t < stop); hx, hy = lerp(1500, 1180, k), lerp(1240, 430, k) - (18 * max(0, math.sin((t - a - .7) * 6)) if a + .7 < t < stop else 0)
+    with Look(c, 950, 480, cam(u, d, 1.06, 1.14)):
         field6(c, t, 'three6', hz=300)
-        with light_('three6', .90): splitdoor6(c, 420, 1090, 880, t, 'three6', inwindow(t), None, 0, .55, 1.0); mitt6(c, hx, hy, 66, (hx + 420, hy + 620))
+        with light_('three6', .90): splitdoor6(c, 420, 1500, 880, t, 'three6', inwindow(t), None, 0, .55, 1.0); mitt6(c, hx, hy, 66, (hx + 420, hy + 620))
         bliz6(c, t, .8, 1.0, .07)
     vignette(c, .5)
 def s_remsnow(c, t, u, d):
@@ -439,7 +449,7 @@ def s_remsnow(c, t, u, d):
     with Look(c, 960, 520, cam(u, d, 1.0, 1.12)):
         field6(c, t, 'three6', hz=360)
         with light_('three6', .96):
-            X, Y, r = 960, 480, 200; kbust6(c, X, Y, r, t, hands=((-1.05, 3.3), (lerp(1.72, 1.30, sn), lerp(.55, 2.3, sn))), bends=(1, -1), mood='sad' if k < .5 else 'calm' if sn < .5 else 'happy', look=(lerp(.9, .5, sn), lerp(-.1, 1.5, sn)), blink=1 if A('z7', 22) < t < A('z7', 22) + .13 else 0); snowhat6(c, X, Y, r, .6)
+            X, Y, r = 960, 480, 200; kbust6(c, X, Y, r, t, hands=((-1.05, 3.3), (lerp(1.95, 1.30, sn), lerp(.45, 2.5, sn))), bends=(1, 1 if sn < .6 else -1), mood='sad' if k < .5 else 'calm' if sn < .5 else 'happy', look=(lerp(.9, .5, sn), lerp(-.1, 1.5, sn)), blink=1 if A('z7', 22) < t < A('z7', 22) + .13 else 0); snowhat6(c, X, Y, r, .6)
         bliz6(c, t, .9, 1.0, .08)
     vignette(c, .5)
 def s_ball(c, t, u, d):
@@ -466,7 +476,7 @@ def s_splat2(c, t, u, d):
     """The same picture as in the story. Now we know who."""
     k = t - T_THUMP; hit = clamp(k / .05); sh = 16 * math.exp(-max(0, k) * 7) * (k > 0)
     with Look(c, 960 + sh * noise(t * 11), 540 + sh * noise(t * 9, 1), cam(u, d, 1.02, 1.08)):
-        incar6(c, t, 'three6', .42, (690, 300, .8), sleeper(t) if k < 0 else (lambda c: bust(c, 960, 520, 150, t, mood='shock' if k < .7 else 'calm', look=(.9, -.3), tilt=-.06, hands=((-1.1, 2.6), (1.1, 2.6)))), splat=hit, drip=clamp(k / 2.2), sn=.8, clock_='4:32', dark=.10)
+        fr = .97 if k < 0 else lerp(.97, .42, ease(k / .22)); incar6(c, t, 'three6', fr, (690, 300, .8 if k > .08 else .05), sleeper(t) if k < 0 else (lambda c: bust(c, 960, 520, 150, t, mood='shock' if k < .7 else 'calm', look=(.9, -.3), tilt=-.06, hands=((-1.1, 2.6), (1.1, 2.6)))), splat=hit, drip=clamp(k / 2.2), sn=.8, clock_='4:32', dark=.10)
     if 0 < k < .5: stamp(c, 'THUMP!', 1420, 250, 130, k, PAPER, -.10)
     vignette(c, .5)
 def s_wakes2(c, t, u, d):
@@ -487,16 +497,16 @@ def below6(t, mood='calm', look=(0, -1.2), sing=0.0, mouth=True):
     """He sits in the snow right under the window, his back against the door. In the units of the door."""
     def f(c):
         c.save(); c.translate(.52, -.40); c.scale(.001, .001); ink = inkk(); r = 118
-        for j in (-1, 1): line(c, [(j * 80, 320), (j * 190, 250), (j * 240, 440)], 100, ink); line(c, [(j * 80, 320), (j * 190, 250), (j * 240, 440)], 66, Q('3A3F70')); foot29(c, j * 250, 446, 62, 0, .92, j)
+        for j in (-1, 1): line(c, [(j * 80, 320), (j * 190, 250), (j * 240, 440)], 100, ink); line(c, [(j * 80, 320), (j * 190, 250), (j * 240, 440)], 66, Q('3A3F70')); bfoot6(c, j * 250, 446, 62, 0, j)
         kbust6(c, 0, 0, r, t, hands=((-.62, 1.10) if mouth else (-1.35, 2.35), (1.35, 2.35)), bends=(1, -1), mood=mood, look=look, talk=.30 * sing); c.restore()
     return f
 def s_lookdown(c, t, u, d):
     """Right underneath."""
-    k = ease(u / 1.0); dooroutside(c, t, 1.0, .2, inwindow(t, False, (-.9, -.1)), below6(t, 'scared', (0, -1.4)), z=1.22, zy=lerp(250, 640, k), zx=880, storm=.7, lit=.3); vignette(c, .5)
-HXY = {0: (1040, 210), 1: (1080, 660)}
+    k = ease(u / 1.0); dooroutside(c, t, 1.0, .2, inwindow(t, False, (-.9, -.1)), below6(t, 'scared', (0, -1.4)), x=560, y=1062, s=620, z=1.55, zy=lerp(330, 740, k), zx=890, storm=.7, lit=.3); vignette(c, .5)
+HXY = {0: (1050, 330), 1: (1030, 760)}
 def s_hum1(c, t, u, d):
     """Half a song, over his head."""
-    s0 = hums(t, 0); dooroutside(c, t, 1.0, .2, inwindow(t, False, (-.9, -.2), 'calm', .45 * s0, tilt=.05 * math.sin(t * 2.6)), below6(t, 'calm', (.1, -1.3), 0, t < H1 + 1.2), z=cam(u, d, 1.0, 1.05), zy=540, zx=930, storm=.6, lit=.35); humnotes(c, t, HUM, HXY, 58, 0, 190); vignette(c, .48)
+    s0 = hums(t, 0); dooroutside(c, t, 1.0, .2, inwindow(t, False, (-.9, -.2), 'calm', .45 * s0, tilt=.05 * math.sin(t * 2.6)), below6(t, 'calm', (.1, -1.3), 0, t < H1 + 1.2), x=560, y=1062, s=620, z=cam(u, d, 1.0, 1.06), zy=540, zx=960, storm=.6, lit=.35); humnotes(c, t, HUM, HXY, 58, 0, 190); vignette(c, .48)
 def s_half(c, t, u, d):
     """He knows how it goes on."""
     k = ease((t - A('z10', 17)) / .3)
@@ -506,7 +516,7 @@ def s_half(c, t, u, d):
     vignette(c, .5)
 def s_duet(c, t, u, d):
     """The other half has been missing for a year."""
-    s0, s1 = hums(t, 0), hums(t, 1); dooroutside(c, t, 1.0, .2, inwindow(t, False, (-.9, -.2), 'happy' if t > H3 else 'calm', .45 * s0, tilt=.05 * math.sin(t * 2.6)), below6(t, 'happy' if t > H3 - .3 else 'calm', (.1, -.9), s1, False), z=cam(u, d, 1.05, 1.0), zy=cam(u, d, 580, 540), zx=930, storm=.5, lit=.4); humnotes(c, t, HUM, HXY, 58, None, 190); glow(c, 1000, 700, 700, SUN, .16 * clamp(u / 2)); vignette(c, .45)
+    s0, s1 = hums(t, 0), hums(t, 1); dooroutside(c, t, 1.0, .2, inwindow(t, False, (-.9, -.2), 'happy' if t > H3 else 'calm', .45 * s0, tilt=.05 * math.sin(t * 2.6)), below6(t, 'happy' if t > H3 - .3 else 'calm', (.1, -.9), s1, False), x=560, y=1062, s=620, z=cam(u, d, 1.12, 1.04), zy=cam(u, d, 570, 545), zx=940, storm=.5, lit=.4); humnotes(c, t, HUM, HXY, 58, None, 190); glow(c, 1000, 700, 700, SUN, .16 * clamp(u / 2)); vignette(c, .45)
 def s_duet2(c, t, u, d):
     """And far away, on another night, somebody hears it."""
     k = ease(ramp(u, .6, d - .6))
@@ -529,7 +539,7 @@ def s_backsteps(c, t, u, d):
 def s_bestice(c, t, u, d):
     """Exactly in the old ones."""
     top6(c, t, 'three6', .30, 60 + 40 * u, 80, 7); n = t * 1.9; P5 = [(200 + 330 * i, 640 - 150 * (i % 2)) for i in range(6)]
-    for i, (x, y) in enumerate(P5): bprint6(c, x, y, 250, math.pi / 2, 1 if i % 2 else -1, 1, 'three6', .30, 1.0)
+    for i, (x, y) in enumerate(P5): bprint6(c, x, y, 250, math.pi / 2, 1 if i % 2 else -1, 1, 'mid6')
     f0 = 4 - (n - S0('m1') * 1.9 - 4) * 1.0
     for j in (0, 1):
         q = 5 - ((t - (A('m1', 8) - .06)) * 1.3 + j) ; i = int(math.floor(q)); f = q - i; i = max(0, min(5, i)); a, b = P5[min(5, i + 1)] if i < 5 else P5[5], P5[i]
@@ -623,7 +633,7 @@ def s_sub(c, t, u, d):
     vignette(c, .28)
 def summer6(c, t, k):
     """The same lake when it is warm: green hills, blue water. k: how far the year has come."""
-    lake6(c, t, 'home6', hz=420, seed=4, cover=0.0); c.save(); c.rectangle(-300, 120, W + 600, 312); c.clip(); c.set_source_rgba(*rgb('4FA36A'), .50); c.set_operator(cairo.OPERATOR_ATOP); c.paint(); c.restore(); c.rectangle(-300, 428, W + 600, H); fillc(c, '2E9CC4', .55); [line(c, [(x, y), (x + 90, y)], 6, (1, 1, 1), .5) for i in range(26) for x, y in [((i * 211 + 30 * math.sin(t * 2 + i)) % 2100 - 60, 470 + 22 * i)]]
+    lake6(c, t, 'home6', hz=420, seed=4, cover=0.0); [(c.new_path(), c.move_to(-320, 436), [c.line_to(x, 436 - h_ * (.55 + .30 * math.sin(x * .0042 + q) + .15 * math.sin(x * .011 + 2 * q))) for x in range(-320, W + 340, 20)], c.line_to(W + 340, 436), c.close_path(), fillc(c, col)) for h_, q, col in ((130, 1.0, '7FC08A'), (76, 2.6, '4E9E68'))]; [flat_pine(c, x, 440, 40 + 22 * abs(math.sin(i * 1.7)), rgb('2E7A56'), i) for i, x in enumerate(range(-300, W + 320, 44))]; c.rectangle(-300, 436, W + 600, H); grad(c, 0, 436, 0, H, ((0, '9ADCE8'), (.3, '46B2D2'), (1, '1E7FA8'))); c.fill(); [line(c, [(x, y), (x + 90, y)], 6, (1, 1, 1), .5) for i in range(26) for x, y in [((i * 211 + 30 * math.sin(t * 2 + i)) % 2100 - 60, 470 + 22 * i)]]
 def s_leaveswan(c, t, u, d):
     """Winter goes, the ice goes, and somebody finds a swan."""
     k = ease(ramp(t, A('m5', 4), A('m5', 9) + .1)); x = lerp(1130, 1240, k); y = 850 + 10 * math.sin(t * 2.2) * k
@@ -641,7 +651,7 @@ def s_swan7(c, t, u, d):
     with Look(c, 960, 560, cam(u, d, 1.0, 1.10)):
         lake6(c, t, 'eve6', hz=360, seed=3, px=600); shore6(c, 'eve6', 740, 40, 2)
         with light_('eve6'): [swan6(c, 210 + 560 * i, 930, 620, n, t, None, .8, bury=.25) for i, n in enumerate((6, 7))]; swan6(c, 1370, 930, 620, 7, t, None, .8, bury=.25, hook=True, look=1.2, blink=1 if u > .9 and u < 1.03 else 0)
-        for X, Y, r in ((1515, 838, 74), (1498, 458, 52)): (c.save(), c.translate(X, Y), c.scale(q, q), c.new_path(), c.arc(0, 0, r, 0, 7), c.set_source_rgb(*SUN), c.set_line_width(15), c.stroke(), c.restore()) if q > .02 else None
+        for X, Y, r in ((1515, 838, 74), (1716, 446, 56)): (c.save(), c.translate(X, Y), c.scale(q, q), c.new_path(), c.arc(0, 0, r, 0, 7), c.set_source_rgb(*SUN), c.set_line_width(15), c.stroke(), c.restore()) if q > .02 else None
     vignette(c, .3)
 def s_home(c, t, u, d):
     """The ribbon goes out of last year and into this morning."""
@@ -649,7 +659,7 @@ def s_home(c, t, u, d):
     with Look(c, cam(u, d, 940, 1000), 540, cam(u, d, 1.02, 1.0)):
         lake6(c, t, 'home6', hz=420, seed=3, sun=(1560, 220, 60)); c.save(); c.new_path(); c.arc(bx - 900, 420, 1000, 0, 7); c.clip(); field6(c, t, 'light6', hz=420, px=300); bliz6(c, t, .7, .9, .10); c.restore(); R = random.Random(3)
         for i in range(30): a = -.75 + 1.5 * R.random() + .05 * math.sin(t * 3 + i); q = 1000 * R.uniform(.99, 1.03); L_ = R.uniform(.02, .09); line(c, [(bx - 900 + math.cos(a + L_ * v) * q, 420 + math.sin(a + L_ * v) * q) for v in (0, .5, 1)], R.uniform(3, 9), (1, 1, 1), .7)
-        with light_('home6'): shore6(c, 'home6', 960, 20, 3, 1300, W + 200); stand6(c, 1700, 905, 420, t, None, lan=0, tie=1); P_ = [(lerp(-60, 1448, i / 40), lerp(890, 862, i / 40) + 8 * math.sin(i * .6 + t * 2)) for i in range(41)]; ribline6(c, P_, 10, t); keep6(c, x, 930, 500, t, 1, feet=TIw(t * 6.4), hands=((.10, .20), (.24, .18)), lan=None, mood='calm' if x < bx else 'happy', look=(.6, 0), bare=True)
+        with light_('home6'): oval(c, 1780, 1010, 620, 130); fillc(c, Q('F6FAFF')); oval(c, 1780, 1000, 600, 118); fillc(c, Q('FFFFFF')); stand6(c, 1700, 930, 420, t, None, lan=0, tie=1); P_ = [(lerp(-60, 1448, i / 40), lerp(890, 862, i / 40) + 8 * math.sin(i * .6 + t * 2)) for i in range(41)]; ribline6(c, P_, 10, t); keep6(c, x, 930, 500, t, 1, feet=TIw(t * 6.4), hands=((.10, .20), (.24, .18)), lan=None, mood='calm' if x < bx else 'happy', look=(.6, 0), bare=True)
     vignette(c, .25)
 def s_knowswhen(c, t, u, d):
     """The post, and the bow."""
@@ -663,7 +673,7 @@ def s_knowswhen(c, t, u, d):
 def bootbox6(c, x, y, s, open_=0.0, t=0.0):
     """A box that has been in a truck for a year."""
     ink = inkk(); c.save(); c.translate(x, y); c.scale(s, s); 
-    if open_ > .02: k = out_back(clamp(open_), 1.4); [(c.save(), c.translate(j * .22, -.10 - .46 * k), c.scale(.001, .001), boot29(c, 0, 0, 400, 1.0, 0.0, 1, 0, 'yellow', 0, t), c.restore()) for j in (-1, 1)]
+    if open_ > .02: k = out_back(clamp(open_), 1.4); [(c.save(), c.translate(j * .22, -.10 - .27 * k), c.scale(.001, .001), boot29(c, 0, 0, 400, 1.0, 0.0, 1, 0, 'yellow', 0, t), c.restore()) for j in (-1, 1)]
     rr(c, -.50, -.34, 1.0, .40, .03); fill_stroke(c, Q('C98E5E'), .028, ink); text(c, 'SIZE 10', 0, -.085, .15, Q(PAPER)); [line(c, [(-.42, .02 - .01 * i), (.42, .02 - .01 * i)], .004, ink, .3) for i in range(0)]
     if open_ <= .02: rr(c, -.54, -.45, 1.08, .15, .03); fill_stroke(c, Q('A9743F'), .028, ink); bow(c, 0, 0, .001, t) if False else None
     c.restore()
@@ -682,7 +692,7 @@ def s_boots10(c, t, u, d):
         lake6(c, t, 'home6', hz=330, seed=3, sun=(300, 180, 56)); shore6(c, 'home6', 620, 20, 3)
         with light_('home6'):
             bootbox6(c, 1120, 860, 660, o, t); [(c.new_path(), c.arc(1120 + j * 350, 800, 58, 0, 7), fill_stroke(c, Q('7A5646'), 20, inkk())) for j in (-1, 1)]; wig = .25 * math.sin(t * 6) * (t > A('d5', 2)); s = 190; X = 330
-            for j, dx in ((0, -.42), (1, .42)): fx, fy = X + dx * s, 900; line(c, [(X + dx * s * .8, 300), (fx - 6, fy - 40)], s * .42, inkk()); line(c, [(X + dx * s * .8, 300), (fx - 6, fy - 40)], s * .28, Q('3A3F70')); foot29(c, fx, fy - 24, s * .36, 0, 1.0, 1, wig=wig)
+            for j, dx in ((0, -.42), (1, .42)): fx, fy = X + dx * s, 900; shin6(c, (X + dx * s * .8, 420), (fx - 4, fy - 40), s * .42); bfoot6(c, fx, fy - 27, s * .36, 0, 1, wig)
             c.new_path(); c.move_to(X - 190, 560); c.line_to(X - 150, 100); c.line_to(X + 150, 100); c.line_to(X + 190, 560); c.curve_to(X + 80, 590, X - 80, 590, X - 190, 560); c.close_path(); fill_stroke(c, Q(COAT), 20, inkk())
     vignette(c, .28)
 def twomorning(c, t, u, d, me, him, z=(1.0, 1.05), x1=480, x2=1420):
@@ -711,8 +721,8 @@ def oldtruck6(c, x, y, s, t, who=None, lights=0.0, bury=.3):
     c.new_path(); c.move_to(960, -60); c.line_to(1040, -250); c.line_to(1066, -240); c.line_to(1090, -20); c.line_to(960, -20); c.close_path(); fill_stroke(c, Q('E8B83A'), lw, ink); heap6(c, -120, 1180, 20, 230 * bury, 47); c.restore()
 def youngat(t, wave=0.0, look=(.9, -.1), mood='shock', talk_=0.0):
     def f(c):
-        c.save(); c.translate(560, -440); dhead6(c, 0, 0, 62, mood=mood, look=look, young=1.0, talk=talk_); ink = inkk()
-        if wave > .02: h = (96 - 10 * math.sin(t * 9) * wave, lerp(120, -34, wave)); line(c, [(70, 130), h], 48, ink); line(c, [(70, 130), h], 30, Q('7A3E34')); c.new_path(); c.arc(h[0], h[1], 21, 0, 7); fill_stroke(c, Q('7A5646'), 9, ink)
+        c.save(); c.translate(524, -440); c.scale(.80, .80); dhead6(c, 0, 0, 62, mood=mood, look=look, young=1.0, talk=talk_); ink = inkk()
+        if wave > .02: h = (118 + 14 * math.sin(t * 9) * wave, lerp(120, -46, wave)); line(c, [(112, 130), h], 58, ink); line(c, [(112, 130), h], 38, Q('8E4A3C')); c.new_path(); c.arc(h[0], h[1], 33, 0, 7); fill_stroke(c, Q('B07A5E'), 10, ink); c.new_path(); c.arc(h[0] - 26, h[1] + 8, 13, 0, 7); fill_stroke(c, Q('B07A5E'), 8, ink)
         c.restore()
     return f
 def grain6(c, t, a=.10):
@@ -730,7 +740,7 @@ def s_thank(c, t, u, d):
         lake6(c, t, 'home6', hz=420, seed=3)
         with light_('home6'): dbust6(c, 960, 460, 225, t, mood='calm', look=(lerp(0, -.4, u / d), .1), talk=talk('d6', t) * .85, blink=1 if A('d6', 23) + .3 < t < A('d6', 23) + .42 else 0)
     vignette(c, .35)
-def s_notyou(c, t, u, d): twomorning(c, t, u, d, dict(mood='calm', look=(.8, 0), talk=.0, hands=((-1.6, 1.3), (1.6, 1.3)) if t > A('e3', 3) - .1 else ((-1.05, 3.2), (1.05, 3.2))), dict(mood='calm', look=(-.8, 0)), (1.05, 1.10))
+def s_notyou(c, t, u, d): twomorning(c, t, u, d, dict(mood='calm', look=(.8, 0), talk=.0, hands=((-1.9, 1.7), (1.9, 1.7)) if t > A('e3', 3) - .1 else ((-1.05, 3.2), (1.05, 3.2)), bends=(-1, 1) if t > A('e3', 3) - .1 else (1, -1)), dict(mood='calm', look=(-.8, 0)), (1.05, 1.10))
 def s_notyet(c, t, u, d):
     """Two words."""
     k = ease((t - S1('d7')) / .3)
@@ -742,13 +752,13 @@ def s_1987(c, t, u, d):
     """Forty years ago. The light waves first."""
     w1 = between(t, T87, TOTAL + 9, .35); w2 = between(t, T87B, TOTAL + 9, .30); z = lerp(1.0, 1.10, ease(u / d))
     with Look(c, lerp(900, 990, ease(u / d)), 540, z):
-        lake6(c, t, 'old6', hz=430, cover=1.0, seed=4); X, Y = 1470, 560; glow(c, X, Y - 90, 420, SUN, .30); kfar6(c, X, Y, 150, t, **wavefar(w1, math.sin((t - T87) * 7) * w1)); bliz6(c, t, .5, 1.0, .06, 'BFC4B4', layers=(1, 2))
-        with light_('old6', .92): oldtruck6(c, 640, 920, 1160, t, youngat(t, w2, (.9, -.2), 'shock' if t < T87B + .2 else 'smile'))
+        lake6(c, t, 'old6', hz=430, cover=1.0, seed=4); X, Y = 1590, 600; glow(c, X, Y - 120, 460, SUN, .30); kfar6(c, X, Y, 210, t, **wavefar(w1, math.sin((t - T87) * 7) * w1)); bliz6(c, t, .5, 1.0, .06, 'BFC4B4', layers=(1, 2))
+        with light_('old6', .92): oldtruck6(c, 560, 960, 1420, t, youngat(t, w2, (.9, -.2), 'shock' if t < T87B + .2 else 'smile'))
         bliz6(c, t, .8, 1.0, .06, 'BFC4B4', layers=(0, 1))
     grain6(c, t); vignette(c, .55); fade_in(c, u, .5, (.02, .03, .03)); fade_out(c, u, d, .9, (.02, .02, .05))
 
 SHOTS_C = [(S0('x1') - .10, s_solift), (A('x1', 13) - .06, s_looksup), (S0('x2') - .10, s_you), (A('x2', 5) - .06, s_ofyou), (S0('x3') - .10, s_onestep), (A('x3', 12) - .06, s_dooropens), (S0('x4') - .10, s_between), (A('x4', 18) - .06, s_dangerous), (S0('x5') - .10, s_goback), (A('x5', 7) - .06, s_fine), (A('x5', 13) - .06, s_headdown), (S0('x6') - .10, s_sleepy), (A('x6', 18) - .06, s_turnon), (A('x6', 23) - .06, s_headup), (S0('x7') - .12, s_core),
            (S0('y1') - .10, s_watch), (A('y1', 13) - .06, s_engine), (A('y1', 21) - .06, s_digs), (A('y1', 29) - .06, s_proud), (S0('y2') - .10, s_tinyguy), (A('y2', 9) - .06, s_abouttowave), (A('y2', 16) - .06, s_pointlan), (S0('y3') - .10, s_ribbon3), (A('y3', 9) - .06, s_next), (A('y3', 15) - .06, s_slides2), (A('y3', 29) - .06, s_asleep),
-           (S0('z1') - .10, s_freeze), (A('z1', 11) - .06, s_engineon), (A('z1', 21) - .06, s_smokestops), (S0('z2') - .10, s_buried), (A('z2', 6) - .06, s_co), (A('z2', 18) - .06, s_goes), (S0('z3') - .10, s_dontwait), (S0('z4') - .10, s_leaves), (A('z4', 12) - .06, s_letgo), (A('z4', 18) - .06, s_nothing), (A('z4', 22) - .06, s_edge), (S0('z5') - .10, s_prints2), (S1('z5') + .12, s_walkice), (STEPSZ[4] - .06, s_under), (S0('z6') - .14, s_dig2), (S0('z7') - .10, s_notwake), (A('z7', 5) - .06, s_hand), (A('z7', 15) - .06, s_remsnow), (S1('z7') - .30, s_ball), (T_THROW - .34, s_throw), (T_THUMP - .04, s_splat2), (S0('z9') - .10, s_wakes2), (A('z9', 13) - .06, s_outside), (A('z9', 29) - .08, s_lookdown), (S0('z10') - .10, s_hum1), (A('z10', 12) - .06, s_half), (S1('z10') + .10, s_duet), (H3 - .10, s_duet2),
+           (S0('z1') - .10, s_freeze), (A('z1', 11) - .06, s_key), (T_ENG + .42, s_engineon), (A('z1', 21) - .06, s_smokestops), (S0('z2') - .10, s_buried), (A('z2', 6) - .06, s_co), (A('z2', 18) - .06, s_goes), (S0('z3') - .10, s_dontwait), (S0('z4') - .10, s_leaves), (A('z4', 12) - .06, s_letgo), (A('z4', 18) - .06, s_nothing), (A('z4', 22) - .06, s_edge), (S0('z5') - .10, s_prints2), (S1('z5') + .12, s_walkice), (STEPSZ[4] - .06, s_under), (S0('z6') - .14, s_dig2), (S0('z7') - .10, s_notwake), (A('z7', 5) - .06, s_hand), (A('z7', 15) - .06, s_remsnow), (S1('z7') - .30, s_ball), (T_THROW - .34, s_throw), (T_THUMP - .04, s_splat2), (S0('z9') - .10, s_wakes2), (A('z9', 13) - .06, s_outside), (A('z9', 29) - .08, s_lookdown), (S0('z10') - .10, s_hum1), (A('z10', 12) - .06, s_half), (S1('z10') + .10, s_duet), (H3 - .10, s_duet2),
            (S0('m1') - .12, s_backsteps), (A('m1', 8) - .06, s_bestice), (A('m1', 20) - .06, s_neverfound), (S0('m2') - .10, s_plow2), (A('m2', 8) - .06, s_gotout), (A('m2', 17) - .06, s_points2), (S0('m3') - .10, s_drvlooks), (A('m3', 12) - .08, s_same), (A('m3', 14) - .06, s_quiet2), (S0('d4') - .08, s_nobody2), (S0('m4') - .10, s_off), (A('m4', 13) - .12, s_sub), (S0('m5') - .10, s_leaveswan), (A('m5', 10) - .06, s_swan7), (A('m5', 14) - .06, s_home), (A('m5', 20) - .06, s_knowswhen),
            (S0('e1') - .10, s_plowthere), (S0('d5') - .10, s_boots10), (S0('e2') - .10, s_dontsay), (S0('d6') - .10, s_forty), (A('d6', 9) - .06, s_memory), (A('d6', 17) - .06, s_thank), (S0('e3') - .10, s_notyou), (S0('d7') - .10, s_notyet), (CS87, s_1987)]

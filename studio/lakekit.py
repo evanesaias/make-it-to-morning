@@ -149,12 +149,20 @@ def lantern6(c, x, y, s, lit=1.0, t=0.0, swing=0.0, halo=1.0):
     f = lit * (.93 + .07 * noise(t * 1.6)); c.save(); c.translate(x, y); c.rotate(swing); c.scale(s, s)
     if f > .02 and halo > .01: glow(c, 0, .62, 2.6 * halo, SUN, .42 * f); glow(c, 0, .62, 1.05, SUN_L, .70 * f)
     lantern(c, 0, .80, 1.05, f); c.restore(); return x + math.sin(-swing) * s * .7, y + math.cos(swing) * s * .7
+def bfoot6(c, x, y, r, rot=0.0, k=1, wig=0.0, lit=None):
+    """A foot without anything on it, from the side, so that one sees it: heel, arch, five toes. x, y: the ankle; the sole is .40 r lower; k: -1 toes to the left."""
+    a = AMB[0] * .35 + .65 if lit is None else lit; ink = inkk(); q = mix((.05, .06, .2), mix(MOON, GOLD, SUNNY[0]), a); d = mix((.05, .06, .2), mix(MOON_S, GOLD_S, SUNNY[0]), a); c.save(); c.translate(x, y); c.rotate(rot); c.scale(r * k, r); c.set_line_join(cairo.LINE_JOIN_ROUND); lw = .13
+    c.new_path(); c.arc(1.38, .13 - .05 * max(0, math.sin(wig * 7)) * (wig > 0), .27, 0, 2 * math.pi); fill_stroke(c, q, lw, ink)
+    c.new_path(); c.move_to(-.34, -1.0); c.curve_to(-.38, -.50, -.66, -.16, -.62, .12); c.curve_to(-.58, .44, -.28, .42, -.06, .36); c.curve_to(.18, .28, .42, .28, .66, .38); c.curve_to(.90, .46, 1.20, .42, 1.22, .20); c.curve_to(1.20, -.06, .94, -.14, .74, -.24); c.curve_to(.50, -.38, .38, -.60, .34, -1.0); c.close_path(); fill_stroke(c, q, lw, ink)
+    c.save(); c.rectangle(-.29, -1.2, .58, .5); fillc(c, q); c.restore(); oval(c, .30, .20, .24, .09); fillc(c, d, .6); c.new_path(); c.arc(.02, -.36, .13, math.pi * .15, math.pi * 1.1); c.set_source_rgb(*mix(d, ink, .35)); c.set_line_width(.06); c.stroke()
+    for i, (tx, tr) in enumerate(((1.24, .185), (1.06, .170), (.89, .155), (.73, .140))): ty = .43 - tr - .05 * max(0, math.sin(wig * 7 + i * 1.3)) * (wig > 0); c.new_path(); c.arc(tx, ty, tr, 0, 2 * math.pi); fill_stroke(c, q, .10, ink)
+    c.restore()
 def _legs6(c, x, y, s, hip, feet, facing, lit, bare, far=None, fr=(0, 0), t=0.0):
     w = s * .050; ink = inkk()
     for i, (fx, fy) in enumerate(feet):
         if far is not None and i != far: continue
-        f = (x + fx * s, y + fy * s - s * .035); k = joint(*hip, *f, s * .165, s * .165, -facing); line(c, [hip, k, f], w * 1.75, ink); line(c, [hip, k, f], w * .95, Q('3A3F70'))
-        if bare: foot29(c, f[0], f[1] + s * .012, s * .062, fr[i], AMB[0] * .35 + .65, facing)
+        f = (x + fx * s, y + fy * s - s * .035); k = joint(*hip, *f, s * .165, s * .165, -facing); line(c, [hip, k, f], w * (1.75 if not bare else 1.55), ink); line(c, [hip, k, f], w * (.95 if not bare else .85), Q('3A3F70') if not bare else mix((.05, .06, .2), mix(MOON, GOLD, SUNNY[0]), AMB[0] * .35 + .65))
+        if bare: m = (lerp(k[0], f[0], .52), lerp(k[1], f[1], .52)); line(c, [hip, k, m], w * 1.85, ink); line(c, [hip, k, m], w * 1.10, Q('3A3F70')); bfoot6(c, f[0], f[1] + s * .010, s * .064, fr[i], facing)
         else: boot29(c, x + fx * s - facing * s * .004, y + fy * s + s * .012, s * .150, AMB[0] * .35 + .65, 1.0 if bare is None else 0.0, facing, fr[i], ('ribbon' if i else 'yellow') if bare is None else 'yellow', 0, t)
 def arm6(c, a, h, w, facing=1, col=COAT, bend=1, l=None, mit=EMBER):
     l = l or w * 2.7; e = joint(*a, *h, l, l, facing * bend); line(c, [a, e, h], w * 1.95, inkk()); line(c, [a, e, h], w * 1.20, Q(col)); c.new_path(); d = math.atan2(h[1] - e[1], h[0] - e[0]); c.save(); c.translate(*h); c.rotate(d); rr(c, -w * .55, -w * .62, w * .38, w * 1.24, w * .16); fill_stroke(c, Q(FURC), w * .26, inkk()); c.restore(); c.new_path(); c.arc(h[0], h[1], w * .74, 0, 2 * math.pi); fill_stroke(c, Q(mit), w * .36, inkk())
@@ -266,7 +274,7 @@ def swan6(c, x, y, s, n=7, t=0.0, who=None, snowy=.6, lan=None, lanlit=1.0, tilt
     ink = inkk(); c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s * facing, s); lw = .016; w_ = Q(col); sh = mix(w_, Q('8FA3D8'), .45); fs = lambda q, k=1.0: (c.set_line_join(cairo.LINE_JOIN_ROUND), fill_stroke(c, q, lw * k, ink)); lamp = None
     oval(c, 0, .012, .56, .035); fillc(c, ink, .22)
     c.new_path(); c.move_to(-.30, -.20); c.curve_to(-.36, -.44, -.30, -.54, -.20, -.55); c.curve_to(-.14, -.55, -.12, -.48, -.13, -.20); c.close_path(); fs(Q('3E6FC4')); heap6(c, -.30, -.15, -.545, .05 * snowy, 3)
-    if who: who(c)
+    if who: c.save(); c.rectangle(-2, -3, 4, 2.86); c.clip(); who(c); c.restore()
     # neck and head
     nk = [(.40, -.24), ((.56, -.36), (.27, -.58), (.34, -.80))]; P_ = bez(nk, 18); line(c, P_, .155, ink); line(c, P_, .122, w_); line(c, [(p[0] + .030, p[1]) for p in P_[2:]], .030, sh, .55); hx, hy = .365, -.855 + .008 * look
     c.new_path(); c.save(); c.translate(hx, hy); c.rotate(.10 + .06 * look); c.scale(1.18, .92); c.arc(0, 0, .098, 0, 2 * math.pi); c.restore(); fs(w_); line(c, P_[-3:], .118, w_)
@@ -278,7 +286,7 @@ def swan6(c, x, y, s, n=7, t=0.0, who=None, snowy=.6, lan=None, lanlit=1.0, tilt
     if lan: q = lantern6(c, hx + .205, hy + .085, .135, lanlit, t, lan if isinstance(lan, float) else .06 * math.sin(t * 2.7)); lamp = q
     curved(c, SW_HULL); fs(w_); c.save(); curved(c, SW_HULL); c.clip(); c.rectangle(-.6, -.075, 1.3, .1); fillc(c, sh, .55); c.restore()
     c.new_path(); c.move_to(.17, -.255); c.curve_to(.02, -.335, -.22, -.350, -.36, -.385); c.curve_to(-.46, -.41, -.54, -.45, -.60, -.50); c.curve_to(-.60, -.42, -.57, -.37, -.52, -.335); c.curve_to(-.53, -.29, -.49, -.245, -.44, -.235); c.curve_to(-.43, -.19, -.37, -.155, -.31, -.155); c.curve_to(-.28, -.115, -.20, -.095, -.14, -.110); c.curve_to(-.08, -.085, .04, -.095, .09, -.135); c.curve_to(.14, -.165, .17, -.21, .17, -.255); c.close_path(); fs(mix(w_, (1, 1, 1), .25)); [(c.new_path(), c.move_to(*a), c.curve_to(*b, *b, *d), c.set_source_rgb(*mix(ink, w_, .25)), c.set_line_width(lw * .6), c.set_line_cap(cairo.LINE_CAP_ROUND), c.stroke()) for a, b, d in (((-.50, -.335), (-.36, -.27), (-.20, -.255)), ((-.42, -.235), (-.28, -.20), (-.12, -.200)), ((-.29, -.155), (-.18, -.145), (-.04, -.155)))]
-    c.new_path(); c.arc(.235, -.150, .074, 0, 2 * math.pi); fs(Q('2B7FD0'), .75); text(c, str(n), .235, -.112, .108, Q(PAPER))
+    c.new_path(); c.arc(.235, -.150, .074, 0, 2 * math.pi); fs(Q('2B7FD0'), .75); c.save(); c.translate(.235, -.112); c.scale(1 if facing > 0 else -1, 1); text(c, str(n), 0, 0, .108, Q(PAPER)); c.restore()
     heap6(c, -.42, -.10, -.350, .050 * snowy, 5); heap6(c, .30, .47, -.345, .030 * snowy, 6)
     if front: front(c)
     if bowk > .02: c.save(); c.translate(.375, -.60); c.scale(.001, .001); bow(c, 0, 0, 120 * bowk, t, .8, max(.75, AMB[0])); c.restore()
@@ -523,7 +531,7 @@ def cracks6(c, x, y, R0, k, seed=1, n=8, flat=1.0, w=7.0, a=.95):
         an = 2 * math.pi * (i + R.uniform(-.3, .3)) / n; L_ = R0 * R.uniform(.5, 1.0); P_ = [(x, y)]; m = 7
         for j in range(1, m + 1): q = L_ * j / m; b = an + R.uniform(-.13, .13) + .10 * math.sin(j * 1.7 + i); P_.append((x + math.cos(b) * q, y + math.sin(b) * q * flat))
         e = clamp(k * 1.15 - .10 * (i % 3)) * m; j = int(e); Q_ = P_[:j + 1] + ([(lerp(P_[j][0], P_[j + 1][0], e - j), lerp(P_[j][1], P_[j + 1][1], e - j))] if j < m else [])
-        if len(Q_) > 1: line(c, Q_, w * 2.6, (1, 1, 1), .22 * a); line(c, Q_, w * (1 - .4 * R.random()), (1, 1, 1), a); [line(c, [Q_[z], (Q_[z][0] + math.cos(an + q_) * L_ * .16, Q_[z][1] + math.sin(an + q_) * L_ * .16 * flat)], w * .5, (1, 1, 1), a * .8) for z in range(2, len(Q_), 2) for q_ in [R.choice((-1, 1)) * R.uniform(.5, .9)]]
+        if len(Q_) > 1: line(c, Q_, w * 2.6, (1, 1, 1), .22 * a); line(c, Q_, w * (1 - .4 * R.random()), (1, 1, 1), a); [line(c, [Q_[z], (Q_[z][0] + math.cos(an + q_) * L_ * .12, Q_[z][1] + math.sin(an + q_) * L_ * .12 * flat)], w * .5, (1, 1, 1), a * .8) for z in range(2, len(Q_), 3) for q_ in [R.choice((-1, 1)) * R.uniform(.4, .8)]]
 def bprint6(c, x, y, s, rot=0.0, side=1, a=1.0, tod='day6', glow_=0.0, gold=0.0):
     """A bare footprint in snow, from above; toes up at rot 0. glow_: it lights up, when he remembers it."""
     P = OC[tod]; dk = mix(rgb(P['snow'][2]), rgb(P['tint']), .30); lt = mix(rgb(P['snow'][0]), (1, 1, 1), .5)
