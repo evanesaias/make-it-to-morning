@@ -375,3 +375,193 @@ def driver6(c, x, y, s, t=0.0, hands=None, feet=None, facing=1, young=0.0, prop=
     if young < .5: [(poly(c, [(x + k * s * .025, sh[1] - s * .05), (x + k * s * .125, sh[1] - s * .01), (x + k * s * .128, hip[1] + s * .10), (x + k * s * .012, hip[1] + s * .10)]), fill_stroke(c, Q('D8F03C'), w * .30, ink), c.rectangle(x + (s * .016 if k > 0 else -s * .124), sh[1] + s * .17, s * .108, s * .036), fillc(c, Q('E8ECF5'))) for k in (-1, 1)]
     if prop: prop(c, H_[1])
     arm6(c, (sh[0] + s * .115, sh[1] + s * .06), H_[1], w, 1, '35427E' if young < .5 else '7A3E34', mit='7A5646'); dhead6(c, x, sh[1] - r * .90, r, young=young, **face); return dict(head=(x, sh[1] - r * .90), r=r, hands=H_, shoulder=sh)
+
+# ---------------- the car, a year ago ----------------
+WIN6 = (500, 84, 1040, 580)
+def splat6(c, x, y, s, k=1.0, t=0.0, seed=2, drip=1.0):
+    """What a snowball leaves on a window. k: 0..1 it lands; drip: how far it has run down."""
+    if k <= .02: return
+    R = random.Random(seed); c.save(); c.translate(x, y); c.scale(k, k); wh = Q('FFFFFF', max(.8, AMB[0]))
+    for i in range(46):      # crumbs: many near, a few far out, no two alike
+        a = R.uniform(0, 2 * math.pi); q = R.random(); L_ = s * (.70 + 1.05 * q ** 1.8); z = s * (.16 - .11 * q) * R.uniform(.5, 1.25); oval(c, math.cos(a) * L_, math.sin(a) * L_ * .92, z * R.uniform(1.0, 1.9), z, a); fillc(c, wh, .95)
+    P_ = [(math.cos(2 * math.pi * i / 26) * s * R.uniform(.60, .92), math.sin(2 * math.pi * i / 26) * s * R.uniform(.58, .88)) for i in range(26)]; poly(c, P_); fillc(c, wh); soft(c, s * .1, s * .14, s * .55, s * .5, rgb('A9BCE8'), .55); [(oval(c, a * s, b * s, q * s, q * s), fillc(c, rgb('B9C8EC'), .7)) for a, b, q in ((-.25, -.2, .12), (.2, .1, .15), (-.1, .32, .09), (.32, -.28, .08))]
+    for i in range(5): xx = s * (-.5 + .25 * i); L_ = s * (.5 + .5 * R.random()) * drip; line(c, [(xx, s * .5), (xx, s * .55 + L_)], s * .07, wh, .8)
+    c.restore()
+def frost6(c, x, y, w, h, a, seed=3):
+    """Ice flowers that grow in from the corners of a window; at 1 one cannot see out any more."""
+    if a <= .01: return
+    c.save(); rr(c, x, y, w, h, 96); c.clip(); R = random.Random(seed)
+    if a > .5: c.set_source_rgba(.86, .93, 1, .92 * ease((a - .5) / .5)); c.paint()
+    for cx, cy in ((x, y), (x + w, y), (x, y + h), (x + w, y + h)):
+        g = cairo.RadialGradient(cx, cy, 0, cx, cy, 520 * a + 60); g.add_color_stop_rgba(0, .93, .97, 1, .95 * min(1, a * 1.3)); g.add_color_stop_rgba(.6, .85, .93, 1, .50 * a); g.add_color_stop_rgba(1, .8, .9, 1, 0); c.set_source(g); c.paint(); dx, dy = (1 if cx == x else -1), (1 if cy == y else -1)
+        for _ in range(11):
+            an = R.uniform(.06, 1.5); L_ = R.uniform(150, 520) * a; ex, ey = cx + dx * math.cos(an) * L_, cy + dy * math.sin(an) * L_; line(c, [(cx, cy), (ex, ey)], 4.5, (1, 1, 1), .85 * min(1, a * 1.4)); b = math.atan2(ey - cy, ex - cx)
+            for q in (.3, .45, .6, .75, .9): px, py = lerp(cx, ex, q), lerp(cy, ey, q); [line(c, [(px, py), (px + math.cos(b + k * .85) * L_ * .16 * (1.2 - q), py + math.sin(b + k * .85) * L_ * .16 * (1.2 - q))], 3, (1, 1, 1), .8 * min(1, a * 1.4)) for k in (-1, 1)]
+    c.restore()
+def bliz6(c, t, k=1.0, wind=1.0, haze=.0, col='AEBDD2', layers=(0, 1, 2), a=1.0):
+    """The storm in front of everything. The big flakes move on twos, like a drawn film, which also keeps the file small."""
+    if haze > .01:
+        for i in range(5): y = H * (.12 + .2 * i); x = ((t * (260 + 70 * i) * wind + i * 700) % 3800) - 900; soft(c, W - x, y, 900, 150, rgb(col), haze * (.35 + .12 * math.sin(i * 2.1)))
+        c.set_source_rgba(*rgb(col), haze * .30); c.paint()
+    t2 = math.floor(t * 15) / 15
+    if 0 in layers: snow(c, t2, .9 * wind, .5, .55 * a * k, (0,), 1.1)
+    if 1 in layers: snow(c, t2, 1.05 * wind, .55, .70 * a * k, (1,), 1.0)
+    if 2 in layers and k > .5: snow(c, t2, 1.0 * wind, .6, .45 * a * k, (2,), 1.0)
+def incar6(c, t, tod='year6', fr=.3, light=None, who=None, gap=0.0, warm=0.0, sn=1.0, splat=0.0, gifts=True, wheel=True, dark=0.0, clock_=None, vent=0.0, over=None, hz=330, dawn=0.0, out=None, drip=1.0, blow=0.0):
+    """Inside his car, looking across the driver's seat at the window. He sits at about (960, 500), r 150. light: (x, y, size) out there; fr: ice flowers; gap: how far the window is open; splat: a snowball has hit it; over(c): in front of him."""
+    m = lambda a, b: mix(rgb(a), rgb(b), warm); c.set_source_rgb(*m('1B1845', '4A2B4E')); c.paint(); x, y, w, h = WIN6; P = OC[tod]
+    def pane(x, y, w, h, r_, fr_, fx=0):
+        c.save(); rr(c, x, y, w, h, r_); c.clip(); c.save(); c.translate(0, 40); lake6(c, t, tod, hz=hz, px=fx, cover=1.0, seed=4); c.restore()
+        if out: out(c)
+        if light: far_light(c, light[0], light[1], light[2], t)
+        if sn > .01: c.save(); c.rectangle(x, y, w, h); c.clip(); t2 = math.floor(t * 15) / 15; snow(c, t2, .9, .6, .8 * sn, (0, 1), .85); c.restore()
+        g = cairo.LinearGradient(x, y, x + w, y + h); [g.add_color_stop_rgba(p, 1, 1, 1, a) for p, a in ((0, .12), (.32, .02), (.5, .08), (.72, 0))]; c.set_source(g); c.paint(); c.restore(); frost6(c, x, y, w, h, fr_, 3 + int(fx))
+    pane(-60, 130, 440, 470, 90, min(1, fr * 1.15 + .05), 300); rr(c, -60, 130, 440, 470, 90); c.set_source_rgb(*INK); c.set_line_width(34); c.stroke_preserve(); c.set_source_rgb(*m('3A3478', '7A4660')); c.set_line_width(13); c.stroke()
+    pane(x, y, w, h, 100, fr)
+    if splat > .02: c.save(); rr(c, x, y, w, h, 100); c.clip(); splat6(c, x + w * .70, y + h * .42, 118, splat, t, drip=drip); c.restore()
+    if gap > .5: c.save(); rr(c, x, y, w, h, 100); c.clip(); c.rectangle(x, y, w, gap); fillc(c, mix(rgb(P['sky'][0]), (1, 1, 1), .06)); c.rectangle(x, y + gap - 6, w, 9); fillc(c, (.92, .97, 1), .9); c.restore()
+    rr(c, x, y, w, h, 100); c.set_source_rgb(*INK); c.set_line_width(40); c.stroke_preserve(); c.set_source_rgb(*m('3A3478', '7A4660')); c.set_line_width(16); c.stroke()
+    c.rectangle(-10, y + h + 26, W + 20, H); fillc(c, m('2B2664', '5E3654')); c.rectangle(-10, y + h + 26, W + 20, 15); fillc(c, INK); rr(c, 1120, 800, 260, 60, 26); fill_stroke(c, m('3F3888', '7E4660'), 12); rr(c, 1330, 742, 96, 30, 14); fill_stroke(c, rgb('8E97C4'), 10)
+    if gifts: gift(c, 60, 640, 230, rgb('39A96B'), SUN); gift(c, 250, 740, 270, rgb('E9E2F5'), rgb('F0283C'), bow=1 if gifts != 'open' else .02)
+    rr(c, 735, 470, 450, 1100, 120); fill_stroke(c, m('4A4396', '8E4F68'), 20); rr(c, 820, 352, 280, 190, 66); fill_stroke(c, m('544CA6', '9A5870'), 20)
+    if who: who(c)
+    if wheel:
+        c.save(); c.translate(1700, 960); c.scale(.62, 1); [(c.new_path(), c.arc(0, 0, 268, 0, 2 * math.pi), c.set_source_rgb(*q), c.set_line_width(ww), c.stroke()) for ww, q in ((70, INK), (42, m('5A53B0', 'A8607A')))]; c.restore(); rr(c, 1640, 900, 180, 110, 40); fill_stroke(c, m('453E90', '8E4F68'), 16)
+        c.new_path(); c.move_to(1590, H + 10); c.curve_to(1600, 800, 1700, 690, 1930, 670); c.line_to(1930, H + 10); c.close_path(); c.set_source_rgba(*INK, .0); c.fill()
+    if clock_: rr(c, 1626, 668, 236, 100, 26); fill_stroke(c, INK, 9, m('3A3478', '7A4660')); text(c, clock_, 1744, 740, 74, rgb('6FE7D8'))
+    if over: over(c)
+    if dark > .01: c.set_source_rgba(.02, .02, .08, dark); c.paint()
+def splitdoor6(c, x, y, s, t=0.0, tod='year6', who=None, below=None, open_=1.0, fr=.6, snowy=1.0, lit=0.0, seed=1):
+    """The driver's door from outside, very big. x, y: the lower left corner of the door; s: its width. who(c): the one inside, at the window (his head at about (.52, -1.12)); below(c): who sits in front of the door; open_: how far the window is down. All in units of s."""
+    ink = inkk(); c.save(); c.translate(x, y); c.scale(s, s); lw = .022; T_ = Q(TEAL); D_ = mix(T_, ink, .28)
+    c.rectangle(-1.6, -.95, 4.2, .80); fill_stroke(c, T_, lw, ink); c.rectangle(-1.6, -.34, 4.2, .22); fillc(c, D_); line(c, [(-1.6, -.34), (2.6, -.34)], .010, ink)
+    poly(c, [(-1.6, -1.72), (.90, -1.72), (1.28, -.95), (-1.6, -.95)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, T_, lw, ink)
+    WP = [(-.02, -.98), (-.02, -1.60), (.84, -1.60), (1.13, -.98)]; poly(c, WP); fill_stroke(c, mix(rgb('1B1845'), Q('4A3A6E'), .4), lw, ink); c.save(); poly(c, WP); c.clip(); rr(c, -.22, -1.30, .52, .8, .10); fill_stroke(c, mix(rgb('3A347E'), ink, .1), lw * .8, ink)
+    if lit > .01: glow(c, .5, -1.25, .9, SUN, .35 * lit)
+    c.restore(); c.save(); c.rectangle(-3, -4, 8, 3.02); c.clip(); (who(c) if who else None); c.restore()
+    if open_ < .97: c.save(); poly(c, WP); c.clip(); yy = lerp(-1.62, -.97, open_); c.rectangle(-.1, yy, 1.4, 2); fillc(c, Q('BFD6F4'), .30 + .60 * fr); c.rectangle(-.1, yy, 1.4, .014); fillc(c, (1, 1, 1), .9); c.restore()
+    c.new_path(); c.move_to(-.02, -.98); c.line_to(-.02, -1.60); c.line_to(.84, -1.60); c.line_to(1.13, -.98); c.set_source_rgb(*ink); c.set_line_width(lw * 1.2); c.stroke(); line(c, [(-.10, -.985), (1.22, -.985)], lw * 1.7, ink); line(c, [(-.10, -.985), (1.22, -.985)], lw * .7, mix(T_, (1, 1, 1), .25))
+    [line(c, P_, .016, ink) for P_ in ([(-.10, -1.70), (-.10, -.15)], [(1.26, -.95), (1.26, -.15)])]; rr(c, -.02, -.84, .20, .055, .02); fill_stroke(c, mix(D_, ink, .3), lw * .7, ink); rr(c, .02, -.832, .13, .022, .01); fillc(c, Q('C9D0EE'))
+    poly(c, [(-1.3, -.98), (-1.3, -1.56), (-.22, -1.60), (-.22, -.98)]); fill_stroke(c, mix(rgb('1B1845'), Q('4A3A6E'), .3), lw, ink); c.save(); poly(c, [(-1.3, -.98), (-1.3, -1.56), (-.22, -1.60), (-.22, -.98)]); c.clip(); c.set_source_rgba(*Q('DCE9FF'), .55 * fr); c.paint(); c.restore()
+    if snowy > .02: heap6(c, -1.6, .92, -1.715, .16 * snowy, 51, None, lw); heap6(c, 1.0, 2.6, -.955, .10 * snowy, 52, None, lw)
+    c.rectangle(-1.6, -.15, 4.2, .10); fill_stroke(c, mix(D_, ink, .45), lw, ink)
+    if below: below(c)
+    c.restore()
+def pipe6(c, t, cover=0.0, smoke_=1.0, tod='year6', shake_=1.0, dig=0.0, sn=1.0, hands=None, front=None, red=1.0):
+    """The back of his car and the tailpipe, very near. cover: 0 the pipe is free, 1 it is under the snow; smoke_: how much comes out."""
+    lake6(c, t, tod, hz=330, cover=1.0, seed=4); P = OC[tod]; sh = shake_ * 2.2 * math.sin(t * 61)
+    with light_(tod, .80):
+        ink = inkk(); T_ = Q(TEAL); c.save(); c.translate(sh, sh * .6)
+        rr(c, 560, -260, 1700, 950, 130); fill_stroke(c, T_, 20, ink); rr(c, 700, -200, 1500, 400, 90); fill_stroke(c, mix(rgb('1B2154'), ink, .2), 20, ink); rr(c, 610, 340, 130, 220, 36); fill_stroke(c, Q('E8354A', 1), 17, ink); glow(c, 675, 450, 260, rgb('FF4A4A'), .50 * red); rr(c, 1010, 390, 470, 190, 28); fill_stroke(c, Q(PAPER), 16, ink); text(c, 'BRRR 47', 1245, 520, 104, INK)
+        rr(c, 480, 630, 1600, 130, 50); fill_stroke(c, mix(T_, ink, .5), 20, ink); heap6(c, 640, 1980, -190, 130, 61, None, 16); heap6(c, 520, 2000, 632, 46, 62, None, 13)
+        for i in range(16):
+            v = (t * .62 + i / 16) % 1; a = smoke_ * .60 * (1 - v) * min(1, v * 7)
+            if a > .01: puff(c, 800 - 640 * v + 26 * math.sin(i * 2.1 + t), 838 - 250 * v * v - 30 * v + 34 * math.sin(i * 1.7), 24 + 96 * v, mix(Q('E6ECF8'), rgb(P['sky'][3]), .25), a)
+        c.new_path(); c.arc(812, 832, 62, 0, 2 * math.pi); fill_stroke(c, Q('C4CBE6'), 18, ink); c.new_path(); c.arc(812, 832, 38, 0, 2 * math.pi); fillc(c, ink); rr(c, 812, 770, 420, 122, 30); c.save(); c.rectangle(850, 760, 900, 140); c.clip(); rr(c, 700, 772, 700, 120, 30); fill_stroke(c, Q('A9B2D2'), 17, ink); c.restore(); c.restore()
+        if hands: hands(c)
+        yy = lerp(1010, 720, cover); wh = Q('F6F9FF'); T2 = [(x, yy + 36 * math.sin(x * .0045 + 1) + 16 * math.sin(x * .013) + (190 * math.exp(-((x - 780) / 190.0) ** 2) * dig)) for x in range(-20, W + 41, 20)]; poly(c, T2 + [(W + 40, H + 40), (-20, H + 40)]); grad(c, 0, yy - 40, 0, H + 60, ((0, wh), (.35, mix(wh, rgb(P['snow'][1]), .45)), (1, rgb(P['snow'][1])))); c.fill(); line(c, T2, 15, ink); line(c, [(x, y + 15) for x, y in T2], 9, (1, 1, 1), .55)
+        if front: front(c)
+    if sn > .01: bliz6(c, t, .8 * sn, 1.0, .14 * sn)
+def co6(c, x, y, s, a):
+    for dx, r, col, ch in ((-.62, .74, rgb('3B4066'), 'C'), (.66, .86, rgb('E8354A'), 'O')): c.new_path(); c.arc(x + dx * s, y, r * s, 0, 2 * math.pi); fillc(c, INK, a); c.new_path(); c.arc(x + dx * s, y, r * s - s * .16, 0, 2 * math.pi); fillc(c, col, a); c.select_font_face('Lilita One'); c.set_font_size(s * .95); c.set_source_rgba(1, 1, 1, a); c.move_to(x + dx * s - s * .27, y + s * .33); c.show_text(ch)
+def road6(c, x, y, s, t=0.0, tod='year6', lights=0.0, hazard=0.0, ribbon=None, bury=.35, cover=.8, driver=None, shade=.14, body=TEAL, ground=None, door=0.0):
+    """His car on the snowy road, from the side; the same drawing as in Night 1. Returns nothing. door: his door stands open."""
+    P = OC[tod]; car(c, x, y, s, lights=lights, cabin=.10 + .25 * lights, cover=cover, bury=bury, hazard=hazard, ribbon=ribbon, t=t, driver=driver, shade=shade, ground=ground or mix(rgb(P['snow'][0]), rgb(P['snow'][1]), .35), body=body)
+    if door > .02:      # it opens toward us: a second panel in front
+        k = s / 1000; c.save(); c.translate(x - s / 2, y); c.scale(k, k); w_ = 270 * door; poly(c, [(632, -322), (632 + w_ * .55, -352), (632 + w_ * .55, -96), (632, -112)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, mix(body, INK, shade + .05), 15); poly(c, [(632 + w_ * .06, -326), (610 + w_ * .10, -424), (590 + w_ * .55, -452), (632 + w_ * .50, -350)]); fill_stroke(c, rgb('2A3570'), 12); c.restore()
+
+# ---------------- the lake cut open, and from below ----------------
+def icebot6(x, x0=520, x1=1480, a=132, b=44): return lerp(a, b, ease((x - x0) / (x1 - x0)))      # how thick the ice is at x, in pixels: 22 to an inch
+def cut6(c, t, tod='day6', y=560, thick=icebot6, back=None, on=None, creek=1.0, cover=0.0, x0=-40, x1=W + 40, white=None, water=1.0, bed=True, hz=250, holes=(), crack=0.0, fish=True, light=.95, under=None):
+    """The lake from the side, cut open. y: the top of the ice; thick(x): how thick it is there; on(c): who stands on it; creek: moving water that comes in from the right; holes: [(x, how deep)] drilled; white: (x0, x1, h) a layer of white ice on top."""
+    P = OC[tod]; lake6(c, t, tod, hz=hz, cover=max(cover, .55)); k = P['k']; day = k > .9
+    if back: back(c)
+    top = [(x, y + 2 * math.sin(x * .02)) for x in range(x0, x1 + 21, 20)]; bot = [(x, y + thick(x) + 5 * math.sin(x * .017 + 1) + 3 * math.sin(x * .05)) for x in range(x0, x1 + 21, 20)]
+    W0_, W1_, W2_ = (('2E8FB4', '15628E', '0A3560') if day else ('1C5A84', '0E3560', '061A38')); poly(c, bot + [(x1 + 20, H + 40), (x0, H + 40)]); grad(c, 0, y + 60, 0, H, ((0, W0_), (.4, W1_), (1, W2_))); c.fill()
+    R = random.Random(6)
+    for i in range(9): x = lerp(80, W - 60, i / 8) + 30 * math.sin(i * 3); c.new_path(); c.move_to(x, y + thick(x)); c.line_to(x + 70, y + thick(x)); c.line_to(x - 60, H); c.line_to(x - 240, H); c.close_path(); fillc(c, (.75, .95, 1), .05 + .02 * math.sin(t * .9 + i))
+    if bed: c.new_path(); c.move_to(x0, H - 60); c.curve_to(500, H - 40, 900, H - 80, 1250, H - 150); c.curve_to(1500, H - 220, 1700, H - 330, x1 + 40, H - 400); c.line_to(x1 + 40, H + 40); c.line_to(x0, H + 40); c.close_path(); fillc(c, mix(rgb('6A5A62'), rgb(W2_), .55)); [(oval(c, x, H - 40 - max(0, (x - 1000)) * .30 + R.uniform(0, 60), R.uniform(12, 34), R.uniform(8, 18)), fillc(c, mix(rgb('8A7A80'), rgb(W2_), .5))) for x in [R.uniform(0, W) for _ in range(30)]]
+    if creek > .01:
+        for i in range(30): v = (t * .42 * R.uniform(.7, 1.3) + R.random()) % 1; x = lerp(W + 60, 1020, v) ; yy = y + 88 + 230 * R.random() + 40 * math.sin(v * 5 + i); L_ = R.uniform(70, 170); line(c, [(x, yy), (x - L_ * .5, yy + 9 * math.sin(i + t * 3)), (x - L_, yy + 4)], 6, (.80, .97, 1), .60 * creek * math.sin(math.pi * v))
+    if under: under(c)
+    if fish: fx = 420 + 120 * math.sin(t * .5); fishy6(c, fx, H - 150 + 14 * math.sin(t * 1.3), 62, t, 1 if math.cos(t * .5) > 0 else -1)
+    poly(c, top + bot[::-1]); g = cairo.LinearGradient(0, y, 0, y + 140); a_, b_ = ((rgb('E8FAFF'), rgb('8FD0E6')) if day else (rgb('BFE4F6'), rgb('4C8CB4'))); g.add_color_stop_rgb(0, *a_); g.add_color_stop_rgb(1, *b_); c.set_source(g); c.fill(); c.save(); poly(c, top + bot[::-1]); c.clip()
+    for i in range(26): x = R.uniform(x0, x1); line(c, [(x, y + R.uniform(8, 60)), (x + R.uniform(20, 60), y + R.uniform(8, 80))], 4, (1, 1, 1), .40)
+    if white: a, b, h_ = white; c.rectangle(a, y - 4, b - a, h_); fillc(c, 'F4F8FC'); [(c.new_path(), c.arc(R.uniform(a, b), y + R.uniform(4, h_ - 4), R.uniform(3, 9), 0, 2 * math.pi), c.set_source_rgba(*rgb('9DB8CE'), .9), c.set_line_width(2.5), c.stroke()) for _ in range(int((b - a) / 9))]
+    for hx, dp in holes: c.rectangle(hx - 15, y - 6, 30, (thick(hx) + 14) * dp); fillc(c, mix(rgb(W0_), INK, .25)); line(c, [(hx - 15, y - 4), (hx - 15, y + thick(hx) * dp)], 4, INK, .55); line(c, [(hx + 15, y - 4), (hx + 15, y + thick(hx) * dp)], 4, INK, .55)
+    if crack > .01: RR = random.Random(9); [line(c, [(1180 + i * 60, y), (1180 + i * 60 + RR.uniform(-30, 30), y + thick(1200) * .5), (1180 + i * 60 + RR.uniform(-40, 40), y + thick(1200) * 1.05 * crack)], 5, (1, 1, 1), .9 * crack) for i in range(6)]
+    c.restore(); line(c, top, 9, INK); line(c, bot, 7, INK, .85); s_ = rgb(P['snow'][0])
+    for i in range(16): x = R.uniform(x0, x1); q = R.uniform(60, 220); heap6(c, x, x + q, y + 1, R.uniform(8, 20), i + 70, s_)
+    if on: on(c)
+def fishy6(c, x, y, s, t=0.0, face=1, look=(0, 0), wide=0.0):
+    """Somebody who lives down there."""
+    c.save(); c.translate(x, y); c.scale(s * face, s); w = .16 * math.sin(t * 6); poly(c, [(-.95, 0), (-1.5, -.42 + w), (-1.38, w * .6), (-1.5, .42 + w)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, rgb('E8A13A'), .10); oval(c, 0, 0, 1.05, .52); fill_stroke(c, rgb('F3B650'), .10); c.new_path(); c.move_to(-.25, -.46); c.curve_to(-.1, -.86, .25, -.80, .32, -.46); fill_stroke(c, rgb('E8A13A'), .09); [line(c, [(-.5 + .3 * i, -.30), (-.42 + .3 * i, 0), (-.5 + .3 * i, .30)], .06, rgb('C97F28')) for i in range(3)]
+    r_ = .20 + .07 * wide; c.new_path(); c.arc(.58, -.12, r_, 0, 2 * math.pi); fill_stroke(c, (1, 1, 1), .07); c.new_path(); c.arc(.58 + look[0] * .07, -.12 + look[1] * .08, .09, 0, 2 * math.pi); fillc(c, INK); (oval(c, .98, .10, .07, .10), fillc(c, INK)) if wide > .3 else line(c, [(.80, .16), (.98, .12)], .07, INK); c.restore()
+def underice6(c, t, steps=(), glow_=(960, 330), crack=(), fish=(1420, 800), a=1.0, tod='mid6'):
+    """From under the ice: a bright ceiling, two bare feet on it, and the light of his own head. steps: [(x, y, rot, side, strength)] where a foot stands; crack: [(x, y, k, seed)]."""
+    grad(c, 0, 0, 0, H, ((0, '5FA3CC'), (.30, '2E6A9C'), (.62, '123A66'), (1, '04122C'))); c.paint(); R = random.Random(12)
+    for i in range(14): x, y = R.uniform(-100, W + 100), R.uniform(-40, 520); soft(c, x, y, R.uniform(160, 420), R.uniform(40, 110), rgb('A9DCF4'), R.uniform(.10, .28), R.uniform(-.3, .3))
+    glow(c, glow_[0], glow_[1], 760, rgb('CFE2FF'), .62 * a); glow(c, glow_[0], glow_[1], 300, rgb('F0F6FF'), .60 * a)
+    for i in range(12): v = i / 12; crackline(c, R, R.uniform(-100, W), 40 + 620 * v, .2 + .7 * (1 - v), 8, (1, 1, 1), .16)
+    for i in range(26): x, y = R.uniform(0, W), R.uniform(20, 640); c.new_path(); c.arc(x, y, R.uniform(5, 26), 0, 2 * math.pi); c.set_source_rgba(1, 1, 1, .16); c.set_line_width(4); c.stroke()
+    for x, y, k, sd in crack:
+        if k > .02: cracks6(c, x, y, 420, k, sd)
+    for x, y, rot, side, k in steps:
+        if k > .02: c.save(); c.translate(x, y); c.rotate(rot); c.scale(side, 1); soft(c, 0, 10, 130 * k, 170 * k, (1, 1, 1), .75 * k); sole6(c, 0, 0, 150, k); c.restore()
+    for i in range(16): v = (t * .16 * R.uniform(.7, 1.4) + R.random()) % 1; c.new_path(); c.arc(R.uniform(100, W - 100) + 14 * math.sin(t * 2 + i), lerp(H + 20, 260, v), R.uniform(4, 11), 0, 2 * math.pi); c.set_source_rgba(.85, .96, 1, .55 * math.sin(math.pi * v)); c.set_line_width(3.5); c.stroke()
+    if fish: fishy6(c, fish[0], fish[1], 92, t, -1, (-.6, -1), 1.0)
+def sole6(c, x, y, s, a=1.0):
+    """The sole of a bare foot, pressed flat against ice."""
+    c.save(); c.translate(x, y); c.scale(s, s); q = mix(rgb('8FC0E4'), MOON, .75); c.new_path(); c.move_to(-.05, .62); c.curve_to(-.26, .62, -.27, .30, -.19, .08); c.curve_to(-.14, -.08, -.29, -.18, -.27, -.34); c.curve_to(-.23, -.54, .22, -.54, .27, -.30); c.curve_to(.30, -.08, .14, .02, .17, .28); c.curve_to(.20, .52, .12, .62, -.05, .62); c.close_path(); c.set_source_rgba(*q, a); c.fill_preserve(); c.set_source_rgba(*INK, .75 * a); c.set_line_width(.035); c.stroke()
+    for dx, dy, r in ((-.21, -.63, .105), (-.045, -.69, .080), (.085, -.665, .072), (.195, -.605, .064), (.28, -.51, .056)): c.new_path(); c.arc(dx, dy, r, 0, 2 * math.pi); c.set_source_rgba(*q, a); c.fill_preserve(); c.set_source_rgba(*INK, .75 * a); c.set_line_width(.032); c.stroke()
+    c.restore()
+def cracks6(c, x, y, R0, k, seed=1, n=8, flat=1.0, w=7.0, a=.95):
+    """White cracks that run out from one point. flat: 1 from above or below, .3 lying in front of us."""
+    if k <= 0: return
+    R = random.Random(seed)
+    for i in range(n):
+        an = 2 * math.pi * (i + R.uniform(-.3, .3)) / n; L_ = R0 * R.uniform(.5, 1.0); P_ = [(x, y)]; m = 7
+        for j in range(1, m + 1): q = L_ * j / m; b = an + R.uniform(-.30, .30); P_.append((x + math.cos(b) * q, y + math.sin(b) * q * flat))
+        e = clamp(k * 1.15 - .10 * (i % 3)) * m; j = int(e); Q_ = P_[:j + 1] + ([(lerp(P_[j][0], P_[j + 1][0], e - j), lerp(P_[j][1], P_[j + 1][1], e - j))] if j < m else [])
+        if len(Q_) > 1: line(c, Q_, w * 2.6, (1, 1, 1), .22 * a); line(c, Q_, w * (1 - .4 * R.random()), (1, 1, 1), a); [line(c, [Q_[z], (Q_[z][0] + R.uniform(-60, 60), Q_[z][1] + R.uniform(-60, 60) * flat)], w * .5, (1, 1, 1), a * .8) for z in range(2, len(Q_), 2)]
+def bprint6(c, x, y, s, rot=0.0, side=1, a=1.0, tod='day6', glow_=0.0, gold=0.0):
+    """A bare footprint in snow, from above; toes up at rot 0. glow_: it lights up, when he remembers it."""
+    P = OC[tod]; dk = mix(rgb(P['snow'][2]), rgb(P['tint']), .30); lt = mix(rgb(P['snow'][0]), (1, 1, 1), .5)
+    if glow_ > .01: glow(c, x, y, s * 1.5, SUN if gold else rgb('CFE4FF'), .75 * glow_)
+    def shp(dx, dy, col, al):
+        c.save(); c.translate(x, y); c.rotate(rot); c.scale(s * side, s); c.translate(dx, dy); c.new_path(); c.move_to(-.04, .50); c.curve_to(-.21, .50, -.21, .24, -.14, .06); c.curve_to(-.10, -.06, -.23, -.14, -.21, -.27); c.curve_to(-.18, -.43, .17, -.43, .21, -.24); c.curve_to(.24, -.06, .11, .02, .14, .22); c.curve_to(.16, .42, .09, .50, -.04, .50); c.close_path(); [(c.new_sub_path(), c.arc(a_, b_, r_, 0, 2 * math.pi)) for a_, b_, r_ in ((-.165, -.500, .082), (-.035, -.548, .062), (.067, -.528, .056), (.152, -.480, .050), (.218, -.405, .044))]; fillc(c, col, al); c.restore()
+    shp(.04, .05, lt, .85 * a); shp(0, 0, mix(dk, SUN_L if gold else (1, 1, 1), .75 * glow_), .92 * a); shp(-.022, -.030, mix(mix(dk, INK, .30), SUN if gold else (1, 1, 1), .8 * glow_), .55 * a)
+def trail6(c, P_, n=40, s0=14, s1=90, upto=1.0, a=1.0, tod='day6', persp=True, skip=0, glow_=None, y0=430, y1=1080, gap=.34, gold=0.0):
+    """A line of bare footprints along the points P_ (from the first one to the last). Their size goes with how near they are: s0 at y0, s1 at y1."""
+    D = [0]; [D.append(D[-1] + math.dist(p, q)) for p, q in zip(P_, P_[1:])]; pos = 0.0; i = 0; out = []
+    def pt(d):
+        for j in range(1, len(P_)):
+            if d <= D[j]: v = (d - D[j - 1]) / max(1e-6, D[j] - D[j - 1]); p, q = P_[j - 1], P_[j]; return lerp(p[0], q[0], v), lerp(p[1], q[1], v), math.atan2(q[1] - p[1], q[0] - p[0])
+        return (*P_[-1], math.atan2(P_[-1][1] - P_[-2][1], P_[-1][0] - P_[-2][0]))
+    while pos < D[-1] * upto and i < 200:
+        x, y, an = pt(pos); s = lerp(s0, s1, clamp((y - y0) / (y1 - y0))) if persp else s1; side = 1 if i % 2 else -1; dx, dy = -math.sin(an) * s * gap * side, math.cos(an) * s * gap * side
+        if i >= skip: out.append((x + dx, y + dy * (.45 if persp else 1), s, an + math.pi / 2, side, pos / D[-1]))
+        pos += s * (.82 if not persp else .74); i += 1
+    for x, y, s, r_, sd, v in out:
+        c.save()
+        if persp: c.translate(x, y); c.scale(1, .52); c.translate(-x, -y)
+        bprint6(c, x, y, s, r_, sd, a, tod, glow_(v) if glow_ else 0, gold); c.restore()
+    return out
+def tag6(c, x, y, s, words, k=1.0, col=PAPER, ink=INK, bg=None, rot=0.0, size=46):
+    """A label that pops in."""
+    if k <= .02: return
+    w = tw(words, size) + 56; c.save(); c.translate(x, y); c.rotate(rot); c.scale(k * s, k * s); rr(c, -w / 2, -size * .78, w, size * 1.56, size * .5); fill_stroke(c, bg or ink, 7, PAPER if not bg else ink); text(c, words, 0, size * .34, size, col); c.restore()
+def top6(c, t, tod='day6', cover=0.0, dx=0.0, dy=0.0, seed=2, ring=None):
+    """The ice from straight above. cover: 1 only snow; ring: (x, y, r) a round patch of fresh snow."""
+    P = OC[tod]
+    def draw(q):
+        R = random.Random(seed); g = [mix(rgb(a), rgb(b), clamp(cover)) for a, b in zip(P['ice'], P['snow'])]; r = cairo.RadialGradient(1300, 700, 100, 1300, 700, 1700); r.add_color_stop_rgb(0, *mix(g[1], g[0], .35)); r.add_color_stop_rgb(1, *mix(g[1], g[2], .75)); q.set_source(r); q.paint()
+        for i in range(46): soft(q, R.uniform(0, 2600), R.uniform(0, 1500), R.uniform(120, 460), R.uniform(60, 200), rgb(P['ice'][0]), R.uniform(.05, .20) * (1 - cover * .6), R.uniform(0, 3))
+        for i in range(int(17 * (1 - cover))): x, y, an = R.uniform(0, 2600), R.uniform(0, 1500), R.uniform(0, 6.3); cracks6(q, x, y, R.uniform(200, 640), 1, i, R.choice((2, 3, 4)), 1, 3.5, .30)
+        for i in range(120): q.new_path(); q.arc(R.uniform(0, 2600), R.uniform(0, 1500), R.uniform(3, 15), 0, 2 * math.pi); q.set_source_rgba(1, 1, 1, .22 * (1 - .7 * cover)); q.set_line_width(2.4); q.stroke()
+        for i in range(int(26 + 60 * cover)): x, y, L_ = R.uniform(-100, 2600), R.uniform(0, 1500), R.uniform(120, 420); q.new_path(); q.move_to(x, y); q.curve_to(x + L_ * .3, y - 26, x + L_ * .7, y - 22, x + L_, y); q.curve_to(x + L_ * .7, y - 8, x + L_ * .3, y - 8, x, y); q.close_path(); fillc(q, mix(rgb(P['snow'][0]), (1, 1, 1), .4), .22 if P['k'] < .9 else .5)
+    s = once(('top6', tod, round(cover, 2), seed), 2600, 1500, draw, False); c.set_source_surface(s, -340 - dx, -210 - dy); c.get_source().set_extend(cairo.EXTEND_PAD); c.paint()
+    if ring:
+        x, y, r = ring; R = random.Random(8); s0, s1 = mix(rgb(P['snow'][0]), (1, 1, 1), .45), rgb(P['snow'][1])
+        for j, (k, a) in enumerate(((1.12, .30), (1.05, .55), (1.0, 1))): c.new_path(); [c.line_to(x + math.cos(2 * math.pi * i / 60) * r * k * (1 + .025 * math.sin(i * 1.7 + j) + .02 * math.sin(i * .9)), y + math.sin(2 * math.pi * i / 60) * r * k * (1 + .025 * math.sin(i * 1.7 + j) + .02 * math.sin(i * .9))) for i in range(60)]; c.close_path(); fillc(c, s0, a)
+        soft(c, x - r * .2, y - r * .25, r * .8, r * .7, (1, 1, 1), .6); [(c.new_path(), c.arc(x, y, r * q, a, a + R.uniform(.5, 1.5)), c.set_source_rgba(*s1, .55), c.set_line_width(R.uniform(4, 10)), c.set_line_cap(cairo.LINE_CAP_ROUND), c.stroke()) for q, a in [(R.uniform(.25, .95), R.uniform(0, 6.3)) for _ in range(22)]]

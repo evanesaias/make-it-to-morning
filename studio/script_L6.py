@@ -20,13 +20,12 @@ LINES = [
  ('n4d',   N, "You asked the driver who lives out there. [.3] And he went very quiet."),
  ('d1',    D, "Nobody. [.35] That's the lake."),
  ('n4e',   N, "And then you saw the footprints. They came from the light, across the ice, and they stopped at your window. [.35] No boots. [.25] Just bare feet."),
- ('n4f',   N, "You've been thinking about those feet for a year."),
- ('n4g',   N, "So now you're back, and you live in an ice cream stand. It was cheap. It's January. [.3] There's a beach, a lifeguard chair, and a row of swans, numbered one to seven. [.3] There are eight swans."),
+ ('n4g',   N, "So a year later, you're back, to find out who that was. You live in an ice cream stand. It was cheap. It's January. [.3] There's a beach, a lifeguard chair, and a row of swans, numbered one to seven. [.3] There are eight swans."),
  ('n4h',   N, "The plow driver stops by. He remembers you. He looks at your boots, for a very long time."),
  ('d2',    D, "What size are those?"),
  ('n4i',   N, "Ten. [.2] Why?"),
  ('d3',    D, "Just asking."),
- ('n4j',   N, "{9:47.|Nine forty seven.} That's when your car died. You look out over the lake. No houses. No road. [.2] Nobody. [.5] And then, there it is."),
+ ('n4j',   N, "{9:47.|Nine forty seven.} That's when your car died. You look out over the lake. No houses. No lights. [.2] Nobody. [.5] And then, there it is."),
  ('n4k',   N, "Right in the middle. And it's snowing on it. [.5] It isn't snowing here. [.35] It's only snowing there."),
 
  ('n3a',   N, "Night three. [.2] First, you go out and look. And you do it right. You tell the driver where you're going, and when you'll be back. You wear a life jacket. And you keep checking how thick the ice is."),
@@ -46,7 +45,7 @@ LINES = [
 
  ('n1a',   N, "Night one."),
  ('n1b',   N, "Wind, over {thirty-five|thirty five} miles an hour. You can't see a quarter of a mile. And it won't stop for at least three hours. That's what makes it a blizzard."),
- ('n1c',   N, "The road's closed. The power's out. The plow can't come until sunrise. [.2] But you're fine. You've got blankets, and forty gallons of vanilla. You're not going anywhere."),
+ ('n1c',   N, "The road's closed. The plow can't come until sunrise. [.2] But you're fine. You've got blankets, and forty gallons of vanilla. You're not going anywhere."),
  ('n1d',   N, "You look for the light. [1.0] There's no light. [.6] But there's a car."),
  ('n1e',   N, "Over there, on the road, with its lights blinking. There are Christmas presents on the back seat. [.4] You know that car. It's parked right behind you. [.6] It's also over there."),
  ('n1f',   N, "You call {911.|nine one one.}"),
@@ -90,7 +89,7 @@ LINES = [
  ('z9',    H, "He wakes up. He turns off the engine, and he opens the window. And the first thing he looks for, is the light. [.5] It's right where he left it. [.6] He never looks down."),
  ('z10',   H, "And then he starts to hum, so he won't fall asleep again. [4.0] It's only half a song. [.35] It always was."),
 
- ('m1',    N, "You go back the way you came. Backwards. In your own footprints. That ice held you once, so it's the best ice you've got. [.3] And that's why you never found the ones that come back."),
+ ('m1',    N, "You go back, in your own footprints. Backwards. That ice held you once, so it's the best ice you've got. [.3] And that's why you never found the ones that come back."),
  ('m2',    N, "{7:41.|Seven forty one.} The plow stops, for a red ribbon. And he gets out. He made it to morning. [.35] And then he points, right at you."),
  ('m3',    N, "And the driver looks. [.5] He looks at you. [.4] He looks at him. [.5] Same hat. [.7] And he goes very quiet."),
  ('d4',    D, "Nobody. [.35] That's the lake."),
