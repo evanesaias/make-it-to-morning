@@ -35,7 +35,7 @@ Kokoro `am_puck`, speed 1.16. Nobody else on the other channels uses it. One ext
 - Things that went wrong in GG01: shots cut off at the sides (widen with `WIDE`), captions over a face or a sign (captions sit at y 1210 to 1510, keep that band free), a label over the caption, the music too loud (voice at least 7.5 dB clear), a character on screen a word too soon.
 - Sound: a small band that belongs to the story (GG01: ukulele and tuba, a tango in court). Not the same tune twice. A sound for every joke, and silence before the best one.
 
-## Long videos (one a week, Saturday)
+## Long videos (one a week, Sunday)
 - 1920x1080, 30 fps, 8 to 9 minutes (never under 8:05), about 1,450 to 1,600 words with am_puck at 1.12. `import widescreen` first: g3d.py then draws 1920x1080 too (tested Dec 27, 2026). `finish_long.py` draws in parts, mixes and presses under 95 MB.
 - **One story, not Shorts glued together.** One want, one bad idea, and a chain where each fix causes the next problem. Four or five parts, each in a new place with a new person against him, a real turn in the middle (he gets what he wanted, and it is the worst thing so far), a low point where it is quiet for a moment, and an ending that pays off something from the first minute.
 - The first 15 seconds: the problem, a picture of how bad it will get, no greeting. A joke or a turn at least every 10 seconds. Let it breathe too: a look, a pause, a silent shot.
@@ -49,7 +49,7 @@ Kokoro `am_puck`, speed 1.16. Nobody else on the other channels uses it. One ext
 1. A still of every shot, large enough to read. 2. A frame every half second of the finished file: nothing cut off, nothing through a wall, captions free. 3. `hear.py` on the finished file, line by line against the script. 4. Length, 1080x1920, sound at about -14 LUFS. 5. Read the story once more as a stranger. Not good enough: set it back to todo and say why in log.md.
 
 ## Title, text, settings
-- Title: one odd sentence and what came of it, clean, under 100 characters with hashtags. Third person ("He Taught the Neighbor's Dog to Read. Now the Dog Owns His House."). One score with vidiq_score_title.
-- Description: one or two plain sentences, then "New bad ideas every week. Every story is made up. Written, drawn and voiced with AI.", then #comedy #animation #funny.
+- Title: one odd sentence and what came of it, clean, under 100 characters with hashtags. Third person ("He Taught the Neighbor's Dog to Read. Now the Dog Owns His House."). No vidiq_score_title on this channel (credits are short).
+- Description: one or two plain sentences, then "New bad ideas every day. Every story is made up. Written, drawn and voiced with AI.", then #comedy #animation #funny.
 - Tags: the subject, then funny animation, animated comedy, comedy shorts, 3d animation, funny shorts, bad ideas, bad idea greg.
 - Category Comedy (23), not made for kids, realistic-AI answer No (it is a cartoon).
