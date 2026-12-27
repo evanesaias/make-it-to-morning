@@ -11,6 +11,15 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - Dec 25, 2026, 19:03 UTC: he said OK to changing all four scheduled tasks, so their instructions now say the same as this section. A run that was started before that with the older text (ask him first) follows this section too: finished videos are scheduled, nobody asks him.
 - Dusty Disasters and Crooked Getaway started on Dec 25, 2026 with the same rule. Their plans are in their folders.
 
+## Instagram (Evan, Dec 27, 2026, 05:05 UTC: "I connected a instagram for make it to morning so set it up for me")
+- Account @makeit_to_morning, platformAccountId 29529505996676514 (`vidiq_social_account_list`, it can publish). It belongs to Make It To Morning only, never to Dusty Disasters or Crooked Getaway.
+- So every Short now goes to three places: YouTube, TikTok and Instagram. Where a task text or an older line only says "YouTube and TikTok", this section is newer. Long videos stay YouTube only.
+- Instagram goes out at the TikTok time, with the TikTok caption, as a normal Reel. It costs no credits.
+- Make it a draft of its own with only the Instagram destination (media: the uploadId of the video, `publishAt` on the destination) and publish that. Do not add it to a post whose YouTube part is still waiting. Look at `vidiq_social_post_list` with platform INSTAGRAM first: nothing goes out twice.
+- Scheduled on Dec 27: Nights 8 to 31 and Night 7 (Feb 2), 25 Reels. The first is Night 8, Dec 27, 13:00 UTC. Still to do for every Short from Night 32 on, by the run that makes it.
+- Not on Instagram: Nights 1 to 6 and Extra 1, which were already public elsewhere. Evan was asked whether he wants them there too; do not post them before he says yes.
+- The AI info label of Instagram is off (vidIQ only sets it when the owner asks). The caption says that the video is made with AI.
+
 ## Times and money (vidIQ, Dec 25, 2026, Evan: "Have vidiq optimize every channel")
 - YouTube Shorts go out at 12:00 AM and 5:00 PM Pacific, long videos on Sunday at 3:00 PM Pacific. vidIQ's data on English channels: 5:00 PM is the best hour of every day, 5:00 AM is a weak one, and our own two 5:00 AM Shorts did far worse than the two afternoon ones. 12:00 AM means the first minute of that date (08:00 UTC, 07:00 UTC from March 14).
 - TikTok stays at 5:00 AM and 5:00 PM Pacific: there the 5:00 AM Short did as well as the evening one. (The task text says "TikTok at the same time"; this line is newer.)
