@@ -61,7 +61,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | L2 | Jan 3 | Fire lookout tower: 5 nights alone above the trees | scheduled |
 | L3 | Jan 10 | Life raft: 6 nights on the open ocean, and every night the same ship comes back ("The Same Ship") | YouTube waits in vidIQ (see "Open uploads") |
 | L4 | Jan 17 | Zombie week: 5 nights with the government's own zombie rules, which the CDC really wrote in 2011 ("The Slowest Parade") | YouTube waits in vidIQ (see "Open uploads") |
-| L5 | Jan 24 | Lost in the desert: 4 nights to the highway | todo |
+| L5 | Jan 24 | Lost in the desert: 4 nights to the highway | building 2026-12-27 04:26 UTC |
 | L6 | Jan 31 | The light in the blizzard: the whole story behind Night 1 | todo |
 
 Long videos are new stories, never Shorts glued together: several nights with rising trouble, chapters, shots of 4 to 8 seconds, a real ending. Under 95 MB.
