@@ -521,9 +521,9 @@ def cracks6(c, x, y, R0, k, seed=1, n=8, flat=1.0, w=7.0, a=.95):
     R = random.Random(seed)
     for i in range(n):
         an = 2 * math.pi * (i + R.uniform(-.3, .3)) / n; L_ = R0 * R.uniform(.5, 1.0); P_ = [(x, y)]; m = 7
-        for j in range(1, m + 1): q = L_ * j / m; b = an + R.uniform(-.30, .30); P_.append((x + math.cos(b) * q, y + math.sin(b) * q * flat))
+        for j in range(1, m + 1): q = L_ * j / m; b = an + R.uniform(-.13, .13) + .10 * math.sin(j * 1.7 + i); P_.append((x + math.cos(b) * q, y + math.sin(b) * q * flat))
         e = clamp(k * 1.15 - .10 * (i % 3)) * m; j = int(e); Q_ = P_[:j + 1] + ([(lerp(P_[j][0], P_[j + 1][0], e - j), lerp(P_[j][1], P_[j + 1][1], e - j))] if j < m else [])
-        if len(Q_) > 1: line(c, Q_, w * 2.6, (1, 1, 1), .22 * a); line(c, Q_, w * (1 - .4 * R.random()), (1, 1, 1), a); [line(c, [Q_[z], (Q_[z][0] + R.uniform(-60, 60), Q_[z][1] + R.uniform(-60, 60) * flat)], w * .5, (1, 1, 1), a * .8) for z in range(2, len(Q_), 2)]
+        if len(Q_) > 1: line(c, Q_, w * 2.6, (1, 1, 1), .22 * a); line(c, Q_, w * (1 - .4 * R.random()), (1, 1, 1), a); [line(c, [Q_[z], (Q_[z][0] + math.cos(an + q_) * L_ * .16, Q_[z][1] + math.sin(an + q_) * L_ * .16 * flat)], w * .5, (1, 1, 1), a * .8) for z in range(2, len(Q_), 2) for q_ in [R.choice((-1, 1)) * R.uniform(.5, .9)]]
 def bprint6(c, x, y, s, rot=0.0, side=1, a=1.0, tod='day6', glow_=0.0, gold=0.0):
     """A bare footprint in snow, from above; toes up at rot 0. glow_: it lights up, when he remembers it."""
     P = OC[tod]; dk = mix(rgb(P['snow'][2]), rgb(P['tint']), .30); lt = mix(rgb(P['snow'][0]), (1, 1, 1), .5)
