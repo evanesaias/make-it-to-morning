@@ -47,7 +47,7 @@ def s_future(c, t, u, d):
     """The first picture: a very large wave that is not there yet, behind a very small tent."""
     q1, q2 = on(hook, 4) - .05, on(hook, 6) - .05; k = 1 - .16 * ease(ramp(u, q1 - .1, q1 + .25)) + .16 * out_back(ramp(u, q2, q2 + .5), 1.8); f = ramp(u, q1, q2 + .15)
     with cam(c, lerp(1.0, 1.05, ease(u / d)), 540, 1100):
-        P = fjord32(c, t, tod='eve'); x, y, w, h = GW; h *= k; Q = curl32(x, y, w, h); ghost32(c, Q, t, 13, fill=.10); [ghost32(c, q, t, 7, a=.55) for q in inner32(w, h, x, y)]
+        P = fjord32(c, t, tod='eve'); x, y, w, h = GW; h *= k; Q = curl32(x, y, w, h); ghost32(c, Q, t, 15, fill=.15); [ghost32(c, q, t, 8, a=.60) for q in inner32(w, h, x, y)]
         if u > q1 - .05: c.save(); c.translate(-230 * f * f, 470 * f * f); c.translate(960, 330); c.rotate(-.5 * f * f); c.translate(-960, -330); ghost32(c, SLAB, t, 9, SUN, 1 - ramp(f, .8, 1), (20, 14), .14, True); c.restore()
         isle32(c, 540, 1206, 640, P, t, 1.0); ya = ease(ramp(u, .3, .8)) * (1 - ease(ramp(u, 2.2, 2.7))); him29(c, 402, 1196, 124, t, 'old', hands=((-.15 - .06 * ya, .19 - .52 * ya), (.15 + .06 * ya, .19 - .56 * ya)), mood='tired', talk=.9 * ya, facing=1, lit=P['lit'])
     vignette(c, .34)
@@ -139,7 +139,7 @@ def s_ties(c, t, u, d):
     """The nearest he has been: right under the tent."""
     q = on(light, 12) - .02; r = ease(ramp(u, .05, .30)) * (1 - ease(ramp(u, q + .30, q + .55))); k = out_back(ramp(u, q, q + .22), 2)
     def him(c, P):
-        carrier(c, 470, gy32(470) + 4, 262, t, 0, 1, reach=(lerp(520, TIP[0], r), lerp(980, TIP[1] + 6, r)))
+        carrier(c, 452, gy32(452) + 4, 288, t, 0, -1, reach=(lerp(500, TIP[0] - 4, r), lerp(985, TIP[1] + 8, r)))
         if k > .03: glow(c, *TIP, 90, RIB, .5 * lm(u, q, 3)); bow(c, TIP[0], TIP[1], 60 * k, t, .5, 1.0)
     with cam(c, lerp(1.70, 1.84, ease(u / d)), 640, 940, dx=-20, dy=-20): camp32(c, t, tod='night', spot_=him)
     vignette(c, .40)
@@ -281,8 +281,9 @@ def s_madelight(c, t, u, d):
     """The light becomes a dashed line, like everything that was never there."""
     q = on(made, 1) - .02; k = ease(ramp(u, q, q + .30)); P = TOD32['night']
     def him(c, P):
-        if k < 1: carrier(c, 470, gy32(470) + 4, 262, t, 0, 1, a=1 - k)
-        if k > 0: carrier(c, 470, gy32(470) + 4, 262, t, 0, 1, a=.16 * k, chalk=lambda Q, w: ghost32(c, Q, t, 5, PAPER, k, (14, 10), 0, False, 30)); hx, hy = 470 + 262 * .10, gy32(470) - 262 * .92; ghost32(c, [(hx + 30 * math.cos(i * math.pi / 9), hy + 30 * math.sin(i * math.pi / 9)) for i in range(19)], t, 6, SUN, k, (14, 10), .15, True, 30)
+        X, Y, S = 452, gy32(452) + 4, 288
+        if k < 1: carrier(c, X, Y, S, t, 0, -1, a=1 - k)
+        if k > 0: carrier(c, X, Y, S, t, 0, -1, a=.16 * k, chalk=lambda Q, w: ghost32(c, Q, t, 5, PAPER, k, (14, 10), 0, False, 30)); hx, hy = X - S * .18, Y - S * .94; ghost32(c, [(hx + 30 * math.cos(i * math.pi / 9), hy + 30 * math.sin(i * math.pi / 9)) for i in range(19)], t, 6, SUN, k, (14, 10), .15, True, 30)
         bow(c, *TIP, 60, t, .5, 1.0)
     with cam(c, 1.80, 560, 950, dx=-10, dy=-130): camp32(c, t, tod='night', spot_=him)
     notreal32(c, 730, 560, 82, u - q - .16); vignette(c, .38)

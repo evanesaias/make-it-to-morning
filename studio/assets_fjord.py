@@ -148,7 +148,7 @@ def runup32(c, t, k, P, y0=1000, top=430, seed=6, a=1.0):
     Y = lerp(y0, top, k); xw = lambda y: float(np.interp(y, [p[1] for p in WALL_L] + [1400], [p[0] for p in WALL_L] + [640])); R = random.Random(seed); n = 22; E = []
     for i in range(n + 1): u = i / n; E.append((lerp(-300, xw(Y) + 60, u), Y + 30 * math.sin(u * 15 + t * 7) + R.uniform(-26, 26) - 30 * u))
     for i in range(1, 15): u = i / 14; y = lerp(Y, y0 + 110, u ** .8); E.append((xw(y) + 60 + 210 * u * u * k + 22 * math.sin(y * .03 + t * 8), y))
-    Q = E + [(760, y0 + 170), (700, y0 + 330), (-300, y0 + 380)]; poly(c, Q); lgrad(c, 0, Y, 0, y0 + 380, ((0, mix(col_(P['sea'][0]), (1, 1, 1), .55), a), (.22, mix(col_(P['sea'][1]), rgb('4FA8C0'), .40), a), (.60, mix(col_(P['sea'][2]), rgb('3A7FA0'), .35), a), (.78, P['sea'][1], .80 * a), (1, P['sea'][2], 0))); c.fill(); c.save(); poly(c, Q); c.clip()
+    Q = E + [(760, y0 + 170), (700, y0 + 330), (-300, y0 + 380)]; poly(c, Q); zz = (y0 + 40 - Y) / (y0 + 165 - Y); lgrad(c, 0, Y, 0, y0 + 165, ((0, mix(col_(P['sea'][0]), (1, 1, 1), .55), a), (.30 * zz, mix(col_(P['sea'][1]), rgb('4FA8C0'), .40), a), (zz, mix(col_(P['sea'][2]), rgb('3A7FA0'), .35), a), (1, mix(col_(P['sea'][2]), rgb('3A7FA0'), .35), 0))); c.fill(); c.save(); poly(c, Q); c.clip()
     for i in range(52): x = R.uniform(-60, 780); y = lerp(Y, y0 + 120, R.random()) - (t * 520 * R.uniform(.5, 1)) % 220; L_ = R.uniform(60, 210); line(c, [(x, y + L_), (x + 10 * math.sin(i), y)], R.uniform(4, 13), (1, 1, 1), .30 * a)
     c.restore(); ink = mink(P['lit']); D = []; [D.extend([(lerp(p[0], q[0], j / 3), lerp(p[1], q[1], j / 3)) for j in range(3)]) for p, q in zip(E, E[1:])]
     for w_, col in ((9, ink), (0, (1, 1, 1))):
