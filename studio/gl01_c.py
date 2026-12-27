@@ -7,7 +7,7 @@ RL = dict(RAIN, lampp=(0, 3.2, -1.2), lampc=(.62, .66, .80), lampr=7)
 def wetstreet(t, **k): street(1, True, t=t, dothouse=False, wet=True, glit=0, **k); tower(t, lit=.9)
 def wetgreg(t, M=GP, **k): H_ = you(M, t, **{**dict(mouth='flat', brow=.8, eye=.8, hands=((.28, .84, .24), (-.28, .84, .24))), **k}); [put('rock', H_ @ T(x, .17, .16) @ S(.05, .10, .03), HAIR) for x in (-.09, .0, .09)]; return H_
 def s_rainwide(t, u, d):
-    wetstreet(t); gregstand(['LEMONADE'], t, sizes=[150], cups=0, stuff=False); wetgreg(t, nod=.15, look_=(0, .5)); rain(t, 320, 1, (-3.8, 6), (-8, 4)); k = ease(u / d); return cam((3.3 - .7 * k, 2.5 - .5 * k, -5.3 + .2 * k), (-.35, 3.0 - 1.1 * k, .6), 48, t, RL, hh=.4, reach=14)
+    wetstreet(t); gregstand(['LEMONADE'], t, sizes=[150], cups=0, stuff=False); wetgreg(t, nod=.15, look_=(0, .5)); rain(t, 320, 1, (-3.8, 6), (-8, 4)); k = ease(u / d); return cam((2.0 - .4 * k, 2.7 - .4 * k, -6.9 + .3 * k), (-.1, 2.6 - .6 * k, 0), 50, t, RL, hh=.4, reach=14)
 def s_table1(t, u, d):
     """One table, one sign: from the front, in the rain."""
     wetstreet(t); gregstand(['LEMONADE'], t, sizes=[150], cups=0, stuff=False); w = A('f2', 'not') - .1; k = back(ramp(t, w, w + .2)); [put('box', T(0, .44, GZ + .40) @ RZ(s * .38) @ S(1.25 * k, .05, .012), RED) for s in (1, -1)] if t > w else None; wetgreg(t); rain(t, 180, 2, (-4.5, -1.0), (-3, 3)); q = ease(u / d); return cam((.7 - .5 * q, 1.35, .55 - .3 * q), (0, .98, GZ - .1), 36, t, RL, hh=.3)
