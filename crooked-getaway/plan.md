@@ -47,7 +47,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 |---|---|---|---|
 | CS05 | Jan 7, 2027, 7:00 PM | Jack Sheppard, London, 1724: he went back into Newgate for his blanket | scheduled |
 | CS06 | Jan 11, 2027, 7:00 PM | Goya's Duke of Wellington vanishes, 1961 (told by the frame, the only thing anybody was convicted for) | scheduled |
-| CL03 | Jan 16, 2027, 7:00 PM | Colonel Blood and the Crown Jewels, 1671 | todo |
+| CL03 | Jan 16, 2027, 7:00 PM | Colonel Blood and the Crown Jewels, 1671 | building Dec 27, 02:42 UTC |
 
 ## Week 4: Jan 14, 2027 to Jan 22, 2027
 
