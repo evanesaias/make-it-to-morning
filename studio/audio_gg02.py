@@ -28,6 +28,7 @@ a, b = at['s_personal']; [M.add(orch_hit(f, .5), a + d, g) for f, d, g in ((82.4
 X.add(meow(500, .35), pers.t1 + .02, .06, -.4); lounge(house_.t0, cut(6), 5, 8); X.add(giantstep25(1.2, 3, .6), house_.t0 - .05, .30); [X.add(knock(130 + 20 * i), house_.t0 + .1 + .07 * i, .22) for i in range(6)]; B.add(doorwind(at['s_insure'][0] - house_.t0), house_.t0, .05); X.add(bird(3300, 2), house_.t1 + .02, .05, .6)
 a = ins.t0; lounge(a, ins.at(13) - .1, 1, 0, .8); X.add(smallcough(), a - .02, .05); X.add(scribble(.22), ins.at(12) - .02, .28); X.add(scribble(.20), ins.at(16) - .08, .28); X.add(scribble(.16), ins.t1 - .04, .30); X.add(bird(3100, 5), at['s_both'][0] + .02, .05, .5)
 # ---- the desert ----
+X.add(woodcreak(.4), at['s_settle'][0] + .30, .12); X.add(thump(90), at['s_settle'][0] + .33, .35)
 for t0, f, d in ((0, 164.8, .9), (.62, 196.0, .5), (.92, 220.0, 1.1), (1.75, 196.0, .5), (2.05, 164.8, 1.2), (3.0, 146.8, .5), (3.3, 164.8, 1.4)): M.add(twangy(f, d + .4, 2), des.t0 + t0, .30, -.2)
 B.add(doorwind(happy.t1 - des.t0), des.t0, .10); X.add(gull(900, 1), at['s_sign'][0] + .5, .035, .5); [X.add(footfall(np.random.default_rng(i)), des.t0 + .1 + .35 * i, .22) for i in range(3)]
 for i, f in enumerate((329.6, 415.3, 493.9, 659.3, 622.3, 493.9, 415.3, 493.9, 659.3)): M.add(vibes(f, 1.6), happy.t0 + .02 + .30 * i, .17, .3 * (-1) ** i)

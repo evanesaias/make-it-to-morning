@@ -24,8 +24,8 @@
 | No. | Goes out (Central) | Seed | Status |
 |---|---|---|---|
 | GG01 | Sun, Dec 27, 2026, 3:56 AM | The Sign: the neighbor's dog, a lawn, a sign, a dog who learns to read | public, https://youtu.be/7h3UI5p-Uz8 |
-| GG02 | Sun, Dec 27, 7:00 PM | The Chirp: a smoke alarm chirps once at 3 AM. You change the battery, then the alarm, then the ceiling, then the house. Alone in an empty field, silence at last. Chirp. It is in the pocket of the robe | building Dec 27 10:41 UTC |
-| GG03 | Mon, Dec 28, 2:00 AM | The Wave: you wave back at somebody who was waving at someone else. To save face you turn it into hailing a taxi. The taxi stops. You are too polite to explain, and now you live in Portugal | building Dec 27 10:41 UTC |
+| GG02 | Sun, Dec 27, 7:00 PM | The Chirp: a smoke alarm chirps once at 3 AM. You change the battery, then the alarm, then the ceiling, then the house. Alone in an empty field, silence at last. Chirp. It is in the pocket of the robe | scheduled for Dec 27, 2026, 7:00 PM Central, https://youtu.be/lUnIHbY1QYo |
+| GG03 | Mon, Dec 28, 2:00 AM | The Wave: you wave back at somebody who was waving at someone else. To save face you turn it into hailing a taxi. The taxi stops. You are too polite to explain, and now you live in Portugal | scheduled for Dec 28, 2026, 2:00 AM Central, https://youtu.be/05G5FZVDmRU |
 | GG04 | Mon, Dec 28, 7:00 PM | One Fry: you give one pigeon one fry. He tells people. By Friday there is a line, by Monday a manager, and you are the one with a shift | todo |
 | GG05 | Tue, Dec 29, 2:00 AM | The Shelf: you build a shelf and one screw is left over. You look for where it belongs, and everything you touch turns out to be missing exactly one screw. The last thing is the moon | todo |
 | GG06 | Tue, Dec 29, 7:00 PM | The Password: the bank wants a password with a capital, a number and a feeling. The security question is your favorite pet. The cat is standing right behind you | todo |
