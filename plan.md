@@ -105,8 +105,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 27 | Jan 5, 5:00 PM | Swallowed by a grain bin (Carl) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river (the beaver) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats (the long way) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | todo |
-| 31 | Jan 7, 5:00 PM | Lightning on an open ridge | todo |
+| 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | building Dec 27, 1:24 UTC |
+| 31 | Jan 7, 5:00 PM | Lightning on an open ridge | building Dec 27, 1:24 UTC |
 
 ## Week 3: Jan 8 to Jan 14
 
