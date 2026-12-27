@@ -41,11 +41,6 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
 |---|---|---|---|
-| Night 23 | 2027-01-04T01:00:00Z | bf3095a8-da9c-47c8-a040-a2ec86bbf53c | a6ef31f0-e821-403e-8b80-8be39079da77 |
-| Night 24 | 2027-01-04T08:00:00Z | bb64de60-90bb-4141-bf9a-622f3ab67812 | 522575e9-4d0f-4bd4-93cc-1f50ffee03b0 |
-| Night 25 | 2027-01-05T01:00:00Z | d698c74a-e12b-462a-af68-f02da1c29a45 | c6ad74e5-74ad-433b-9bd9-d902d51b3172 |
-| Night 26 | 2027-01-05T08:00:00Z | b13afddf-373d-48d6-9c77-61a58aed1875 | be81937e-bc59-4da9-b3bf-07c1d6a3d6e0 |
-| Night 27 | 2027-01-06T01:00:00Z | 14f3994f-d127-4d52-8f48-007715a43ef2 | 05680cdd-6eb3-4799-aed9-0a4fb1dde3dd |
 | Night 28 | 2027-01-06T08:00:00Z | 96b2945d-b973-40cc-ad0b-b2bf633fc54a | 6b74db2c-5da3-452c-9b87-a2c269958e1f |
 | Night 29 | 2027-01-07T01:00:00Z | 078816ba-87ac-4016-9cb4-9b51f29ebede | e87e34f7-c9ee-46ef-88bd-096d0641e6f2 |
 | Night 30 | 2027-01-07T08:00:00Z | 64f513b8-5c31-4cac-ac26-6f9b90c06857 | 140f519c-d720-4535-84f7-399dd950e5d9 |
@@ -120,11 +115,11 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 20 | Jan 2, 12:00 AM (TikTok 5:00 AM) | Alligator by the canal | scheduled |
 | 21 | Jan 2, 5:00 PM | Flooded road at night | scheduled |
 | 22 | Jan 3, 12:00 AM (TikTok 5:00 AM) | Gas smell in the basement | scheduled |
-| 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 25 | Jan 4, 5:00 PM | Tornado siren in the dark | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car (true story: 34 cars in Maryland) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 27 | Jan 5, 5:00 PM | Swallowed by a grain bin (Carl) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 23 | Jan 3, 5:00 PM | Hotel fire on the ninth floor | scheduled |
+| 24 | Jan 4, 12:00 AM (TikTok 5:00 AM) | Rip current at sunset | scheduled |
+| 25 | Jan 4, 5:00 PM | Tornado siren in the dark | scheduled |
+| 26 | Jan 5, 12:00 AM (TikTok 5:00 AM) | Power line down on your car (true story: 34 cars in Maryland) | scheduled |
+| 27 | Jan 5, 5:00 PM | Swallowed by a grain bin (Carl) | scheduled |
 | 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river (the beaver) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats (the long way) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
