@@ -1,0 +1,82 @@
+# Dusty Disasters DL04. The Great Stink of London, 1858, told as a parcel that everybody sends on to somebody else: every chapter is a new address for "away". {shown|spoken}, [.3] is a pause. Sources: facts_ddl04.md
+N, CUB, FAR, WHY, BAR, WAR, SNO, LAN, DIS, COM, FRR = 'narrator', 'builder', 'faraday', 'diary', 'judge', 'member', 'snow', 'lancet', 'disraeli', 'company', 'committee'
+LANG = 'en-gb'
+CAST = {N: ('bm_george', 1.12, 1.0), CUB: ('bm_daniel', 1.0, .94), FAR: ('bm_lewis', 1.02, 1.0), WHY: ('bm_fable', 1.08, 1.08), BAR: ('bm_daniel', .92, .90), WAR: ('bm_fable', 1.0, .95), SNO: ('bm_daniel', 1.02, 1.03), LAN: ('bf_isabella', 1.02, 1.0), DIS: ('bm_lewis', .94, .93), COM: ('bm_fable', 1.02, .98), FRR: ('bm_lewis', 1.0, .97)}
+SAYS = {"bazalgette's": ('bˈæzəldʒˌɛts', 'B AE Z AH L JH EH T S'), 'heatwave': ('hˈiːtweɪv', 'HH IY T W EY V'), 'trifled': ('tɹˈaɪfəld', 'T R AY F AH L D'), 'crossness': ('kɹˈɒsnəs', 'K R AO S N AH S'), 'bazalgette': ('bˈæzəldʒˌɛt', 'B AE Z AH L JH EH T'), 'cubitt': ('kjˈuːbɪt', 'K Y UW B IH T'), 'faraday': ('fˈæɹədeɪ', 'F AE R AH D EY'), 'whymper': ('wˈɪmpə', 'W IH M P ER'), 'disraeli': ('dɪzɹˈeɪli', 'D IH Z R EY L IY'), 'feculence': ('fˈɛkjʊləns', 'F EH K Y AH L AH N S'), 'stygian': ('stˈɪdʒiən', 'S T IH JH IY AH N'), 'gurney': ('ɡˈɜːni', 'G ER N IY'), 'thames': ('tˈɛmz', 'T EH M Z'), 'cesspool': ('sˈɛspuːl', 'S EH S P UW L'), 'cesspools': ('sˈɛspuːlz', 'S EH S P UW L Z'), 'bovril': ('bˈɒvɹɪl', 'B AA V R IH L')}
+LINES = [
+ ('open1', N, "In June {1858,|eighteen fifty eight,} a smell came in through the windows of the British Parliament. And the men who ran an empire put their handkerchiefs to their noses, and fled the library."),
+ ('open2', N, "It was the river. Or rather, it was what London had put in the river. [.25] So it wasn't really a visitor. It was coming home."),
+ ('open3', N, "This is a story about a word. You use it every day. The word is: away. You pull the handle, and it goes away."),
+ ('open4', N, "Now, some of you may be eating. So from here on, it'll be in a parcel. Brown paper, and string. [.3] Nobody wants to open it. And that, in the end, is the whole story."),
+ ('open5', N, "Let's see where it goes."),
+ # under the floor
+ ('one1', N, "For a long time, away was under the floor. A London house had a pit, called a cesspool. When it was full, men came at night with buckets, took the parcel, and sold it to farmers."),
+ ('one2', N, "There were sewers, too. But the sewers were for rain. Until about {1815,|eighteen fifteen,} putting your parcel in there could get you punished."),
+ ('one3', N, "Then London doubled. And people who could afford it bought a marvellous new machine: the flushing toilet. [.25] You pull, and the parcel is gone. With a bucket of water behind it, and in a hurry."),
+ ('one4', N, "So the rule was turned right round. From {1847,|eighteen forty seven,} houses had to be connected to the sewer. In about six years, thirty thousand cesspools were closed."),
+ ('one5', N, "It must have been lovely. There was only one small question that nobody wanted to ask at dinner. [.35] Where do the sewers go?"),
+ # the river
+ ('two1', N, "They went where rain goes. And a builder called Thomas Cubitt had told Parliament what that would mean, years before."),
+ ('cub1', CUB, "The Thames is now made a great cesspool, instead of each person having one of his own."),
+ ('two2', N, "By the eighteen fifties, there were two and a half million of them, all posting to the same address."),
+ ('two3', N, "In July {1855,|eighteen fifty five,} the scientist Michael Faraday took a steamboat through London. At every pier, he dropped little pieces of white card into the water. Before they'd sunk one inch, he couldn't see them any more."),
+ ('far1', FAR, "Near the bridges, the feculence rolled up in clouds so dense that they were visible at the surface."),
+ ('two5', N, "Feculence. [.3] He means the parcel."),
+ ('two6', N, "He wrote to the Times. He said that if nobody did anything, one hot season would show London how foolish it had been. It was a very good letter. [.35] London read it, and waited for the hot season."),
+ # return to sender
+ ('thr1', N, "Now, there's something about the Thames that you can't see from a bathroom. Twice a day, the sea pushes it backwards."),
+ ('thr2', N, "The sewers let go at low water. Then the tide came in, and carried the parcel up, past everybody's house. Then the tide went out, and carried it down again. It wasn't leaving. It was going for walks."),
+ ('thr3', N, "June {1858|eighteen fifty eight} was hot. On the sixteenth, it was more than ninety degrees in the shade. The river shrank, and it left the parcel lying on the banks, in the sun."),
+ ('thr4', N, "Edward Whymper, who worked in his father's engraving shop, put it in his diary."),
+ ('why1', WHY, "The river Thames is stinking frightfully at present, and is alarming almost everyone in consequence."),
+ ('thr5', N, "And right on the edge of that river stood a very large, very new building, with a great many windows. [.3] Parliament."),
+ ('thr6', N, "They shut the windows. In a heatwave. They soaked the curtains in chloride of lime, which is a kind of bleach. So then it smelled of both."),
+ ('thr7', N, "Next door, in the law courts, a judge gave his opinion."),
+ ('bar1', BAR, "We are really sitting in the midst of a stinking nuisance."),
+ ('thr8', N, "So whose job was it? Somebody asked the minister in charge of public works. He said that the river was not in his jurisdiction."),
+ ('thr9', N, "Mr Gurney, who looked after the air in the building, wrote that he could no longer be responsible for the health of the House."),
+ ('thr10', N, "And then one member, Samuel Warren, stood up, and said whose parcel it was."),
+ ('war1', WAR, "The House had trifled with a great opportunity, and ruined a noble river, and done it by Act of Parliament."),
+ ('thr11', N, "The government had an idea. It would pour lime into the river. More than two hundred tons a day, for fifteen hundred pounds a week. That isn't a cure. That's the most expensive air freshener in history."),
+ # the wrong name on it
+ ('fou1', N, "But why were they so frightened of a smell? [.25] Because in {1858,|eighteen fifty eight,} most doctors would have told you that it could kill you."),
+ ('fou2', N, "Bad air, they said. That was what gave you cholera. And cholera had killed more than ten thousand Londoners, only four years before."),
+ ('fou3', N, "One doctor didn't believe it. John Snow had followed cholera from door to door, and he'd found it in the drinking water. He told a committee of Parliament that a bad smell was only a bad smell."),
+ ('sno1', SNO, "Ordinary decomposing animal matter will not produce disease in the human subject."),
+ ('fou4', N, "The Lancet, the great journal of the doctors, thought that this was very funny. It said:"),
+ ('lan1', LAN, "The well whence Doctor Snow draws all sanitary truth is the main sewer."),
+ ('fou5', N, "John Snow died in London on the sixteenth of June, {1858.|eighteen fifty eight.} He was forty five. It was the hottest day of the Great Stink. [.45] The Lancet gave him a few lines. They didn't mention cholera."),
+ ('fou6', N, "So, remember where we are. The people in that building are afraid of the wrong thing. The danger isn't in the air. It's in the glass. [.4] And because they're wrong, they're about to do something completely right."),
+ # further away
+ ('fiv1', N, "On the fifteenth of July, Benjamin Disraeli, who looked after the nation's money, got up and described the Thames."),
+ ('dis1', DIS, "A Stygian pool, reeking with ineffable and intolerable horrors."),
+ ('fiv2', N, "The parcel, again. [.3] He asked for three million pounds. And eighteen days later, it was the law."),
+ ('fiv3', N, "They had been arguing about London's drains for ten years. They'd had a hundred and thirty seven different plans. It's remarkable, what you can get done next to an open window."),
+ ('fiv4', N, "The engineer was called Joseph Bazalgette, and his idea was simple. Don't let the sewers reach the river. Catch them on the way, with great tunnels that run from west to east, gently downhill, right through London, and out the other side."),
+ ('fiv5', N, "Eighty two miles of them. Three hundred and eighteen million bricks. And if you've ever walked by the river, along the Victoria Embankment, you've walked on the lid."),
+ ('fiv6', N, "You may have heard that he made his pipes twice as big as they had to be, and said: “We're only going to do this once.” It's a wonderful line. I looked for it in the long paper he wrote about his sewers. [.3] I couldn't find it."),
+ ('fiv7', N, "But he did plan for a London that wasn't there yet. In April {1865,|eighteen sixty five,} the Prince of Wales came to open the pumping station at Crossness. There was a banquet. [.35] They had lunch, at the sewage works."),
+ ('fiv8', N, "And the parcel went fourteen miles down the river from London Bridge. Away."),
+ # one corner
+ ('six1', N, "In the summer of {1866,|eighteen sixty six,} cholera came back. But not to all of London. It came to one corner of the East End. The corner where the new sewers weren't working yet."),
+ ('six2', N, "The man who counted London's dead was William Farr. Twelve years earlier, he had sat on a committee that looked at John Snow's idea, about the water. This is what they wrote."),
+ ('frr1', FRR, "After careful enquiry, we see no reason to adopt this belief."),
+ ('six3', N, "Now Farr put the deaths on a map. And nearly all of them lay inside the district of one water company. The company was quite sure of itself."),
+ ('com1', COM, "Not a drop of unfiltered water has for several years past been supplied by the company for any purpose."),
+ ('six4', N, "And then one of its customers looked inside his pipe, and found a dead eel."),
+ ('six5', N, "Thousands of people died in those few weeks. It was the last time that cholera came to London. And William Farr changed his mind. It was the water. [.4] John Snow had been dead for eight years."),
+ # away has people in it
+ ('sev1', N, "And the parcel? The parcel had arrived. You see, the trouble with sending things away is that somebody lives there. [.3] In this case, in a town called Barking."),
+ ('sev2', N, "In {1868,|eighteen sixty eight,} the people of Barking wrote to the government. The river, they said, was now dangerous to ships, and to them. The minister replied that he'd passed it on."),
+ ('sev3', N, "And the people who'd built the sewers had already said that the mud in the river wasn't theirs."),
+ ('sev4', N, "Ten years later, on a September evening, a pleasure steamer called the Princess Alice was hit by another ship, close to where the sewers came out. About six hundred and fifty people died, in that water. [.5] I haven't got a joke here. I only think that after that, it was harder to say away."),
+ ('sev5', N, "So they sent it on again. From {1887,|eighteen eighty seven,} ships took the thick part of it out to sea, and dropped it there. Sailors called them the Bovril boats, after a thick, brown drink made of beef."),
+ ('sev6', N, "I'd like you to guess when that stopped. [.7] {1998.|Nineteen ninety eight.} You could have looked it up on the internet."),
+ # open it
+ ('end1', N, "Under the floor. Into the river. Out to Barking. Out to sea. A hundred and fifty years of sending it on. [.3] And there was always one other thing that you could do with a parcel."),
+ ('end2', N, "Open it. [.75] Let it settle. [.55] Give it to a few billion bacteria, who don't mind at all. And what goes back into the river is water."),
+ ('end3', N, "In {1957,|nineteen fifty seven,} somebody looked for fish in the Thames in London, and found none at all. Now there are a hundred and twenty five kinds. And now and then, a seal."),
+ ('end4', N, "Bazalgette's tunnels are still down there, and still busy. But London outgrew even them, and when it rained hard, they spilled. So in {2025,|twenty twenty five,} a new one was finished, under the river, seven metres wide. In its first year, it's reckoned, the spills fell by more than four fifths."),
+ ('end5', N, "So they were wrong about the smell, and it saved the city anyway. I'm glad. But it does make me wonder about all the things that don't smell. [.35] Or that do, but not near the right window."),
+ ('end6', N, "And as for away. I looked for it on the map, and there's no such place. [.45] There's only next to Barking."),
+]
