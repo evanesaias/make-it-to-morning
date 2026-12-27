@@ -243,9 +243,9 @@ def s_answer(c, t, u, d):
 def s_three(c, t, u, d):
     """Twenty pairs of eyes. Then three coyotes."""
     k = A('n1o', 7) - (t - u); desert5(c, t, 'night5', hz=600, moon=MO, free=(300, 1650), plants=.6); R = random.Random(9)
-    for i in range(17): x, y = 130 + 100 * i + R.uniform(-20, 20), 690 + 110 * R.random(); a = 1 - ease((u - k) / .15); (eyes5(c, x, y, 11, t, i, a) if a > .02 else None); (words5(c, 'POOF', x, y, 30, .8 * (1 - ease((u - k - .1) / .3)), rgb('C8D0F0')) if k < u < k + .4 and i % 4 == 0 else None)
+    for i in range(20): x, y = 90 + 92 * i + R.uniform(-20, 20), 690 + 110 * R.random(); a = 1 - ease((u - k) / .15); (eyes5(c, x, y, 11, t, i, a) if a > .02 else None); (words5(c, 'POOF', x, y, 30, .8 * (1 - ease((u - k - .1) / .3)), rgb('C8D0F0')) if k < u < k + .4 and i % 4 == 0 else None)
     e = ease((u - k) / .2); q = lerp(.25, 1, e)
-    with light_('night5'): [coyfront5(c, x, 930, s, i, t, lit=.10 + .70 * e, look=(.2 * math.sin(t + i), .1), tilt=(.0, 0, .22)[i] * ease((t - A('n1o', 9)) / .4), eyes=1 - e) for i, x, s in ((0, 640, 500), (1, 1290, 480), (2, 965, 500))]
+    with light_('night5'): [coyfront5(c, x, 930, s, i, t, lit=.10 + .70 * e, look=(.2 * math.sin(t + i), .1), tilt=(.0, 0, .22)[i] * ease((t - A('n1o', 9)) / .4), eyes=1 - e) for i, x, s in ((0, 640, 500), (1, 1290, 480), (2, 965, 500)) if e > .02]
     tag3(c, '20', 960, 190, 110, pop(t, A('n1o', 4), .2) * (u < k), INK, PAPER); tag3(c, '3', 960, 190, 130, pop(u, k, .18, 2), INK, 'FFE28A'); fact_tag(c, t, S0('n1o') + .5, S1('n1o') + .3, 'NATIONAL PARK SERVICE', y=1010 - 100); vignette(c, .5)
 
 SHOTS_A = [(0, s_lost), (A('h1', 13) - .10, s_booth), (RINGS[0][0] - .02, s_ring), (S0('h3') - .10, s_pick), (S0('m0a') - .05, s_beautiful), (S0('m0b') - .06, s_warranty), (S0('title') - .22, s_title),

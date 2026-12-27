@@ -434,7 +434,7 @@ def s_ear(c, t, u, d):
     vignette(c, .4)
 def s_twonotes(c, t, u, d):
     """One line for the row, one for the column. Where they meet, there is a button."""
-    t2, t9 = T_TWO, T_NINE; a = wsine(t, t2 - .05, 1.0, .12); b = wsine(t, t9 - .05, 1.0, .12); s = A('n3i', 13) - .1; intro = ease((t - s) / .3) * (1 - ease((t - s - 1.4) / .25)); r, cl = (0, 1) if t < t2 + 1.1 else (2, 2); q = max(a, b); v = q if q > .02 else 0; c.set_source_rgb(*rgb('1A2350')); c.paint(); glow(c, 960, 500, 1100, rgb('4A5CA8'), .5)
+    t2, t9 = T_TWO, T_NINE; a = wsine(t, t2 - .05, .82, .12); b = wsine(t, t9 - .05, .95, .12); s = A('n3i', 13) - .1; intro = ease((t - s) / .3) * (1 - ease((t - s - 1.4) / .25)); r, cl = (0, 1) if t < t2 + .85 else (2, 2); q = max(a, b); v = q if q > .02 else 0; c.set_source_rgb(*rgb('1A2350')); c.paint(); glow(c, 960, 500, 1100, rgb('4A5CA8'), .5)
     with Look(c, 960, 520, cam(u, d, 1.0, 1.06)), light_('night5', .92): pad5(c, 960, 530, 600, t, lit={'2': a, '9': b}, lines=(r, v, cl, v) if v > .02 else ((0, .6 * intro, 1, .6 * intro) if intro > .02 else None))
     tag3(c, 'LOW', 250, 260, 70, pop(t, s, .2), INK, YEL, -.04); tag3(c, 'HIGH', 1660, 260, 70, pop(t, s + .25, .2), INK, BLU, .04); fact_tag(c, t, s + .2, A('n3i', 24), 'ETSI PHONE STANDARD', y=900); vignette(c, .4)
 def s_need(c, t, u, d):
