@@ -7,6 +7,7 @@
 - Length: 70.3 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: d2167479-582d-415d-9d2c-b33fc687dbbb (named "Night 4 - Sorry About the Chimney (FINAL)"). An older copy, c6000f0a-1cad-4055-8746-ec60f3e37ad6, has a badly spoken first line: do NOT post that one
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/7e5381f8b6a2825bf6fcf5f6739c2ed17c7ae44b/night-004.mp4 (branch outbox-w1, night-004.mp4)
+- Instagram: scheduled for Dec 28, 19:00 UTC (11:00 AM Pacific)
 
 ## YouTube
 

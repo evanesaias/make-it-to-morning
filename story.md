@@ -16,7 +16,7 @@ In Night 1 there was a light on the frozen lake, and bare footprints at his wind
 ## Rules
 - Every video must work alone, for somebody who has never seen the channel. The running story gets one moment of 2 to 5 seconds in a Short, one scene in a long video. The night's own story, its safety facts and its ending come first.
 - Every video moves it a little: one new fact, or one thing kept from the night before (last night's object hangs on his yellow pack). Only what the viewer can see or hear, no "previously on".
-- The light itself appears in about one Short out of three, never at the same moment of the film and never explained before L6. This is allowed although log.md says to leave hidden figures and footprints alone.
+- From Night 32 on (Evan, Dec 27, 2026, he wants more of him so that people come back): the light itself or a clear trace of him in every Short, the light in about two out of three, each time a little nearer or a little longer, and always one open question. Until Night 31 it was one out of three. Never at the same moment of the film and never explained before L6; what one may see of him before L6 stays as in runstory.py (no face, no cap). This is allowed although log.md says to leave hidden figures and footprints alone.
 - Do not give away the answer before L6: not in a title, a description or a comment.
 - Read the table below before writing. Add a row in the same push that sets a video to `building`, and correct it when the video is done, because two runs can work at the same time. Never contradict a lower row.
 

@@ -28,6 +28,16 @@ YouTube does not pay for channels that put their characters into the same situat
 3. **Running story.** Every video moves the story in story.md a little and still works alone.
 4. Write the shape and the kind of title into the night's row in log.md.
 
+## Follow him (Evan said yes on Dec 27, 2026; Shorts from Night 32 on, long videos from L6 on)
+People watch and do not subscribe (19 from about 20,000 views). So every new video shows that there is more to come. `studio/follow.py` has the pieces ready drawn; look at them with `python3 follow.py out/follow.jpg`.
+1. **The number.** `night_tag(c, N)` in every Short, right after `night_clock`, also in shots without the clock, from the first frame to the last. Keep that place free of words and faces.
+2. **The one with the light, clearer.** See "Rules" in story.md: he is seen or felt in every Short, a little nearer and a little longer than before, and it leaves one question open that the night itself does not answer. Never the answer before L6.
+3. **Asking once.**
+   - Long videos: one short line in his own world, right after the best moment and before the end, never in the first two minutes, never two lines. Example: "If he's not back by Sunday, somebody should notice. Subscribe." Another line every time, made from that story. `subscribe_card(c, u, d)` stands in the lower left while it is said.
+   - Shorts: no spoken line. `follow_button(c, u)` in the last second only, and gone when the loop starts again. It says FOLLOW HIM, because the same file goes to YouTube, TikTok and Instagram.
+4. **The promise, and it has to be true.** One line in the description after the hook: "A new night every day, and a big one every Sunday." through Night 79 (January 31, 2027). From Night 80 on there are only two Shorts a week: "New nights every Tuesday and Friday, and a big one every Sunday." If the calendar changes, change the line.
+Finished videos (up to Night 31 and L5) stay as they are. In the daily check compare subscribers per 1,000 views before and after Night 32 and write it in log.md.
+
 ## Story rules
 Where these say something else than the variety rules above, the variety rules count.
 - 60 to 75 seconds, about 180 to 205 spoken words, second person, present tense.

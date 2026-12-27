@@ -7,6 +7,7 @@
 - Length: 67.4 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 767fdf09-0fc5-467f-824e-213ad1da7e88 (named "Night 5 - What Does It Want (FINAL)")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/7e5381f8b6a2825bf6fcf5f6739c2ed17c7ae44b/night-005.mp4 (branch outbox-w1, night-005.mp4)
+- Instagram: scheduled for Dec 31, 19:00 UTC (11:00 AM Pacific)
 
 ## YouTube
 

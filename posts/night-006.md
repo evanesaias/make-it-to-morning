@@ -5,6 +5,7 @@
 - Length: 69.0 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: bf715cc9-1edb-4dc9-b1af-34d8b71e8ad6 (named "Night 6 - Who Turned It Off")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/78a8daf00649c140c9ce44dfc906fd4610580427/night-006.mp4 (branch outbox-w1, night-006.mp4)
+- Instagram: scheduled for Jan 1, 19:00 UTC (11:00 AM Pacific)
 
 ## YouTube
 

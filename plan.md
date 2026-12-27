@@ -18,7 +18,7 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - Make it a draft of its own with only the Instagram destination (media: the uploadId of the video, `publishAt` on the destination) and publish that. Do not add it to a post whose YouTube part is still waiting. Look at `vidiq_social_post_list` with platform INSTAGRAM first: nothing goes out twice.
 - Scheduled on Dec 27: Nights 8 to 31 and Night 7 (Feb 2), 25 Reels. The first is Night 8, Dec 27, 13:00 UTC. Still to do for every Short from Night 32 on, by the run that makes it.
 - Extra 1 is up too (Dec 27, 05:35 UTC, Evan: "lets post the most recent video on reels for me"): https://www.instagram.com/reel/DhcLwhGBhWc/
-- Not on Instagram: Nights 1 to 6, which were already public elsewhere. Evan was asked whether he wants them there too; do not post them before he says yes.
+- Nights 1 to 6 are scheduled there too (Evan said yes, Dec 27), one a day at 19:00 UTC: Night 1 Dec 27, Night 4 Dec 28, Night 2 Dec 29, Night 3 Dec 30, Night 5 Dec 31, Night 6 Jan 1. So every finished Short is on Instagram or has its time.
 - The AI info label of Instagram is off (vidIQ only sets it when the owner asks). The caption says that the video is made with AI.
 
 ## Times and money (vidIQ, Dec 25, 2026, Evan: "Have vidiq optimize every channel")
@@ -28,8 +28,8 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - YouTube's bar for ad money goes up on February 1, 2027 for channels that are not in yet: 1,000 subscribers plus 8,000 watch hours in 365 days or 20 million Shorts views in 90 days (until then 4,000 hours or 10 million). The smaller step stays: 500 subscribers plus 3,000 hours or 3 million Shorts views, for memberships and Super Thanks. Source: https://support.google.com/youtube/answer/12843009 . Views in the Shorts feed do not count as watch hours, so the hours have to come from the long videos: give them the best stories and titles.
 - Subscribers are the slow part (19 from about 20,000 views). Give people a reason to come back for the next night, without breaking the loop.
 
-## Subscribers (Evan, Dec 27, 2026, 06:00 UTC: "so what can we do to make them subscribe")
-- Proposed to him, NOT decided yet, so do none of it before he says yes: a small "NIGHT 32" in the corner of every Short, showing the one with the light a little more clearly, one line in character that asks for it after the best moment of a long video ("If he's not back by Sunday, somebody should notice. Subscribe."), a small button in the last second of a Short, and the promise "a new night every day, a big one every Sunday".
+## Subscribers (Evan, Dec 27, 2026: "so what can we do to make them subscribe", and yes to the proposal)
+- Decided: Shorts from Night 32 on and long videos from L6 on carry the four things in GUIDE.md, "Follow him" (night number, more of the one with the light, asking once, a promise that is true). Where a task text says nothing about it, this counts.
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
 ## Open uploads (first thing in every run after Dec 27, 2026, 19:00 UTC, 11:00 AM Pacific)
