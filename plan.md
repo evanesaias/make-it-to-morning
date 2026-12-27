@@ -134,8 +134,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 |---|---|---|---|
 | 32 | Jan 8, 12:00 AM (TikTok and Instagram 5:00 AM) | A 1,578-foot wave in Alaska (true story, August 10, 2025: one tent, and the water stops inches from it). Swapped on Dec 27 for "Tsunami siren at a beach motel": 32 is a true-story night, and this one is true | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 33 | Jan 8, 5:00 PM | Earthquake while you sleep (the bed has wheels) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 34 | Jan 9, 12:00 AM (TikTok 5:00 AM) | Eye of the hurricane | todo |
-| 35 | Jan 9, 5:00 PM | Snakebite far from the road | todo |
+| 34 | Jan 9, 12:00 AM (TikTok 5:00 AM) | Eye of the hurricane | building Dec 27, 17:22 UTC |
+| 35 | Jan 9, 5:00 PM | Snakebite far from the road | building Dec 27, 17:22 UTC |
 | 36 | Jan 10, 12:00 AM (TikTok 5:00 AM) | Cut off by the tide in a sea cave | todo |
 | 37 | Jan 10, 5:00 PM | Car sinking in a lake | todo |
 | 38 | Jan 11, 12:00 AM (TikTok 5:00 AM) | Bison in the campground | todo |
