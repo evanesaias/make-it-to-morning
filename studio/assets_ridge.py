@@ -116,7 +116,7 @@ def sky31(tod, w=1500, h=2300, hz=1100, seed=31):
     """The sky of one time of the day with its clouds: a ceiling with lumps in it at dusk and at night, streaks before dawn, a few white ones in the morning. Cached; blit at -210, -190."""
     if ('sky', tod) in _r31: return _r31['sky', tod]
     P = TOD31[tod]; s, c = surface(w, h); R = random.Random(seed); n = len(P['sky']); vgrad(c, [(i / (n - 1), q) for i, q in enumerate(P['sky'])], 0, hz, w, h)
-    if tod == 'late': [(c.new_path(), c.arc(R.uniform(0, w), R.uniform(0, hz * .55), R.uniform(1.2, 3.2), 0, 7), c.set_source_rgba(1, 1, 1, R.uniform(.25, .95)), c.fill()) for _ in range(150)]
+    if tod == 'late': [(c.new_path(), c.arc(R.uniform(0, w), R.uniform(8, hz * .55), R.uniform(1.2, 3.2), 0, 7), c.set_source_rgba(1, 1, 1, R.uniform(.25, .95)), c.fill()) for _ in range(150)]
     if tod in ('dusk', 'night'):      # the ceiling: rows of heavy lumps, the lowest ones lit from below
         c.rectangle(0, 0, w, hz * .50); lgrad(c, 0, 0, 0, hz * .52, ((0, P['cl'][0]), (1, P['cl'][1]))); c.fill()
         for row in range(6):
@@ -219,7 +219,7 @@ def mmss(s): s = int(math.ceil(max(0, s) - 1e-6)); return f'{s // 60}:{s % 60:02
 def tcol(s): return mix(rgb('49D27C'), mix(SUN, rgb('FF6438'), clamp((s - 900) / 900)), clamp(s / 900))
 def phone31(c, x, y, w, secs, flash=0.0, rot=0.0):
     """The phone, lying on its side, with the time that is left."""
-    c.save(); c.translate(x, y); c.rotate(rot); h = w * .52; rr(c, -w / 2, -h / 2, w, h, w * .09); fill_stroke(c, rgb('2B2F5C'), w * .045); rr(c, -w * .44, -h * .40, w * .88, h * .80, w * .05); fillc(c, mix(rgb('0B0E26'), (1, 1, 1), .3 * flash)); text(c, mmss(secs), 0, h * .24, w * .335, tcol(secs)); c.restore()
+    c.save(); c.translate(x, y); c.rotate(rot); h = w * .52; rr(c, -w / 2, -h / 2, w, h, w * .09); fill_stroke(c, rgb('2B2F5C'), w * .045); rr(c, -w * .44, -h * .40, w * .88, h * .80, w * .05); fillc(c, mix(rgb('0B0E26'), (1, 1, 1), .3 * flash)); text(c, mmss(secs), 0, h * .22, w * .305, tcol(secs)); c.restore()
 def dial31(c, t, secs, x=540, y=700, R_=330, a=1.0, sub=None, shake_=0.0):
     """The time that is left, as large as it goes: a ring that empties and the digits in it."""
     x += shake_ * 14 * math.sin(t * 60); k = clamp(secs / 1800); col = tcol(secs); c.new_path(); c.arc(x, y, R_ + 56, 0, 7); fill_stroke(c, rgb('171B3E'), 20); c.set_line_cap(cairo.LINE_CAP_ROUND); c.new_path(); c.arc(x, y, R_, 0, 7); c.set_source_rgba(1, 1, 1, .12); c.set_line_width(46); c.stroke()
@@ -244,7 +244,7 @@ def out31(c, t, tod='night', tod2=None, k=0.0, light=0.0, truck=0.0, flash=0.0, 
     P = pal31(tod, tod2 or tod, k); L_ = clamp((lit if lit is not None else P['lit']) + .25 * flash); ink = mink(L_); putsky31(c, tod, 1010, tod2, k, dx, flash, (420, 300)); mount31(c, t, P, 1010, light, truck, flash, sunny, sunny); c.rectangle(-300, 1090, W + 600, H); fillc(c, mix(col_(P['grass'][1]), (.7, .76, 1), .25 * flash)); c.new_path(); c.move_to(-300, 1100); [c.line_to(x, 1084 + 14 * math.sin(x / 90)) for x in range(-300, W + 301, 30)]; c.line_to(W + 300, 1200); c.line_to(-300, 1200); c.close_path(); fillc(c, mix(col_(P['grass'][0]), (.7, .76, 1), .25 * flash))
     if rain > .02: rain31(c, t, rain * .75, 110, 12, y1=1180); R = random.Random(9); [(oval(c, R.uniform(20, 1060), 300 + (R.uniform(0, 860) + t * R.uniform(20, 170)) % 860, R.uniform(4, 10), R.uniform(6, 16)), c.set_source_rgba(.85, .92, 1, .46 * rain), c.fill()) for _ in range(60)]
     q = lambda v: mt(v, L_); path(c, ('M', -40, -40), ('L', 150, -40), ('C', 90, 300, 30, 760, 4, 1160), ('L', -40, 1200), 'Z'); fill_stroke(c, q('3E3A66'), 16, ink); path(c, ('M', 1120, -40), ('L', 930, -40), ('C', 990, 300, 1050, 760, 1076, 1160), ('L', 1120, 1200), 'Z'); fill_stroke(c, q('3E3A66'), 16, ink); c.rectangle(-40, -40, 1160, 84); fillc(c, q('3E3A66')); line(c, [(150, 44), (930, 44)], 16, ink)
-    path(c, ('M', -60, 1240), ('C', 180, 1130, 360, 1116, 540, 1114), ('C', 720, 1116, 900, 1130, 1140, 1240), ('L', 1140, H + 60), ('L', -60, H + 60), 'Z'); fill_stroke(c, q('2B2F5C'), 18, ink); (phone31(c, 540, 1146, 250, timer, flash) if timer is not None else None); c.new_path(); c.arc(286, 1452, 250, math.pi * 1.05, math.pi * 1.95); c.set_source_rgb(*ink); c.set_line_width(62); c.stroke(); c.new_path(); c.arc(286, 1452, 250, math.pi * 1.05, math.pi * 1.95); c.set_source_rgb(*q('3A3F70')); c.set_line_width(34); c.stroke()
+    path(c, ('M', -60, 1240), ('C', 180, 1130, 360, 1116, 540, 1114), ('C', 720, 1116, 900, 1130, 1140, 1240), ('L', 1140, H + 60), ('L', -60, H + 60), 'Z'); fill_stroke(c, q('2B2F5C'), 18, ink); (phone31(c, 540, 1146, 250, timer, flash) if timer is not None else None)
     if him: him(c, 290, 1010, 132, L_)
     if dog: dog(c, 806, 1016, 130, L_)
 
