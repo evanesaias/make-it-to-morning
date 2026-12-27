@@ -88,6 +88,6 @@ class Kit:
         g.polygon_offset = 0, 0; g.copy_framebuffer(k.fb, k.ms); return np.frombuffer(k.fb.read(components=3), np.uint8).reshape(H, W, 3)[::-1]
     def _raw(k, p, P, c):
         key = (p, P.glo); 
-        if key not in k.tex: b = k.g.buffer(reserve=80 * 1500, dynamic=True); k.tex[key] = (b, k.g.vertex_array(P, [(k.g.buffer(PRIMS[p].tobytes()), '3f', 'p'), (b, '4f 4f 4f 4f 4f/i', 'm0', 'm1', 'm2', 'm3', 'col')], skip_errors=True))
+        if key not in k.tex: b = k.g.buffer(reserve=80 * 6000, dynamic=True); k.tex[key] = (b, k.g.vertex_array(P, [(k.g.buffer(PRIMS[p].tobytes()), '3f', 'p'), (b, '4f 4f 4f 4f 4f/i', 'm0', 'm1', 'm2', 'm3', 'col')], skip_errors=True))
         b, va = k.tex[key]; b.write(np.array(k.inst[p], 'f4').tobytes()); va.render(instances=c)
 DAY = dict(sun=(.55, .9, .5), sunc=(.86, .78, .62), ambs=(.50, .56, .68), ambg=(.34, .32, .30), low=rgb('CDEBFA'), high=rgb('4AA8EE'), fogd=.012, lampp=(0, -50, 0), lampc=(0, 0, 0), lampr=1.0)
