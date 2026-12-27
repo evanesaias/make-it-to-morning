@@ -17,7 +17,8 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - Instagram goes out at the TikTok time, with the TikTok caption, as a normal Reel. It costs no credits.
 - Make it a draft of its own with only the Instagram destination (media: the uploadId of the video, `publishAt` on the destination) and publish that. Do not add it to a post whose YouTube part is still waiting. Look at `vidiq_social_post_list` with platform INSTAGRAM first: nothing goes out twice.
 - Scheduled on Dec 27: Nights 8 to 31 and Night 7 (Feb 2), 25 Reels. The first is Night 8, Dec 27, 13:00 UTC. Still to do for every Short from Night 32 on, by the run that makes it.
-- Not on Instagram: Nights 1 to 6 and Extra 1, which were already public elsewhere. Evan was asked whether he wants them there too; do not post them before he says yes.
+- Extra 1 is up too (Dec 27, 05:35 UTC, Evan: "lets post the most recent video on reels for me"): https://www.instagram.com/reel/DhcLwhGBhWc/
+- Not on Instagram: Nights 1 to 6, which were already public elsewhere. Evan was asked whether he wants them there too; do not post them before he says yes.
 - The AI info label of Instagram is off (vidIQ only sets it when the owner asks). The caption says that the video is made with AI.
 
 ## Times and money (vidIQ, Dec 25, 2026, Evan: "Have vidiq optimize every channel")

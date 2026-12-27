@@ -2,6 +2,7 @@
 
 - Goes out: Saturday, Dec 26, 2026, 5:00 PM Pacific (Dec 27, 01:00 UTC), YouTube and TikTok, in the slot of Night 7. Evan asked for it on Dec 26 ("I want them to be posted next on the channels")
 - Status: scheduled on YouTube (https://youtu.be/Xkww43pSEUk) and TikTok since Dec 26, 2026, times read back
+- Instagram: posted Dec 27, 2026, 05:35 UTC, https://www.instagram.com/reel/DhcLwhGBhWc/
 - Length: 62.4 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 47827a4e-a599-46b5-943d-b72d803df112 (named "Extra 1 - The Ice Hut")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/9d8481546f17cb81f1253e8064312ea545cf28e2/extra-1.mp4 (branch outbox-w1, extra-1.mp4)
