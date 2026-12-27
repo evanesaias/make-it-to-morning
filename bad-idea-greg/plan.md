@@ -1,0 +1,108 @@
+# Bad Idea Greg: plan, Dec 27, 2026 to Jun 26, 2027
+
+## Evan's decisions (newest first)
+- Dec 27, 2026, 3:54 AM: "Then start cranking out 6 months worth of videos 1 long one once a week." So: one long video every week for 26 weeks. He did not name a number of Shorts; Claude took the pace this channel already had, two a week (Monday and Thursday), and told him. If he asks for more Shorts, the free evenings are there.
+- Dec 27, 2026, 3:52 AM: "Let's post that video and see how it does." GG01 went out at once: https://youtu.be/7h3UI5p-Uz8
+- Dec 27, 2026: "Yes I love this content let's rebrand the crime channel into this type of content with a new name handle and channel banner and icon." He picked the name Bad Idea Greg and "Hide them all" for the crime videos: all ten are private, nothing is deleted, none has a time any more. Nobody may schedule or publish them again.
+- Dec 27, 2026: this kind of video, with cussing, instead of the crime channel.
+- From before, still true for this channel: finished videos are scheduled right away without asking him, three builds a day (Dec 25). January 17, 2027 is a hard end: his Claude plan runs out, so a video only counts when it is on YouTube with its time set.
+
+## How a run works
+1. `git pull --rebase` (see "Learned" in crooked-getaway/log.md if the pull is too large). Do first what is open under "Open uploads".
+2. Take the next job in this order: the two Shorts of a week, then the long video of that week, then the next week. One run makes either two Shorts or one long video. Set the rows to `building <UTC time>` and push at once; pick again if the push is refused. `building` for more than 6 hours is free again.
+3. The story in the table is a seed, not a script. Keep the problem, find better steps, and swap the whole idea if a better one comes up (write it here). Read log.md so that shape, ending, set pieces and tune differ from the last ten videos.
+4. Once a day look at how the videos do (`vidiq_user_videos`, 5 credits) and write it in log.md. **We are building six months ahead of what we know**, so use it: when one kind of story clearly does better, move the seeds like it forward and rewrite the weak ones.
+5. Build and check as GUIDE.md says. File to branch `outbox-greg-<number>`, into vidIQ with the raw URL and the commit SHA. Write `posts/<No.>.md`, a row in log.md, commit.
+6. Schedule it for its time below: draft with privacyStatus private and no `publishAt`, `allowDeferral` true, category 23, containsSyntheticMedia false; publish the draft; wait for the video ID; `vidiq_update_video` with private and `publishAt`. Look at `vidiq_social_post_list` first: nothing goes out twice. YouTube takes 10 uploads a day; what waits goes under "Open uploads". If a time has passed, take the next free one.
+7. 7:00 PM Central is 01:00 UTC of the next day until Mar 13, 2027, and 00:00 UTC of the next day from Mar 14 on (summer time).
+8. There are about 60 runs until January 17 and 52 jobs. If it gets tight, good long videos and good Shorts in order of date; never weak ones to fill the table.
+
+## Shorts (7:00 PM Central)
+| No. | Goes out | Seed | Status |
+|---|---|---|---|
+| GG01 | Sun, Dec 27, 2026, 4:56 AM | The Sign: the neighbor's dog, a lawn, a sign, a dog who learns to read | public, https://youtu.be/7h3UI5p-Uz8 |
+| GG02 | Mon, Dec 28, 2026 | The Chirp: a smoke alarm chirps once at 3 AM. You change the battery, then the alarm, then the ceiling, then the house. Alone in an empty field, silence at last. Chirp. It is in the pocket of the robe | todo |
+| GG03 | Thu, Dec 31, 2026 | The Wave: you wave back at somebody who was waving at someone else. To save face you turn it into hailing a taxi. The taxi stops. You are too polite to explain, and now you live in Portugal | todo |
+| GG04 | Mon, Jan 4, 2027 | One Fry: you give one pigeon one fry. He tells people. By Friday there is a line, by Monday a manager, and you are the one with a shift | todo |
+| GG05 | Thu, Jan 7, 2027 | The Shelf: you build a shelf and one screw is left over. You look for where it belongs, and everything you touch turns out to be missing exactly one screw. The last thing is the moon | todo |
+| GG06 | Mon, Jan 11, 2027 | The Password: the bank wants a password with a capital, a number and a feeling. The security question is your favorite pet. The cat is standing right behind you | todo |
+| GG07 | Thu, Jan 14, 2027 | You Too: the waiter says enjoy your meal, you say you too. So he sits down. Told as a bill that gets longer | todo |
+| GG08 | Mon, Jan 18, 2027 | His Name: a man at work has known your name for six years and you do not know his. It is too late to ask. You are the best man at his wedding, and there is a speech | todo |
+| GG09 | Thu, Jan 21, 2027 | Unexpected Item: the self-checkout says there is an unexpected item in the bagging area. It is you. You are scanned, sold, and later brought back without a receipt | todo |
+| GG10 | Mon, Jan 25, 2027 | The Free Trial: you forget to cancel a free trial and a man named Dennis comes with it. Every month there is one more Dennis | todo |
+| GG11 | Thu, Jan 28, 2027 | The Spider: you let a spider stay if he pays rent. He pays on time. He has notes. In the end somebody puts a glass over you and slides a sheet of paper under it | todo |
+| GG12 | Mon, Feb 1, 2027 | The Sick Day: you call in sick, and your boss is worried. Soup, a card, a choir. The hard part is the funeral, because you are asked to say a few words | todo |
+| GG13 | Thu, Feb 4, 2027 | The Door: you hold a door for somebody who is a little too far away. He starts to run so you do not have to wait. Told as a sports broadcast | todo |
+| GG14 | Mon, Feb 8, 2027 | The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film | todo |
+| GG15 | Thu, Feb 11, 2027 | The Ghost: the house is cheap because it is haunted. The ghost is fine. He just has opinions about your couch | todo |
+| GG16 | Mon, Feb 15, 2027 | The Vacuum: you give the robot vacuum a name, so it feels it belongs. It measures every room, and on Tuesday there is an open house | todo |
+| GG17 | Thu, Feb 18, 2027 | The Dentist: you tell the dentist you floss every day. She is so proud that she tells other dentists. There is a statue. There is a parade. There is one question from the press | todo |
+| GG18 | Mon, Feb 22, 2027 | The Voice in the Car: you miss one left turn, and the navigation takes it personally | todo |
+| GG19 | Thu, Feb 25, 2027 | The Goose: a goose stands in your parking spot. He has a permit. You check yours | todo |
+| GG20 | Mon, Mar 1, 2027 | The Wi-Fi: the neighbor names his Wi-Fi after you. You answer. The whole argument is told in the list of networks, and it ends in a peace treaty nobody can connect to | todo |
+| GG21 | Thu, Mar 4, 2027 | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
+| GG22 | Mon, Mar 8, 2027 | The Snowman: you build a snowman, and the home owners' club sends him a letter. He gets a lawyer. By March he is not well | todo |
+| GG23 | Thu, Mar 11, 2027 | The Haircut: the barber asks if you like it. You say yes. He is so happy that he does everyone like that | todo |
+| GG24 | Mon, Mar 15, 2027 | The Squeak: one stair squeaks. You fix it, and now all the others do, because it had been holding the note. Told as a concert | todo |
+| GG25 | Thu, Mar 18, 2027 | The Parrot: you buy a parrot who says one sentence, in your ex-roommate's voice, about money you owe | todo |
+| GG26 | Mon, Mar 22, 2027 | The Lost Sock: you go into the dryer after a sock. There is a whole town. They are doing well and have elected a left one | todo |
+| GG27 | Thu, Mar 25, 2027 | The Meeting: this could have been an email. So you write the email. It is now a meeting about the email | todo |
+| GG28 | Mon, Mar 29, 2027 | The Mole: one mole hill. You flood it. Unfortunately he always wanted a pool | todo |
+| GG29 | Thu, Apr 1, 2027 | The Elevator: you press the close button because somebody is coming. He saw. He works on your floor. He is your new boss, and he says nothing, for nine years | todo |
+| GG30 | Mon, Apr 5, 2027 | The Tomato: you plant one tomato. By July you are hiding zucchini in other people's cars at night. They lock their doors. Told as a smuggling film | todo |
+| GG31 | Thu, Apr 8, 2027 | The Cough: you hold in one cough at a concert. The orchestra starts playing around it | todo |
+| GG32 | Mon, Apr 12, 2027 | The Umbrella: you take the wrong umbrella home. You bring it back and get a better one. Eleven swaps later you own a boat, and it is raining | todo |
+| GG33 | Thu, Apr 15, 2027 | The Horse: you say you could eat a horse. He was standing right there. Now there is a meeting with a mediator | todo |
+| GG34 | Mon, Apr 19, 2027 | The Moth: there is one moth in the closet. He does not eat clothes, he makes them. Your robe wins a prize, and he wants his name on it | todo |
+| GG35 | Thu, Apr 22, 2027 | The Pizza: you tell the delivery man to keep the change. It was a hundred. You are too embarrassed to ask, so you get a job there to be near it | todo |
+| GG36 | Mon, Apr 26, 2027 | The Nap: a twenty-minute nap. You wake up and everybody is very nice to you. Nobody will say what year it is | todo |
+| GG37 | Thu, Apr 29, 2027 | The Jar: you cannot open a jar. Neither can the neighbor, the gym, the army. An old lady taps it once. She is now president of something | todo |
+| GG38 | Mon, May 3, 2027 | The Statue: you stand still so that a wasp loses interest. A tour group arrives. You have good reviews | todo |
+| GG39 | Thu, May 6, 2027 | The Duck: you ask a rubber duck for advice, because it helps to say things out loud. He sends an invoice. He is right about everything | todo |
+| GG40 | Mon, May 10, 2027 | The Return: you bring back a toaster without the receipt. They ask you to prove you are you. Told as a border crossing | todo |
+| GG41 | Thu, May 13, 2027 | The Alarm Clock: you hit snooze. It hits back | todo |
+| GG42 | Mon, May 17, 2027 | The Birthday: you say you do not want a party. They respect that. They respect it for eleven years, very loudly, next door | todo |
+| GG43 | Thu, May 20, 2027 | The Magnet: your fridge magnet shows a beach. You write to complain that the real one is smaller. The beach writes back | todo |
+| GG44 | Mon, May 24, 2027 | The Leaf: you blow one leaf onto the neighbor's side. He blows it back. By spring there are generals. The leaf wants to go home | todo |
+| GG45 | Thu, May 27, 2027 | The Cloud: one small cloud is always over you. You try to be friends. Told as a weather report | todo |
+| GG46 | Mon, May 31, 2027 | The Museum: you lean on something in a museum. It was the art. Now your elbow is the art | todo |
+| GG47 | Thu, Jun 3, 2027 | The Chair: one chair in the meeting room sinks slowly. Nobody says anything. Told in one shot | todo |
+| GG48 | Mon, Jun 7, 2027 | The Horoscope: it says: avoid a man in green. You are wearing the robe | todo |
+| GG49 | Thu, Jun 10, 2027 | The Fish: you talk to the fish before a trip, so he does not feel alone. He does not want to be the one to say it, but he has plans too | todo |
+| GG50 | Mon, Jun 14, 2027 | The Queue: you join a line without knowing what it is for. You are doing well in it. You are promoted to near the front | todo |
+| GG51 | Thu, Jun 17, 2027 | The Thank-You Note: you get a thank-you note and send a thank-you note for it. The post office has to hire | todo |
+| GG52 | Mon, Jun 21, 2027 | The Mirror: your reflection is half a second late. You report him. He is on time at work, so they keep him instead | todo |
+| GG53 | Thu, Jun 24, 2027 | The Last Slice: nobody wants to take the last slice. It is still there. There is a rope around it and a guard, and he is hungry | todo |
+
+## Long videos (Saturday, 7:00 PM Central)
+| No. | Goes out | Seed | Status |
+|---|---|---|---|
+| GL01 | Sat, Jan 2, 2027 | The Lemonade Stand: a kid across the street sells lemonade for 50 cents. You sell it for 45. Eight minutes later there are lobbyists, a lemon shortage, and she has a tower. You carry her bag | todo |
+| GL02 | Sat, Jan 9, 2027 | House Rules: the home owners' club says your mailbox is one inch too tall. You run for president of the club to change one rule. You win. Now you must enforce the other 611, and the first letter goes to yourself | todo |
+| GL03 | Sat, Jan 16, 2027 | The Heist: your dog-lawyer neighbor has your good spatula. You put together a crew. Everybody in the crew has a specialty, and none of them is this | todo |
+| GL04 | Sat, Jan 23, 2027 | The Roommate: the ghost, the spider and a man named Dennis all answer the same ad for one room. You are the one who has to move out | todo |
+| GL05 | Sat, Jan 30, 2027 | Employee of the Month: you walk into a store to use the bathroom. Somebody hands you an apron. You are too polite to say no. You are the regional manager by summer | todo |
+| GL06 | Sat, Feb 6, 2027 | The Island: you win a cruise and miss the boat by one minute. So you try to beat it to the next port. You are always one minute late, on nine continents, two of them new | todo |
+| GL07 | Sat, Feb 13, 2027 | The Wedding Guest: you sit down at the wrong wedding and the food is good. You give a speech. Now you are family, and they are very close, and there is a wedding every Saturday | todo |
+| GL08 | Sat, Feb 20, 2027 | The World Record: you want to be in the book for anything. Every record you try belongs to the same old woman. She lives next door. She is not even trying | todo |
+| GL09 | Sat, Feb 27, 2027 | The Inheritance: a great-uncle you never met leaves you a lighthouse. There is no sea. There is one ship, though, and it is coming | todo |
+| GL10 | Sat, Mar 6, 2027 | The Restaurant: you leave one honest review. The chef reads it out loud in his window. You open a restaurant to show him how it is done. A critic comes in. It is him | todo |
+| GL11 | Sat, Mar 13, 2027 | The Cat's Job: the cat has a job. You follow her for a day to find out where the money comes from. You report to her now | todo |
+| GL12 | Sat, Mar 20, 2027 | The Shortcut: the map says 4 hours, you know a shortcut. It goes through a farm, a wedding, a small country and a decade | todo |
+| GL13 | Sat, Mar 27, 2027 | The Yard Sale: you sell junk for a dollar. A man in a hat buys the ugly lamp far too fast. You spend everything you have to get the lamp back | todo |
+| GL14 | Sat, Apr 3, 2027 | The Camping Trip: you go camping to get away from it all. It all comes too. The bear is the only one who packed well | todo |
+| GL15 | Sat, Apr 10, 2027 | Jury Duty: you try everything to get out of jury duty. The case is about a man who tried everything to get out of jury duty | todo |
+| GL16 | Sat, Apr 17, 2027 | The Substitute: you cover for a teacher for one hour. The children have a union, a budget and a five-year plan. You have a sticker | todo |
+| GL17 | Sat, Apr 24, 2027 | The Time Capsule: you dig up a box you buried when you were nine. It has a to-do list in it, and nine-year-old you was serious | todo |
+| GL18 | Sat, May 1, 2027 | The Submarine: a used submarine costs less than a parking spot in your town. The parking is still a problem | todo |
+| GL19 | Sat, May 8, 2027 | The Museum of You: a small museum about your life opens. You did not agree to it. You go in to complain, and the gift shop is excellent, and the last room is tomorrow | todo |
+| GL20 | Sat, May 15, 2027 | The Marathon: you get in the marathon by accident while buying milk. You are in the lead, because you took the bus. Now you have to train for the next one, and the milk is getting warm | todo |
+| GL21 | Sat, May 22, 2027 | The Understudy: you hire somebody to be you at boring things. He is better at the good things too. Your mother likes him | todo |
+| GL22 | Sat, May 29, 2027 | The Weather Man: you get one forecast right by accident. The town stops asking the sky and starts asking you, and the sky takes it badly | todo |
+| GL23 | Sat, Jun 5, 2027 | The Dog's Wedding: the dog next door is getting married and you are in charge of the cake. He knows about the lawn. Everybody knows about the lawn | todo |
+| GL24 | Sat, Jun 12, 2027 | The Lost Luggage: the airline loses your bag, and the bag sends postcards. It is having the trip you planned. You follow it | todo |
+| GL25 | Sat, Jun 19, 2027 | The Election: the town needs a mayor and nobody wants the job. You lose to a chair. You become the chair's adviser. The chair is making mistakes | todo |
+| GL26 | Sat, Jun 26, 2027 | The Last Bad Idea: Greg decides to have no ideas for one whole day. Everything in the town that has ever gone wrong turns out to need him. The dog, the cat, the ghost, all the Dennises and the goose come to the door and ask. He has a good idea. It is terrible | todo |
+
+## Open uploads
+(none)

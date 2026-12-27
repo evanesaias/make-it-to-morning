@@ -1,7 +1,7 @@
 """A small low-poly 3D kit: flat facets, one sun with shadows, one lamp, signs drawn with cairo. Runs without a graphics card (Mesa llvmpipe through EGL).
 put(prim, M, color) and pic(key, draw, M) collect a frame; Frame.shoot(cam, light) draws it and gives back an RGB picture."""
 import math, numpy as np, cairocffi as cairo, moderngl
-W, H = 1080, 1920
+import sys; W, H = (1920, 1080) if "widescreen" in sys.modules else (1080, 1920)
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
 def mix(a, b, k): return tuple(x + (y - x) * k for x, y in zip(a, b))
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))

@@ -1,0 +1,55 @@
+# Bad Idea Greg: how to make a video
+
+Channel @BadIdeaGreg, ID UCT3vQmeQHYBzxNZrYl9qacQ. Until Dec 27, 2026 it was Crooked Getaway (true crime); those ten videos are private and stay private. The calendar is in plan.md, what was used is in log.md. Read all three, then the tools part of GUIDE.md and log.md at the top of the repo.
+
+## The show
+One small everyday problem. Greg has an idea. **Every fix works, and makes it worse.** Shorts of 30 to 45 seconds and one long video a week, low-poly 3D, told to "you" by a cheerful, dry narrator who is never surprised. Evan loved GG01, "The Sign" (`studio/gg01.py`, `script_gg01.py`, `audio_gg01.py`): that is the bar. Watch the finished file or a sheet of it before writing anything.
+
+Greg is "you": mint bathrobe, white socks, orange slides, reddish-brown curls, big round eyes. The same Greg in every video. The dog next door (sometimes in a suit) and the cat (shades, pearls) may come back, not in every video. All characters, stories, jokes and pictures are our own. Never take a line, a story, a character or a scene from another creator, and never use a famous character, a real person, a brand or a logo.
+
+## Writing (this is where a video is won)
+1. The first line is the problem, in under 3 seconds, and it is already funny or odd to look at. No greeting, no title card.
+2. Each step follows from the one before by "so" or "unfortunately". If two steps could swap places, the story is a list: write it again. "Unfortunately" at most four times.
+3. Be exact. "Eleven months", "a mortgage at 2.1%", "twelve other dogs" are funny; "a long time" is not.
+4. The logic is serious. Nobody in the story knows it is a joke. The narrator reports.
+5. The stakes climb: annoying, expensive, legal, absurd. One short moment of hope just before the worst part.
+6. The ending is a turn, not a stop: the first picture comes back with the roles swapped, or a small thing from the start pays off. The last line has to be the best line. It should run back into the first line.
+7. About 105 to 130 words. Read it aloud. Cut every line that only explains.
+8. Write three different endings and keep the best. Then ask: would a stranger send this to a friend? If not, take another idea. A video that is only fine is not posted.
+
+Change the way it is told from video to video, not only the subject: a trial, a job interview, a bill that gets longer, a weather report, a nature film, one shot, backwards, a phone call, an instruction leaflet, the other side's view. No fixed first or last sentence. That is what keeps the channel from looking mass-produced, and YouTube does not pay for mass-produced channels.
+
+## Swearing (Evan wants it)
+Two to four strong words in a video, spoken plainly, where a person would really say them: shit, ass, asshole, hell, damn, goddamn, fucking. In captions and on signs with a star (SH*T). **Never in titles, descriptions, tags, thumbnails or the channel text.** No slurs, nothing sexual, no jokes about what people are (race, religion, body, disability, illness, sex, country). Animals are never hurt; they win. No drugs, no suicide, no weapons used on people, no politics, no real events. Nothing a kid could copy and get hurt by: the bad ideas are absurd, not dangerous stunts.
+For the voice, give each swear word its sound in `SAYS` of the script (see script_gg01.py), or it comes out wrong.
+
+## The voice
+Kokoro `am_puck`, speed 1.16. Nobody else on the other channels uses it. One extra voice for a line or two is fine if that character is on screen.
+
+## How to build
+- `sh studio/setup.sh`, then `sh studio/setup3d.sh`.
+- `g3d.py` is the 3D kit (Kit, put, pic for flat drawings in the scene, shoot for the camera; T, S, RX, RY, RZ). `gg_cast.py` has the cast and the props: `you`, `dog`, `suitdog`, `cat`, `poop`, `sign`, `paper`, `tree`, `bush`, `cloud`, `house`, `fence`, `doghouse`, `mug`. Add new props and people there; do not change how the old ones look.
+- `gg01.py` holds the places (`yard`, `room`, `court`), the light sets, the captions and the renderer. The first run that needs them moves the shared parts to `gg_base.py`; gg01 has to stay able to render the same.
+- Names: `ggNN.py`, `script_ggNN.py`, `audio_ggNN.py`. `python3 ggNN.py sheet` draws a still of every shot, `at out.jpg 1.2 3` single moments. `sh studio/fin3d.sh ggNN "GGNN - Name"` renders and mixes (about 5 minutes, two cores).
+- 1080x1920, 30 fps, 25 to 35 shots, a cut every 1 to 2 seconds. Every shot shows the thing the narrator is naming, at the moment he names it, never before (a joke seen early is dead). Faces do most of the work: eyes, brows, a look into the camera.
+- Things that went wrong in GG01: shots cut off at the sides (widen with `WIDE`), captions over a face or a sign (captions sit at y 1210 to 1510, keep that band free), a label over the caption, the music too loud (voice at least 7.5 dB clear), a character on screen a word too soon.
+- Sound: a small band that belongs to the story (GG01: ukulele and tuba, a tango in court). Not the same tune twice. A sound for every joke, and silence before the best one.
+
+## Long videos (one a week, Saturday)
+- 1920x1080, 30 fps, 8 to 9 minutes (never under 8:05), about 1,450 to 1,600 words with am_puck at 1.12. `import widescreen` first: g3d.py then draws 1920x1080 too (tested Dec 27, 2026). `finish_long.py` draws in parts, mixes and presses under 95 MB.
+- **One story, not Shorts glued together.** One want, one bad idea, and a chain where each fix causes the next problem. Four or five parts, each in a new place with a new person against him, a real turn in the middle (he gets what he wanted, and it is the worst thing so far), a low point where it is quiet for a moment, and an ending that pays off something from the first minute.
+- The first 15 seconds: the problem, a picture of how bad it will get, no greeting. A joke or a turn at least every 10 seconds. Let it breathe too: a look, a pause, a silent shot.
+- The people around Greg want something of their own. Two or three of them talk, each with an own voice and only while on screen. A long video can have some warmth: he is an idiot, not a mean one.
+- Shots of 2 to 5 seconds, 130 to 180 of them. Build five or six good places and shoot them from many sides, at different hours. Moving cameras, not only cuts. No captions burned in; signs and numbers in the picture are fine. Upload nothing with a gap in it: look at a frame every second.
+- Swearing: six to twelve strong words in the whole video, none in the first 7 seconds, none in the title or thumbnail.
+- Chapters in the description (0:00 first), a title under 70 characters, a 1280x720 thumbnail drawn with the 3D kit (one clear picture, Greg's face large, at most four words, under 2 MB). If YouTube refuses the thumbnail (it did on this channel), leave it out and note it.
+- If one run cannot finish it well, commit what is there, write the state in plan.md (`building, half done: ...`) and let the next run go on.
+
+## Checks before posting
+1. A still of every shot, large enough to read. 2. A frame every half second of the finished file: nothing cut off, nothing through a wall, captions free. 3. `hear.py` on the finished file, line by line against the script. 4. Length, 1080x1920, sound at about -14 LUFS. 5. Read the story once more as a stranger. Not good enough: set it back to todo and say why in log.md.
+
+## Title, text, settings
+- Title: one odd sentence and what came of it, clean, under 100 characters with hashtags. Third person ("He Taught the Neighbor's Dog to Read. Now the Dog Owns His House."). One score with vidiq_score_title.
+- Description: one or two plain sentences, then "New bad ideas every week. Every story is made up. Written, drawn and voiced with AI.", then #comedy #animation #funny.
+- Tags: the subject, then funny animation, animated comedy, comedy shorts, 3d animation, funny shorts, bad ideas, bad idea greg.
+- Category Comedy (23), not made for kids, realistic-AI answer No (it is a cartoon).
