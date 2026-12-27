@@ -26,8 +26,8 @@
 | GG01 | Sun, Dec 27, 2026, 3:56 AM | The Sign: the neighbor's dog, a lawn, a sign, a dog who learns to read | public, https://youtu.be/7h3UI5p-Uz8 |
 | GG02 | Sun, Dec 27, 7:00 PM | The Chirp: a smoke alarm chirps once at 3 AM. You change the battery, then the alarm, then the ceiling, then the house. Alone in an empty field, silence at last. Chirp. It is in the pocket of the robe | scheduled for Dec 27, 2026, 7:00 PM Central, https://youtu.be/lUnIHbY1QYo |
 | GG03 | Mon, Dec 28, 2:00 AM | The Wave: you wave back at somebody who was waving at someone else. To save face you turn it into hailing a taxi. The taxi stops. You are too polite to explain, and now you live in Portugal | scheduled for Dec 28, 2026, 2:00 AM Central, https://youtu.be/05G5FZVDmRU |
-| GG04 | Mon, Dec 28, 7:00 PM | One Fry: you give one pigeon one fry. He tells people. By Friday there is a line, by Monday a manager, and you are the one with a shift | building 2026-12-27 18:38 UTC |
-| GG05 | Tue, Dec 29, 2:00 AM | The Shelf: you build a shelf and one screw is left over. You look for where it belongs, and everything you touch turns out to be missing exactly one screw. The last thing is the moon | building 2026-12-27 18:38 UTC |
+| GG04 | Mon, Dec 28, 7:00 PM | One Fry: you give one pigeon one fry. He tells people. By Friday there is a line, by Monday a manager, and you are the one with a shift | scheduled for Dec 28, 2026, 7:00 PM Central, https://youtu.be/RToRN-Q0fvc |
+| GG05 | Tue, Dec 29, 2:00 AM | The Shelf: you build a shelf and one screw is left over. You look for where it belongs, and every screw you put in pushes a bigger one out. The last hole is in the moon (told as the leaflet) | scheduled for Dec 29, 2026, 2:00 AM Central, https://youtu.be/_zVzRb_Bncc |
 | GG06 | Tue, Dec 29, 7:00 PM | The Password: the bank wants a password with a capital, a number and a feeling. The security question is your favorite pet. The cat is standing right behind you | todo |
 | GG07 | Wed, Dec 30, 2:00 AM | You Too: the waiter says enjoy your meal, you say you too. So he sits down. Told as a bill that gets longer | todo |
 | GG08 | Wed, Dec 30, 7:00 PM | His Name: a man at work has known your name for six years and you do not know his. It is too late to ask. You are the best man at his wedding, and there is a speech | todo |
@@ -41,7 +41,7 @@
 | GG16 | Sun, Jan 3, 7:00 PM | The Vacuum: you give the robot vacuum a name, so it feels it belongs. It measures every room, and on Tuesday there is an open house | todo |
 | GG17 | Mon, Jan 4, 2:00 AM | The Dentist: you tell the dentist you floss every day. She is so proud that she tells other dentists. There is a statue. There is a parade. There is one question from the press | todo |
 | GG18 | Mon, Jan 4, 7:00 PM | The Voice in the Car: you miss one left turn, and the navigation takes it personally | todo |
-| GG19 | Tue, Jan 5, 2:00 AM | The Goose: a goose stands in your parking spot. He has a permit. You check yours | todo |
+| GG19 | Tue, Jan 5, 2:00 AM | The Goose: a goose stands in your parking spot. He has a permit. You check yours (GG04 has a swan as security: keep the goose very different) | todo |
 | GG20 | Tue, Jan 5, 7:00 PM | The Wi-Fi: the neighbor names his Wi-Fi after you. You answer. The whole argument is told in the list of networks, and it ends in a peace treaty nobody can connect to | todo |
 | GG21 | Wed, Jan 6, 2:00 AM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
 | GG22 | Wed, Jan 6, 7:00 PM | The Snowman: you build a snowman, and the home owners' club sends him a letter. He gets a lawyer. By March he is not well | todo |
