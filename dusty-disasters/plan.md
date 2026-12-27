@@ -21,6 +21,17 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 - If he asks for a change to the look or the voice, write it in GUIDE.md and use it in every later video.
 - Checked Dec 26, 2026: DS01 is public and `vidiq_video_comments` answers (no comments yet), so the channel is not set as made for kids.
 
+## Open uploads (first thing in every run)
+Handed in on Dec 27, 2026, 08:08 UTC, as private, without a time. YouTube answered "rateLimitExceeded" five times until 08:28 UTC (only five uploads of this channel in the 24 hours before, so it is not the ten a day). vidIQ keeps trying by itself (status `submitted`). Do NOT publish them again while they say `submitted`. What is left:
+1. `vidiq_social_post_status` with the postId (free). `completed`: `platformPostId` is the video ID. If it says `failed`: "Posting" in the log.md at the top of the repo tells how to hand it in again on the same post.
+2. `vidiq_update_video` with private plus the time below as `publishAt`, and the tags from the post file in the same call. Check the answer.
+3. Set the rows in the tables, the post files and log.md to scheduled, with the video ID, and delete the row here.
+
+| Video | publishAt (UTC) | postId |
+|---|---|---|
+| DS07 | 2027-01-16T01:00:00Z | 809d8891-3e65-456b-bcfe-e4b332c3cb42 |
+| DS08 | 2027-01-20T01:00:00Z | 1c61e97d-1050-4983-ac03-199007481378 |
+
 ## Week 1: Dec 25, 2026 to Dec 29, 2026
 
 | No. | Goes out (Central) | Story | Status |
@@ -50,8 +61,8 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
-| DS07 | Jan 15, 2027, 7:00 PM | The Kentucky meat shower, 1876 | ready, uploading |
-| DS08 | Jan 19, 2027, 7:00 PM | The bat bomb test that burned down its own base, 1943 | ready, uploading |
+| DS07 | Jan 15, 2027, 7:00 PM | The Kentucky meat shower, 1876 | ready, YouTube waits in vidIQ (see "Open uploads") |
+| DS08 | Jan 19, 2027, 7:00 PM | The bat bomb test that burned down its own base, 1943 | ready, YouTube waits in vidIQ (see "Open uploads") |
 | DL04 | Jan 16, 2027, 7:00 PM | The Great Stink of London, 1858 | todo |
 
 ## Week 5: Jan 22, 2027 to Jan 26, 2027
