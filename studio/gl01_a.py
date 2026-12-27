@@ -6,7 +6,7 @@ def palmcoins(M, n=1.0):
     bigpalm(M); [coin(M @ T(x, .062 + .004 * i, z) @ RY(i), q) for i, (x, z, q) in enumerate(((-.07, .02, 0), (.06, -.05, 1), (.08, .08, 1)))]
 # ---- 1. a nickel ----
 def s_palm(t, u, d):
-    street(0, t=t); dotstand(['50¢'], t); dotat(t, look_=(0, .1)); palmcoins(T(.05 - .02 * math.sin(t * 1.4), 1.22 + .01 * math.sin(t * 2), .98) @ RX(-.75) @ RY(math.pi) @ S(.72)); return cam((0, 1.62, .15), (0, 1.14, 1.4), 38, t, SUNB, hh=.5)
+    street(0, t=t); dotstand(['50¢'], t); dotat(t, look_=(0, .1)); palmcoins(T(.05 - .02 * math.sin(t * 1.4), 1.09 + .01 * math.sin(t * 2), .98) @ RX(-.62) @ RY(math.pi) @ S(.72)); return cam((0, 1.62, .15), (0, 1.14, 1.4), 38, t, SUNB, hh=.5)
 def s_fifty(t, u, d): street(0, t=t); dotstand(['50¢'], t); dotat(t, look_=(0, .15), nod=.04, brow=-.1); k = ease(u / d); return cam((.25 - .1 * k, .86, 1.15 + .18 * k), (0, .66, DZ), 36, t, SUNB, hh=.4)
 def twokids(M, t, i, **k): return kid(M, t + i, **{**(KIDA if i == 0 else KIDB), **k})
 def s_couchwalk(t, u, d):
@@ -29,7 +29,7 @@ def s_nickel(t, u, d):
     street(0, t=t); dotstand(['50¢'], t); dotat(t, look_=(-.2, .5), nod=-.18); h = .035 * math.sin(t * 9); you(T(-.05, 0, DZ - 1.05) @ RY(.05), t, lean=.14, mouth='open' if math.sin(t * 15) > -.2 else 'smile', brow=.5, hands=((.22, 1.02 + h, .52), (-.24, 1.10 - h, .42)), nod=.15)
     return cam((-3.1, 1.45, 1.55), (-.1, .98, DZ - .45), 36, t, SUNB, hh=.4)
 def s_dotsays(key, look_=(0, .35), **k):
-    def f(t, u, d): street(0, t=t); dotstand(['50¢'], t); dotat(t, mouth=talk(key, t), nod=-.14, look_=look_, eye=.9, brow=-.1, **k); H = T(.42, 1.15, DZ - 1.0); put('bell', T(.60, 1.02, DZ - 1.02) @ S(.25, .62, .20), ROBE); put('ball2', T(.60, 1.60, DZ - 1.02) @ S(.23), HAIR); return cam((.10, 1.38, .98), (-.10, .93, DZ + .4), 32, t, SUNB, hh=.25)
+    def f(t, u, d): street(0, t=t); dotstand(['50¢'], t); dotat(t, mouth=talk(key, t), nod=-.14, look_=look_, eye=.9, brow=-.1, **k); you(T(.66, 0, DZ - 1.05) @ RY(-.3), 1.0); return cam((.10, 1.38, .98), (-.10, .93, DZ + .4), 32, t, SUNB, hh=.25)
     f.__name__ = 's_say_' + key; return f
 def s_neigh(t, u, d):
     street(0, t=t); dotstand(['50¢'], t); dotat(t, look_=(0, .3)); k = back(ramp(u, .15, .40)); you(T(-.35, 0, DZ - 1.05) @ RY(-.65), t, mouth='grin', brow=.6, by=6, look_=(-.4, 0), hands=((.28, .9, .28), (lerp(-.3, -.62, k), lerp(.8, 1.34, k), .05)), yaw=.5); return cam((1.9, 1.55, .3), (-.35, 1.10, DZ - .6), 38, t, SUNB, hh=.4)
@@ -134,12 +134,12 @@ def s_gallery(t, u, d):
 def s_photo(t, u, d):
     street(.45, t=t); put('soft', T(0, .5, DZ - 1.0) @ S(.42, 1.0, .42), WHITE); cup(T(0, 1.0, DZ - 1.0), 1, 1.6); fl = max(0, math.sin(u * 7.5)) ** 14
     for i, (x, a) in enumerate(((-.85, .75), (.85, -.75), (-.35, .3), (.45, -.3))): M = T(x, 0, DZ - 1.75 - .25 * (i > 1)) @ RY(a); folk(i + 4, M, t, mouth='smile', eye=.8, look_=(0, .3), hands=((.10, 1.36, .34), (-.10, 1.36, .34))); put('soft', M @ T(0, 1.42, .40) @ S(.24, .14, .03), INK); put('ball', M @ T(.08, 1.45, .36) @ S(.03 + .10 * fl * (i == int(u * 1.2) % 4)), WHITE, 1)
-    return cam((.5, 1.5, DZ + 1.4), (0, 1.12, DZ - 1.6), 36, t, SUNB, hh=.3)
+    return cam((.5, 1.5, DZ + 1.4), (0, 1.12, DZ - 1.6), 36, t, SUNNY, hh=.3)
 def s_brave(t, u, d):
     street(.45, t=t); M = T(0, 0, DZ - 1.6) @ RY(math.pi); w = A('a12', 'brave'); turtle(M, t, mouth='open' if A('a12', 'says') - .1 < t < w + .5 and math.sin(t * 14) > -.2 else 'flat', brow=.6, by=8, eye=.62 if t < w else .3, nod=-.12, hands=((.30, 1.12, .24), (-.14, 1.20, .30))); cup(M @ T(-.14, 1.22, .35), 1, 1.2); palm(M, (.30, 1.12, .24)); return cam((.3, 1.6, -.45), (0, 1.38, DZ - 1.6), 32, t, SUNB, hh=.2)
 def s_wet(t, u, d):
     """He turns to the other cup. He looks at it. He looks at Greg."""
     street(.45, t=t); gregstand(['$39.95'], t, ropes=True); w = A('a13', 'wet'); you(GP, t, mouth='smile' if t < w + .1 else 'sad', brow=.8, eye=1.1, look_=(.5, 0), yaw=.3, hands=((.20, 1.0, .24), (-.20, 1.0, .24))); M = T(.95, 0, GZ + .75) @ RY(math.pi + .75); turtle(M, t, mouth='open' if A('a13', 'says') - .05 < t < A('a13', 'yours', end=True) and math.sin(t * 14) > 0 or w - .02 < t < w + .3 else 'flat', brow=.0, eye=.6, look_=(0, .6) if t < w - .2 else (0, 0), nod=.2 if t < w - .2 else 0, hands=((.24, .85, .1), (-.10, 1.12, .32))); cup(M @ T(-.10, 1.14, .37), 1, 1.2); return cam((-1.3, 1.65, .0), (.40, 1.22, GZ + .1), 34, t, SUNNY, hh=.25)
 SA = [(0, s_palm), (A('o1', 'the') - .10, s_fifty), (A('o2') - .10, s_couchwalk), (A('o2', 'and') - .08, s_sungone), (A('o3') - .12, s_wide), (A('o3', "there's") - .15, s_three), (A('o3', 'dot', 2) - .10, s_nine), (A('o4') - .08, s_nickel), (A('d1') - .10, s_dotsays('d1')), (A('o5') - .08, s_neigh), (A('d2') - .10, s_dotsays('d2')), (A('d2', "i've") - .06, s_lawnshot), (A('o6') - .10, s_bluff), (A('o6', "she's", 3) - .10, s_mail), (A('m1') - .62, s_refresh), (A('o7') - .15, s_pour), (A('o8') - .25, s_couchnickel), (A('o8', 'but') - .10, s_think), (A('o8', 'so') - .20, s_home),
-      (A('a1') - .30, s_open), (A('a1', "that's") - .06, s_plan), (A('a2') - .10, s_works), (A('a2', 'hendersons') - .15, s_hend), (A('a2', 'whole') - .15, s_choir), (A('a2', 'man') - .15, s_deal), (A('a3') - .10, s_receipt), (A('a3', 'you', 2) - .10, s_calc), (A('a4') - .10, s_afford), (A('a5') - .10, s_400), (A('a6') - .18, s_across), (A('a6', "she's") - .08, s_watch), (A('a7') - .08, s_marker), (A('a8') - .10, s_forty_), (A('a8', "she's", 2) - .12, s_dollar), (A('a9') - .06, s_turn), (A('a9', 'because') - .08, s_wrong),
+      (A('a1') - .30, s_open), (A('a1', "that's") - .06, s_plan), (A('a2') - .10, s_works), (A('a2', 'hendersons') - .15, s_hend), (A('a2', 'whole') - .15, s_choir), (A('a2', 'man') - .15, s_deal), (A('a3') - .10, s_receipt), (A('a3', 'you', 3) - .10, s_calc), (A('a4') - .10, s_afford), (A('a5') - .10, s_400), (A('a6') - .18, s_across), (A('a6', "she's") - .08, s_watch), (A('a7') - .08, s_marker), (A('a8') - .10, s_forty_), (A('a8', "she's", 2) - .12, s_dollar), (A('a9') - .06, s_turn), (A('a9', 'because') - .08, s_wrong),
       (A('a10') - .10, s_up_g), (A('a10', 'she') - .10, s_up_d), (A('a10', 'you', 2) - .10, s_up_g2), (A('a10', 'she', 2) - .12, s_rope), (A('a11') - .08, s_belt), (A('a12') - .12, s_gallery), (A('a12', 'take') - .30, s_photo), (A('a12', 'man') - .15, s_brave), (A('a13') - .12, s_wet)]

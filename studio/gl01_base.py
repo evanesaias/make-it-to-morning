@@ -6,7 +6,7 @@ from gg_base import *
 import re, engine
 from script_gl01 import LINES
 GAP = dict(o1=.10, o2=.30, o3=.35, d1=.18, d2=.18, m1=.55, o7=.25, o8=.75, a1=.55, a6=.30, a7=.12, b1=.55, b3=.35, b8=.45, b10=.45, b11=.30, i1=.20, i2=.25, c1=.75, c2=.35, d3=.45, d4=.25, c4=.20, d5=.25, c6=.55, c9=.80, e1=.75, l1=.15, e2=.35, l2=.15, e4=.45, e6=.40, e7=.45, i3=.55, e8=.25, i4=.20, e9=.20, e10=.70, e11=.55, f1=1.10, f2=.45, f3=.60, f4=.70, g1=.80, g2=.45, g3=.45, g4=.70, d6=.45, g5=.25, d7=.25, g6=.55, d8=.95, g7=.70, d9=.35, g8=.40, g9=.45, h1=.70, h2=.40, h3=.45, k1=.80, k2=.45, k3=.45, k4=.55, k5=.55, k6=2.10, k7=.45, d10=.55, k8=.70, k9=1.50, d11=.45, k10=.45, d12=.60, k11=.50)
-HOLD = dict(o6=.10, a11=.30, a13=.45, b2=.2, b9=.35, b12=.15, i2=.95, c8=.35, c10=.80, l2=.45, i4=.35, e10=.70, e11=.55, f4=.5, g2=.5, d7=.25, g6=.75, d9=.5, g8=.55, g9=1.0, h3=.35, k3=.25, k4=.75, k6=.55, k7=.2, d10=.75, k8=1.45, d11=.1, k10=.3, k11=1.9)
+HOLD = dict(o6=.10, a11=.30, a13=.45, b2=.2, b9=.35, b12=.15, i2=.95, c8=.35, c10=.80, l2=.45, i4=.35, e10=.70, e11=.55, f3=.95, f4=.5, g2=.5, d7=.25, g6=.75, d9=.5, g8=.55, g9=1.0, h3=.35, k3=.25, k4=.75, k6=.55, k7=.2, d10=.75, k8=1.45, d11=.1, k10=.3, k11=1.9)
 PLAN = [(k, GAP.get(k, .20), HOLD.get(k, .10)) for k, _, _ in LINES]
 L, TOTAL = timeline('gl01', PLAN, 0); TOTAL = round(TOTAL * 30) / 30
 _c = lambda w: re.sub(r"[^a-z0-9']", '', w.lower())
@@ -114,9 +114,9 @@ def street(dead=0.0, night_=False, tow=False, t=0.0, lit=0.0, dothouse=True, gli
     if mess_: r = np.random.default_rng(2); [poop(T(x, 0, z), .8) for x, z in zip(r.uniform(-6, 5, mess_), r.uniform(-6.4, -3, mess_))]
     if night_ and not wet: [(put('ball2', T(6, 26, s * 50) @ S(3), rgb('FFF6D0'), 1), stars(60, 3, s * 58, (6, 60), (-60, 60), .16)) for s in (1, -1)]
     elif not night_: [cloud(x, y, s * z, q) for s in (1, -1) for x, y, z, q in ((-20, 15, 44, 1.5), (-6, 19, 46, 1.6), (9, 15, 42, 1.3), (23, 20, 46, 1.7))]
-def dotstand(sign_, t=0.0, z=DZ, table_=True, jar_=True, full=1.0, ropes=False, coins=.4, sign_e=0, h=.60, sizes=None):
+def dotstand(sign_, t=0.0, z=DZ, table_=True, jar_=True, full=1.0, ropes=False, coins=.4, cups=True, h=.60, sizes=None):
     """Her table. The sign hangs in front, to -z."""
-    M = T(0, 0, z) @ RY(math.pi); ctable(M, h, 1.35, rgb('F2A8B8')); pitcher(M @ T(-.36, h, .02), full); jar(M @ T(.40, h, .10), coins) if jar_ else None; [cup(M @ T(-.10 + .11 * i, h, .12 - .02 * i)) for i in range(3)]; dsign(M @ T(0, h - .27, .34), sign_, .98, .46, sizes=sizes) if sign_ else None
+    M = T(0, 0, z) @ RY(math.pi); ctable(M, h, 1.35, rgb('F2A8B8')); pitcher(M @ T(-.36, h, .02), full); jar(M @ T(.40, h, .10), coins) if jar_ else None; [cup(M @ T(-.10 + .11 * i, h, .12 - .02 * i)) for i in range(3 * cups)]; dsign(M @ T(0, h - .27, .34), sign_, .98, .46, sizes=sizes) if sign_ else None
     if ropes: rope(T(0, 0, z - .95), 1.5)
     return M
 def dotpos(**k): return T(0, 0, DZ + .58) @ RY(math.pi)
@@ -149,3 +149,7 @@ def overlay(a, t):
 BASE.captions = overlay
 def wsheet(ts, path, cols=5, s=.25): BASE.sheet(ts, path, cols, s)
 def rain(t, n=260, seed=1, z=(-3, 5), x=(-7, 7), w=.010): r = np.random.default_rng(seed); [put('box', T(a, 7 - ((t * q + b) % 1) * 7, c) @ RZ(.06) @ S(w, .42, w), rgb('9FB8E8'), .45) for a, b, c, q in zip(r.uniform(*x, n), r.uniform(0, 1, n), r.uniform(*z, n), r.uniform(1.5, 2.2, n))]
+
+_a = lambda t, w, x: TAGS.append((t, w, x))
+_a(0, 'YOU', '45¢'); _a(0, 'DOT', '50¢'); _a(A('a8', 'dollar') + .05, 'DOT', '$1.00'); _a(A('a10', 'ninety') + .1, 'YOU', '95¢'); _a(A('a10', 'five', 2) + .1, 'DOT', '$5.00'); _a(A('a10', 'four') + .1, 'YOU', '$4.95'); _a(A('a12', 'forty'), 'DOT', '$40'); _a(A('a12', 'forty') + .35, 'YOU', '$39.95'); _a(A('b9', 'closed'), 'DOT', 'CLOSED'); _a(A('b10', 'nine'), 'YOU', '$900'); _a(A('c9') - 1, 'DOT', '$60'); _a(A('c9') - 1, 'YOU', '45¢')
+SHOWN += [(A('a8') - .1, A('a13', end=True) + .35), (A('b9', 'closed') - .3, A('b10', end=True) + .05), (A('c9') + .1, A('c10', end=True) + .5)]
