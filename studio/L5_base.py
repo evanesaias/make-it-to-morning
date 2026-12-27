@@ -28,7 +28,7 @@ Z = lambda k, i: L[k].words[i][2]    # when word i of line k ends
 S0 = lambda k: L[k].t0
 S1 = lambda k: L[k].t1
 CS = {n: S0(f'c{n}') - CARD for n in (1, 2, 3, 4)}   # when each big button comes up
-CH = caption_chunks(L)
+CH = recut(caption_chunks(L), dict(h3={9: [7, 11]}, n1a={10: 8}, n1b={5: None}, n1d={6: 4}, n1h={9: None, 20: 18, 25: 23}, n1o={14: None}, n2b={23: None}, n2g={28: 26}, n3e={16: 15}, n4l={5: 4}, n6c={4: 5}))      # so that every piece can stand alone
 
 # ---------------- what pictures and sound share ----------------
 RINGS = [(S1('h1') + .05, 1.00, 'near'), (S1('h2') + .05, .74, 'near'), (S1('n1f') + .05, 1.00, 'near'), (S1('n2e') + .10, 1.00, 'ghost'), (S1('n2i') + .08, 1.00, 'far'), (S1('n2j') + .10, 1.00, 'far'), (S1('n2j') + 1.75, .52, 'far'), (S1('n3c') + .10, .46, 'near'), (S1('n4b') + .05, 1.00, 'near'), (S0('t1') - 1.80, 1.00, 'near')]      # (when, how long, where one hears it from)
