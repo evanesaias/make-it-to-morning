@@ -34,6 +34,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | Night 27 | 2027-01-06T01:00:00Z | 14f3994f-d127-4d52-8f48-007715a43ef2 | 05680cdd-6eb3-4799-aed9-0a4fb1dde3dd |
 | Night 28 | 2027-01-06T08:00:00Z | 96b2945d-b973-40cc-ad0b-b2bf633fc54a | 6b74db2c-5da3-452c-9b87-a2c269958e1f |
 | Night 29 | 2027-01-07T01:00:00Z | 078816ba-87ac-4016-9cb4-9b51f29ebede | e87e34f7-c9ee-46ef-88bd-096d0641e6f2 |
+| Night 30 | 2027-01-07T08:00:00Z | 64f513b8-5c31-4cac-ac26-6f9b90c06857 | 140f519c-d720-4535-84f7-399dd950e5d9 |
 | L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 |
 | L4 | 2027-01-17T23:00:00Z | cea4a2d8-8345-465b-904d-8d0bdfeae1f7 | 94944b6f-cbaa-4147-9f60-f8dae05d3f37 |
 
@@ -105,7 +106,7 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 27 | Jan 5, 5:00 PM | Swallowed by a grain bin (Carl) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river (the beaver) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats (the long way) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | building Dec 27, 1:24 UTC |
+| 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 31 | Jan 7, 5:00 PM | Lightning on an open ridge | building Dec 27, 1:24 UTC |
 
 ## Week 3: Jan 8 to Jan 14
