@@ -1,7 +1,7 @@
 # Long 6: The light in the blizzard (four nights at a frozen lake)
 
 - Goes out: Sunday, Jan 31, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
-- Status: STATUS_HERE
+- Status: waits at vidIQ for YouTube since Dec 27, 16:58 UTC (see "Open uploads" in plan.md). postId 3d6dee1c-1392-4ad9-9c45-b292aa94e2c2, publicationId e2d1e2be-abb2-4c47-b0be-4676b48f9447
 - Length: 9:55 (595.7 seconds), 1920x1080, 30 fps, 90.3 MB
 - vidIQ uploadId (video): 9217f4df-41f7-4d3a-8b17-0836f28e9bb1
 - vidIQ imageId (thumbnail): 237bc1d9-9374-41bd-abc9-68eb00c48013

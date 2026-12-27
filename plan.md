@@ -33,7 +33,7 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
 ## Open uploads (first thing in every run after Dec 27, 2026, 19:00 UTC, 11:00 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone, and on Dec 26 that was reached at 19:08 UTC. The ones below were handed in after that (Nights 23 to 29, L3 and L4 on Dec 26, 19:09 UTC, Night 30 on Dec 27, 02:20 UTC, Night 31 on Dec 27, 02:50 UTC, L5 on Dec 27, 06:27 UTC, Night 32 on Dec 27, 10:33 UTC, Night 33 on Dec 27, 11:42 UTC) and wait at vidIQ (status `submitted`, `waitingUntil` 2026-12-27 18:59 UTC). Ten of them go up on Dec 27, the others a day later, which is early enough. They go up by themselves then, one every two minutes (a long video takes five), in the order they came in, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone, and on Dec 26 that was reached at 19:08 UTC. The ones below were handed in after that (Nights 23 to 29, L3 and L4 on Dec 26, 19:09 UTC, Night 30 on Dec 27, 02:20 UTC, Night 31 on Dec 27, 02:50 UTC, L5 on Dec 27, 06:27 UTC, Night 32 on Dec 27, 10:33 UTC, Night 33 on Dec 27, 11:42 UTC, L6 on Dec 27, 16:58 UTC) and wait at vidIQ (status `submitted`, `waitingUntil` 2026-12-27 18:59 UTC). Ten of them go up on Dec 27, the others a day later, which is early enough. They go up by themselves then, one every two minutes (a long video takes five), in the order they came in, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-023` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (On Dec 27 this is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
@@ -55,6 +55,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 |
 | L4 | 2027-01-17T23:00:00Z | cea4a2d8-8345-465b-904d-8d0bdfeae1f7 | 94944b6f-cbaa-4147-9f60-f8dae05d3f37 |
 | L5 | 2027-01-24T23:00:00Z | 1f496313-e6c6-4a9a-8596-940b7051eb23 | ac9dc86e-bcef-42c4-bce7-3e572b58a34f |
+| L6 | 2027-01-31T23:00:00Z | 3d6dee1c-1392-4ad9-9c45-b292aa94e2c2 | e2d1e2be-abb2-4c47-b0be-4676b48f9447 |
 
 **The line is open again (Dec 26, 19:10 UTC).** L1, L2, Extra 1 and Nights 16 to 22 are up, with their times and tags, read back. So a finished video is handed in right away again, YouTube and TikTok together (YouTube with `allowDeferral` true), and gets a row here. Nothing is kept back as a draft any more. Only if a video is due in less than two days: count how many are waiting, because number eleven goes up a day later. Ten a day are enough for everything (about 130 uploads until January 17).
 
@@ -79,7 +80,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | L3 | Jan 10 | Life raft: 6 nights on the open ocean, and every night the same ship comes back ("The Same Ship") | YouTube waits in vidIQ (see "Open uploads") |
 | L4 | Jan 17 | Zombie week: 5 nights with the government's own zombie rules, which the CDC really wrote in 2011 ("The Slowest Parade") | YouTube waits in vidIQ (see "Open uploads") |
 | L5 | Jan 24 | Lost in the desert: 4 nights at a phone booth that rings ("We've been trying to reach you") | YouTube waits in vidIQ (see "Open uploads") |
-| L6 | Jan 31 | The light in the blizzard: the whole story behind Night 1 | building 2026-12-27 13:26 UTC |
+| L6 | Jan 31 | The light in the blizzard: four nights at a frozen lake, counted backwards, and night one is Night 1 ("It waved first"). The answer of the running story | YouTube waits in vidIQ (see "Open uploads") |
 
 Long videos are new stories, never Shorts glued together: several nights with rising trouble, chapters, shots of 4 to 8 seconds, a real ending. Under 95 MB.
 
