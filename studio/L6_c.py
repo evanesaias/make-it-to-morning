@@ -1,4 +1,5 @@
 """Long 6, part c: he is the light. Near enough, far enough, four o'clock, half a song, and the morning after."""
+import sys
 from L6_base import *
 from L6_a import *
 from L6_b import *
@@ -26,6 +27,9 @@ def righthud(c, t, nm):
         if t > S0('z2') - .1: chip6(c, x1, 216, 'TAILPIPE', pipe_ok(t), t, b(A('z2', 1), T_FREE))
 
 # ---------------- helpers ----------------
+def hudclock(t):
+    """The clock in his car always says what the clock in the corner says."""
+    m = sys.modules.get('L6'); m = m if hasattr(m, 'minute') else sys.modules['__main__']; return fmt(m.minute(t))[0]
 def field6(c, t, tod='year6', hz=430, storm=0.0, seed=4, **k):
     lake6(c, t, tod, hz=hz, cover=1.0, seed=seed, **k)
 def driverhead6(c, x, y, s, t, dy=0.0, dx=0.0, r=37, **face):
@@ -137,7 +141,7 @@ def s_headdown(c, t, u, d):
 def s_sleepy(c, t, u, d):
     """The warning sign is a yawn."""
     a = A('x6', 12); k = ease((t - a) / 1.0); q = pop(t, A('x6', 16) - .05, .3); bl = 1 if (t > a + .5 and (t * .55) % 1 > .35) or (t * .8) % 1 > .86 else 0
-    with Look(c, 960, 540, cam(u, d, 1.0, 1.10)): incar6(c, t, 'mid6', lerp(.45, .62, u / d), None, lambda c: bust(c, 960, 520 + 16 * k, 150, t, mood='tired' if t < a else 'woozy', look=(0, .3 + .5 * k), tilt=.16 * k * math.sin(t * 1.3), blink=bl, shiver=.5 * (1 - k), hands=((-.5, 2.2), (.5, 2.2))), sn=.9, clock_='11:20', dark=.14)
+    with Look(c, 960, 540, cam(u, d, 1.0, 1.10)): incar6(c, t, 'mid6', lerp(.45, .62, u / d), None, lambda c: bust(c, 960, 520 + 16 * k, 150, t, mood='tired' if t < a else 'woozy', look=(0, .3 + .5 * k), tilt=.16 * k * math.sin(t * 1.3), blink=bl, shiver=.5 * (1 - k), hands=((-.5, 2.2), (.5, 2.2))), sn=.9, clock_=hudclock(t), dark=.14)
     if q > .02: c.save(); c.translate(1330, 330); c.scale(q, q); c.rotate(.05 * math.sin(t * 8)); poly(c, [(0, -130), (138, 100), (-138, 100)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, SUN, 26); rr(c, -15, -56, 30, 90, 14); fillc(c, INK); c.new_path(); c.arc(0, 66, 18, 0, 7); fillc(c, INK); c.restore()
     vignette(c, .5)
 def s_turnon(c, t, u, d):
@@ -275,19 +279,19 @@ def s_slides2(c, t, u, d):
 def sleeper(t, y=545, tilt=.34, br=1.0): return lambda c: bust(c, 960 + 10, y + 7 * math.sin(t * 1.7) * br, 148, t, mood='woozy', blink=1, tilt=tilt, look=(.3, .9), hands=((-.7, 2.5), (.6, 2.5)))
 def s_asleep(c, t, u, d):
     """He fell asleep."""
-    with Look(c, 960, 530, cam(u, d, 1.06, 1.18)): incar6(c, t, 'three6', .62, (690, 300, .7), sleeper(t), sn=.7, clock_='3:40', dark=.24)
+    with Look(c, 960, 530, cam(u, d, 1.06, 1.18)): incar6(c, t, 'three6', .62, (690, 300, .7), sleeper(t), sn=.7, clock_=hudclock(t), dark=.24)
     [text(c, 'Z', 1190 + 62 * i + 10 * math.sin(t * 2 + i), 330 - 74 * i - 14 * math.sin(t * 1.4 + i), 60 + 18 * i, rgb('BFD0FF')) for i in range(3) if u > .25 + .3 * i]; vignette(c, .62)
 
 # ---------------- four o'clock ----------------
 def s_freeze(c, t, u, d):
     """The flowers of ice close over the light."""
     k = ease(ramp(t, S0('z1') - .1, A('z1', 8) + .3))
-    with Look(c, cam(u, d, 900, 820), cam(u, d, 480, 420), cam(u, d, 1.10, 1.35)): incar6(c, t, 'three6', lerp(.45, 1.0, k), (690, 300, 1.0 - .95 * k), sleeper(t), sn=.7 * (1 - .8 * k), clock_='3:55', dark=.18)
+    with Look(c, cam(u, d, 900, 820), cam(u, d, 480, 420), cam(u, d, 1.10, 1.35)): incar6(c, t, 'three6', lerp(.45, 1.0, k), (690, 300, 1.0 - .95 * k), sleeper(t), sn=.7 * (1 - .8 * k), clock_=hudclock(t), dark=.18)
     vignette(c, .58)
 def s_key(c, t, u, d):
     """Four o'clock: his hand knows the way to the key. The rest of him does not wake up."""
     k = ease((t - T_ENG + .75) / .5) * (1 - ease((t - T_ENG - .25) / .4)); on = t > T_ENG; j = 2.4 * math.sin(t * 61) * on; half = T_ENG - .55 < t < T_ENG + .2
-    with Look(c, cam(u, d, 980, 1040), 540 + j, cam(u, d, 1.04, 1.12)): incar6(c, t, 'three6', 1.0, None, lambda c: bust(c, 970, 543 - 8 * k, 148, t, mood='woozy', blink=0 if half else 1, tilt=lerp(.34, .12, k), look=(.8, .8), hands=((-.7, 2.5), (lerp(.6, 3.6, k), lerp(2.5, 2.05, k)))), sn=.1, clock_='4:00', dark=.18)
+    with Look(c, cam(u, d, 980, 1040), 540 + j, cam(u, d, 1.04, 1.12)): incar6(c, t, 'three6', 1.0, None, lambda c: bust(c, 970, 543 - 8 * k, 148, t, mood='woozy', blink=0 if half else 1, tilt=lerp(.34, .12, k), look=(.8, .8), hands=((-.7, 2.5), (lerp(.6, 3.6, k), lerp(2.5, 2.05, k)))), sn=.1, clock_=hudclock(t), dark=.18)
     vignette(c, .55)
 def s_engineon(c, t, u, d):
     """Ten. Twenty. Thirty. Nobody turns it off."""
@@ -314,7 +318,7 @@ def s_co(c, t, u, d):
     a = A('z2', 9) - .1; vis = 1 - .94 * ease((t - A('z2', 11)) / .5); R = random.Random(4)
     def over(c):
         for i in range(9): v = clamp((t - S0('z2') - 2.2 - .16 * i) / 1.3); x = lerp(120 + 80 * (i % 3), R.uniform(380, 1560), ease(v)); y = lerp(1000, R.uniform(180, 760), ease(v)) + 14 * math.sin(t * 1.6 + i); (co6(c, x, y, 56 + 10 * (i % 3), .92 * vis * clamp(v * 3)) if v > 0 else None)
-    with Look(c, 960, 540, cam(u, d, 1.0, 1.06)): incar6(c, t, 'three6', 1.0, None, sleeper(t, br=.6), sn=.1, clock_='4:30', dark=.16, over=over)
+    with Look(c, 960, 540, cam(u, d, 1.0, 1.06)): incar6(c, t, 'three6', 1.0, None, sleeper(t, br=.6), sn=.1, clock_=hudclock(t), dark=.16, over=over)
     q = pop(t, A('z2', 16) - .1); (c.set_source_rgba(.62, .05, .12, .10 + .08 * math.sin(t * 6)), c.paint()) if t > a else None; vignette(c, .55)
 def s_goes(c, t, u, d):
     """Somebody has to go over there. He looks left. He looks right."""
@@ -476,14 +480,14 @@ def s_splat2(c, t, u, d):
     """The same picture as in the story. Now we know who."""
     k = t - T_THUMP; hit = clamp(k / .05); sh = 16 * math.exp(-max(0, k) * 7) * (k > 0)
     with Look(c, 960 + sh * noise(t * 11), 540 + sh * noise(t * 9, 1), cam(u, d, 1.02, 1.08)):
-        fr = .97 if k < 0 else lerp(.97, .42, ease(k / .22)); incar6(c, t, 'three6', fr, (690, 300, .8 if k > .08 else .05), sleeper(t) if k < 0 else (lambda c: bust(c, 960, 520, 150, t, mood='shock' if k < .7 else 'calm', look=(.9, -.3), tilt=-.06, hands=((-1.1, 2.6), (1.1, 2.6)))), splat=hit, drip=clamp(k / 2.2), sn=.8, clock_='4:32', dark=.10)
+        fr = .97 if k < 0 else lerp(.97, .42, ease(k / .22)); incar6(c, t, 'three6', fr, (690, 300, .8 if k > .08 else .05), sleeper(t) if k < 0 else (lambda c: bust(c, 960, 520, 150, t, mood='shock' if k < .7 else 'calm', look=(.9, -.3), tilt=-.06, hands=((-1.1, 2.6), (1.1, 2.6)))), splat=hit, drip=clamp(k / 2.2), sn=.8, clock_=hudclock(t), dark=.10)
     if 0 < k < .5: stamp(c, 'THUMP!', 1420, 250, 130, k, PAPER, -.10)
     vignette(c, .5)
 def s_wakes2(c, t, u, d):
     """The key. The window."""
     key = t > T_KEYOFF; g = ease((t - T_WIN) / .9); sh = 0 if key else 2.4 * math.sin(t * 61); r_ = ease((t - T_KEYOFF + .5) / .4) * (1 - ease((t - T_KEYOFF - .35) / .4)); w_ = ease((t - T_WIN + .3) / .4)
     with Look(c, cam(u, d, 960, 990), 540 + sh, cam(u, d, 1.0, 1.05)):
-        incar6(c, t, 'three6', .40 * (1 - .5 * g), (690, 300, .9), lambda c: bust(c, 960, 520, 150, t, mood='shock' if t < T_KEYOFF - .4 else 'calm', look=(lerp(0, .9, r_) - .7 * w_, .4 * r_), hands=((-1.1, 2.6), (lerp(1.1, 3.6, r_), lerp(2.6, 2.05, r_)))), splat=1, drip=1, gap=330 * g, sn=.8, clock_='4:33')
+        incar6(c, t, 'three6', .40 * (1 - .5 * g), (690, 300, .9), lambda c: bust(c, 960, 520, 150, t, mood='shock' if t < T_KEYOFF - .4 else 'calm', look=(lerp(0, .9, r_) - .7 * w_, .4 * r_), hands=((-1.1, 2.6), (lerp(1.1, 3.6, r_), lerp(2.6, 2.05, r_)))), splat=1, drip=1, gap=330 * g, sn=.8, clock_=hudclock(t))
         if g > .05: R = random.Random(3); [puff(c, 700 + 560 * ((t * .7 + R.random()) % 1) , 180 + 420 * ((t * .8 * R.uniform(.6, 1.2) + R.random()) % 1), R.uniform(4, 11), (1, 1, 1), .8 * g) for _ in range(26)]
     vignette(c, .48)
 def s_outside(c, t, u, d):

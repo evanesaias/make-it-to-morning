@@ -50,7 +50,7 @@ def s_open(c, t, u, d):
     """The first picture has to say it all: a frozen lake, a small storm in the middle of a clear night, and somebody in it with a light."""
     with Look(c, cam(u, d, 1000, 1070), cam(u, d, 545, 560), cam(u, d, 1.02, 1.16)):
         lake_open(c, t); ball6(c, 1200, 706, 196, t, 230, k=1 + .25 * pop(t, A('h1', 14) + .1, .4)); shore6(c, 'aur6', 930, 60, 2)
-        with light_('aur6', .74): back6(c, 560, 1000, 430, t, look=.03 * math.sin(t * .9))
+        with light_('aur6', .74): back6(c, 500, 1000, 430, t, look=.03 * math.sin(t * .9))
     vignette(c, .42)
 def s_wave(c, t, u, d, HW_=None, rew=0.0):
     a, b, e = HW_ or HW[0]; w1 = ease((t - a) / .42) * (1 - ease((t - e) / .5)); w2 = ease((t - b) / .42) * (1 - ease((t - e - .3) / .5))
@@ -147,7 +147,7 @@ def s_four(c, t, u, d, T4=None, still=False):
     """Around four, something hits the window."""
     T4 = T4 or T_FOUR; k = t - T4; hit = clamp(k / .05); sh = 16 * math.exp(-max(0, k) * 7) * (k > 0)
     with Look(c, 960 + sh * noise(t * 11), 540 + sh * noise(t * 9, 1), cam(u, d, 1.02, 1.08)):
-        incar6(c, t, 'three6', .42, (690, 300, .8), lambda c: bust(c, 960, 520, 150, t, mood='tired' if k < 0 else 'shock' if k < .7 else 'calm', look=(-.6, -.2) if k < 0 else (.9, -.3), tilt=.05 if k < 0 else -.06, blink=1 if k < 0 and (t * .8) % 1 > .8 else 0, hands=((-1.1, 2.6), (1.1, 2.6))), splat=hit, drip=clamp(k / 2.2), sn=.8, clock_='4:32', dark=.10)
+        incar6(c, t, 'three6', .42, (690, 300, .8), lambda c: bust(c, 960, 520, 150, t, mood='tired' if k < 0 else 'shock' if k < .7 else 'calm', look=(-.6, -.2) if k < 0 else (.9, -.3), tilt=.05 if k < 0 else -.06, blink=1 if k < 0 and (t * .8) % 1 > .8 else 0, hands=((-1.1, 2.6), (1.1, 2.6))), splat=hit, drip=clamp(k / 2.2), sn=.8, clock_='4:38', dark=.10)
     if k > 0 and k < .5: stamp(c, 'THUMP!', 1420, 250, 130, k, PAPER, -.10)
     vignette(c, .5)
 def s_dawn(c, t, u, d):
