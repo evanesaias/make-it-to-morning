@@ -44,7 +44,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 |---|---|---|---|
 | DS05 | Jan 8, 2027, 7:00 PM | The exploding whale of Florence, Oregon, 1970 | scheduled |
 | DS06 | Jan 12, 2027, 7:00 PM | The Toronto Circus Riot, 1855: clowns against firefighters | scheduled |
-| DL03 | Jan 9, 2027, 7:00 PM | The Tacoma Narrows Bridge, 1940 | building 2026-12-26 23:42 UTC |
+| DL03 | Jan 9, 2027, 7:00 PM | The Tacoma Narrows Bridge, 1940 | scheduled |
 
 ## Week 4: Jan 15, 2027 to Jan 19, 2027
 
