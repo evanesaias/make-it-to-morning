@@ -2,11 +2,11 @@
 
 - Goes out: Sunday, Jan 31, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
 - Status: STATUS_HERE
-- Length: 9:55 (595.7 seconds), 1920x1080, 30 fps, SIZE_HERE MB
-- vidIQ uploadId (video): UPLOAD_HERE
-- vidIQ imageId (thumbnail): IMAGE_HERE
-- Video: VIDEO_URL_HERE (branch outbox-w6, long-L6.mp4)
-- Thumbnail: THUMB_URL_HERE (1280x720, 194 kB, the words on it: NOBODY LIVES THERE)
+- Length: 9:55 (595.7 seconds), 1920x1080, 30 fps, 90.3 MB
+- vidIQ uploadId (video): 9217f4df-41f7-4d3a-8b17-0836f28e9bb1
+- vidIQ imageId (thumbnail): 237bc1d9-9374-41bd-abc9-68eb00c48013
+- Video: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/ce852a8cb4818e4e74116b3f05810534ca4c022f/long-L6.mp4 (branch outbox-w6, long-L6.mp4)
+- Thumbnail: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/ce852a8cb4818e4e74116b3f05810534ca4c022f/long-L6.jpg (1280x720, 194 kB, the words on it: NOBODY LIVES THERE)
 
 ## YouTube
 
