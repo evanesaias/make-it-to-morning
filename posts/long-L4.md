@@ -1,7 +1,7 @@
 # Long 4: The Slowest Parade (zombie week)
 
 - Goes out: Sunday, Jan 17, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
-- Status: waits at vidIQ for YouTube since Dec 26, 19:09 UTC (see "Open uploads" in plan.md). postId cea4a2d8-8345-465b-904d-8d0bdfeae1f7, publicationId 94944b6f-cbaa-4147-9f60-f8dae05d3f37
+- Status: scheduled on YouTube (https://youtu.be/-GLvdl5f2c8), time and tags read back on Dec 27, 19:23 UTC. postId cea4a2d8-8345-465b-904d-8d0bdfeae1f7, publicationId 94944b6f-cbaa-4147-9f60-f8dae05d3f37
 - Length: 9:54 (595.0 seconds), 1920x1080, 30 fps, 90.2 MB
 - vidIQ uploadId (video): f15456a5-0bf3-49cc-a2dc-913e335b18fd (called "final"; f7bb310e at vidIQ is an older version, never use it)
 - vidIQ imageId (thumbnail): 50c25e6a-69ec-4032-9f3c-ffe3b56ef990
