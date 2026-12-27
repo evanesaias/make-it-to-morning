@@ -4,6 +4,7 @@
 - Status: TikTok scheduled, YouTube waits at vidIQ since Dec 27, 02:20 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 63.0 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 392ad04d-d5ad-4ea9-89a6-4aea3c9e8220 (named "Night 30 - Shh")
+- The older vidIQ upload 3c3be993-d902-4aec-af98-9cfe6c931379 (same name) must NOT be posted: his lantern still looked like one with a flame
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/7e52fbb6ec189209bfd7c42bfbbf55f611a0f12c/night-030.mp4 (branch outbox-w2, night-030.mp4)
 
 ## YouTube

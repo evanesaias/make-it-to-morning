@@ -19,7 +19,7 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - Subscribers are the slow part (19 from about 20,000 views). Give people a reason to come back for the next night, without breaking the loop.
 
 ## Open uploads (first thing in every run after Dec 27, 2026, 19:00 UTC, 11:00 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone, and on Dec 26 that was reached at 19:08 UTC. The nine below were handed in after that, on Dec 26, 19:09 UTC, and wait at vidIQ (status `submitted`, `waitingUntil` 2026-12-27 18:59 UTC). They go up by themselves then, one every two minutes (a long video takes five), in the order they came in, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone, and on Dec 26 that was reached at 19:08 UTC. The ones below were handed in after that (Nights 23 to 29, L3 and L4 on Dec 26, 19:09 UTC, Night 30 on Dec 27, 02:20 UTC, Night 31 on Dec 27, 02:50 UTC) and wait at vidIQ (status `submitted`, `waitingUntil` 2026-12-27 18:59 UTC). Ten of them go up on Dec 27, number eleven a day later, which is early enough. They go up by themselves then, one every two minutes (a long video takes five), in the order they came in, as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok is done for all of them. What is left:
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-023` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? Then set the status in the tables to `scheduled` and delete the row here.
@@ -35,6 +35,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | Night 28 | 2027-01-06T08:00:00Z | 96b2945d-b973-40cc-ad0b-b2bf633fc54a | 6b74db2c-5da3-452c-9b87-a2c269958e1f |
 | Night 29 | 2027-01-07T01:00:00Z | 078816ba-87ac-4016-9cb4-9b51f29ebede | e87e34f7-c9ee-46ef-88bd-096d0641e6f2 |
 | Night 30 | 2027-01-07T08:00:00Z | 64f513b8-5c31-4cac-ac26-6f9b90c06857 | 140f519c-d720-4535-84f7-399dd950e5d9 |
+| Night 31 | 2027-01-08T01:00:00Z | aafac713-a3c3-4434-a992-eac9d8d340fa | 775e321b-e812-4e9d-b273-b02325e535eb |
 | L3 | 2027-01-10T23:00:00Z | 9c779473-c502-44b8-adad-d27ca71326cb | 2c7b2c58-fd5a-4f53-bb34-7e2980a908f9 |
 | L4 | 2027-01-17T23:00:00Z | cea4a2d8-8345-465b-904d-8d0bdfeae1f7 | 94944b6f-cbaa-4147-9f60-f8dae05d3f37 |
 
@@ -107,7 +108,7 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 28 | Jan 6, 12:00 AM (TikTok 5:00 AM) | Canoe flips on a cold river (the beaver) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 29 | Jan 6, 5:00 PM | Tide coming in over the mudflats (the long way) | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 30 | Jan 7, 12:00 AM (TikTok 5:00 AM) | Tent collapsing under snow | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 31 | Jan 7, 5:00 PM | Lightning on an open ridge | building Dec 27, 1:24 UTC |
+| 31 | Jan 7, 5:00 PM | Lightning on an open ridge | TikTok scheduled, YouTube waits in vidIQ (see "Open uploads") |
 
 ## Week 3: Jan 8 to Jan 14
 
