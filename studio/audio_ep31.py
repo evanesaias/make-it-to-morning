@@ -38,7 +38,7 @@ def chase_(t0, t1, k0=0, db=-30.0, **k): c_ = chase31(k0, k0 + int((t1 - t0) / .
 chase_(S0('s_title') + .30, S0('s_alone') - .02, 0, -30); X.add(gallop(S0('s_alone') - S0('s_title') - .1, 2.9, 3), S0('s_title') + .1, .085); X.add(panting(1.2, 4.6, 2), S0('s_dog') + .1, .060, .4)
 # ---- who he is ----
 a, b = at('s_alone'); X.add(shutter(), a, .20); [M.add(guitar(f, 1.6, i, .32), a + .12 + .20 * i, .24, -.2 + .1 * i) for i, f in enumerate((G3_, D4_, G4_, B4s, D5_)) if a + .12 + .2 * i < b - .1]; X.add(chirps(4, 3300), a + .3, .022, .5)
-a, b = at('s_tag'); chase_(a + .02, b - .02, 0, -31, stab=0); q1, q2, q3 = who.at(11) - .05, who.at(14) + .20, who.at(18); [X.add(jingle(.35, 5 + i), t_, g, .1) for i, (t_, g) in enumerate(((a + .04, .10), (q1 + .02, .12), (q2 + .02, .12)))]; [X.add(clink(2300 + 300 * i, i), t_ + .10, .06, .2) for i, t_ in enumerate((q1, q2))]; X.add(shimmer((783.99, 987.77, 1174.7, 1568.0), .045, 1.2), we(who, 18) + .01, .10)
+a, b = at('s_tag'); chase_(a + .02, who.at(15) - .04, 0, -31, stab=0); q1, q2, q3 = who.at(11) - .05, who.at(14) + .20, who.at(18); [X.add(jingle(.35, 5 + i), t_, g, .1) for i, (t_, g) in enumerate(((a + .04, .10), (q1 + .02, .12), (q2 + .02, .12)))]; [X.add(clink(2300 + 300 * i, i), t_ + .10, .06, .2) for i, t_ in enumerate((q1, q2))]; X.add(shimmer((783.99, 987.77, 1174.7, 1568.0), .045, 1.2), we(who, 18) + .01, .10)
 # ---- not there ----
 for k, i, c0 in (('s_tree', 3, 0), ('s_rocks', 7, 10)): a, b = at(k); q = no.at(i) + .06; X.add(buzz(), q + .02, .22); X.add(stamp_(), q + .02, .40)
 chase_(S0('s_tree') + .02, S0('s_car'), 0, -30); X.add(gallop(S0('s_car') - S0('s_tree'), 2.9, 5), S0('s_tree'), .07, -.2)
@@ -62,7 +62,7 @@ for i, (q, *_r) in enumerate(E.AG):
 # ---- two in the morning ----
 a, b = at('s_2am'); TD = a + .30; ED = (E.B3 - TD) / 16; song(TD, E.B3, -31.5, 0, 16, True, e=ED, low=.8, wet=.30); pad_(a, E.B3 - .02, (98.0, 146.83, 196.0), .075, 420, .8, .02); [X.add(snoring(.52, 2 + i, 118.0), a + .35 + 1.15 * i, .040, .4) for i in range(2)]; X.add(jingle(.3, 8), light.at(3) + .05, .025, -.4)
 a, b = at('s_light'); y = lighttune(.40, 'glass', 2.0, g=1.0, notes=LIGHT[:3]); y = y[:int(2.6 * SR)].copy(); y[-int(1.0 * SR):] *= np.linspace(1, 0, int(1.0 * SR))[:, None]; M.add(y, light.at(7) - .02, .24, .3); X.add(flick(320), a + .10, .035, .4)
-a, b = at('s_go'); X.add(under(thump(120), 900), a + .14, .26, -.4); X.add(rub(.20, 400, 3200), a + .16, .06, -.4); X.add(dogwhine(.62, 900), a + .30, .070, -.4); q = want.at(4) - .10; X.add(whoosh(.18), q, .09, .4); X.add(clink(1500, 3), q + .30, .10, .3); X.add(woodcreak(.25, 160, 210, 8, .3, 5), q + .30, .05, .3)
+a, b = at('s_go'); X.add(under(thump(120), 900), a + .14, .26, -.4); X.add(rub(.20, 400, 3200), a + .16, .06, -.4); X.add(dogwhine(.62, 900), a + .30, .070, -.4); q = want.at(4) - .10; X.add(whoosh(.18), q, .09, .4); X.add(under(rub(.14, 300, 2000), 2200), q + .10, .06, .4); X.add(clink(1500, 3), q + .30, .10, .3); X.add(woodcreak(.25, 160, 210, 8, .3, 5), q + .30, .05, .3)
 a, b = at('s_four'); [X.add(heartbeat(1.0, i, .25), a + .02 + .44 * i, .22) for i in range(2)]; bang(E.B3, .60, 3.2, inside=True, hold=.45); back(s3.t0 - .02, .30, .13)
 a, b = at('s_back3'); X.add(animal_breath(.7, True, 3, .3), s3.at(1) + .30, .070, -.2); X.add(rustle(.4, 41, dens=160), s3.at(1) + .25, .045, -.2); M.add(guitar(98.0, 2.0, 11, .25), s3.at(1) + .02, .22); M.add(guitar(146.83, 1.8, 12, .25), s3.at(1) + .22, .16)
 # ---- nothing. twenty, ten, zero ----

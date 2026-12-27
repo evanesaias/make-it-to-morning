@@ -66,7 +66,7 @@ def s_above(c, t, u, d):
     with Cam(c, lerp(1.34, 1.16, ease(u / d)), 540, 640):
         putsky31(c, 'dusk', 1230)
         for i, (x, y) in enumerate(((330, 420), (800, 560), (470, 640), (640, 440))): soft(c, x, y, 520, 250, (.86, .86, 1), .80 * g[i]); soft(c, x, y, 230, 110, (1, 1, .96), .75 * g[i])
-    small31(c, 540, 1130, 1.05, t); P = TOD31['dusk']; poly(c, [(-60, 1560), (120, 1420), (300, 1290), (410, 1226), (690, 1222), (820, 1300), (980, 1420), (1140, 1560), (1140, H + 20), (-60, H + 20)]); lgrad(c, 0, 1220, 0, 1700, ((0, P['rock'][1]), (1, '1A1732'))); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(12); c.stroke()
+    small31(c, 536, 1098, 1.62, t); P = TOD31['dusk']; poly(c, [(-60, 1530), (90, 1400), (230, 1284), (330, 1226), (760, 1222), (880, 1300), (1010, 1410), (1140, 1540), (1140, H + 20), (-60, H + 20)]); lgrad(c, 0, 1220, 0, 1700, ((0, P['rock'][1]), (1, '1A1732'))); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(12); c.stroke()
     b = clamp(sum(g)); wash(c, (.8, .84, 1), .08 * b); vignette(c, .40)
 def s_here(c, t, u, d):
     """Right here."""
@@ -95,7 +95,7 @@ def boom31(c, u, x=540, y=640, size=236, w='BOOM!', rot=-.05): soundword(c, w, x
 def s_strike(c, t, u, d):
     f = flash31(u, 0); w = clamp(1 - u / .5)
     with Cam(c, 1.10 + lm(u, 0, 5, .10), 540, 1000, dx=shake(u, 0, 34, 5, 52), dy=shake(u, .01, 26, 5, 44)):
-        putsky31(c, 'dusk', 1100, 'night', .35, -14, f * .8, (690, 300)); summit31(c, t, burnt=1 if u > .04 else 0); glow(c, 548, 1230, 620, rgb('FFB45C'), .85 * math.exp(-u * 2.6)); drawbolt31(c, BM, 34 * (1 if u < .16 else .5), 1.0 if u < .16 else clamp(1 - (u - .16) / .30)); R = random.Random(5)
+        putsky31(c, 'dusk', 1100, 'night', .35, -14, f * .8, (690, 300)); summit31(c, t, burnt=1 if u > .04 else 0); (poly(c, [(548 + (330 if i % 2 else 235) * math.cos(a), 1262 + (34 if i % 2 else 20) * math.sin(a)) for i, a in enumerate([math.pi * j / 13 for j in range(26)])]), fillc(c, '15131F', .92)) if u > .04 else None; glow(c, 548, 1230, 620, rgb('FFB45C'), .85 * math.exp(-u * 2.6)); drawbolt31(c, BM, 34 * (1 if u < .16 else .5), 1.0 if u < .16 else clamp(1 - (u - .16) / .30)); R = random.Random(5)
         for i in range(20): an = -math.pi * R.uniform(.12, .88); v = R.uniform(700, 1500); x, y = 548 + math.cos(an) * v * u, 1226 + math.sin(an) * v * u + 1500 * u * u; k = R.uniform(10, 26); (poly(c, [(x - k, y), (x, y - k), (x + k, y + k * .2), (x, y + k)]), fill_stroke(c, mt('6A5E78', .9), 6))
         for i in range(9): v = clamp((u - .12 - .03 * i) / 1.2); (puff(c, 548 + (i - 4) * 46 + 60 * v * math.sin(i), 1200 - 420 * v * R.uniform(.5, 1), 40 + 90 * v, (.36, .33, .46), .50 * (1 - v))) if v > 0 else None
         glow(c, 948, 910, 60, rgb('FF9A3C'), .8); path(c, ('M', 930, 926), ('C', 922, 880, 952, 870, 946, 826), ('C', 976, 858, 980, 900, 962, 926), 'Z'); fillc(c, 'FFB03C')
@@ -311,9 +311,9 @@ def s_go(c, t, u, d):
     q = on(want, 4) - .10; k = out_cubic(ramp(u, .02, .20)); k2 = out_cubic(ramp(u, q, q + .18)); c.set_source_rgb(*rgb('0B0E2A')); c.paint()
     with Cam(c, lerp(1.0, 1.05, ease(u / d)), 540, 820):
         A = [(-60, -60), (1140, -60), (1140, 742), (-60, 852)]; c.save(); poly(c, A); c.clip(); yy = inner31(c, t, -60, 0, 1140, 1010, 0); a = lerp(700, 0, k); ink = mink(.8); fur31(c, 210 - a * .6, 900, 220, 220, 26, 0, 7, mt(G1, .82), ink, t, 15); doghead31(c, 262 - a * .6, 560, 176, t, 0, look=(1, .1), ears=.95, mood='calm', lit=.86); X, Y = 760 - a, yy - 12 + 5 * math.sin(t * 6); line(c, [(300 - a, 1000), (560 - a, 690), (X - 30, Y - 14)], 136, ink); line(c, [(300 - a, 1000), (560 - a, 690), (X - 30, Y - 14)], 102, mt(G1, .86)); oval(c, X, Y - 6, 104, 74); fill_stroke(c, mt(MZ, .86), 16, ink); [line(c, [(X + 38 * j + 10, Y - 6), (X + 43 * j + 12, Y + 54)], 10, ink) for j in (-1, 0, 1)]; [(oval(c, X + 43 * j - 14, Y + 68, 10, 8), fillc(c, ink)) for j in (-1, 0, 1, 2)]; c.restore()
-        if k2 > .01:
-            c.save(); c.translate(1300 * (1 - k2), 0); B_ = [(-60, 876), (1140, 766), (1140, H + 60), (-60, H + 60)]; c.save(); poly(c, B_); c.clip(); yy = inner31(c, t, -60, 720, 1140, 1420, 1); c.rectangle(-60, 1400, 1200, 700); fillc(c, mt('4A4470', .70)); hx, hy = 350, yy + 104; pr = ease(ramp(u, q + .25, q + .55)); rrect_(c, hx - 230, hy - 68, 400, 136, 58, mt('2B2F5C', .8), 15, mink(.8)); rrect_(c, hx - 206, hy - 28 + 10 * pr, 330, 58, 27, mt('C9D2E8', .86), 13, mink(.8)); bust(c, 856, 1000, 146, t, halo=False, hands=((lerp(-2.4, -3.1, pr), lerp(1.2, 1.46, pr)), None), mood='calm', look=(-1, .5)); c.restore(); line(c, [(-60, 864), (1140, 754)], 40, INK); line(c, [(-60, 864), (1140, 754)], 18, PAPER); c.restore()
-        else: c.save(); poly(c, [(-60, 852), (1140, 742), (1140, H + 60), (-60, H + 60)]); fillc(c, '0B0E2A'); c.restore(); line(c, [(-60, 858), (1140, 748)], 18, PAPER)
+        # the other door is there from the beginning, with nobody at it
+        B_ = [(-60, 876), (1140, 766), (1140, H + 60), (-60, H + 60)]; c.save(); poly(c, B_); c.clip(); yy = inner31(c, t, -60, 720, 1140, 1420, 1); c.rectangle(-60, 1400, 1200, 700); fillc(c, mt('4A4470', .70)); hx, hy = 350, yy + 104; pr = ease(ramp(u, q + .25, q + .55)); rrect_(c, hx - 230, hy - 68, 400, 136, 58, mt('2B2F5C', .8), 15, mink(.8)); rrect_(c, hx - 206, hy - 28 + 10 * pr, 330, 58, 27, mt('7C76B8', .86), 13, mink(.8))      # plastic: hands off the metal in a storm
+        (bust(c, 856 + 520 * (1 - k2), 1000, 146, t, halo=False, hands=((lerp(-2.4, -3.1, pr), lerp(1.2, 1.46, pr)), None), mood='calm', look=(-1, .5)) if k2 > .01 else None); c.restore(); line(c, [(-60, 864), (1140, 754)], 40, INK); line(c, [(-60, 864), (1140, 754)], 18, PAPER)
     vignette(c, .34)
 def s_four(c, t, u, d):
     """Four minutes. Both of them stop breathing."""
