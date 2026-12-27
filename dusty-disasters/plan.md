@@ -50,8 +50,8 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
-| DS07 | Jan 15, 2027, 7:00 PM | The Kentucky meat shower, 1876 | todo |
-| DS08 | Jan 19, 2027, 7:00 PM | The bat bomb test that burned down its own base, 1943 | todo |
+| DS07 | Jan 15, 2027, 7:00 PM | The Kentucky meat shower, 1876 | building Dec 27, 07:42 UTC |
+| DS08 | Jan 19, 2027, 7:00 PM | The bat bomb test that burned down its own base, 1943 | building Dec 27, 07:42 UTC |
 | DL04 | Jan 16, 2027, 7:00 PM | The Great Stink of London, 1858 | todo |
 
 ## Week 5: Jan 22, 2027 to Jan 26, 2027
