@@ -94,6 +94,7 @@ def _ground(tod, hz, free=None, seed=5, plants=1.0):
         for y, x, s, i, q in sorted(L):
             if free and free[0] - s < x < free[1] + s and y > hz + d * .10: continue
             (rock5(c, x, y, s * .8, P, i) if q > .84 else bush5(c, x, y, s, P, i))
+        c.rectangle(0, H - 2, LW5, 3); c.set_source_rgb(*rgb(P['g'][2])); c.fill()      # the camera may look below the picture: there the last line repeats, so nothing may lie on it
     return once(('ground5', tod, hz, free, seed, plants), LW5, H, draw)
 def _put(c, s, x, y=0): c.set_source_surface(s, x, y); c.get_source().set_extend(cairo.EXTEND_PAD); c.paint()
 def stream5(c, t, col, a=.5, y0=700, n=12, seed=1, v=520):
