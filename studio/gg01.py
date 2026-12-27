@@ -1,37 +1,12 @@
 """GG01: your neighbor's dog keeps pooping on your lawn. The first comedy Short, in low-poly 3D.
 python3 gg01.py sheet | at out.jpg 1.2 3 | render out.mp4 a b | shots"""
-import sys, cv2, subprocess, os
-import gg_cast as C
-from gg_cast import *
-from engine import timeline, caption_chunks
+from gg_base import *
 PLAN = [('hook', 0, .06), ('sign', .04, .10), ('teach', .04, .08), ('deed', .04, .10), ('law', .05, .34), ('jury', .05, .08), ('wit', .05, .50), ('lose', .05, .12), ('move', .06, .30), ('night', .08, .16), ('end', .05, 1.15)]
-L, TOTAL = timeline('gg01', PLAN, .04); TOTAL = round(TOTAL * 30) / 30; CH = caption_chunks(L)
+L, TOTAL = timeline('gg01', PLAN, .04); TOTAL = round(TOTAL * 30) / 30; CH += caption_chunks(L)
 hook, sign_, teach, deed, law, jury, wit, lose, move, night, end = [L[k] for k, _, _ in PLAN]
-HOT = {'SH*TTING', 'A**HOLE', 'G*DDAMN', 'F*CKING', 'SIGN.', "CAN'T", 'READ.', 'ELEVEN', 'DEED', 'FOUR', 'LEFT.', 'LAWYER.', 'IS', 'DOGS.', 'MAILMAN,', 'HOPE.', 'CAT.', 'LAWN,', 'HOUSE,', 'DOGHOUSE.', '2.1%.', '3', 'AM,', 'REVENGE.', 'UNFORTUNATELY,', 'CAN'}
-ROOM = dict(sun=(.5, .8, .75), sunc=(.55, .48, .38), ambs=(.66, .62, .60), ambg=(.44, .38, .36), low=rgb('F3E3CC'), high=rgb('E9CFAE'), fogd=0)
-DARK = dict(sun=(-.45, .8, .35), sunc=(.26, .34, .60), ambs=(.20, .25, .46), ambg=(.12, .13, .26), low=rgb('2B3C78'), high=rgb('0D1438'), fogd=.008)
-FRONT = dict(sun=(.40, .75, .85))
-def shk(t, t0, a=.05): return a * math.exp(-(t - t0) * 9) * math.cos((t - t0) * 55) if t >= t0 else 0
-def handheld(t, a=.012): return a * math.sin(t * 1.9), a * math.sin(t * 2.7 + 1), 0
-WIDE = dict(s_hook=1.22, s_post=1.28, s_cant=1.42, s_school=1.30, s_months=1.38, s_reads=1.15, s_finds=1.18, s_fence=1.42, s_stare=1.42, s_bench=1.58, s_nights=1.52, s_jury=1.36, s_judge=1.28, s_bang=1.28, s_point=1.18, s_cat=1.18, s_roll=1.42, s_sold=1.32, s_drive=1.60, s_doghouse=1.22, s_cozy=1.34, s_sneak=1.38, s_revenge=1.10, s_post2=1.30, s_read=1.46)
-NOW = ['']
-def cam(eye, to, fov=36, t=0, light=None, roll=0, reach=9, hh=1, **k):
-    h = handheld(t); q = math.tan(math.radians(fov / 2)) * WIDE.get(NOW[0], 1.0); return K.shoot(np.array(eye) + np.array(h) * hh, to, 2 * math.degrees(math.atan(q)), light, reach, roll)
-FEET = lambda ph, w=.20, up=.10: tuple((s * .11, max(0, math.cos(ph + (0 if s > 0 else math.pi))) * up, math.sin(ph + (0 if s > 0 else math.pi)) * w) for s in (1, -1))
+HOT |= {'SH*TTING', 'A**HOLE', 'G*DDAMN', 'F*CKING', 'SIGN.', "CAN'T", 'READ.', 'ELEVEN', 'DEED', 'FOUR', 'LEFT.', 'LAWYER.', 'IS', 'DOGS.', 'MAILMAN,', 'HOPE.', 'CAT.', 'LAWN,', 'HOUSE,', 'DOGHOUSE.', '2.1%.', '3', 'AM,', 'REVENGE.', 'UNFORTUNATELY,', 'CAN'}
+WIDE.update(s_hook=1.22, s_post=1.28, s_cant=1.42, s_school=1.30, s_months=1.38, s_reads=1.15, s_finds=1.18, s_fence=1.42, s_stare=1.42, s_bench=1.58, s_nights=1.52, s_jury=1.36, s_judge=1.28, s_bang=1.28, s_point=1.18, s_cat=1.18, s_roll=1.42, s_sold=1.32, s_drive=1.60, s_doghouse=1.22, s_cozy=1.34, s_sneak=1.38, s_revenge=1.10, s_post2=1.30, s_read=1.46)
 # ---------- places ----------
-def yard(night_=False, lit=0, seed=1, own=True):
-    g = GRASS; lawn(g); put('box', T(0, .004, 7) @ S(90, .02, 4), rgb('555B6B')); [put('box', T(-20 + 3 * i, .02, 7) @ S(1.4, .02, .14), WHITE) for i in range(16)]; put('box', T(0, .03, 4.7) @ S(90, .08, .7), rgb('D9D4C8'))
-    house(T(-3.6, 0, -8), lit=0); house(T(5.2, 0, -8), rgb('BBD8F2'), rgb('4B5A7A'), RED, lit=lit); house(T(-13, 0, -8.5), rgb('F6B7B0'), rgb('7A5A8A')); house(T(14.5, 0, -8.5), rgb('CDE8B5'), rgb('A8553F'))
-    fence(-5.4, 4.2, .95, along_z=True); tree(T(-7.4, 0, -3.4)); tree(T(2.4, 0, -4.6), .85, rgb('57B04A')); tree(T(8.6, 0, -3), 1.0, kind=1); tree(T(-1, 0, -15), 1.6, kind=1); tree(T(-9, 0, -16), 1.7); tree(T(9.5, 0, -16), 1.8, kind=1); bush(T(-5.2, 0, -5.0)); bush(T(-2, 0, -5.1), s=.8); bush(T(3.4, 0, -5.0)); bush(T(7, 0, -5.1), s=.9)
-    put('box', T(-3.6, .012, -1.2) @ S(1.1, .03, 9), rgb('D9D4C8')); tufts(-7, .8, -4.5, 4, 90, g, seed); tufts(1.2, 8, -4.5, 4, 60, g, 5)
-    if night_: put('ball2', T(5, 17, -40) @ S(2.6), rgb('FFF6D0'), 1.0); [put('rock', T(x, y, -45) @ S(.10), (1, 1, 1), 1.0) for x, y in ((-14, 14), (-9, 20), (-4, 16), (0, 22), (10, 24), (13, 13), (-12, 25), (-6, 27), (3, 28))]
-    else: cloud(-6, 11, -34, 1.1); cloud(7, 14, -38, 1.4); cloud(0, 20, -42, 1.0)
-def room(wall=rgb('F4C98B'), floor_=rgb('B9794A'), z=-3.0, trim=WHITE, w=9):
-    put('box', T(0, -.05, 0) @ S(30, .1, 30), floor_); [put('box', T(x * .9, .002, 0) @ S(.02, .01, 30), mix(floor_, INK, .15)) for x in range(-6, 7)]; put('box', T(0, 2.6, z) @ S(w * 2, 5.4, .1), wall); put('box', T(0, .10, z + .08) @ S(w * 2, .2, .06), trim)
-def court():
-    room(rgb('E8DCC4'), rgb('8E5A3A'), -3.2); [put('cyl20', T(x, 2.4, -2.9) @ S(.26, 5, .26), WHITE) for x in (-2.6, 2.6)]; put('box', T(0, 1.0, -3.12) @ S(18, 2.0, .1), rgb('7A4A2C')); [put('soft', T(x, 1.0, -3.04) @ S(.8, 1.6, .06), rgb('8E5A3A')) for x in np.arange(-4, 4.1, 1.0)]
-def frame_(key, draw, x, y, z, w, h): put('soft', T(x, y, z) @ S(w + .12, h + .12, .06), GOLD); K.pic(('fr', key), draw, T(x, y, z + .034) @ S(w, h, 1), 512, int(512 * h / w))
-def mallet(M): put('cyl', M @ T(0, .22, 0) @ S(.022, .50, .022), WOOD); put('cyl', M @ T(0, .46, 0) @ RX(math.pi / 2) @ S(.075, .22, .075), WOOD_D)
 def mess(n, seed, k=1.0, x=(-6, .6), z=(-4.2, 3.6), keep=None):
     r = np.random.default_rng(seed); P = list(zip(r.uniform(*x, n), r.uniform(*z, n), r.uniform(.9, 1.5, n), r.uniform(0, 6, n)))
     for i, (a, b, s, q) in enumerate(P):
@@ -64,7 +39,6 @@ def s_months(t, u, d):
     if i: K.pic(('m', i - 1), page(MONTHS[i - 1]), P @ T(.5 * f, -.5 * f * f * 2.4, .06 + .6 * f) @ RX(-1.8 * f) @ RZ(-.7 * f) @ S(1.0, 1.0, 1))
     you(T(-.32, 0, -.6) @ RY(.12), t, mouth='flat' if i < 4 else 'wobble', brow=.3 + .06 * i, eye=1.0 - .055 * i, look_=(0, -.3), beard=i > 5, tilt=.02 * i, hands=((.27, .9, .25), (-.27, .9, .25)), hip=.80 - .008 * i); return cam((.10, 1.62, 2.35), (.05, 1.48, -.8), 38, t, ROOM)
 def cover(c): c.set_source_rgb(*rgb('B8323F')); c.paint(); c.set_source_rgb(*GOLD); c.set_line_width(12); c.rectangle(24, 24, 464, 612); c.stroke(); ctext(c, 'WAR', 256, 220, 170, WHITE); ctext(c, 'AND', 256, 330, 90, GOLD); ctext(c, 'FLEAS', 256, 480, 150, WHITE)
-def armchair(M, col): put('soft', M @ T(0, .28, 0) @ S(1.1, .36, .95), col); put('soft', M @ T(0, .80, -.40) @ S(1.1, 1.15, .28), mix(col, INK, .08)); [put('soft', M @ T(s * .56, .48, .02) @ S(.24, .52, .92), mix(col, WHITE, .08)) for s in (1, -1)]
 def s_reads(t, u, d):
     room(rgb('9ED6C7')); lampy = T(1.05, 0, -1.4); put('cyl', lampy @ T(0, .9, 0) @ S(.03, 1.8, .03), INK); put('bell', lampy @ T(0, 1.9, 0) @ S(.32, .4, .32), rgb('FFE7A0'), .8); frame_('bone', lambda c: (c.set_source_rgb(*WHITE), c.paint(), ctext(c, 'B+', 256, 330, 260, rgb('2E8B57'))), -1.05, 2.05, -2.9, .8, .7); armchair(T(0, 0, -.6), rgb('D9553F')); e = math.sin(t * 9) * .9; suitdog(T(0, .12, -.42), t, suit=FUR, tie=None, hip=.36, feet=((.14, .30, .50), (-.14, .30, .50)), hands=((.20, .66, .40), (-.20, .66, .40)), glasses=True, look_=(e, -.7), eye=.85, nod=.10, brow=.2)
     B = T(0, .80, .06) @ RX(-.30); put('soft', B @ S(.50, .56, .06), rgb('B8323F')); K.pic('cover', cover, B @ T(0, 0, .034) @ S(.48, .54, 1), 512, 660); return cam((.1, 1.10, 2.65 - .25 * u), (0, .74, -.4), 33, t, ROOM)
@@ -107,7 +81,6 @@ def gavel(M): put('cyl', M @ T(0, .16, 0) @ S(.020, .34, .020), WOOD); put('cyl'
 def s_judge(t, u, d, bang=None, wide=0):
     court(); put('soft', T(0, .72, -.9) @ S(3.0, 1.44, .8), rgb('7A4A2C')); [put('soft', T(x, .72, -.48) @ S(.8, 1.0, .06), rgb('8E5A3A')) for x in (-1, 0, 1)]; put('soft', T(0, 1.47, -.9) @ S(3.2, .10, 1.0), rgb('A06A42')); K.pic('jdg', lambda c: (c.set_source_rgb(*GOLD), c.paint(), ctext(c, 'JUDGE  (MAIL)', 384, 88, 92, INK)), T(0, .74, -.44) @ S(1.5, .24, 1), 768, 123); put('soft', T(-.62, 1.66, -.75) @ RZ(.1) @ S(.36, .28, .22), rgb('8A5A34')); [put('box', T(-.70 + .07 * i, 1.86, -.76 + .03 * i) @ RZ(.3 - .25 * i) @ S(.24, .17, .008), WHITE) for i in range(3)]
     b = bang if bang is not None else 1e9; a = ease(ramp(t, b - .22, b - .08)) * (1 - ramp(t, b - .06, b)) ; h = (.40, 1.10 + .42 * a, .40 - .05 * a); judge(T(.10, .62, -1.35), t, h, mouth='flat' if t < b else 'grit', brow=-.4, look_=(.3 * math.sin(u * 3), -.2)); gavel(T(.10, .62, -1.35) @ T(*h) @ RX(1.45 - 1.4 * a)); put('cyl20', T(.52, 1.55, -.72) @ S(.13, .05, .13), WOOD_D); return cam((.05, 1.75 + shk(t, b, .05), 2.9 - .4 * u), (0, 1.80, -1), 35, t, ROOM)
-def table(M): put('soft', M @ T(0, .74, 0) @ S(1.7, .07, .7), WOOD); [put('box', M @ T(x, .36, 0) @ S(.07, .72, .5), WOOD_D) for x in (-.7, .7)]
 def s_hope(t, u, d):
     court(); k = ease(ramp(t, jury.at(16) - .25, jury.at(18))); you(T(0, 0, -1.0), t, tie=True, mouth='smile' if k > .4 else 'flat', brow=.3 + .5 * k, by=int(12 * k), eye=1.0 + .15 * k, look_=(.15, .5 * k), nod=-.10 * k, hands=((.10, 1.02 + .05 * k, .34), (-.10, 1.02 + .05 * k, .34))); table(T(0, 0, -.35)); [put('rock', T(.62 * math.cos(a + t), 1.75 + .30 * math.sin(a * 2 + t * 2), -.95 + .3 * math.sin(a)) @ RY(t * 5) @ S(.030 * k), rgb('FFF2A8'), 1) for a in [i * .9 for i in range(7)]]; return cam((.02, 1.42, 2.0 - .45 * k), (0, 1.42, -1), 33, t, dict(ROOM, lampp=(0, 2.9, 0), lampc=(.7 * k, .6 * k, .3 * k), lampr=4))
 def s_point(t, u, d):
@@ -151,31 +124,8 @@ def s_post2(t, u, d):
     hit = [end.at(2) + .02, end.at(3) + .02, end.at(5) + .05]; n = sum(t > h for h in hit); q = max([math.exp(-(t - h) * 9) for h in hit if t > h] + [0]); nx = min([h - t for h in hit if h > t] + [.5]); a = clamp(nx / .22) if nx < .5 else .8; yard(); mess(3, 7, 1, x=(-1.2, -.4), z=(-1, 0)); dy = -.12 * n + .05 * q; sign(T(.45, dy + .30, .35) @ RY(math.pi), 'no3', ['NO SH*TTING', '(YOU, IN THE ROBE)'], post=.95, w=.98, h=.66, size=[136, 80]); M = T(-.35, 0, .15) @ RY(.55); h = (.40, 1.08 + .24 * a, .32 - .14 * a); suitdog(M, t, robe=ROBE, eye=.6, brow=-.4, smug=True, look_=(.6, 0), hands=(h, (-.30, .60, .1)), lean=.10 * q); mallet(M @ T(*h) @ RX(1.25 - 1.05 * a) @ RZ(-.25)); return cam((.25, 1.15 + shk(t, hit[max(0, n - 1)], .03) * (n > 0), 4.0), (.05, .92, .1), 34, t, FRONT)
 def s_read(t, u, d):
     yard(); w = end.at(9); k = ease(ramp(t, w + .05, w + .35)); til = .36 * math.sin(clamp((t - end.at(6) + .1) * 1.35) * 2 * math.pi) * (1 - k); sign(T(.50, 0, .55) @ RY(-.22), 'no3', ['NO SH*TTING', '(YOU, IN THE ROBE)'], post=1.30, w=.98, h=.66, size=[136, 80]); go = ease(ramp(t, w + .62, w + .95)); you(T(-.52, 0, .95) @ RY(.45 * (1 - k) + .04), t, hip=.80 - .30 * go, lean=.22 * go, feet=((.13 + .08 * go, 0, 0), (-.13 - .08 * go, 0, 0)), hands=((.25, .80 - .12 * go, .12 + .25 * go), (-.25, .80 - .12 * go, .12 + .25 * go)), yaw=.35 * (1 - k), nod=-.05, tilt=til, mouth='flat' if go < .3 else 'grit', brow=.6 - .2 * go, eye=1.0 + .15 * k, look_=(.7 * (1 - k), .2 * (1 - k))); return cam((.05, 1.24 - .08 * go, 4.6 - .3 * k), (.10, 1.02 - .10 * go, .8), 34, t, FRONT)
-SHOTS = [(0, s_hook), (hook.at(4) - .06, s_lawn), (sign_.t0 - .05, s_post), (sign_.at(6) - .08, s_cant), (teach.t0 - .05, s_school), (teach.at(3) - .06, s_months), (teach.at(6) - .06, s_reads), (deed.t0 - .05, s_finds), (deed.at(7) - .06, s_deed), (deed.at(12) - .08, s_fence), (deed.at(18) - .05, s_stare), (law.t0 - .05, s_bench), (law.at(5) - .06, s_nights), (law.at(14) - .10, s_is),
+SHOTS_ = [(0, s_hook), (hook.at(4) - .06, s_lawn), (sign_.t0 - .05, s_post), (sign_.at(6) - .08, s_cant), (teach.t0 - .05, s_school), (teach.at(3) - .06, s_months), (teach.at(6) - .06, s_reads), (deed.t0 - .05, s_finds), (deed.at(7) - .06, s_deed), (deed.at(12) - .08, s_fence), (deed.at(18) - .05, s_stare), (law.t0 - .05, s_bench), (law.at(5) - .06, s_nights), (law.at(14) - .10, s_is),
          (jury.t0 - .05, s_jury), (jury.at(7) - .06, s_judge), (jury.at(12) - .06, s_hope), (wit.t0 - .05, s_point), (wit.at(6) - .24, s_cat), (wit.t1 + .10, s_gasp), (lose.t0 - .05, s_bang), (lose.at(3) - .06, s_roll), (lose.at(7) - .10, s_sold), (lose.at(9) - .12, s_drive), (move.t0 - .05, s_doghouse), (move.at(7) - .08, s_cozy), (move.at(15) - .10, s_rate), (move.t1 - .06, lambda t, u, d: s_doghouse(t, u, d, True)),
          (night.t0 - .06, s_sneak), (night.at(9) - .06, s_revenge), (end.t0 - .06, s_light), (end.at(1) - .20, s_post2), (end.at(6) - .16, s_read)]
-STARTS = [a for a, _ in SHOTS] + [TOTAL]
-def captions(a, t):
-    c = next((q for q in CH if q['t0'] <= t < q['t1']), None)
-    if not c: return a
-    h, y0, size = 300, 1210, 104; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, h); x = cairo.Context(s); x.select_font_face(FONT); words = [w[0] for w in c['words']]; full = ' '.join(words); x.set_font_size(size); lines = [words]
-    if x.text_extents(full)[2] > 900 and len(words) > 1: m = min(range(1, len(words)), key=lambda i: abs(len(' '.join(words[:i])) - len(' '.join(words[i:])))); lines = [words[:m], words[m:]]
-    ww = max(x.text_extents(' '.join(l))[2] for l in lines); k = min(1, 940 / ww) * (.82 + .18 * back(ramp(t, c['t0'], c['t0'] + .10))); x.translate(W / 2, h / 2); x.scale(k, k); n = 0; x.set_line_join(cairo.LINE_JOIN_ROUND)
-    for j, l in enumerate(lines):
-        x.set_font_size(size); px = -x.text_extents(' '.join(l))[4] / 2; py = (j - (len(lines) - 1) / 2) * 112 + 36
-        for w in l: x.move_to(px, py); x.text_path(w); x.set_source_rgb(*INK); x.set_line_width(24); x.stroke(); px += x.text_extents(w + ' ')[4]
-        px = -x.text_extents(' '.join(l))[4] / 2
-        for w in l: x.move_to(px, py); x.set_source_rgb(*(rgb('FFD23F') if w in HOT else (1, 1, 1))); x.show_text(w); px += x.text_extents(w + ' ')[4]
-    s.flush(); q = np.frombuffer(s.get_data(), np.uint8).reshape(h, W, 4); al = cv2.cvtColor(255 - q[:, :, 3], cv2.COLOR_GRAY2RGB); a = a.copy(); a[y0:y0 + h] = cv2.add(cv2.multiply(a[y0:y0 + h], al, scale=1 / 255), cv2.cvtColor(q, cv2.COLOR_BGRA2RGB)); return a
-def frame(t):
-    i = max(j for j in range(len(SHOTS)) if STARTS[j] <= t + 1e-6); K.clear(); NOW[0] = getattr(SHOTS[i][1], '__name__', '').replace('<lambda>', 's_doghouse'); return captions(SHOTS[i][1](t, t - STARTS[i], STARTS[i + 1] - STARTS[i]), t)
-def sheet(ts, path, cols=9, s=.24): I = [cv2.putText(cv2.resize(frame(t), None, fx=s, fy=s, interpolation=cv2.INTER_AREA), f'{t:.2f}', (6, 22), 0, .6, (255, 255, 0), 2) for t in ts]; I += [np.zeros_like(I[0])] * (-len(I) % cols); cv2.imwrite(path, cv2.cvtColor(np.vstack([np.hstack(I[j:j + cols]) for j in range(0, len(I), cols)]), cv2.COLOR_RGB2BGR), [1, 88])
-def render(path, a, b):
-    tmp = path.replace('.mp4', '.part.mp4'); p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int', '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-video_track_timescale', '30000', tmp], stdin=subprocess.PIPE)
-    for n in range(round(a * 30), round(b * 30)): p.stdin.write(np.ascontiguousarray(frame(n / 30)).tobytes())
-    p.stdin.close(); assert p.wait() == 0; os.replace(tmp, path)
-if __name__ == '__main__':
-    m = sys.argv[1] if len(sys.argv) > 1 else 'sheet'; print('length', round(TOTAL, 2), len(SHOTS), 'shots; longest', round(max(b - a for a, b in zip(STARTS, STARTS[1:])), 2), 'shortest', round(min(b - a for a, b in zip(STARTS, STARTS[1:])), 2))
-    if m == 'sheet': sheet([a + (b - a) * .62 for a, b in zip(STARTS, STARTS[1:])], '/tmp/s/gg.jpg')
-    elif m == 'at': sheet([float(x) for x in sys.argv[3:]], sys.argv[2], 7, .30)
-    elif m == 'render': render(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]))
+play(SHOTS_, TOTAL)
+if __name__ == '__main__': main('gg01')
