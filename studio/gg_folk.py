@@ -79,3 +79,59 @@ def thumb(M, h, sk=SKIN, side=1):
     Q = M @ T(*h) @ T(0, .02, .02); put('soft', Q @ S(.17, .15, .13), sk); [put('soft', Q @ T(0, .052 - .035 * i, .066) @ S(.150, .031, .035), mix(sk, INK, .07 + .03 * (i % 2))) for i in range(4)]; put('soft', Q @ T(-side * .045, .115, .01) @ RZ(side * .12) @ S(.060, .14, .065), sk); put('ball', Q @ T(-side * .055, .185, .01) @ S(.033), sk)
 def palm(M, h, sk=SKIN, side=1): Q = M @ T(*h) @ T(0, .05, 0); put('soft', Q @ S(.13, .13, .05), sk); [put('soft', Q @ T((-.048 + .032 * i), .105 + .012 * (i in (1, 2)), 0) @ RZ(.10 * (1.5 - i)) @ S(.027, .11, .04), sk) for i in range(4)]; put('soft', Q @ T(-side * .082, .02, 0) @ RZ(side * .7) @ S(.03, .09, .04), sk)
 def shine(H_): [put('ball', H_ @ T(s * .0745 + dx, .034 + dy, .2015) @ S(r), WHITE, 1.0) for s in (1, -1) for dx, dy, r in ((-.007, .010, .0065), (.008, -.007, .004))]
+# ---------- the pigeon business (GG04) ----------
+FRY = rgb('F9C846'); OUTLET = rgb('D8362F')
+def fry(M, l=.17, r=.030, col=FRY): put('box', M @ S(r, l, r), col); put('box', M @ T(0, l * .5, 0) @ S(r * 1.04, l * .10, r * 1.04), mix(col, rgb('B5762A'), .45))
+def frybox(M, s=1.0, n=11, seed=2):
+    """A red paper box, the fries stick out of the top."""
+    M = M @ S(s); r = np.random.default_rng(seed); put('taper', M @ T(0, .10, 0) @ RX(math.pi) @ S(.22, .20, .12), OUTLET); put('soft', M @ T(0, .11, .062) @ S(.10, .08, .01), WHITE); [fry(M @ T(x, .22 + h, z) @ RZ(-x * 1.6) , .17) for x, h, z in zip(np.linspace(-.075, .075, n), r.uniform(-.02, .05, n), r.uniform(-.03, .03, n))]
+def clipboard(M, s=1.0): M = M @ S(s); put('soft', M @ S(.30, .40, .02), WOOD_D); put('box', M @ T(0, -.015, .014) @ S(.25, .33, .006), WHITE); put('soft', M @ T(0, .175, .02) @ S(.12, .05, .03), METAL); [put('box', M @ T(0, .08 - .06 * i, .019) @ S(.19, .012, .004), mix(INK, WHITE, .4)) for i in range(4)]
+def keith(M, t=0.0, wing=0.0, clip=False, tag=True, brow=.35, wside=1, **k):
+    """The manager: a dark pigeon with a tie. wing 0..1 lifts the wing on his left (wside -1: right)."""
+    pigeon(M, t, col=rgb('6B7590'), **k); q = M @ T(0, .20, .155) @ RX(-.30); put('soft', q @ T(0, .035, .010) @ S(.040, .034, .024), RED); put('taper', q @ T(0, -.045, .008) @ RX(math.pi) @ S(.052, .13, .016), RED)
+    H_ = M @ T(0, .30, .11 + .03 * k.get('nod', 0)) @ RY(k.get('yaw', 0)); [put('soft', H_ @ T(s * .040, .046, .050) @ RZ(s * brow) @ S(.052, .014, .024), INK) for s in (1, -1)]
+    if tag: put('soft', M @ T(-.060, .205, .150) @ RY(-.5) @ RX(-.3) @ S(.060, .032, .010), WHITE)
+    if wing > .02: a = lerp(-1.3, .25, wing); W_ = M @ T(wside * .085, .22, 0) @ RZ(wside * a); put('soft', W_ @ T(wside * .13, 0, 0) @ S(.26, .030, .13), rgb('6B7590')); [put('soft', W_ @ T(wside * .26, -.004, -.04 + .04 * i) @ S(.10, .022, .034), mix(rgb('6B7590'), INK, .25)) for i in range(3)]
+    if clip: clipboard(M @ T(.17, .20, .12) @ RY(.25) @ RX(-.15), .62)
+def paperhat(H_): put('taper', H_ @ T(0, .255, -.01) @ RX(-.06) @ S(.36, .17, .40), WHITE); put('soft', H_ @ T(0, .195, -.01) @ RX(-.06) @ S(.385, .055, .425), OUTLET)
+def swan(M, t=0.0, spread=0.0, nod=0.0, yaw=0.0, cap=True, beak=0.0):
+    """Security. About 1.75 high."""
+    w = rgb('FFFFFF'); g = rgb('E4E8F0'); [(put('cyl', M @ along((s * .16, .42, 0), (s * .16, .05, .04), .035), rgb('3A3A48')), put('soft', M @ T(s * .16, .03, .10) @ S(.20, .05, .28), rgb('3A3A48'))) for s in (1, -1)]
+    put('ball2', M @ T(0, .68, -.08) @ RX(-.20) @ S(.36, .34, .52), w); put('cone', M @ T(0, .84, -.62) @ RX(-1.2) @ S(.20, .36, .12), g)
+    for s in (1, -1):
+        W_ = M @ T(s * .28, .82, -.05) @ RZ(s * lerp(-1.25, .55, spread)); [put('soft', W_ @ T(s * (.16 + .20 * i) , -.02 * i * (1 - spread), -.02 * i) @ RZ(s * .10 * i) @ RX(-.9 * spread) @ S(.28, .06, .56 - .08 * i), mix(w, g, .3 * i)) for i in range(4)] if spread > .05 else put('ball', M @ T(s * .32, .72, -.12) @ RX(-.25) @ S(.10, .25, .44), g)
+    P = [(0, .86, .30), (0, 1.08, .42), (0, 1.30, .36), (0, 1.48, .26), (0, 1.60, .30)]; [put('cyl', M @ along(a, b, .105 - .008 * i), w) for i, (a, b) in enumerate(zip(P, P[1:]))]; [put('ball', M @ T(*p) @ S(.106 - .008 * i), w) for i, p in enumerate(P)]
+    H_ = M @ T(0, 1.64, .33) @ RY(yaw) @ RX(nod); put('ball2', H_ @ S(.135, .130, .155), w); put('soft', H_ @ T(0, -.015, .135) @ S(.13, .085, .07), INK); put('soft', H_ @ T(0, -.012, .235) @ S(.100, .045, .20), rgb('F28A2E')); put('soft', H_ @ RX(beak * .5) @ T(0, -.050, .215) @ S(.085, .024, .16), rgb('C96A1E'))
+    for s in (1, -1): put('ball', H_ @ T(s * .085, .040, .095) @ S(.036, .034, .030), INK); put('ball', H_ @ T(s * .092, .052, .118) @ S(.009), WHITE, 1.0); put('soft', H_ @ T(s * .080, .083, .105) @ RZ(s * .42) @ S(.085, .022, .035), INK)
+    if cap: c = rgb('27335C'); put('cyl20', H_ @ T(0, .135, -.01) @ S(.125, .07, .125), c); put('cyl20', H_ @ T(0, .180, -.01) @ S(.165, .045, .165), c); put('soft', H_ @ T(0, .108, .13) @ RX(.2) @ S(.20, .018, .12), INK); put('ball', H_ @ T(0, .150, .122) @ S(.030, .030, .012), GOLD); put('soft', M @ T(0, .86, .40) @ S(.001), c)
+def parkbench(M): [put('soft', M @ T(0, .42, -.16 + .16 * i) @ S(1.75, .05, .13), WOOD) for i in range(3)]; [put('soft', M @ T(0, .62 + .17 * i, -.30 - .03 * i) @ RX(-.18) @ S(1.75, .13, .04), WOOD) for i in range(2)]; [(put('box', M @ T(s * .74, .21, z) @ S(.06, .42, .06), INK)) for s in (1, -1) for z in (.14, -.22)]; [put('box', M @ T(s * .74, .62, -.32) @ RX(-.18) @ S(.06, .50, .04), INK) for s in (1, -1)]
+# ---------- things that come apart (GG05) ----------
+SCREW = rgb('C9D0DE')
+def screw(M, l=1.0, fat=1.0, col=SCREW):
+    """The head sits at y = 0 and looks up, the tip is at y = -l."""
+    r = l * .085 * fat; put('cyl20', M @ T(0, .02 * l, 0) @ S(r * 2.5, l * .085, r * 2.5), mix(col, WHITE, .3)); put('ball2', M @ T(0, .055 * l, 0) @ S(r * 2.35, l * .055, r * 2.35), mix(col, WHITE, .3)); [put('box', M @ T(0, .098 * l, 0) @ RY(a) @ S(r * 2.9, l * .035, r * .62), INK) for a in (0, math.pi / 2)]
+    put('cyl', M @ T(0, -.40 * l, 0) @ S(r, l * .76, r), col); [put('cyl', M @ T(0, -(.14 + .078 * i) * l, 0) @ RZ(.16) @ S(r * 1.42, l * .026, r * 1.42), mix(col, INK, .22)) for i in range(9)]; put('cone', M @ T(0, -.88 * l, 0) @ RX(math.pi) @ S(r * .98, l * .24, r * .98), col)
+def driver(M, l=.5): """A screwdriver, the tip at y = 0, the handle above."""; put('cyl', M @ T(0, l * .28, 0) @ S(.016 * l / .5, l * .56, .016 * l / .5), METAL); put('cyl', M @ T(0, l * .76, 0) @ S(.048 * l / .5, l * .46, .048 * l / .5), OUTLET); put('ball', M @ T(0, l * 1.0, 0) @ S(.048 * l / .5), OUTLET)
+def shelf(M, u=99.0, col=rgb('E3B06F')):
+    """1.10 wide, 1.30 high. u: seconds since the pieces started to fly in; 99 is done."""
+    P = [((-.52, .65, 0), (.06, 1.30, .36)), ((.52, .65, 0), (.06, 1.30, .36)), ((0, .10, 0), (1.0, .06, .34)), ((0, .50, 0), (1.0, .06, .34)), ((0, .90, 0), (1.0, .06, .34)), ((0, 1.29, 0), (1.12, .06, .38))]
+    for i, (p, s) in enumerate(P): k = out(ramp(u, .06 * i, .06 * i + .26)); a = (1 - k); d = ((-2.0, .5), (2.0, .7), (-1.6, 1.6), (1.8, 1.8), (-1.0, 2.4), (.6, 2.6))[i]; put('soft', M @ T(p[0] + d[0] * a, p[1] + d[1] * a, p[2] + a * .8) @ RZ(a * 2.5) @ RX(a * 2) @ S(*s), mix(col, WOOD_D, .10 * (i % 2)))
+def car(M, col=rgb('4F8FE8'), t=0.0, k=0.0):
+    """Along x, the front looks to +x. k 0..1: everything that was held by one screw lets go."""
+    g = 1 - (1 - k) ** 2; dn = -.20 * g; put('soft', M @ T(0, .52 + dn, 0) @ S(3.1, .46, 1.40), col); put('taper', M @ T(-.15, .98 + dn, 0) @ S(1.75, .52, 1.26), rgb('BFE6F7')); put('soft', M @ T(-.15 - 1.0 * g, 1.26 + dn + .9 * math.sin(g * 3.0) * .6 - .9 * g * g, 0) @ RZ(1.9 * g) @ S(1.32, .08, 1.0), col); [put('box', M @ T(x, .98 + dn, z) @ S(.07, .52, .06), col) for x in (-.20, ) for z in (-.60, .60)]
+    for i, (x, z) in enumerate(((1.0, .68), (-1.0, .68), (1.0, -.68), (-1.0, -.68))): s = 1 if x > 0 else -1; W_ = M @ T(x + s * 1.1 * g * (z > 0), .32, z + (.55 * g if z > 0 else 0)) @ RX(math.pi / 2) @ RY(-s * 4 * g); put('cyl20', W_ @ S(.32, .20, .32), INK); put('cyl6', W_ @ T(0, .11, 0) @ S(.17, .03, .17), METAL)
+    D = M @ T(-.15, .30 + dn, .72) @ RX(1.45 * g) @ T(0, .20, 0); put('soft', D @ S(.95, .42, .05), mix(col, WHITE, .10)); put('soft', D @ T(-.30, .10, .04) @ S(.16, .04, .03), METAL); [put('soft', M @ T(s * (1.56 + .5 * g), .38 - .30 * g, 0) @ RZ(.3 * g) @ S(.10, .16, 1.42), METAL) for s in (1, -1)]; [put('ball', M @ T(1.54 + .25 * g, .60 + dn - .2 * g, z) @ S(.05, .11, .11), rgb('FFF3B0'), .7) for z in (-.45, .45)]
+def ferriswheel(M, t=0.0, a=0.0, off=0.0, r=2.6, frame=True):
+    """Faces +z, stands on y = 0. off: how far the wheel has come away from its stand along x (the caller rolls it with a)."""
+    h = r + .75; cs = [rgb(c) for c in ('EE3B3B', 'FFC533', '4F9BE8', '6BC84F', 'F08AC0')]
+    if frame: [put('cyl', M @ along((s * 1.5, 0, z), (0, h, z * .55), .09), WHITE) for s in (1, -1) for z in (.62, -.62)]; put('box', M @ T(0, .08, 0) @ S(3.6, .16, 1.7), rgb('8A93A8'))
+    W_ = M @ T(off, h if off == 0 else r + .02, 0) @ RZ(a); [ring(W_ @ T(0, 0, z), r, .10, cs[0] if z > 0 else cs[1], 20) for z in (.32, -.32)]; [ring(W_ @ T(0, 0, z), r * .55, .06, WHITE, 12) for z in (.32, -.32)]; put('cyl', W_ @ RX(math.pi / 2) @ S(.22, .95, .22), GOLD)
+    for i in range(10):
+        q = 2 * math.pi * i / 10; [put('cyl', W_ @ along((0, 0, z), (r * math.cos(q), r * math.sin(q), z), .035), WHITE) for z in (.32, -.32)]; [put('ball', W_ @ T(r * math.cos(q + .31 * j) * 1.0, r * math.sin(q + .31 * j), .39) @ S(.055), rgb('FFF6C0'), 1.0 if (i + j + int(t * 5)) % 2 else .3) for j in (0, 1)]
+        G_ = W_ @ T(r * math.cos(q), r * math.sin(q), 0) @ RZ(-a) @ T(0, -.26, 0); put('soft', G_ @ T(0, -.10, 0) @ S(.52, .28, .50), cs[i % 5]); put('cone', G_ @ T(0, .27, 0) @ S(.34, .18, .34), cs[(i + 1) % 5]); [put('cyl', G_ @ T(s * .21, .10, 0) @ S(.016, .30, .016), WHITE) for s in (1, -1)]
+def moon(M, r=1.0, hole=True, e=.55, seed=8):
+    """A pale ball with craters. The hole for the screw is a dark ring with a cross in it, in the middle of the side that looks to +z."""
+    c = rgb('FFF2C4'); put('ball2', M @ S(r), c, e); g = np.random.default_rng(seed)
+    for a, b, q in ((-.55, .45, .20), (.62, .30, .16), (.45, -.55, .22), (-.50, -.42, .15), (-.05, .72, .13), (.05, -.80, .12), (-.82, .02, .12)): z = math.sqrt(max(0, 1 - a * a - b * b)); n = np.array((a, b, z)); put('cyl', M @ along(tuple(n * r * .93), tuple(n * r * 1.005), q * r), mix(c, rgb('C9A860'), .45), e * .8)
+    if hole: put('cyl20', M @ T(0, 0, r * .955) @ RX(math.pi / 2) @ S(r * .17, r * .10, r * .17), rgb('3A3040'), .1); put('cyl20', M @ T(0, 0, r * .95) @ RX(math.pi / 2) @ S(r * .21, r * .08, r * .21), mix(c, rgb('C9A860'), .7), .3)
+def ladder(M, h, w=.42, col=rgb('E8B23A')): [put('box', M @ T(s * w / 2, h / 2, 0) @ S(.05, h, .05), col) for s in (1, -1)]; [put('box', M @ T(0, .25 + .30 * i, 0) @ S(w, .035, .04), mix(col, WHITE, .2)) for i in range(int((h - .2) / .30))]
