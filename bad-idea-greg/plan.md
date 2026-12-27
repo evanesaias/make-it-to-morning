@@ -20,7 +20,7 @@
 ## Shorts (7:00 PM Central)
 | No. | Goes out | Seed | Status |
 |---|---|---|---|
-| GG01 | Sun, Dec 27, 2026, 4:56 AM | The Sign: the neighbor's dog, a lawn, a sign, a dog who learns to read | public, https://youtu.be/7h3UI5p-Uz8 |
+| GG01 | Sun, Dec 27, 2026, 3:56 AM | The Sign: the neighbor's dog, a lawn, a sign, a dog who learns to read | public, https://youtu.be/7h3UI5p-Uz8 |
 | GG02 | Mon, Dec 28, 2026 | The Chirp: a smoke alarm chirps once at 3 AM. You change the battery, then the alarm, then the ceiling, then the house. Alone in an empty field, silence at last. Chirp. It is in the pocket of the robe | todo |
 | GG03 | Thu, Dec 31, 2026 | The Wave: you wave back at somebody who was waving at someone else. To save face you turn it into hailing a taxi. The taxi stops. You are too polite to explain, and now you live in Portugal | todo |
 | GG04 | Mon, Jan 4, 2027 | One Fry: you give one pigeon one fry. He tells people. By Friday there is a line, by Monday a manager, and you are the one with a shift | todo |
