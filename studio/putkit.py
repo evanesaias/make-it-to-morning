@@ -494,7 +494,7 @@ def chart_base(c):
         if min(math.dist((x, y), q) for q in seen) < 118: continue
         if min(math.dist((x, y), p) for p in K) < 110 or math.dist((x, y), MOL) < 250 or math.dist((x, y), LHP) < 190 or (x > 2150 and y > 1010) or (x > 1960 and y < 240): continue
         seen.append((x, y))
-        d = int(60 + .09 * (x - 700) + R.uniform(-25, 40)) if x < 1200 else int(120 + .11 * (x - 900) + R.uniform(-30, 60)); lab(str(d), x, y, 34, 0, mix(CPAP, INKB, .72))
+        d = int(60 + .09 * (x - 700) + R.uniform(-25, 40)) if x < 1200 else int(120 + .11 * (x - 900) + R.uniform(-30, 60)); near = abs(x - LHP[0]) < 330 and 40 < y - LHP[1] < 140; None if near else lab(str(d), x, y, 34, 0, mix(CPAP, INKB, .72))      # none that touches the lighthouse's name
     for i, (dx, dy) in enumerate(((-190, 40), (-118, 112), (128, 104), (206, 30), (-96, -104))): lab('20', MOL[0] + dx, MOL[1] + dy + 10, 36, 0, INKR)
     for i, (dx, dy) in enumerate(((-262, -40), (-190, 160), (40, 206), (246, 124), (300, -50), (30, -186))): lab(str((60, 74, 88, 96, 90, 82)[i]), MOL[0] + dx, MOL[1] + dy + 10, 34, 0, mix(CPAP, INKB, .72))
     molarmark(c, *MOL, 74); lab('THE MOLARS', MOL[0], MOL[1] + 172, 54, 0, INKB, 'Lilita One')

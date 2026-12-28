@@ -205,6 +205,7 @@ def s_one7(c, t, u, d):
     e = ease(u / .9); k = clamp((t - A('n5g', 41) + .1) / .55)
     def over(c):
         for i, (dx, dy) in enumerate(((-190, 40), (-118, 112), (128, 104), (206, 30), (-96, -104))): x, y = MOL[0] + dx, MOL[1] + dy; q = pop(u, .35 + .08 * i, .2); (c.arc(x, y, 40 * q, 0, 2 * math.pi), fillc(c, SUN, .55), text(c, '20', x, y + 14, 44, INKR, font='Patrick Hand', bold=True)) if q > .02 else None
+        text(c, 'THE MOLARS', MOL[0], MOL[1] + 172, 54, INKB, font='Lilita One')
         if k > .01: c.save(); c.translate(MOL[0], MOL[1] + 10); c.scale(1.5, 1); c.new_path(); c.arc(0, 0, 205, -2.2, -2.2 + 2 * math.pi * k); c.restore(); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgb(*rgb('E8354A')); c.set_line_width(20); c.stroke()
         boatpin(c, BACK7, .455 + .012 * u, 110)
     chart7(c, t, lerp(1900, 1180, e), lerp(700, 600, e), lerp(1.15, 1.75, e), over=over, buoy=0)
@@ -399,6 +400,9 @@ def red5(c, t, v, hz=560, amp=.9, sharp=.2, ins=(), moon=None, seed=0, foam=0.0,
         c.push_group(); sky7(c, tod, hz, t); w = Sea7(tod, hz, amp, sharp, foam=foam, seed=seed); (moon7(c, *moon) if moon and tod == 'five' else None); w.draw(c, t, [(i, (lambda c, w, fn=fn: fn(c, w, tod))) for i, fn in ins], upto=upto); g = c.pop_group(); c.set_source(g); c.paint_with_alpha(a * (1 if tod == 'five' else .92))
         if tod == 'five' and dark > .01: wash(c, (.01, .02, .08), dark * (1 - v))
     return w
+def hatup(t):
+    """How far he has lifted the hat: a moment before the flash it goes up, a second later it comes down again."""
+    q = (t + .11) % G; return ease(q / .17) if q < .17 else 1.0 if q < 1.10 else 1 - ease((q - 1.10) / .38)
 def lit5(tod, dk=None): return light_(tod, dk if dk is not None else (.80 if tod == 'five' else .84))
 def rays7(c, x, y, r, a, t, n=16, col=RIB):
     """The burst of a flash, seen from the front."""
@@ -431,7 +435,7 @@ def s_first(c, t, u, d):
         y = w.at(2, X, t)
         with lit5(tod): bowboat(c, X, y + 26, lerp(170, 290, k), t, 10, 1.0, .03 * math.sin(t * 1.6))
     def rk(c, w, tod): rocksnear(c, w, t, [(x_, w.at(4, x_, t) + dy, wd) for x_, dy, wd in ((1130, 6, 220), (1370, 30, 240), (1610, 12, 230), (1840, 34, 240))], .8 + .2 * v, tod)
-    red5(c, t, v, hz, ins=[(0, lambda c, w, tod: [dot7(c, 110 + i * 172, hz + 16 + 3 * (i % 2), 42, t, i) for i in range(11) if i not in (2, 8)]), (2, her), (4, rk)], dark=.12); lampback(c, t, v, hold_=v if t % 4 < 1.4 else 0); redlight(c, 1020, 700, v, 1500, .10)
+    red5(c, t, v, hz, ins=[(0, lambda c, w, tod: [dot7(c, 110 + i * 172, hz + 16 + 3 * (i % 2), 42, t, i) for i in range(11) if i not in (2, 8)]), (2, her), (4, rk)], dark=.12); lampback(c, t, v, hold_=hatup(t)); redlight(c, 1020, 700, v, 1500, .10)
 def cabin_(c, t, v, u, who, x=700, z=1.0, view=None):
     """In one of their wheelhouses: wood, a window to the front (right), the light of a small lamp."""
     c.set_source_rgb(*rgb('5A3A3A')); c.paint(); [line(c, [(0, q), (W, q)], 7, rgb('4A2E30')) for q in range(60, H, 130)]; glow(c, 260, 120, 900, rgb('FFC870'), .50); rr(c, 1130, 90, 900, 640, 34); c.save(); c.clip(); (view(c) if view else None); c.restore(); rr(c, 1130, 90, 900, 640, 34); c.set_source_rgb(*INK); c.set_line_width(44); c.stroke_preserve(); c.set_source_rgb(*rgb('C98A54')); c.set_line_width(24); c.stroke(); c.rectangle(1050, 742, 900, 60); fill_stroke(c, rgb('C98A54'), 11); who(c)
@@ -485,7 +489,7 @@ def s_job(c, t, u, d):
     if k < .999:
         def me(c, w, tod):
             y, a = float7(w, 2, X, t, .4)
-            with lit5(tod, .86 if tod == 'five' else .95): stay7(c, X, Y + 9 * math.sin(t * 1.4), s, t, .02 * math.sin(t * 1.1), win=0, lamp=v, lampc=mix(RIB, (1, 1, 1), .4), who=None); lx, ly = bp7(X, Y + 9 * math.sin(t * 1.4), s, 0, 1, *LAMP7); bare34(lambda: herov(c, lx - 100, ly + 72, 250, mood='calm', look=(1, 0), hands=((.12, -.02), (lerp(.36, .20, v), lerp(-.02, -.34, v))))); caphat(c, lerp(lx + 34, lx - 40, v), lerp(ly - 6, ly - 208, v), 46, -.4 * v); corm7(c, lx - 190, ly + 40, 150, t, mood='calm')
+            with lit5(tod, .86 if tod == 'five' else .95): stay7(c, X, Y + 9 * math.sin(t * 1.4), s, t, .02 * math.sin(t * 1.1), win=0, lamp=v, lampc=mix(RIB, (1, 1, 1), .4), who=None); lx, ly = bp7(X, Y + 9 * math.sin(t * 1.4), s, 0, 1, *LAMP7); bare34(lambda: herov(c, lx - 100, ly + 72, 250, mood='calm', look=(1, 0), hands=((.12, -.02), (lerp(.36, .20, hatup(t)), lerp(-.02, -.34, hatup(t)))))); caphat(c, lerp(lx + 34, lx - 40, hatup(t)), lerp(ly - 6, ly - 208, hatup(t)), 46, -.4 * hatup(t)); corm7(c, lx - 190, ly + 40, 150, t, mood='calm')
         red5(c, t, v, hz, amp=.7, ins=[(2, me)], moon=(330, 180, 58)); lx, ly = bp7(X, Y, s, 0, 1, *LAMP7); rays7(c, lx + 30, ly, 430, v, t); redlight(c, lx + 30, ly, v, 1300, .08); glow(c, lx + 30, ly, 120, rgb('FFD8CC'), .9 * v)
     if k > .001: c.push_group(); inkbase7(c, t); ship7ink(c, t, light=.25 + .75 * v, crew=10, wave=ease((t - 477.7) / .4)); g = c.pop_group(); c.set_source(g); c.paint_with_alpha(k)
 # ---------------- a big circle ----------------
@@ -509,7 +513,7 @@ def s_keep(c, t, u, d):
     v = pulse4(t); hz = 600; m = u / d; X, Y, s = 1010, 880, 900; mx, my = lerp(1780, 300, m), 330 - 210 * math.sin(math.pi * lerp(.12, .88, m))
     def me(c, w, tod):
         y = Y + 8 * math.sin(t * 1.3)
-        with lit5(tod, .86 if tod == 'five' else .95): stay7(c, X, y, s, t, .015 * math.sin(t * 1.1), lamp=v, lampc=mix(RIB, (1, 1, 1), .4)); lx, ly = bp7(X, y, s, 0, 1, *LAMP7); bare34(lambda: herov(c, lx - 118, ly + 85, 296, mood='tired', look=(1, 0), hands=((.10, .02), (lerp(.36, .20, v), lerp(-.02, -.34, v))))); caphat(c, lerp(lx + 41, lx - 47, v), lerp(ly - 7, ly - 246, v), 55, -.4 * v); corm7(c, lx - 226, ly + 49, 172, t, mood='tired', blink=1.0 if t % 3 > 1.2 else 0, tilt=.08 * math.sin(t * 1.2))
+        with lit5(tod, .86 if tod == 'five' else .95): stay7(c, X, y, s, t, .015 * math.sin(t * 1.1), lamp=v, lampc=mix(RIB, (1, 1, 1), .4)); lx, ly = bp7(X, y, s, 0, 1, *LAMP7); bare34(lambda: herov(c, lx - 118, ly + 85, 296, mood='tired', look=(1, 0), hands=((.10, .02), (lerp(.36, .20, hatup(t)), lerp(-.02, -.34, hatup(t)))))); caphat(c, lerp(lx + 41, lx - 47, hatup(t)), lerp(ly - 7, ly - 246, hatup(t)), 55, -.4 * hatup(t)); corm7(c, lx - 226, ly + 49, 172, t, mood='tired', blink=1.0 if t % 3 > 1.2 else 0, tilt=.08 * math.sin(t * 1.2))
     red5(c, t, v, hz, amp=.8, ins=[(5, me)], moon=(mx, my, 58)); lx, ly = bp7(X, Y, s, 0, 1, *LAMP7); rays7(c, lx + 40, ly, 560, v, t); redlight(c, lx + 40, ly, v, 1500, .08); glow(c, lx + 40, ly, 150, rgb('FFD8CC'), .9 * v)
     k = pop(t, A('m1', 26) - .06); (label7(c, '900 TIMES', 330, 290, 84, k, INK, SUN, -.03), label7(c, 'AN HOUR', 330, 430, 84, k, INK, SUN, -.03)) if k > .02 else None
 def s_along(c, t, u, d):
@@ -536,7 +540,7 @@ def s_twelve(c, t, u, d):
     def back(c):
         w = red5(c, t, v, hz, ins=[(1, lambda c, w, tod: horizonring(c, w, t, v, tod))])
         if v > .05: [(glow(c, 90 + 174 * j, 466 + 50 * (abs(j - 5) / 5) ** 1.6, 84, rgb('FFF0C0'), .8 * v), rays7(c, 90 + 174 * j, 466 + 50 * (abs(j - 5) / 5) ** 1.6, 130, v, t + j, 8, rgb('FFE9A0'))) for j in range(11) if j != 5]
-    shutter(c, t, v if t % 4 < 1.4 else 0, v, back, blink=1.0 if t < 492.35 else bl(t), mood='calm' if t < 492.5 else 'shock' if u < 1.9 else 'happy' if u > 3.4 else 'calm', look=lk)
+    shutter(c, t, hatup(t), v, back, blink=1.0 if t < 492.35 else bl(t), mood='calm' if t < 492.5 else 'shock' if u < 1.9 else 'happy' if u > 3.4 else 'calm', look=lk)
 
 # ---------------- morning ----------------
 RISE = [(230, 300, 330, 3, 1), (560, 250, 300, 3, 2), (1390, 260, 310, 3, 3), (1720, 300, 350, 3, 4), (60, 380, 360, 6, 5), (1870, 380, 380, 6, 6), (1130, 180, 150, 3, 7), (760, 170, 130, 3, 8)]      # the Molars from his boat: x, width, height, row, seed
@@ -563,7 +567,7 @@ def roofhim(c, t, X, y, s, bald=False, up=0.0, tilt=0.0, look=(1, 0), mood='calm
 def s_sunup(c, t, u, d):
     """The sun comes up, the tide goes out, and what he has been lighting all night comes out of the sea."""
     day = ease((t - 496.7) / 1.7); k = .10 * ease((t - A('m2', 8)) / 1.2) + .90 * ease((t - A('m2', 9) - .3) / 2.6); v = pulse4(t) if t < 498 else 0; z = lerp(1.16, 1.0, ease(u / d))
-    def him(c, X, y, s): stay7(c, X, y, s, t, .012 * math.sin(t * 1.1), lamp=v, lampc=mix(RIB, (1, 1, 1), .4)); roofhim(c, t, X, y, s, bald=t < 498.6, up=v, look=(1, 0) if t < 500.6 else (.2, .9), mood='tired' if t < 498.4 else 'shock' if t > 500.7 else 'calm')
+    def him(c, X, y, s): stay7(c, X, y, s, t, .012 * math.sin(t * 1.1), lamp=v, lampc=mix(RIB, (1, 1, 1), .4)); roofhim(c, t, X, y, s, bald=t < 498.6, up=hatup(t) if t < 498 else 0, look=(1, 0) if t < 500.6 else (.2, .9), mood='tired' if t < 498.4 else 'shock' if t > 500.7 else 'calm')
     with Cam(c, z, 960, 560): dawnscene(c, t, day, k, 960, 580, sun=ease((t - 496.7) / 3.2), him=him)
     if v > .02: lx, ly = bp7(960, 640, 580 * z, 0, 1, *LAMP7); redlight(c, lx, ly - 20, v * (1 - day), 900, .04)
 def s_faces(c, t, u, d):

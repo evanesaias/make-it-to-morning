@@ -316,7 +316,7 @@ def stormroom(c, t, u, where, look, mood, bmood='cross', z=1.0, x=960, y=540, ki
             with light_('flash', .30 + .6 * v): c.save(); c.translate(960, 96 + 12 * math.sin(t * 2)); buoy7(c, 0, 0, 1000, t, .07 * math.sin(t * 2), 0, sub=1.0, chainlen=.12); c.restore(); [line(c, [(q, 200 + 60 * z), (q, 240 + 60 * z)], 7, rgb('FFD0C8'), .7) for i, q in enumerate((770, 850, 1070, 1150)) for z in ((t * 5 + i * 1.7) % 7,)]
     def bird(c): corm7(c, 560, 612, 250, t, mood=bmood, look=1 if bmood == 'shock' else 0, face=1 if look[0] > 0 else -1, wet=1)
     def act(c): bustv(c, hx, 560, 140, t, mood=mood, look=look, hands=((-1.1, 2.6), (1.3, 2.5)), tilt=-tl * 1.5, shiver=.5)
-    j = kick; c.save(); c.translate(960 + j, 540 + j * .6); c.rotate(tl); c.scale(1.07, 1.07); c.translate(-960, -540)
+    j = kick; c.save(); c.translate(960 + j, 540 + j * .6); c.rotate(tl); c.scale(1.11, 1.11); c.translate(-960, -540)
     wheelroom7(c, t, view, 'storm', x, y, z, dark=.40, lamp_=1.0, fl=v * .55, actors=act, wheel=True, radio_on=0, sway=4.0, bird=bird, drop=1.0, lost=1.0, wrot=.6 * math.sin(t * 1.3)); c.restore()
 def s_f0(c, t, u, d): v = t % G; stormroom(c, t, u, 'wait', (math.sin(u * 2.4), -.2), 'scared', kick=shake(t, t - u + 1.7, 16, 6, 40))
 def s_f1(c, t, u, d): stormroom(c, t, u, 'left', (-1, -.1) if u > .16 else (0, 0), 'shock' if u < 2.2 else 'scared', 'cross', kick=shake(t, t - u + 2.55, 22, 6, 40))
@@ -352,7 +352,7 @@ def s_need(c, t, u, d):
     hz = 400; sky7(c, 'pre', hz, t, ((400, 130, 900, 100, 3, 40),), seed=2); top = 470; k = ease((t - A('n4d', 36) + .2) / 1.1); q = Sea7('pre', hz, 1.3, .6, 1.3, foam=.3, bottom=700); q.draw(c, t, upto=3); under_c = [(x, top + 26 * math.sin(x / 190 - t * 2.1)) for x in range(-20, W + 40, 24)]; c.new_path(); c.move_to(-20, H + 20); [c.line_to(*p) for p in under_c]; c.line_to(W + 40, H + 20); c.close_path(); c.save(); c.clip(); under7(c, t, 'ledge', top - 40, .3); c.restore()
     y = top + 26 * math.sin(560 / 190 - t * 2.1); a = .12 * math.sin(t * 2.1 - 2.6)
     with light_('pre', .85): stay7(c, 520, y + 26, 620, t, a, win=.9); b = bp7(520, y + 26, 620, a, 1, *CLEAT_B); e = (lerp(b[0], 1560, k), lerp(b[1], 760, k)); rope(c, sagline(b, e, 60 * k), 10, 'F2C27A'); bucket7(c, e[0] + 50, e[1] + 10, 150, 1.35 + .1 * math.sin(t * 2)) if k > .05 else None
-    line(c, under_c, 9, rgb(OC['pre']['crest']), .85); k2 = pop(t, A('n4d', 42)); [arrow7(c, 1180 + 0 * i, 260, 1420, 260, k2)] if k2 > .02 else None
+    line(c, under_c, 9, rgb(OC['pre']['crest']), .85); k2 = pop(t, A('n4d', 42)); arrow7(c, 1180, 260, 1420, 260, k2) if k2 > .02 else None
 def arrow7(c, x0, y0, x1, y1, k=1.0, col=SUN, w=26):
     a = math.atan2(y1 - y0, x1 - x0); x1, y1 = lerp(x0, x1, k), lerp(y0, y1, k); h = w * 1.9
     for ww, q in ((w + 18, INK), (w, col)): line(c, [(x0, y0), (x1, y1)], ww, q); line(c, [(x1 - math.cos(a - .6) * h, y1 - math.sin(a - .6) * h), (x1, y1), (x1 - math.cos(a + .6) * h, y1 - math.sin(a + .6) * h)], ww, q)
