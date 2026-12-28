@@ -111,11 +111,12 @@ def tracks41(c, x, y, s, P, ph=0.0, n=9, a=1.0, hz=700, bend=0.0):
 def pole41(c, x, y, s, lit=1.0, rot=0.0, rib=0.0, t=0.0, wind=.5, deep=0.0):
     """His ski pole in the snow. x, y: where it goes in; s: its length."""
     ink = mink(lit); c.save(); c.translate(x, y); c.rotate(rot); line(c, [(0, 0), (0, -s)], s * .046, ink); line(c, [(0, 0), (0, -s)], s * .020, mt('E9EEF8', lit)); oval(c, 0, -s * .10, s * .065, s * .018); fill_stroke(c, mt('5A6AA0', lit), s * .014, ink); rr(c, -s * .032, -s * 1.02, s * .064, s * .17, s * .025); fill_stroke(c, mt('2B2F5C', lit), s * .014, ink); path(c, ('M', s * .01, -s * .99), ('C', s * .10, -s * .95, s * .10, -s * .82, s * .02, -s * .84)); c.set_source_rgb(*ink); c.set_line_width(s * .016); c.stroke(); (bow(c, 0, -s * .70, s * .24 * rib, t, wind, lit) if rib > .05 else None); c.restore()
-def back41(c, x, y, s, ph=0.0, t=0.0, lit=1.0, pole=True, bare=0.0, nod=0.0):
+def back41(c, x, y, s, ph=0.0, t=0.0, lit=1.0, pole=True, bare=0.0, rib=0.0):
     """Him from behind, with his pole. bare: the left hand has no mitten."""
     b_ = .012 * s * abs(math.sin(ph)); a = math.sin(ph)
     if pole: X, Y = x + s * .142, y - s * .305 + a * .05 * s; X2, Y2 = X + s * (.030 - .03 * a), y - s * .03 * max(0, a); line(c, [(X - s * .004, Y - s * .055), (X2, Y2)], s * .030, mink(lit)); line(c, [(X - s * .004, Y - s * .055), (X2, Y2)], s * .013, mt('E9EEF8', lit)); oval(c, X2 - s * .002, Y2 - s * .035, s * .030, s * .010); fill_stroke(c, mt('5A6AA0', lit), s * .009, mink(lit))
     away29(c, x, y, s, ph, t, lit=lit)
+    if pole and rib > .05: bow(c, lerp(X, X2, .26), lerp(Y, Y2, .26), s * .115 * rib, t, .35, lit)
     if bare > .5: X, Y = x - s * .135, y - s * .55 - b_ + s * .245 - a * .05 * s; c.new_path(); c.arc(X, Y, s * .044, 0, 7); fill_stroke(c, mt('D5DEFA', lit), s * .020, mink(lit)); [line(c, [(X + s * (-.022 + .018 * i), Y + s * .02), (X + s * (-.026 + .020 * i), Y + s * .058)], s * .017, mt('C2CDF4', lit)) for i in range(3)]
 def run41(ph): return ((.20 * math.sin(ph), -.15 * max(0, math.cos(ph))), (-.20 * math.sin(ph), -.15 * max(0, -math.cos(ph)))), ((-.20 * math.sin(ph), .06), (.20 * math.sin(ph), .06))
 def walk41(ph): return ((.13 * math.sin(ph), -.05 * max(0, math.cos(ph))), (-.13 * math.sin(ph), -.05 * max(0, -math.cos(ph)))), ((-.11 * math.sin(ph) - .02, .17), (.11 * math.sin(ph) + .02, .17))
@@ -258,7 +259,7 @@ def gap41(c, t, k, cab=1.0, lit=1.0):
     for P_ in ([(-200, 1090), (60, 1060), (190, 1120), (300, 1090), (250, 1180), (90, 1160), (-200, 1220)], [(-200, 1330), (120, 1290), (270, 1360), (200, 1420), (40, 1390), (-200, 1450)], [(330, 1060), (344, 1180), (280, 1230), (300, 1130)], [(-200, 1580), (90, 1540), (230, 1600), (120, 1660), (-200, 1700)]): poly(c, P_); fillc(c, 'F3E9F4', .85)
     path(c, ('M', -200, Y0 + 2), ('L', 330, Y0 - 2), ('C', 400, Y0 - 8, 440, Y0 - 2, 470, Y0 + 22), ('C', 484, Y0 + 40, 470, Y0 + 58, 446, Y0 + 58), ('C', 380, Y0 + 50, 330, Y0 + 62, 240, Y0 + 58), ('C', 120, Y0 + 52, 40, Y0 + 72, -200, Y0 + 60), 'Z'); lgrad(c, 0, Y0 - 6, 0, Y0 + 66, ((0, 'FFFCF8'), (1, 'E2D6EE'))); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(10); c.stroke()
     if e > .02: [billow41(c, yb + 12 + 58 * i, 300, W + 300, 90 + 22 * i, ('FFF8F1', 'FDF0EA', 'F8E9EC', 'F2E2EC', 'EBDAEB', 'E2D0E8')[i], ('EEDDEB', 'E3D2EA', 'D8C8E8', 'CDBEE4', 'C2B4E0', 'B6AADC')[i], 21 + i, t, 1.0, 7 + 4 * i, 5 if i == 0 else 0) for i in range(6)]
-    if e < 1: g = cairo.LinearGradient(0, Y0, 0, Y0 + 700); g.add_color_stop_rgba(0, *rgb('FFFAF5'), 1 - e); g.add_color_stop_rgba(1, *rgb('E3D2EA'), 1 - e); c.set_source(g); c.rectangle(-300, Y0 - 9, W + 700, 1400); c.fill()      # a field, as far as anybody can tell
+    if e < 1: g = cairo.LinearGradient(0, Y0, 0, Y0 + 700); g.add_color_stop_rgba(0, *rgb('FFFAF5'), 1 - e); g.add_color_stop_rgba(1, *rgb('E3D2EA'), 1 - e); c.set_source(g); c.rectangle(-300, Y0 - 15, W + 700, 1400); c.fill()      # a field, as far as anybody can tell
 
 def edge41(c, t):
     """Where his snow ends, from above and a little from behind."""

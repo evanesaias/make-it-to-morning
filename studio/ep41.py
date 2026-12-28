@@ -242,7 +242,7 @@ def s_poke(c, t, u, d):
     SUNNY[0] = 1.0; q = on(cloud, 1) + .04; k = ramp(u, q - .16, q + .02); w = ramp(u, q + .02, q + .25); s_ = 330; x, y = 300, 902; hx, hy = lerp(.10, .26, k), lerp(.06, .13, k); H_ = (x + s_ * (hx + .02), y - s_ * .56 + s_ * hy); T_ = (lerp(560, 640, k), lerp(840, 1060, k))
     with cam(c, lerp(1.42, 1.50, ease(u / d)), 420, 880, dx=90, dy=40):
         gap41(c, t, 0.0); D = math.hypot(T_[0] - H_[0], T_[1] - H_[1]); P0 = (H_[0] - (T_[0] - H_[0]) * .22, H_[1] - (T_[1] - H_[1]) * .22); lean = .20 * k + .16 * w * math.sin(u * 30) * math.exp(-w)
-        cut = clamp((897 - H_[1]) / (T_[1] - H_[1] + 1e-6)); T2 = (lerp(H_[0], T_[0], min(1, cut)), lerp(H_[1], T_[1], min(1, cut))); line(c, [P0, T2], 17, INK); line(c, [P0, T2], 8, rgb('E9EEF8')); heropack(c, x, y, s_, t, lean=lean, hands=((-.20, -.02) if w > .02 else (-.13, .19), (hx, hy)), mood='shock' if w > .3 else 'calm', look=(.9, .9))
+        cut = clamp((897 - H_[1]) / (T_[1] - H_[1] + 1e-6)); T2 = (lerp(H_[0], T_[0], min(1, cut)), lerp(H_[1], T_[1], min(1, cut))); line(c, [P0, T2], 17, INK); line(c, [P0, T2], 8, rgb('E9EEF8')); bow(c, lerp(H_[0], T_[0], .22), lerp(H_[1], T_[1], .22), 44, t, .4); heropack(c, x, y, s_, t, lean=lean, hands=((-.20, -.02) if w > .02 else (-.13, .19), (hx, hy)), mood='shock' if w > .3 else 'calm', look=(.9, .9))
         [(c.new_path(), c.arc(T2[0] + math.cos(a_) * 90 * v, 897 - abs(math.sin(a_)) * 60 * v, 26 * (1 - v) + 4, 0, 7), fillc(c, 'FFFFFF', .9 * (1 - v))) for v in [ramp(u, q - .02, q + .45)] if 0 < v < 1 for a_ in (.2, .8, 1.5, 2.3, 2.9)]
     SUNNY[0] = 0
 def s_cloud(c, t, u, d):
@@ -257,7 +257,7 @@ def s_eleven(c, t, u, d):
 def s_next(c, t, u, d):
     """The first picture, with the rest of it."""
     SUNNY[0] = 1.0
-    with cam(c, lerp(1.0, 1.05, ease(u / d)), 620, 860): vista41(c, t, 1.0); shadow41(c, 540, FY, lambda c: away29(c, 540, FY, FS, 0, t), 1, 1.25, .5); [(oval(c, 540 + m * 39 * z, 706 + (FY - 706) * 4 / dd + 6, 17 * z, 11 * z), fillc(c, 'A9A2DA', .8)) for i in range(5) for m in ((-1) ** i,) for dd in (4 - .45 - .5 * i,) for z in (4 / dd,)]; back41(c, 540, FY, FS, 0, t)
+    with cam(c, lerp(1.0, 1.05, ease(u / d)), 620, 860): vista41(c, t, 1.0); shadow41(c, 540, FY, lambda c: away29(c, 540, FY, FS, 0, t), 1, 1.25, .5); [(oval(c, 540 + m * 39 * z, 706 + (FY - 706) * 4 / dd + 6, 17 * z, 11 * z), fillc(c, 'A9A2DA', .8)) for i in range(5) for m in ((-1) ** i,) for dd in (4 - .45 - .5 * i,) for z in (4 / dd,)]; back41(c, 540, FY, FS, 0, t, rib=1)
     SUNNY[0] = 0
 def s_over(c, t, u, d):
     """All the way across."""

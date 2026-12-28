@@ -37,7 +37,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (This is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
-   Nights 38 and 39 (handed in Dec 28, 10:35 UTC) are numbers 11 and 12 in the line L8 (handed in Dec 28, 16:43 UTC) is number 13 and Night 40 (handed in Dec 28, 18:33 UTC) number 14, so they go up a day later than the ten above them, around Dec 29, 19:00 UTC.
+   Nights 38 and 39 (handed in Dec 28, 10:35 UTC) are numbers 11 and 12 in the line L8 (handed in Dec 28, 16:43 UTC) is number 13 , Night 40 (handed in Dec 28, 18:22 UTC) number 14 and Night 41 (handed in Dec 28, 18:51 UTC) number 15, so they go up a day later than the ten above them, around Dec 29, 19:00 UTC.
 4. If one still waits, leave it. If one says `failed` with `limitReached`: send that destination again with all its settings and `allowDeferral` true (see "Posting" in log.md). Never a new draft.
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
@@ -52,6 +52,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | Night 38 | 2027-01-11T08:00:00Z | 15da4b97-0682-4716-9b24-a7c8eac6de7f | c5a1edd7-05ac-4e37-a26c-c0fd7637c5f5 |
 | Night 39 | 2027-01-12T01:00:00Z | b493cb18-ba2b-4a9a-adc5-cc275b53720a | 851c1663-d04c-43ba-ba6a-d59afbb733b4 |
 | Night 40 | 2027-01-12T08:00:00Z | 1f2a781c-7954-4cd8-8afd-3e28c4e15b73 | 158db54b-c3f7-455c-a55c-8b2d2ec5363e |
+| Night 41 | 2027-01-13T01:00:00Z | 7dd99983-8669-48ef-945a-5de7b91a7e7d | 1dc81c9a-2aa2-4e44-85bc-51952ac0b102 |
 | L5 | 2027-01-24T23:00:00Z | 1f496313-e6c6-4a9a-8596-940b7051eb23 | ac9dc86e-bcef-42c4-bce7-3e572b58a34f |
 | L6 | 2027-01-31T23:00:00Z | 3d6dee1c-1392-4ad9-9c45-b292aa94e2c2 | e2d1e2be-abb2-4c47-b0be-4676b48f9447 |
 | L7 | 2027-02-07T23:00:00Z | ab338cc6-73c2-4564-b08e-df7d78aae33c | c9981a21-2961-46c6-830a-893afb90486f |
@@ -141,7 +142,7 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 38 | Jan 11, 12:00 AM (TikTok and Instagram 5:00 AM) | Water in a space helmet (true story, July 16, 2013: a spacewalk, a night that is half an hour long). Swapped on Dec 28 for "Bison in the campground": 38 is a true-story night, and the bison fit Night 40 | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 39 | Jan 11, 5:00 PM | Volcano ash falling at night | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 40 | Jan 12, 12:00 AM (TikTok and Instagram 5:00 AM) | Bison in the campground (from the bison's side: a guided tour; came from Night 38, "Heat wave with the power out" is free again) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 41 | Jan 12, 5:00 PM | Whiteout on a summit | building Dec 28, 17:22 UTC |
+| 41 | Jan 12, 5:00 PM | Whiteout on a summit (a cabin that does not get any bigger) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 42 | Jan 13, 12:00 AM (TikTok 5:00 AM) | Bee swarm on the trail | todo |
 | 43 | Jan 13, 5:00 PM | Locked out on a roof in January | todo |
 | 44 | Jan 14, 12:00 AM (TikTok 5:00 AM) | Small boat in thick fog | todo |

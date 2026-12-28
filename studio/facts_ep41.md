@@ -1,0 +1,15 @@
+# Night 41: a whiteout on a summit. Sources, opened on December 28, 2026 (UTC)
+
+Place: made up, a flat snowy summit in the northern United States. Clock: a day in the middle of January, 1:51 PM to sunrise at 7:21 AM, full moon behind the clouds.
+
+| What the film says or shows | Source, in its own words (short) |
+|---|---|
+| There is no storm. White snow, white sky, no line in between | National Snow and Ice Data Center, glossary: daylight is diffused between a snow surface and an overcast sky, "contrasts vanish, and the observer is unable to distinguish the horizon or any snow surface feature": https://nsidc.org/learn/cryosphere-glossary/w |
+| You can't tell up from down, or near from far; a mitten looks like a tent | U.S. Antarctic Program, Continental Field Manual, Weather: "It's difficult or impossible to know if one is on a flat or sloping surface"; "It is also difficult to judge distances or the size of objects": https://www.usap.gov/usapgov/travelAndDeployment/documents/Continental-Field-Manual-2024_WeatherSeaIce.pdf |
+| Can't see? Stop, and wait | Same manual: whoever is caught in it "should stop and wait for visibility to improve enough to reveal a recognizable landmark"; Mount Rainier National Park: "It is safer to stay put and wait for better weather than to continue and risk becoming lost": https://home.nps.gov/mora/planyourvisit/spring-hiking-safety.htm ; "Do not travel in poor visibility. Wait for clearing": https://www.nps.gov/mora/planyourvisit/upload/Reading-This-Could-Save-Your-Life-Nov18.pdf |
+| You dig in, out of the wind | Mount Rainier, winter safety: carry a shovel, dig a shelter, mark it with something bright, keep it aired: https://www.nps.gov/mora/planyourvisit/winter-safety.htm ; National Weather Service, Spokane: make a windbreak or a snow cave, stay dry, cover up, do not eat snow: https://www.weather.gov/otx/Winter_Storms |
+| You can't feel that hand; later he sits with both hands in his mittens, close to his body | CDC: numbness is a sign of frostbite, warm the place with body heat, "the heat of an armpit", never rub it: https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html |
+| The edge hangs over nothing, and from above nobody sees it | Mount Rainier, winter safety: "Cornices are difficult to identify from the top of a ridgeline"; Mount Washington Observatory: "they often look as though the ground simply continues on underneath them": https://mountwashington.org/winter-hiking-hazards-cornices/ ; avalanche.org: they can break farther back than one expects: https://avalanche.org/avalanche-encylopedia/cornice |
+
+He makes the wrong choice in this one (Night 41 is a night of that kind): he sees a light and walks. The film marks it with a red cross, it costs him a mitten and nearly much more, and the right step is on the sign, is said twice and gets a green tick.
+What is story and not advice: the light. Nobody can walk on a cloud. That the cabin is so easy to see is what makes it dangerous: dark things can be seen in a whiteout, only not how far away they are.
