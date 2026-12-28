@@ -20,7 +20,7 @@ A new night every day, and a big one every Sunday.
 If you get caught in a whiteout:
 - Can't see? Stop, and wait until you see something you know. That's safer than walking on.
 - Don't trust your eyes. In flat white light nobody can tell how big or how far away something is, or if the ground goes down.
-- Get out of the wind: dig in behind your pack or a snow wall, put on everything you have, and mark the spot with something bright.
+- Get out of the wind: dig in or build a wall of snow, stay dry, cover up, and mark the spot with something bright.
 - Stay far away from edges. Snow can hang out over nothing, and from above it looks like solid ground.
 - A numb hand can be frostbite. Warm it under your arm, don't rub it.
 
