@@ -16,7 +16,7 @@ LINES = [
  ('down',  N, "The car goes under, with its lights on. [.2] And she's still singing."),
  ('fin',   N, "And somebody on the shore finishes the song."),
  ('sun',   N, "At sunrise, a diver brings it up. [.2] A tape can spend a night at the bottom of a lake. [.3] You can't."),
- ('dry',   N, "You rinse it. You let it dry. [.25] And you press play."),
+ ('dry',   N, "You rinse it. You let it dry. [.80] And you press play."),
  ('m2',    M, "Can you make it to morning?"),
  ('end',   S, "Every time."),
 ]
