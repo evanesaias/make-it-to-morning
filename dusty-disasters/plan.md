@@ -66,8 +66,8 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
-| DS11 | Jan 29, 2027, 7:00 PM | The balloon riot, Leicester, 1864 | todo |
-| DS12 | Feb 2, 2027, 7:00 PM | The Madison butter fire, Wisconsin, 1991 | todo |
+| DS11 | Jan 29, 2027, 7:00 PM | The balloon riot, Leicester, 1864 | building 2026-12-28 15:40 UTC |
+| DS12 | Feb 2, 2027, 7:00 PM | The Madison butter fire, Wisconsin, 1991 | building 2026-12-28 15:40 UTC |
 | DL06 | Jan 30, 2027, 7:00 PM | The Crash at Crush, Texas, 1896 | todo |
 
 ## Week 7: Feb 5, 2027 to Feb 9, 2027
