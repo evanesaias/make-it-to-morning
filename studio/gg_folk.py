@@ -242,3 +242,27 @@ def lampguy(M, t=0.0, eye=.7, brow=-.2, mouth='flat', hat=False, look_=(0, 0), c
     else: put('soft', F @ T(0, -.045, .03) @ S(.18, .060, .02), rgb('7A1F2B')); put('box', F @ T(0, -.028, .042) @ S(.15, .020, .004), WHITE)
     if hat: put('cone20', M @ T(.10, .27, .06) @ RZ(-.35) @ S(.09, .24, .09), RED); put('ball', M @ T(.145, .39, .06) @ S(.032), WHITE)
 def candles(M, n=5, r=.09, y=.445): [(put('cyl', M @ T(r * math.cos(a), y + .05, r * math.sin(a)) @ S(.010, .10, .010), RED), put('ball', M @ T(r * math.cos(a), y + .125, r * math.sin(a)) @ S(.014, .026, .014), rgb('FFD23F'), 1.0)) for a in np.arange(n) * 6.2832 / n]
+# ---------- the kitchen loses it (GG118) ----------
+CHROME = rgb('C4CCDA')
+def toasterguy(M, t=0.0, eye=1.0, brow=0.0, mouth='flat', pop_=0.0, look_=(0, 0), arms=None):
+    """A toaster with a face. About .5 wide at s = 1, stands on y = 0. pop_ 0..1 lifts the toast."""
+    put('soft', M @ T(0, .20, 0) @ S(.52, .36, .32), CHROME); put('soft', M @ T(0, .035, 0) @ S(.54, .06, .34), INK); [put('box', M @ T(0, .382, z) @ S(.36, .012, .05), INK) for z in (-.07, .07)]; put('soft', M @ T(.285, .24, 0) @ S(.05, .05, .09), INK)
+    for z in (-.07, .07): put('soft', M @ T(0, .30 + .24 * pop_, z) @ S(.30, .24, .045), rgb('C98A4A')) if pop_ > .02 else None; put('soft', M @ T(0, .30 + .24 * pop_, z + .024) @ S(.24, .18, .005), rgb('F2D09A')) if pop_ > .02 else None
+    for s in (1, -1): E = M @ T(s * .095, .25, .165); put('ball', E @ S(.066, .070 * max(.15, min(1.3, eye)), .035), (1, 1, 1)); put('ball', E @ T(look_[0] * .02, look_[1] * .02, .030) @ S(.020 if eye > 1.1 else .027), INK); eye < .85 and put('soft', E @ T(0, .070 * eye * .8, .008) @ S(.145, .07 * (1.05 - eye) + .02, .07), mix(CHROME, INK, .2)); put('soft', E @ T(0, .098, .01) @ RZ(s * brow) @ S(.14, .028, .03), INK)
+    F = M @ T(0, .115, .165)
+    if mouth == 'flat': put('soft', F @ S(.15, .018, .02), INK)
+    elif mouth == 'boo': put('cyl20', F @ RX(math.pi / 2) @ S(.050, .02, .058), rgb('7A1F2B')); ring(F @ T(0, 0, .008), .054, .014, INK, 10)
+    else: put('soft', F @ S(.17, .080, .02), rgb('7A1F2B')); put('box', F @ T(0, .024, .011) @ S(.14, .022, .004), WHITE)
+    for s, h in zip((1, -1), arms or ()): e, b = ik((s * .26, .20, 0), h, .17, .17, (s, -.3, 0)); put('cyl', M @ along((s * .26, .20, 0), e, .016), INK); put('cyl', M @ along(e, b, .016), INK); put('ball2', M @ T(*b) @ S(.050), WHITE)
+def safeguy(M, t=0.0, mood='smile', talk=0, hands=((.42, .34, .10), (-.42, .34, .10)), feet=((.12, 0, 0), (-.12, 0, 0)), mega=False):
+    """The bank in person: the safe from the laptop with arms and legs. About .85 high at s = 1."""
+    st = rgb('8FA6C4'); put('soft', M @ T(0, .50, 0) @ S(.56, .52, .36), INK); put('soft', M @ T(0, .50, .012) @ S(.53, .49, .36), st); K.pic(('sf', mood, talk), lambda c: safeface(c, 256, 250, 1.52, mood, talk), M @ T(0, .497, .196) @ S(.60, .60, 1), 512, 512); [put('cyl', M @ T(-.27, y, .17) @ S(.03, .10, .03), GOLD) for y in (.62, .38)]
+    for s, f in zip((1, -1), feet): put('cyl', M @ along((s * .12, .26, 0), (f[0], f[1] + .05, f[2]), .022), INK); put('soft', M @ T(f[0], f[1] + .03, f[2] + .04) @ S(.12, .06, .20), RED)
+    for s, h in zip((1, -1), hands): e, b = ik((s * .27, .50, 0), h, .22, .22, (s, -.4, 0)); put('cyl', M @ along((s * .27, .50, 0), e, .020), INK); put('cyl', M @ along(e, b, .020), INK); put('ball2', M @ T(*b) @ S(.055), WHITE)
+    if mega: megaphone(M @ T(hands[1][0], hands[1][1] + .03, hands[1][2]) @ RY(mega if mega is not True else .3))
+def megaphone(M, s=1.0): M = M @ S(s); put('cone20', M @ T(0, .02, .20) @ RX(-math.pi / 2) @ S(.17, .42, .17), rgb('FF7A2F')); put('cyl20', M @ T(0, .02, .40) @ RX(math.pi / 2) @ S(.175, .03, .175), WHITE); put('cyl20', M @ T(0, .02, .418) @ RX(math.pi / 2) @ S(.13, .01, .13), INK); put('soft', M @ T(0, -.08, .08) @ S(.04, .16, .05), INK)
+def blender(M, t=0.0, on=1.0, mouth=True):
+    j = .008 * math.sin(t * 90) * on; M = M @ T(j, 0, 0); put('taper', M @ T(0, .11, 0) @ S(.30, .22, .28), RED); put('cyl', M @ T(0, .09, .135) @ RX(math.pi / 2) @ S(.045, .03, .045), WHITE); put('taper', M @ T(0, .42, 0) @ RX(math.pi) @ S(.32, .40, .32), rgb('BFE6F7'), .25); put('taper', M @ T(0, .36, 0) @ RX(math.pi) @ S(.29, .26, .29), rgb('F08AC0')); put('soft', M @ T(0, .635, 0) @ S(.30, .05, .30), INK)
+    for s in (1, -1): put('ball', M @ T(s * .065, .47, .150) @ S(.042, .046, .03), (1, 1, 1)); put('ball', M @ T(s * .065, .47, .176) @ S(.018), INK); put('soft', M @ T(s * .065, .535, .165) @ RZ(s * .5) @ S(.10, .022, .03), INK)
+    mouth and (put('soft', M @ T(0, .37, .150) @ S(.14, .07, .02), INK), [put('cone', M @ T(-.05 + .033 * i, .385, .164) @ RX(math.pi) @ S(.013, .034, .01), WHITE) for i in range(4)])
+def shrimp(M, s=1.0): M = M @ S(s); c = rgb('FF9A7A'); [put('ball', M @ T(.10 * math.cos(a), .10 * math.sin(a), 0) @ S(.050 - .004 * i, .045 - .003 * i, .045 - .004 * i), mix(c, WHITE, .25 * (i % 2))) for i, a in enumerate(np.linspace(2.4, -1.6, 8))]; [put('soft', M @ T(-.02 + .03 * s_, -.13, 0) @ RZ(s_ * .5) @ S(.05, .07, .02), RED) for s_ in (1, -1)]
