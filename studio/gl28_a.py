@@ -171,7 +171,7 @@ def s_touch(t, u, d): shop(t); w = A('a12', 'touch', 2) if 0 else A('a12', 'goat
 @cut('a13')
 def s_scream(t, u, d): rays('8A1F2A', 'FF7A3A', t); goat(T(0, .30, -.6), t, mouth=.9 + .3 * math.sin(t * 40), eye=1.35, up=.12, nod=-.12, yaw=.12 * math.sin(t * 25)); return shot((0, 1.45, punch(u, 2.0, 1.2)), (0, 1.36, -.2), 40, t, RAY, .03, hh=0)
 def shards(p, u, n=26, seed=1, c=rgb('BFE6F7')): r = np.random.default_rng(seed); [put('taper', T(p[0] + x * u * 3.2, max(.03, p[1] + y * u * 3 - 4.5 * u * u), p[2] + z * u * 4) @ RX(u * 9 * z) @ RZ(x * 9 + u * 6) @ S(.16, .22, .015), c, .4) for x, y, z in zip(r.uniform(-1, 1, n), r.uniform(-.2, 1, n), r.uniform(.3, 1, n))]
-@cut('a13', 'the', 2)
+@cut('a13', 'the', 2, -.12)
 def s_window(t, u, d): station(t, hole=u > .12); k = max(0, u - .12); u > .12 and (goat(T(-1.6 + .3 * k, max(0, 1.1 + 1.6 * k - 3.4 * k * k), -1.4 + 3.2 * k), t, walk=t * 24, mouth=.8, eye=1.25), shards((-1.6, 1.5, -1.4), k)); return shot((-.9, 1.6, 4.6), (-1.4, 1.3, -.6), 40, t, OUT, .03 * math.exp(-k * 4) if u > .12 else 0, hh=.3)
 def brushes(t, x0=0.0):
     for s in (1, -1): [put('soft', T(s * 1.05, .25 + .22 * j, -1.2) @ RY(t * 9 * s + j) @ S(.95, .16, .12), rgb('3F8AE8') if (j + int(t * 6)) % 2 else rgb('F05A8A')) for j in range(10)]; put('cyl', T(s * 1.05, 1.3, -1.2) @ S(.07, 2.6, .07), METAL)

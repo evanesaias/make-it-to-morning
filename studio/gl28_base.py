@@ -69,7 +69,7 @@ def carry(M, t, s=None, dy=0.0, **k):
 # ---------- the corner: how full ----------
 _bar = {}
 def gauge(a, t):
-    if t < A('g1') - .15 or t > A('g12') + .25 and t < A('g13') - .2 or t > A('g13', end=True) + .4: return a
+    if t < A('g1') - .15 or t > A('g12') + .25 and t < A('g13') - .06 or t > A('g13', end=True) + .4: return a
     late = t > A('g13') - .3; p = pct(t) if not late else 109; key = p
     if key not in _bar:
         w, h = 440, 132; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(s); c.set_line_join(cairo.LINE_JOIN_ROUND); R = lambda x, y, q, z, r: (c.new_path(), c.arc(x + r, y + r, r, math.pi, 1.5 * math.pi), c.arc(x + q - r, y + r, r, 1.5 * math.pi, 0), c.arc(x + q - r, y + z - r, r, 0, .5 * math.pi), c.arc(x + r, y + z - r, r, .5 * math.pi, math.pi), c.close_path())

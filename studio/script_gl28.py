@@ -45,7 +45,7 @@ LINES = [
  ('a10', N, "But you did it! You slam down the cup, and you ask for the key. Now, you know how a gas station ties the bathroom key to something big, so nobody walks off with it? A piece of wood. A hubcap."),
  ('a11', N, "Brenda used, [.2] a goat."),
  ('a12', N, "And way back in your head, there's a little voice, and it says, don't touch the goat. [.7] You touch the goat."),
- ('a13', N, "The goat screams! The goat goes through the window! The goat goes into the car wash, and it comes out beautiful! And you're right behind it, in a bathrobe, with a bladder under your arm."),
+ ('a13', N, "The goat screams! [1.05] The goat goes through the window! The goat goes into the car wash, and it comes out beautiful! And you're right behind it, in a bathrobe, with a bladder under your arm."),
  ('a14', N, "It runs through a barbershop. It gets bangs. It runs through a wedding. It catches the bouquet. And six blocks later, you've finally got it in a corner, and you say, give me the {g*ddamn|goddamn} key."),
  ('t1', O, "I ate it."),
  ('a15', N, "The goat can talk. And you don't even care. That's how bad you have to go."),
