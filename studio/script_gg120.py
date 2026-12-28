@@ -3,7 +3,7 @@
 # Three endings were written: (a) he confesses to the wrong crime with 38 stops to go, (b) the old lady takes the blame and is carried out as a hero, (c) the detective did it.
 # (a) won: every line before it means something else the second time.
 N, M, D, O, G, E = 'narrator', 'man', 'cop', 'lady', 'greg', 'lift'
-SAYS = {'shit': ('ʃˈɪt', 'SH IH T'), 'goddamn': ('ɡˌɑːddˈæm', 'G AA D AE M'), 'fuck': ('fˈʌk', 'F AH K'), 'asshole': ('ˈæshoʊl', 'AE S HH OW L'), 'assholes': ('ˈæshoʊlz', 'AE S HH OW L Z'), 'farted': ('fˈɑːɹɾᵻd', 'F AA R T IH D')}
+SAYS = {'lawyer': ('lˈɔɪɚ', 'L OY ER'), 'shit': ('ʃˈɪt', 'SH IH T'), 'goddamn': ('ɡˌɑːddˈæm', 'G AA D AE M'), 'fuck': ('fˈʌk', 'F AH K'), 'asshole': ('ˈæshoʊl', 'AE S HH OW L'), 'assholes': ('ˈæshoʊlz', 'AE S HH OW L Z'), 'farted': ('fˈɑːɹɾᵻd', 'F AA R T IH D')}
 CAST = {N: ('am_puck', 1.22, 1.0), M: ('am_fenrir', 1.08, 1.05), D: ('am_onyx', 1.10, .94), O: ('af_kore+bf_emma', 1.08, 1.10), G: ('am_puck', 1.06, 1.07), E: ('af_nicole+af_heart', .98, 1.0)}
 LINES = [
  ('one',   N, "You let out one tiny fart, in a packed elevator."),

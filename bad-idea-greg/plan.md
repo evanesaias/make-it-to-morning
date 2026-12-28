@@ -36,7 +36,7 @@
 | GG10 | Thu, Dec 31, 7:00 PM | The Free Trial: you forget to cancel a free trial and a man named Dennis comes with it. Every month there is one more Dennis | todo |
 | GG11 | Fri, Jan 1, 2:00 AM | The Spider: you let a spider stay if he pays rent. He pays on time. He has notes. In the end somebody puts a glass over you and slides a sheet of paper under it | todo |
 | GG12 | Fri, Jan 1, 7:00 PM | The Sick Day: you call in sick, and your boss is worried. Soup, a card, a choir. The hard part is the funeral, because you are asked to say a few words | todo |
-| GG13 | Sat, Jan 2, 2:00 AM | The Door: you hold a door for somebody who is a little too far away. He starts to run so you do not have to wait. Told as a sports broadcast | todo |
+| GG13 | Sat, Jan 2, 2:00 AM | (The Door was used for GG119.) The Yawn: he yawns once on a bus. It spreads: the bus, the town, the news, a volcano. Told as a disaster report by people who can hardly stay awake | todo |
 | GG14 | Sat, Jan 2, 7:00 PM | The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film | todo |
 | GG15 | Sun, Jan 3, 2:00 AM | The Ghost: the house is cheap because it is haunted. The ghost is fine. He just has opinions about your couch | todo |
 | GG16 | Sun, Jan 3, 7:00 PM | The Vacuum: you give the robot vacuum a name, so it feels it belongs. It measures every room, and on Tuesday there is an open house | todo |
@@ -102,8 +102,8 @@
 |---|---|---|---|
 | GG117 | Mon, Dec 28, 2:00 AM | You Too, as chaos: the soup claps, the manager is a horse, he blames the lamp | scheduled for Dec 28, 2026, 2:00 AM Central, https://youtu.be/NEFR5PqYhrw |
 | GG118 | Mon, Dec 28, 7:00 PM | The Password, as chaos: the bank screams at him, and the whole kitchen has an opinion | scheduled for Dec 28, 2026, 7:00 PM Central, https://youtu.be/hWe-wBRdP_4 |
-| GG119 | Tue, Dec 29, 2:00 AM | (new chaos idea) | building Dec 28, 06:42 UTC |
-| GG120 | Tue, Dec 29, 7:00 PM | (new chaos idea) | building Dec 28, 06:42 UTC |
+| GG119 | Tue, Dec 29, 2:00 AM | The Door, as chaos (the seed of GG13): two sports commentators scream about a man who holds a door for a woman 200 yards away. It is an automatic door | scheduled for Dec 29, 2026, 2:00 AM Central, https://youtu.be/jCgxOdO85lY |
+| GG120 | Tue, Dec 29, 7:00 PM | Forty Floors: a fart in a packed elevator, a detective, a confession. The crime was something else | scheduled for Dec 29, 2026, 7:00 PM Central, https://youtu.be/2xgphF_-FOo |
 | GG121 | Wed, Dec 30, 2:00 AM | (new chaos idea) | todo |
 | GL28 | Sun, Jan 3, 5:00 PM | (new long chaos story, not the lemonade one) | todo |
 
