@@ -204,3 +204,41 @@ def cake(M, left=1.0):
     for r, y, h in ((.30, .10, .15), (.22, .245, .14), (.14, .38, .13)): put('cyl20', M @ T(0, y, 0) @ S(r, h, r), WHITE); [put('ball', M @ T(r * math.cos(a), y - h * .42, r * math.sin(a)) @ S(.026), p) for a in np.arange(14) * .4488]
     [(put('soft', M @ T(s * .04, .50, 0) @ S(.05, .12, .05), INK if s > 0 else WHITE), put('ball', M @ T(s * .04, .58, 0) @ S(.030), SKIN)) for s in (1, -1)]
 def longtable(M, z0, z1, w=.92): L_ = z1 - z0; m = (z0 + z1) / 2; put('soft', M @ T(0, .76, m) @ S(w, .05, L_), CLOTH); put('box', M @ T(0, .52, m) @ S(w * .97, .46, L_ * .985), mix(CLOTH, rgb('B8A890'), .22)); put('box', M @ T(0, .765, m) @ S(w * .30, .046, L_ * 1.003), RED)
+# ---------- chaos (GG117) ----------
+HORSE = rgb('A8683F')
+def horsehead(D, eye=1.0, brow=0.0, mouth=0.0, look_=(0, 0), hat=False, t=0.0):
+    c = HORSE; m = rgb('3A2A2A'); w = rgb('F4E4D0'); put('ball2', D @ S(.175, .215, .185), c); put('soft', D @ T(0, .05, .150) @ RX(-.15) @ S(.085, .30, .06), w); J = D @ T(0, -.075, .13) @ RX(.30)
+    put('soft', J @ T(0, .025, .13) @ S(.205, .135, .32), c); put('soft', J @ T(0, .010, .275) @ S(.235, .150, .13), w); [put('ball', J @ T(s * .060, .045, .338) @ S(.024, .030, .012), m) for s in (1, -1)]; Q = J @ T(0, -.050, .02) @ RX(mouth * .62)
+    if mouth > .05: put('soft', J @ T(0, -.070, .235) @ S(.190, .040, .16), WHITE); [put('box', J @ T(-.066 + .033 * i, -.075, .318) @ S(.004, .045, .004), INK) for i in range(5)]; put('soft', Q @ T(0, .004, .20) @ S(.17, .02, .24), rgb('B8323F')); put('soft', Q @ T(0, .022, .285) @ S(.150, .036, .04), WHITE)
+    put('soft', Q @ T(0, -.030, .185) @ S(.190, .055, .28), c); put('soft', Q @ T(0, -.030, .285) @ S(.205, .070, .10), w)
+    for s in (1, -1):
+        E = D @ T(s * .098, .065, .135) @ RY(s * .35); put('ball', E @ S(.062, .068 * max(.12, min(1.35, eye)), .045), (1, 1, 1)); put('ball', E @ T(look_[0] * .02, look_[1] * .02, .036) @ S(.022 if eye > 1.1 else .030), INK); put('soft', E @ T(0, .080 + .02 * (eye > 1.1), .012) @ RZ(s * brow * .6) @ S(.12, .028, .035), m); put('cone', D @ T(s * .095, .235, -.03) @ RZ(-s * .25) @ S(.045, .15, .035), c)
+    [put('rock', D @ T(.02 * math.sin(i * 2), .235 - .075 * i, -.06 - .05 * min(i, 2)) @ S(.085), m) for i in range(6)]; put('rock', D @ T(.02, .225, .09) @ S(.07, .08, .05), m)
+    if hat: put('cone20', D @ T(0, .36, .0) @ S(.10, .24, .10), RED); put('ball', D @ T(0, .49, 0) @ S(.035), GOLD)
+def horse(M, t=0.0, hands=((.34, .82, .08), (-.34, .82, .08)), feet=((.13, 0, 0), (-.13, 0, 0)), hip=.86, lean=0.0, yaw=0.0, nod=0.0, tilt=0.0, tag=True, **h):
+    """The manager: a horse on two legs, white shirt, tie. About 2.0 high."""
+    B = M @ T(0, hip, 0) @ RX(lean); sh = WHITE; n = rgb('2C3A5C'); hoof = rgb('2A2328')
+    for s, f in zip((1, -1), feet): a = at(T(0, hip, 0) @ RX(lean * .3), (s * .10, -.02, 0)); limb(M, a, (f[0], f[1] + .10, f[2]), .40, .40, (0, 0, 1), .080, n, n); put('taper', M @ T(f[0], f[1] + .06, f[2] + .02) @ S(.19, .12, .21), hoof)
+    put('bell2', B @ T(0, -.02, 0) @ S(.25, .24, .20), n); put('bell', B @ T(0, .27, 0) @ S(.27, .52, .20), sh); put('cyl', B @ T(0, .06, 0) @ S(.268, .05, .21), INK); put('ball', B @ T(0, .50, 0) @ S(.21, .08, .15), sh); q = B @ RX(-.13); put('soft', q @ T(0, .46, .185) @ S(.07, .06, .04), RED); put('taper', q @ T(0, .29, .195) @ RX(math.pi) @ S(.10, .30, .03), RED)
+    if tag: put('soft', q @ T(.135, .36, .165) @ RY(.35) @ S(.15, .065, .015), GOLD); K.pic('mgr', lambda c: ctext(c, 'MANAGER', 200, 78, 74, INK), q @ T(.137, .36, .175) @ RY(.35) @ S(.14, .055, 1), 400, 110)
+    for s, k in zip((1, -1), hands): a = at(T(0, hip, 0) @ RX(lean), (s * .255, .44, 0)); put('ball', M @ T(*a) @ S(.088), sh); e = limb(M, a, k, .30, .29, (s * .55, -.8, -.45), .072, sh, sh, .064); put('taper', M @ T(*e) @ S(.13, .13, .13), hoof)
+    put('cyl', B @ along((0, .50, 0), (0, .72, .05), .105), HORSE); H_ = B @ T(0, .84, .06) @ RY(yaw) @ RX(nod) @ RZ(tilt); horsehead(H_, t=t, **h); return H_
+def bowlguy(M, t=0.0, clap=0.0, point=None, eye=1.0, mouth='grin', hat=False, brow=0.0):
+    """The soup. It has eyes, a mouth and two hands in white gloves. About .32 wide at s = 1."""
+    put('cyl20', M @ T(0, .008, 0) @ S(.19, .016, .19), WHITE); put('taper', M @ T(0, .085, 0) @ RX(math.pi) @ S(.36, .15, .36), WHITE); put('cyl20', M @ T(0, .150, 0) @ S(.165, .022, .165), WHITE); put('cyl20', M @ T(0, .158, 0) @ S(.150, .014, .150), rgb('F08A2E')); [put('ball', M @ T(x, .168, z) @ S(.016, .007, .016), rgb('4DB356')) for x, z in ((.05, .03), (-.06, .04), (.01, -.07))]
+    for s in (1, -1): E = M @ T(s * .058, .185, .10); put('ball', E @ S(.046, .050 * eye, .036), (1, 1, 1)); put('ball', E @ T(0, .002, .030) @ S(.018 if eye > 1.1 else .022), INK); brow and put('soft', E @ T(0, .060, .012) @ RZ(s * brow) @ S(.085, .018, .02), INK)
+    F = M @ T(0, .080, .166) @ RX(.10); put('soft', F @ S(.15, .060 if mouth != 'flat' else .014, .02), INK if mouth == 'flat' else rgb('7A1F2B')); mouth == 'grin' and put('box', F @ T(0, .016, .011) @ S(.12, .020, .004), WHITE)
+    for s in (1, -1):
+        h = (s * (.045 + .17 * abs(math.sin(clap * math.pi))), .22, .24) if point is None else (point if s > 0 else (-.24, .06, .10)); a = (s * .165, .10, .02); e, b = ik(a, h, .15, .15, (s, -.3, 0)); put('cyl', M @ along(a, e, .015), INK); put('cyl', M @ along(e, b, .015), INK); put('ball2', M @ T(*b) @ S(.048), WHITE); d = np.array(b) - np.array(e); d = d / max(1e-6, np.linalg.norm(d))
+        if point is not None and s > 0: put('soft', M @ along(b, tuple(np.array(b) + d * .12), .018), WHITE)
+        else: [put('soft', M @ T(b[0] - s * .01, b[1] + .055, b[2] - .025 + .025 * i) @ S(.022, .06, .020), WHITE) for i in range(3)]
+    if hat: put('cone20', M @ T(0, .33, .0) @ S(.07, .20, .07), rgb('4F9BE8')); put('ball', M @ T(0, .44, 0) @ S(.026), GOLD)
+def lampguy(M, t=0.0, eye=.7, brow=-.2, mouth='flat', hat=False, look_=(0, 0), cord=1.4):
+    """A hanging lamp with a face. The shade is .6 wide at s = 1, M is its middle."""
+    put('cyl', M @ T(0, .22 + cord / 2, 0) @ S(.014, cord, .014), INK); put('cone20', M @ T(0, .02, 0) @ S(.36, .46, .36), GOLD); put('cyl20', M @ T(0, -.205, 0) @ S(.36, .03, .36), mix(GOLD, INK, .15)); put('ball', M @ T(0, -.24, 0) @ S(.12), rgb('FFF6C8'), 1.0); F = M @ T(0, -.10, .275) @ RX(-.62)
+    for s in (1, -1): E = F @ T(s * .088, .085, .0); put('ball', E @ S(.066, .070 * max(.15, eye), .05), (1, 1, 1)); put('ball', E @ T(look_[0] * .02, look_[1] * .02 - .004, .040) @ S(.026, .026 * min(1, eye + .2), .018), INK); eye < .85 and put('soft', E @ T(0, .070 * eye * .8, .012) @ S(.145, .07 * (1.05 - eye) + .02, .085), mix(GOLD, INK, .12)); put('soft', E @ T(0, .10, .02) @ RZ(s * brow) @ S(.13, .026, .03), rgb('6A4A1A'))
+    if mouth == 'flat': put('soft', F @ T(0, -.045, .03) @ S(.12, .018, .02), INK)
+    elif mouth == 'open': put('soft', F @ T(0, -.050, .03) @ S(.12, .062, .02), rgb('7A1F2B'))
+    else: put('soft', F @ T(0, -.045, .03) @ S(.18, .060, .02), rgb('7A1F2B')); put('box', F @ T(0, -.028, .042) @ S(.15, .020, .004), WHITE)
+    if hat: put('cone20', M @ T(.10, .27, .06) @ RZ(-.35) @ S(.09, .24, .09), RED); put('ball', M @ T(.145, .39, .06) @ S(.032), WHITE)
+def candles(M, n=5, r=.09, y=.445): [(put('cyl', M @ T(r * math.cos(a), y + .05, r * math.sin(a)) @ S(.010, .10, .010), RED), put('ball', M @ T(r * math.cos(a), y + .125, r * math.sin(a)) @ S(.014, .026, .014), rgb('FFD23F'), 1.0)) for a in np.arange(n) * 6.2832 / n]
