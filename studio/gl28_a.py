@@ -155,7 +155,11 @@ def s_customersee(t, u, d):
 def s_slam(t, u, d): shop(t); counter(); k = ease(ramp(u, .25, .42)); bigcup(CT @ T(-.35, lerp(1.7, 1.0, k), .12), s=.8); bren(t, x=.25, eye=.6, look_=(-.4, 0)); you(CT @ T(-1.35, 0, .5) @ RY(.9), t, hands=((.30, lerp(1.6, 1.05, k), .55), (-.3, 1.5, .1)), mouth='yell' if k > .5 else 'grit', brow=-.5, eye=1.1); gary(T(-1.25, 0, .3) @ RY(.6), t, mouth='grin', arms=panic(t)); return shot((.1, 1.45, 3.3), (.1, .98, -.5), 38, t, COOL, .02 * (k > .9 and u < .8), hh=.2)
 def bigkey(M, s=1.0): M = M @ S(s); ring(M @ T(0, .28, 0), .12, .05, GOLD, 10); put('box', M @ T(0, -.02, 0) @ S(.06, .42, .045), GOLD); [put('box', M @ T(.07, -.12 - .09 * i, 0) @ S(.11, .05, .045), GOLD) for i in (0, 1)]
 @cut('a10', 'now')
-def s_keytie(t, u, d): rays('4DA8A0', '9AE0D0', t * .5); bigkey(T(0, 1.55 + .03 * math.sin(t * 4), 0) @ RZ(.2 * math.sin(t * 3)), 1.3); return shot((0, 1.5, 3.0 - .35 * ease(u / d)), (0, 1.52, 0), 34, t, RAY, hh=.2)
+def s_keytie(t, u, d):
+    """The key swings, and two pairs of eyes go with it."""
+    a = math.sin(t * 2.6); rays('4DA8A0', '9AE0D0', t * .5); put('cyl', along((0, 3.4, .1), (.62 * a, 1.98, .1), .010), INK); bigkey(T(.66 * a, 1.55 + .10 * a * a, .1) @ RZ(.42 * a), 1.15); look1 = clamp(.75 + a, -1, 1); look2 = clamp(-.75 + a, -1, 1)
+    you(T(-1.15, 0, -.5) @ RY(.30), t, mouth='open' if u > 1.2 else 'smile', brow=.8, by=6, eye=1.05, yaw=.25 * a, look_=(look1, -.1), hands=((.14, 1.0, .34), (-.14, 1.0, .34))); gary(T(1.15, .55, -.45) @ RY(-.25), t, .36, mouth='open' if u > 1.2 else 'wobble', brow=1.0, eye=1.1, look_=(look2, .2), yaw=.2 * a); put('taper', T(1.15, .27, -.45) @ S(.7, .56, .6), WOOD)
+    return shot((0, 1.5, 3.7 - .45 * ease(u / d)), (0, 1.38, 0), 36, t, RAY, hh=.1)
 @cut('a10', 'wood')
 def s_keywood(t, u, d): rays('4DA8A0', '9AE0D0', t * .5); bigkey(T(-.55, 1.65, 0) @ RZ(.3), 1.0); put('cyl', along((-.45, 1.95, 0), (.15, 1.75, 0), .012), INK); put('soft', T(.55, 1.5, 0) @ RZ(-.15) @ RY(.4) @ S(.8, .3, .25), WOOD); return shot((0, 1.5, punch(u, 3.2, 2.7)), (0, 1.58, 0), 34, t, RAY, hh=.1)
 @cut('a10', 'hubcap', -.12)
