@@ -202,7 +202,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 80 | Feb 2, 5:00 PM | Attic of a flooded house | todo |
 | 81 | Feb 5, 5:00 PM | Elevator at the bottom of a flooding shaft | todo |
-| L7 | Feb 7, 3:00 PM | Fishing boat with a dead engine: 5 nights adrift | todo |
+| L7 | Feb 7, 3:00 PM | Fishing boat with a dead engine: 5 nights adrift | building Dec 28, 04:27 UTC |
 
 ## Week 8: Feb 8 to Feb 14
 
