@@ -102,8 +102,8 @@
 |---|---|---|---|
 | GG117 | Mon, Dec 28, 2:00 AM | You Too, as chaos: the soup claps, the manager is a horse, he blames the lamp | scheduled for Dec 28, 2026, 2:00 AM Central, https://youtu.be/NEFR5PqYhrw |
 | GG118 | Mon, Dec 28, 7:00 PM | The Password, as chaos: the bank screams at him, and the whole kitchen has an opinion | scheduled for Dec 28, 2026, 7:00 PM Central, https://youtu.be/hWe-wBRdP_4 |
-| GG119 | Tue, Dec 29, 2:00 AM | (new chaos idea) | todo |
-| GG120 | Tue, Dec 29, 7:00 PM | (new chaos idea) | todo |
+| GG119 | Tue, Dec 29, 2:00 AM | (new chaos idea) | building Dec 28, 06:42 UTC |
+| GG120 | Tue, Dec 29, 7:00 PM | (new chaos idea) | building Dec 28, 06:42 UTC |
 | GG121 | Wed, Dec 30, 2:00 AM | (new chaos idea) | todo |
 | GL28 | Sun, Jan 3, 5:00 PM | (new long chaos story, not the lemonade one) | todo |
 
