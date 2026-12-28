@@ -1,7 +1,7 @@
 # Night 37: One Minute and a Tape
 
 - Goes out: Sunday, Jan 10, 2027, 5:00 PM Pacific (2027-01-11 01:00 UTC) on YouTube, TikTok and Instagram
-- Status: see plan.md. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: scheduled on YouTube (https://youtu.be/kPBNY1sDMFg), TikTok and Instagram, time and tags read back on Dec 28, 19:37 UTC. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 72.5 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 47ef1e4a-1ff4-4172-a35e-3ea78c41952d (named "Night 37 - One Minute and a Tape")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/dbc31a680e9b03d10c466bda9ff56382a8e85fbd/night-037.mp4 (branch outbox-w3, night-037.mp4)

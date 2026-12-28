@@ -1,7 +1,7 @@
 # Long 5: The Phone Booth (four nights in the desert)
 
 - Goes out: Sunday, Jan 24, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
-- Status: waits at vidIQ for YouTube since Dec 27, 06:27 UTC (see "Open uploads" in plan.md). postId 1f496313-e6c6-4a9a-8596-940b7051eb23, publicationId ac9dc86e-bcef-42c4-bce7-3e572b58a34f
+- Status: scheduled on YouTube (https://youtu.be/QI8zZ__E9mY), time and tags read back on Dec 28, 19:37 UTC. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 9:55 (594.7 seconds), 1920x1080, 30 fps, 90.2 MB
 - vidIQ uploadId (video): e5e2d600-9c9a-4a65-b5d0-3216d61bfdc4
 - vidIQ imageId (thumbnail): 38b14a56-45ba-4dd6-864e-57316706cb36

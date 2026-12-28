@@ -1,7 +1,7 @@
 # Night 36: The Ocean Found a Moon
 
 - Goes out: Sunday, Jan 10, 2027, midnight Pacific on YouTube (2027-01-10 08:00 UTC), 5:00 AM Pacific on TikTok and Instagram (13:00 UTC)
-- Status: see plan.md. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: scheduled on YouTube (https://youtu.be/ynTgqPHt8hg), TikTok and Instagram, time and tags read back on Dec 28, 19:37 UTC. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 72.6 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: adc5083f-8f15-4635-a25d-b2bcee8613ec (named "Night 36 - The Ocean Found a Moon")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/37b9980a58f25bfea98297a33ec016d534911b03/night-036.mp4 (branch outbox-w3, night-036.mp4)

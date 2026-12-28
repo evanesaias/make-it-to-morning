@@ -1,7 +1,7 @@
 # Night 34: Half Over
 
 - Goes out: Saturday, Jan 9, 2027, 12:00 AM Pacific (2027-01-09 08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok and Instagram
-- Status: see plan.md. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: scheduled on YouTube (https://youtu.be/GRvpoOap1Po), TikTok and Instagram, time and tags read back on Dec 28, 19:37 UTC. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 73.4 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: bc7f673f-6b81-4657-a963-29e2b4d36414 (named "Night 34 - Half Over")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/d0c9e4511f40357ce75eaec5fffcda09b57ac1f7/night-034.mp4 (branch outbox-w3, night-034.mp4)

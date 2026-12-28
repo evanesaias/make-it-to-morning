@@ -1,7 +1,7 @@
 # Night 32: The Second Tallest Wave
 
 - Goes out: Friday, Jan 8, 2027, 12:00 AM Pacific (2027-01-08 08:00 UTC) on YouTube, 5:00 AM Pacific (13:00 UTC) on TikTok and Instagram
-- Status: see plan.md. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: scheduled on YouTube (https://youtu.be/tjXC1olNmTA), TikTok and Instagram, time and tags read back on Dec 28, 19:37 UTC. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 75.1 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 4a8a6efb-0f05-4553-92ab-2e6721bc287f (named "Night 32 - The Second Tallest Wave")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/87915f8d8a03bfae525384db0f2db7638c3a2c24/night-032.mp4 (branch outbox-w3, night-032.mp4)

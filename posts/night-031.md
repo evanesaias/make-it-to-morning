@@ -1,7 +1,7 @@
 # Night 31: Thunder
 
 - Goes out: Thursday, Jan 7, 2027, 5:00 PM Pacific (2027-01-08 01:00 UTC) on YouTube and TikTok
-- Status: TikTok scheduled, YouTube waits at vidIQ since Dec 27, 02:50 UTC (see "Open uploads" in plan.md). Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: scheduled on YouTube (https://youtu.be/Gs5Tv8-H3dc), TikTok and Instagram, time and tags read back on Dec 28, 19:37 UTC. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 70.5 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: fd64b59c-e728-4c7c-946c-d3948f7d67b0 (named "Night 31 - Thunder")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/32c0eccab07585ff0ce3b61ca6c8b7bc2f9aacc6/night-031.mp4 (branch outbox-w2, night-031.mp4)

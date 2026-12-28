@@ -1,7 +1,7 @@
 # Night 35: Rattlesnake in the Backpack
 
 - Goes out: Saturday, Jan 9, 2027, 5:00 PM Pacific (2027-01-10 01:00 UTC) on YouTube, TikTok and Instagram
-- Status: see plan.md. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: scheduled on YouTube (https://youtu.be/5C0SemN_92k), TikTok and Instagram, time and tags read back on Dec 28, 19:37 UTC. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 71.6 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 7ea872ad-2b47-42d6-9509-680d20673514 (named "Night 35 - Rattlesnake in the Backpack")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/ae4b05546fcdf313f1ae47f3883e8c3372b8d6b5/night-035.mp4 (branch outbox-w3, night-035.mp4)

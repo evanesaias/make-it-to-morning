@@ -1,7 +1,7 @@
 # Long 7: Stay Put (a fishing boat with a dead engine, tied to buoy six)
 
 - Goes out: Sunday, Feb 7, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
-- Status: waits at vidIQ for YouTube since Dec 28, 06:38 UTC (see "Open uploads" in plan.md). postId ab338cc6-73c2-4564-b08e-df7d78aae33c, publicationId c9981a21-2961-46c6-830a-893afb90486f
+- Status: scheduled on YouTube (https://youtu.be/Aj6zsahwMK8), time and tags read back on Dec 28, 19:37 UTC. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 9:36 (576.0 seconds), 1920x1080, 30 fps, 90.2 MB
 - vidIQ uploadId (video): 59948e2f-d460-4e95-882c-d1891b086909
 - vidIQ imageId (thumbnail): 55bdc1c0-4e45-431b-8c97-d21cb6b81c0e

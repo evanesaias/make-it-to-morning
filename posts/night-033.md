@@ -1,7 +1,7 @@
 # Night 33: The Bed Got Out
 
 - Goes out: Friday, Jan 8, 2027, 5:00 PM Pacific (2027-01-09 01:00 UTC) on YouTube, TikTok and Instagram
-- Status: see plan.md. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
+- Status: scheduled on YouTube (https://youtu.be/ypRJWU_fVkM), TikTok and Instagram, time and tags read back on Dec 28, 19:37 UTC. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 68.6 seconds, 1080x1920, 30 fps
 - vidIQ uploadId: 9d33515e-bfcc-42ce-862e-dd61a0432969 (named "Night 33 - The Bed Got Out")
 - File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/276d5be205967022fad0f666a19e810afd8871b1/night-033.mp4 (branch outbox-w3, night-033.mp4)
