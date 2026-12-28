@@ -43,7 +43,7 @@ def bib(c, n, x, y, w=150, rot=0, k=1.0, col=WHITE, pins=True, t=0):
     """A race number printed on cloth, held by four pins. w: its width."""
     if k <= .02: return
     with At(c, x, y, w / 150 * min(1.12, k), rot):
-        f = 3 * sin(t * 6); cut(c, [(-75, -56), (0, -52 + f * .4), (75, -56), (72 + f * .5, 0), (76, 57), (0, 53 + f), (-76, 57), (-73, 0)], col, sh=.6, sd=3, jit=1); z = 104 if len(str(n)) < 3 else 74; ink(c, str(n), 0, z * .40, z, NAVY)
+        f = 3 * sin(t * 6); cut(c, [(-75, -56), (0, -52 + f * .4), (75, -56), (72 + f * .5, 0), (76, 57), (0, 53 + f), (-76, 57), (-73, 0)], col, sh=.6, sd=3, jit=1); z = min(104, 104 * 128 / width(str(n), 104)); ink(c, str(n), 0, z * .40, z, NAVY)
         if pins: [line(c, [(a - 7, b - 3), (a + 7, b + 3)], 4, STEEL) for a in (-62, 62) for b in (-44, 45)]
 def tape(c, x0, x1, y, t, cut_=0.0, knots=0, posts=True, at=None, w=26, h=330, bow=0.0):
     """The finish tape between two posts. cut_: how long ago it was broken (0 = whole). knots: how often it has been tied together again. bow: how far somebody pushes it."""
@@ -69,6 +69,8 @@ def boater(c, x, y, r, rot=0, band=RED):
 def man(c, name, x, y, s, hat=None, num=False, **k):
     """Somebody who stands and looks at us. hat: a straw hat, by the colour of its band. num: with the race number."""
     o = {a: b for a, b in WHO[name].items() if a not in ('n', 'bare', 'sleeves')}; o.update(k); lean = o.get('lean', 0); q = s / 1000; r = doll(c, x, y, s, **o); P = lambda u, v: (x + u * q * cos(lean) - v * q * sin(lean), y + u * q * sin(lean) + v * q * cos(lean))
+    if name in ('lady', 'lady2') and not o.get('legless') and not o.get('back'):
+        with At(c, x, y, q, lean): cut(c, [(-122, -330), (122, -330), (196, -20), (-196, -20)], shade(o['coat'], .10), sh=.7, sd=3); [line(c, [(a * 100, -315), (a * 165, -34)], 6, shade(o['coat'], .26), .6) for a in (-.6, 0, .6)]
     if num: bib(c, WHO[name]['n'], *P(0, -470), 168 * q, lean)
     if hat: boater(c, *P(0, -790), 118 * q, lean + (o.get('tilt') or 0), hat)
     return r
@@ -82,10 +84,10 @@ def runner(c, name, x, y, s, p, lean=.13, stride=1.0, mouth='flat', num=True, li
         strip(c, hipx, hipy - 10 * q, lerp(hipx, kx, .92), lerp(hipy, ky, .92), 112 * q, m(lg), 92 * q, sh=.5); pin(c, kx, ky, 8 * q)
     dx, dy = 285 * q * sin(lean), -285 * q * cos(lean); shx, shy = hipx + dx, hipy + dy
     def arm(ph, dark, fixed=None):
-        a, b = fixed if fixed else (-.10 - .85 * arms * sin(ph), 1.55); m = lambda w: shade(w, .16) if dark else w; ex, ey = shx + 128 * q * sin(a), shy + 40 * q + 128 * q * cos(a); hx, hy = ex + 128 * q * sin(a + b), ey + 128 * q * cos(a + b); disc(c, hx, hy, 34 * q, m(sk), 9, sh=.4); strip(c, ex, ey, hx, hy, 56 * q, m(col if long_ else sk), 44 * q, sh=.4); strip(c, shx, shy + 36 * q, ex, ey, 70 * q, m(col), 58 * q, sh=.5); pin(c, ex, ey, 7 * q); return hx, hy
+        a, b = fixed if fixed else (-.30 - .62 * arms * sin(ph), 1.38); m = lambda w: shade(w, .16) if dark else w; ox = 40 * q if dark else -70 * q; ex, ey = shx + ox + 138 * q * sin(a), shy + 44 * q + 138 * q * cos(a); hx, hy = ex + 128 * q * sin(a + b), ey + 128 * q * cos(a + b); disc(c, hx, hy, 34 * q, m(sk), 9, sh=.4); strip(c, ex, ey, hx, hy, 56 * q, m(col if long_ else sk), 44 * q, sh=.4); strip(c, shx + ox, shy + 40 * q, ex, ey, 66 * q, m(col), 56 * q, sh=.5); pin(c, ex, ey, 7 * q); return hx, hy
     arm(p, True, armsL); leg(p + pi, True)
     c.save(); c.translate(hipx, hipy); c.rotate(lean); cut(c, [(-88 * q, 10 * q), (-104 * q, -240 * q), (-70 * q, -318 * q), (70 * q, -318 * q), (108 * q, -240 * q), (90 * q, 10 * q)], col, sh=.7, sd=4, jit=2 * q)
-    if num: c.save(); c.scale(-1 if left else 1, 1); bib(c, o['n'], 0, -140 * q, 172 * q, 0); c.restore()
+    if num: c.save(); c.scale(-1 if left else 1, 1); bib(c, o['n'], 30 * q, -190 * q, 142 * q, 0); c.restore()
     c.restore(); leg(p, False)
     f = {a: b for a, b in o.items() if a in FACE}; face(c, shx + 170 * q * sin(lean) + 10 * q, shy - 150 * q * cos(lean), 116 * q, sk, look=look, mouth=mouth, brow=brow, tilt=lean * .5 + tilt, blink=blink, **f)
     H_ = arm(p + pi, False, armsR)
@@ -108,11 +110,12 @@ def sky(c, mood='hot', t=0, sun=True, clouds=False):
     a, b = dict(hot=(SKY1, SKY2), pale=(HAZE, rgb('EBDCB4')), blue=(rgb('BFD9D3'), rgb('A3C6C2')), dusk=(rgb('E8AE86'), rgb('D48E74')), dust=(rgb('DDB980'), rgb('CDA365')))[mood]; sheet(c, a, 'dots' if mood in ('hot', 'dusk') else None)
     if sun and mood in ('hot', 'dusk'): [strip(c, 1500, 190, 1500 + 900 * cos(q), 190 + 900 * sin(q), 26, mix(a, b, .6), 130, sh=0, edge=0) for q in [2 * pi * i / 14 + t * .05 for i in range(14)]]; disc(c, 1500, 190, 104, rgb('EE8434'), 22, sh=1)
     if clouds: [cloud(c, x + 14 * sin(t * .5 + x), y, s, WHITE) for x, y, s in ((330, 210, .9), (1080, 150, .7), (1660, 260, 1.05))]
-def puffs(c, x, y, s, t, n=7, a=1.0, col=DUST, seed=1, up=1.0, drift=-1):
-    """A cloud of dust that rolls: round pieces that grow and rise."""
-    g = random.Random(seed)
-    for i in range(n):
-        v = (t * g.uniform(.5, .9) + g.random()) % 1; r = s * (34 + 78 * v) * g.uniform(.7, 1.1); disc(c, x + drift * s * (30 + 330 * v) + g.uniform(-40, 40) * s, y - s * up * (20 + 170 * v * g.uniform(.6, 1.2)), r * (1 if v < .85 else (1 - v) / .15 + .02), shade(col, g.uniform(-.14, .12)), 11, sh=.4 * a, sd=i)
+def puffs(c, x, y, s, t, n=7, a=.62, col=HAZE, seed=1, up=1.0, drift=-1):
+    """A cloud of dust that rolls: thin round pieces that grow and rise, light enough to see through."""
+    g = random.Random(seed); c.push_group()
+    for i in range(int(n * 1.7)):
+        v = (t * g.uniform(.5, .9) + g.random()) % 1; r = s * (22 + 50 * v) * g.uniform(.6, 1.1); disc(c, x + drift * s * (30 + 330 * v) + g.uniform(-40, 40) * s, y - s * up * (20 + 170 * v * g.uniform(.6, 1.2)), r * (1 if v < .85 else (1 - v) / .15 + .02), shade(col, g.uniform(-.05, .16)), 13, sh=.22, edge=.25, sd=i)
+    c.pop_group_to_source(); c.paint_with_alpha(a)
 def road(c, y, t, v=420, col=DUST, stones=True):
     slab(c, -60, y, W + 60, H + 60, col, sh=1, sd=3); slab(c, -60, y, W + 60, y + 20, shade(col, .14), sh=0, edge=0, sd=4)
     if stones: [cut(c, [(X - 60 * z, Y), (X, Y - 9 * z), (X + 74 * z, Y), (X, Y + 9 * z)], shade(col, .15 if i % 2 else -.2), sh=0, edge=0, sd=i) for i in range(16) for z in (.6 + .5 * (i % 3),) for X, Y in (((i * 317 - t * v) % 2300 - 190, y + 46 + (i * 83) % 260),)]
@@ -175,7 +178,7 @@ def sponge(c, x, y, s, rot=0):
     with At(c, x, y, s, rot): cut(c, [(-90, -46), (-40, -62), (50, -58), (94, -30), (88, 40), (20, 58), (-70, 50), (-98, 10)], HAY, sh=1, sd=1, smooth=True); [dot(c, a, b, r, HAY2) for a, b, r in ((-50, -20, 11), (-10, 16, 14), (36, -18, 10), (58, 20, 12), (-60, 24, 8), (8, -34, 8))]
 def book(c, x, y, s, t1='THE OLYMPIC', t2='GAMES 1904', by='CHARLES J. P. LUCAS', rot=0, k=1.0, col=rgb('7A2E2A')):
     if k > .02:
-        with At(c, x, y, s * min(1.08, k), rot): slab(c, -226, -316, 246, 330, shade(WHITE, .08), sh=1.6, sd=1); [line(c, [(238, -300 + 24 * i), (238, -290 + 24 * i)], 6, STONE3, .5) for i in range(26)]; slab(c, -240, -330, 228, 318, col, sh=.6, sd=2); slab(c, -240, -330, -196, 318, shade(col, .25), sh=0, edge=0, sd=3); [line(c, q, 6, MUST) for q in ([(-170, -300), (200, -300), (200, 288), (-170, 288), (-170, -300)],)]; ink(c, t1, 15, -170, 62, MUST); ink(c, t2, 15, -90, 72, MUST); bib(c, 20, 15, 50, 150, 0, pins=False, col=MUST) if False else disc(c, 15, 50, 70, MUST, 20, sh=0, edge=0); ink(c, by, 15, 236, 38, CREAM)
+        with At(c, x, y, s * min(1.08, k), rot): slab(c, -226, -316, 246, 330, shade(WHITE, .08), sh=1.6, sd=1); [line(c, [(238, -300 + 24 * i), (238, -290 + 24 * i)], 6, STONE3, .5) for i in range(26)]; slab(c, -240, -330, 228, 318, col, sh=.6, sd=2); slab(c, -240, -330, -196, 318, shade(col, .25), sh=0, edge=0, sd=3); [line(c, q, 6, MUST) for q in ([(-170, -300), (200, -300), (200, 288), (-170, 288), (-170, -300)],)]; ink(c, t1, 15, -170, 62, MUST); ink(c, t2, 15, -90, min(72, 72 * 330 / width(t2, 72)), MUST); bib(c, 20, 15, 50, 150, 0, pins=False, col=MUST) if False else disc(c, 15, 50, 70, MUST, 20, sh=0, edge=0); ink(c, by, 15, 236, 38, CREAM)
 def news(c, x, y, s, head, sub='', name='THE WASHINGTON TIMES', date='SEPT. 4, 1904', rot=0, k=1.0):
     if k > .02:
         with At(c, x, y, s * min(1.06, k), rot):
@@ -192,7 +195,7 @@ def yards(c, t):
     """The slaughterhouses of Chicago, from the outside only."""
     sheet(c, rgb('BDB3A0')); ridge(c, 260, rgb('A89C88'), 30, 700, t * .3, sd=2); [(slab(c, a, b, a + w, 760, shade(BRICK, .1 * (i % 3)), sh=1, sd=i), [slab(c, a + 30 + 74 * k, b + 50 + 100 * j, a + 70 + 74 * k, b + 104 + 100 * j, rgb('F0D28A') if (i + j + k) % 4 == 0 else IRON, sh=-.2, edge=0, sd=9) for k in range(int((w - 40) / 74)) for j in range(int((700 - b) / 100))]) for i, (a, b, w) in enumerate(((-40, 330, 420), (360, 240, 380), (1180, 290, 400), (1560, 370, 420)))]
     for i, (a, b) in enumerate(((240, 330), (560, 240), (1390, 290))): slab(c, a - 34, b - 210, a + 34, b + 10, BRICK, sh=.9, sd=i + 30); [disc(c, a + 60 * q + 20 * sin(t + q), b - 230 - 46 * q, 40 + 20 * q, shade(IRON, -.25 - .1 * q), 12, sh=.4) for q in [((t * .5 + k / 4) % 1) * 4 for k in range(4)]]
-    slab(c, 720, 430, 1200, 760, WOOD2, sh=1.2, sd=40); label(c, 'UNION STOCK YARDS', 960, 400, 60, CREAM, NAVY); slab(c, -60, 750, W + 60, H + 60, STONE3, sh=1, sd=41)
+    slab(c, 720, 430, 1200, 760, WOOD2, sh=1.2, sd=40); label(c, 'UNION STOCK YARDS', 960, 345, 60, CREAM, NAVY); slab(c, -60, 750, W + 60, H + 60, STONE3, sh=1, sd=41)
 def course(c, x, y, s, u=0.0, t=0, marks=()):
     """The route on paper: five laps, then a loop with seven hills. u: how much of it is drawn."""
     P = [(-560, 150), (-600, 40), (-560, -80), (-420, -160), (-260, -190), (-80, -250), (110, -220), (270, -260), (430, -190), (560, -90), (590, 40), (520, 160), (380, 210), (230, 250), (60, 220), (-110, 262), (-290, 220), (-430, 230), (-560, 150)]; M = []
@@ -253,5 +256,5 @@ def confetti(c, t, n=46, seed=2, y1=930):
 def carried(c, x, y, s, t, blink=False, mouth='o', speed=9, helpers=True):
     """The winner between his two helpers: his feet do not touch the ground."""
     if helpers: man(c, 'lucas', x - 265 * s / 700, y, s * 1.06, armR=(62, 40), armL=(10, 12), look=(.6, 0), mouth='flat', walk=.5 * sin(t * 5), lean=.03)
-    r = runner(c, 'hicks', x + 10, y - 62 * s / 700, s, t * speed, lean=.02, stride=.72, mouth=mouth, look=(0, -.4), blink=blink, brow=1, armsL=(-1.15, .5), armsR=(1.15, -.5), tilt=.10 * sin(t * 2.5))
+    r = runner(c, 'hicks', x + 10, y - 62 * s / 700, s, t * speed, lean=.02, stride=.72, mouth=mouth, look=(0, -.4), blink=blink, brow=-1, armsL=(1.15, -.5), armsR=(-1.15, .5), tilt=.10 * sin(t * 2.5))
     if helpers: man(c, 'helper', x + 285 * s / 700, y, s * 1.02, armL=(62, 40), armR=(10, 12), look=(-.6, 0), mouth='flat', walk=-.5 * sin(t * 5), lean=-.03)

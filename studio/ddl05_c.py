@@ -1,6 +1,6 @@
 """DL05, part c: numbers 35 and 36, who met a dog."""
 from ddl05_base import *
-def s_tau(c, t, u, d): country(c, t, 430, posts=False); puffs(c, 720, 910, .6, t, 5); runner(c, 'mash', 780, 890, 610, t * 9 + 1.2, mouth='flat'); runner(c, 'tau', 1330, 915, 660, t * 9.3, mouth='smile'); chapter(c, t, '35·36', 'BY WAY OF A DOG')
+def s_tau(c, t, u, d): country(c, t, 430, posts=False); puffs(c, 930, 910, .6, t, 5); runner(c, 'mash', 1010, 890, 600, t * 9 + 1.2, mouth='flat'); runner(c, 'tau', 1500, 915, 650, t * 9.3, mouth='smile'); chapter(c, t, '35·36', 'BY WAY OF A DOG')
 def s_war(c, t, u, d):
     sky(c, 'dusk', t, sun=False); disc(c, 1500, 260, 120, rgb('F3C77A'), 24, sh=.6); ridge(c, 600, rgb('9A5E4C'), 60, 900, 1, sd=1); ridge(c, 700, rgb('7A4A40'), 40, 700, 2, sd=2); slab(c, -60, 800, W + 60, H + 60, rgb('8F6A45'), sh=1, sd=3); [(cut(c, [(a - 120, 800), (a, 610), (a + 120, 800)], CREAM, sh=1, sd=4), cut(c, [(a - 26, 800), (a, 690), (a + 26, 800)], IRON, sh=-.2, edge=0, sd=5)) for a in (1500, 1740)]; x = lerp(250, 1100, u); h = runner(c, 'tau', x, 930, 560, t * 10, num=False, armsR=(1.3, .3)); slab(c, h[0] - 10, h[1] - 60, h[0] + 90, h[1] + 6, CREAM, sh=.8, sd=6); disc(c, h[0] + 40, h[1] - 24, 11, RED, 9, sh=.2)
 def s_show(c, t, u, d):
@@ -12,7 +12,7 @@ def s_names(c, t, u, d):
     for i, (s, x, y, r) in enumerate((('LENTAUW', 330, 200, -.05), ('LETOUW', 1590, 180, .05), ('LEETOUW', 300, 470, .04), ('YAMASANI', 1610, 430, -.04), ('YAMASARIA', 360, 760, -.03), ('YAMASINA', 1560, 700, .04))): tag(c, s, x, y, 80, (CREAM, MUST, ROSE)[i % 3], NAVY, r, out_back(clamp((k - .22 * i) / .25), 2) if k > .22 * i else 0)
 def s_meet(c, t, u, d):
     country(c, 0, 0, 680, sun=False); slab(c, 1500, 470, 1800, 760, BRICK, sh=1, sd=1); cut(c, [(1470, 480), (1650, 340), (1830, 480)], WOOD2, sh=1, sd=2); slab(c, 1600, 600, 1690, 760, IRON, sh=-.2, sd=3); k = since('tau3', 'dog') + .2; x = lerp(300, 640, clamp(u * 1.3)); runner(c, 'mash', x, 920, 600, t * 8 if k < 0 else 1.3, mouth='smile' if k < 0 else 'gasp', lean=.13 if k < 0 else -.12, stride=1 if k < 0 else .4); (dog(c, lerp(1560, 1230, ease(ramp(k, 0, .4))), 910, 1.15, t * 14, left=True) if k > 0 else None)
-def s_chase(c, t, u, d): country(c, t, 820, 700, posts=False); puffs(c, 380, 920, 1.0, t, 7); dog(c, 620, 910, 1.05, t * 14); runner(c, 'mash', 1180 + 40 * sin(t * 2), 910, 640, t * 13, mouth='gasp', look=(-.8, 0), lean=.22, stride=1.15, sweat=1, brow=1)
+def s_chase(c, t, u, d): country(c, t, 820, 700, posts=False); puffs(c, 380, 920, 1.0, t, 7); dog(c, 620, 910, 1.05, t * 14); runner(c, 'mash', 1180 + 40 * sin(t * 2), 910, 640, t * 13, mouth='gasp', look=(-.8, 0), lean=.22, stride=1.15, sweat=1, brow=-1)
 def s_stubble(c, t, u, d):
     sky(c, 'hot', t); ridge(c, 520, HAY, 24, 900, 1, sd=1)
     for j in range(7): y = 540 + 66 * j; slab(c, -60, y, W + 60, y + 90, shade(HAY, .04 * j), sh=.3, sd=j); [line(c, [(X, y + 26), (X + 6, y - 6 - 3 * j)], 5 + j * .7, HAY2) for i in range(48 - 3 * j) for X in ((i * (42 + 3 * j) + 21 * (j % 2) - t * 60 * (j + 1)) % 2040 - 60,)]
