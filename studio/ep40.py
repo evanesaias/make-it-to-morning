@@ -17,7 +17,7 @@ from follow import night_tag, follow_button
 
 NIGHT = 40
 PLAN = [('hook', .10, .16), ('pet', .10, .10), ('no', .14, .42), ('title', .30, .42), ('calm', .12, .36), ('fast', .12, .14), ('half', .12, .42), ('hoof', .14, .42), ('arm', .14, .55), ('count', .26, 4.55), ('pass', .10, 3.75), ('why', .10, .20), ('ask', .12, 1.15), ('sun', .28, .42), ('likes', .12, .14), ('meas', .14, .42), ('tour', .14, 3.10), ('next', .12, 1.75)]
-L, TOTAL = timeline('ep40', PLAN); TOTAL = round(TOTAL * 30) / 30; SAY['guide'] = SAY['guide2'] = rgb('8FE6C0'); SAY['calf'] = rgb('FF9A5C'); CH = caption_chunks(L); CH = [ch for ch in CH if ch['key'] != 'title']
+L, TOTAL = timeline('ep40', PLAN); TOTAL = round(TOTAL * 30) / 30; SAY['guide'] = SAY['guide2'] = rgb('8FE6C0'); SAY['calf'] = SAY['calf2'] = rgb('FF9A5C'); CH = caption_chunks(L); CH = [ch for ch in CH if ch['key'] != 'title']
 hook, pet, no, title, calm, fast, half, hoof, arm, count, pass_, why, ask, sun, likes, meas, tour, next_ = [L[k] for k, _, _ in PLAN]
 M0, M1 = 1301, 1777      # 9:41 PM, 5:37 AM: the middle of June
 CLOCK = clock([(0, 1301), (no.t1, 1302), (title.t0, 1302.9), (calm.t0 - .1001, 1303), (calm.t0 - .10, 1310), (calm.t1, 1311.9), (fast.t0 - .1001, 1312), (fast.t0 - .10, 1324), (half.t1, 1325.9), (hoof.t0 - .1001, 1326), (hoof.t0 - .10, 1342), (hoof.t1, 1344.9), (arm.t0 - .1001, 1345), (arm.t0 - .10, 1378), (arm.t1, 1381.9), (count.t0 - .2001, 1382), (count.t0 - .20, 1632), (pass_.t0, 1633.5), (why.t0, 1636), (ask.t1, 1638.9), (sun.t0 - .2001, 1639), (sun.t0 - .20, 1777), (sun.t1, 1779), (likes.t0, 1781), (meas.t1, 1782.9), (tour.t0 - .1001, 1783), (tour.t0 - .10, 1790), (tour.t1 + 2.2, 1794), (next_.t0, 1797), (TOTAL, 1799)])
@@ -47,7 +47,7 @@ def s_ring(c, t, u, d):
     """Exactly."""
     q = on(hook, 3) - .02; k = ease(ramp(u, q, q + .34)); z = lerp(1.0, .93, ease(u / d)); rot = .05 * u
     with cam(c, z, 540, 800, rot=rot):
-        put40(c, once40('top', 1700, 1700, _top40, False), -310, -60); c.rectangle(-400, 1600, 2000, 600); fillc(c, '1A3146'); glow(c, 540, 800, 560, rgb('FFB04A'), .30); [soft(c, 540 + 420 * math.cos(a), 800 + 420 * math.sin(a), 70, 70, (0, .02, .06), .25) for a in [i * 6.283 / 26 for i in range(26)]]
+        c.rectangle(-500, -500, 2200, 1000); fillc(c, '1A3146'); put40(c, once40('top', 1700, 1700, _top40, False), -310, -60); c.rectangle(-400, 1600, 2000, 600); fillc(c, '1A3146'); glow(c, 540, 800, 560, rgb('FFB04A'), .30); [soft(c, 540 + 420 * math.cos(a), 800 + 420 * math.sin(a), 70, 70, (0, .02, .06), .25) for a in [i * 6.283 / 26 for i in range(26)]]
         for i in range(43):
             inn = i < 25; a = (i * 6.283 / 25 + .125) if inn else ((i - 25) * 6.283 / 18 + .30); r = 418 if inn else 548 + 12 * math.sin(i * 2.1)
             if inn and i == 7: btop40(c, 540 + (r - 34) * math.cos(a), 800 + (r - 34) * math.sin(a), 84, a + math.pi, .85, calf=True, sway=.10 * math.sin(t * 4))
@@ -76,7 +76,7 @@ def s_no(c, t, u, d):
     """She has been asked before."""
     q = on(no, 0); sh = 26 * math.sin((u - q) * 9.5) * math.exp(-(u - q) * 2.2) if u > q else 0
     with cam(c, lerp(1.0, 1.06, ease(u / d)), 540, 820):
-        meadow40(c, t, 'dusk', dx=160, dy=-120); spr40(c, 'front', 60, 1560, 700, .46, 1); spr40(c, 'front', 1030, 1530, 700, .46, 7); bface40(c, 540 + sh, 830, 212, t, guide=True, talk=tk(no, t), look=(-.05, .30), lid=.52, lit=.90, blink=blink_(u, q + .42), tilt=sh * .0012)
+        meadow40(c, t, 'dusk', dx=160, dy=-120); spr40(c, 'front', 60, 1560, 700, .46, 1); spr40(c, 'front', 1030, 1530, 700, .46, 7); bface40(c, 540 + sh, 864, 212, t, guide=True, talk=tk(no, t), look=(-.05, .30), lid=.52, lit=.90, blink=blink_(u, q + .42), tilt=sh * .0012)
     vignette(c, .36)
 def s_title(c, t, u, d):
     """What he sees, when he looks up."""
@@ -359,7 +359,7 @@ def s_pics(c, t, u, d):
     """Forty-three new pictures."""
     Q = [0, .46, .92, 1.40]; i = sum(u >= a for a in Q) - 1; v = u - Q[i]; sl = ease(ramp(v, 0, .16)) if i else 1.0; n = ('1', '17', '42', '43')[i]; SUNNY[0] = 1.0
     with cam(c, lerp(1.0, 1.04, ease(u / d)), 540, 880):
-        meadow40(c, t, 'day', dx=-120, dy=-220); wash(c, (.10, .22, .16), .30); phonepic40(c, 540, 905, .84, snap40(i, t), .012 * math.sin(t * 2), n, sl if sl < 1 else 0, snap40(i - 1, t) if i and sl < 1 else None)
+        meadow40(c, t, 'day', dx=-120, dy=-186); wash(c, (.10, .22, .16), .30); phonepic40(c, 540, 905, .84, snap40(i, t), .012 * math.sin(t * 2), n, sl if sl < 1 else 0, snap40(i - 1, t) if i and sl < 1 else None)
         for k_ in (-1, 1): line(c, [(540 + k_ * 540, 2020), (540 + k_ * 300, 1390)], 168, INK); line(c, [(540 + k_ * 540, 2020), (540 + k_ * 300, 1390)], 128, TEAL); c.save(); c.translate(540 + k_ * 286, 1326); c.rotate(-k_ * .35); rr(c, -86, 34, 172, 58, 24); fill_stroke(c, PAPER, 15); oval(c, 0, -26, 86, 80); fill_stroke(c, EMBER, 17); c.restore(); oval(c, 540 + k_ * 232, 1258, 39, 62, k_ * .5); fill_stroke(c, EMBER, 15)
         for j, (dx, L_) in enumerate(((-130, 80), (40, 120), (160, 60))): y0 = 1372; ll = L_ + 40 * ((t * .5 + j * .3) % 1); line(c, [(540 + dx, y0), (540 + dx, y0 + ll)], 13, rgb('CFEFFF'), .85); oval(c, 540 + dx, y0 + ll, 11, 15); fillc(c, 'E8F8FF', .9)
     vignette(c, .22, (.05, .12, .10)); SUNNY[0] = 0.0

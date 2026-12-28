@@ -3,9 +3,9 @@ from sound_put import choir7
 from sound_band import bassdrum
 import ep40 as E
 # A tour with a tune: the clarinet asks and always goes up, the tuba says no and always goes down two notes. When the tails go up, thirteen questions stand in one chord. At 3:12 AM the tune is gone, one hears only grass, a zipper and a nose. The light walks through with its six notes, and after "He asked." the tuba says yes for the first and only time. In the morning everybody plays.
-for w in ('guide', 'guide2', 'calf'): ROOM[w] = (.5, .09, 4500, .05)
-EFFECT['guide'] = EFFECT['guide2'] = lambda x: x + .30 * filt(x, 3000, 'high') - .12 * filt(x, 150); EFFECT['calf'] = lambda x: x - .25 * filt(x, 260)
-GAIN['guide'] = 1.03; GAIN['guide2'] = 1.0; GAIN['calf'] = 1.02
+for w in ('guide', 'guide2', 'calf', 'calf2'): ROOM[w] = (.5, .09, 4500, .05)
+EFFECT['guide'] = EFFECT['guide2'] = lambda x: x + .30 * filt(x, 3000, 'high') - .12 * filt(x, 150); EFFECT['calf'] = EFFECT['calf2'] = lambda x: x - .25 * filt(x, 260)
+GAIN['guide'] = 1.03; GAIN['guide2'] = 1.0; GAIN['calf'] = GAIN['calf2'] = 1.02
 K = Kit(E); X, M, B, at, L, song, chord = K.X, K.M, K.B, K.at, E.L, K.song, K.chord; TOT = K.TOT; clamp, lerp, ramp = E.clamp, E.lerp, E.ramp
 hook, pet, no, title, calm, fast, half, hoof, arm, count, pass_, why, ask, sun, likes, meas, tour, next_ = [L[k] for k, _, _ in E.PLAN]; we = lambda l, i: l.words[i][2]
 e = .205; BAR = 8 * e
@@ -18,7 +18,7 @@ def walk(a, b, rate, g, pan=0.0, seed=1, size=1.0): [X.add(hoof40(seed + i, size
 a, b = at['s_look']; X.add(grunt40(.5, 66), a + .02, .16, -.3); walk(a + .10, b, 2.6, .10, .4, 3); X.add(bigair39(True, 1.2, 3), a + .55, .06, .5); M.add(p40(tuba(m2(41), .5)), a, .16, -.1); [M.add(pizz(k, .5, i), a + .42 * (i + 1), .10, .2) for i, k in enumerate((57, 60, 65))]
 a, b = at['s_ring']; q = hook.at(3) - .02; X.add(tape_zip(.36), q, .10, .1); X.add(ding(m2(84)), q + .14, .06, .2); chord([53, 57, 60], a, b - a, -33, 3, .7, att=.08, rel=.2)
 a, b = at['s_wild']; [X.add(click(1500 - 200 * i), a + .03 + .07 * i, .08, 0) for i in range(2)]; [X.add(filt(smear(.16, i), 1700), a + .18 + .17 * i, .05, 0) for i in range(5)]; q = hook.at(8) + .14; X.add(gulps(1), q + .05, .10, 0); M.add(p40(clar(m2(72), .30)), q, .06, .1)
-a, b = at['s_pet']; M.add(shimmer([m2(k) for k in (84, 88, 91, 96)], .05, 1.2), a, .055, .1); X.add(wag40 := swipe40(.10), a + .3, .02, .3)
+a, b = at['s_pet']; M.add(shimmer([m2(k) for k in (84, 88, 91, 96)], .05, 1.2), a, .030, .1)
 a, b = at['s_no']; q = no.t0; Mix.add(M, no40(), we(no, 0) + .01, .26); X.add(jingle(.22, 4), we(no, 0) + .06, .035, .1)
 # ---- can you make it to morning ----
 a, b = at['s_title']; M.add(bassdrum(1.2, 1.3, 3), a + .10, .34); chord([41, 48, 53, 56, 60], a + .10, b - a - .15, -29.5, 11, .9, att=.05, rel=.5); [X.add(woodblock(900 + 70 * (i * 5 % 9), .10), a + .02 + .012 * n_ + .05, .035, -.7 + .16 * (i % 9)) for i, n_ in enumerate(range(0, 34, 2))]; X.add(grunt40(.5, 60, 5), a + 1.25, .09, .5)
@@ -70,6 +70,6 @@ a, b = at['s_goodh']; t = we(meas, 4) + .04; Mix.add(M, yes40(), t - .30, .15); 
 a, b = at['s_tour']; q = we(tour, 8) - .02; song(tour40(4, 9, e, 'harp', .8), a + .02, tour.at(8) - .03, -29.3, cut=True); birds(a, tour.at(8), .045, 23); X.add(shutter(), at['s_tour'][0] + (tour.at(8) - .05 - a) + .55, .22, -.2); X.add(gulps(1), q + .14, .06, -.2)
 a, b = at['s_pics']; Q = [0, .46, .92, 1.40]; [X.add(swipe40(.16), a + x_, .07, .1) for x_ in Q[1:]]; X.add(wipe40 := slurp(.25), a + .02, .04, 0); [X.add(plip(700 + 150 * i), a + .25 + .5 * i, .035, .2 * (-1) ** i) for i in range(4)]; M.add(marimba(m2(60), .8, .4, 1), a + .06, .11, 0); M.add(marimba(m2(64), .8, .4, 2), a + .52, .11, 0); M.add(glass(m2(86), 2.0), a + .98, .08, 0); M.add(glass(m2(93), 2.0), a + 1.12, .07, .2); t = a + 1.44; [M.add(harp(m2(k), 1.7, i), t + .03 * i, .09, -.3 + .1 * i) for i, k in enumerate((53, 60, 65, 69, 72, 77))]; Mix.add(X, unit(herd40('ep40', 'Heh heh heh heh.', 'heh', .72, .10, 5, ('am_onyx', 'bf_emma', 'am_fenrir', 'am_santa'))), t + .10, .10)
 # ---- next group ----
-a, b = at['s_queue']; song(tour40(0, 2, e, 'clar', 1.0), a + .02, at['s_him'][0] + .30, -28.0, fade=.10); X.add(moose_grunt(.5, 88, 2), we(next_, 2) + .02, .10, .1); X.add(beak(1.0, 3), we(next_, 0) + .02, .05, .2) if 'beak' in globals() else None; X.add(np.asarray(bleat40 := at_pitch(unit(np.asarray(spoken('ep40', 'meh', 'Mehhh.', 'am_puck', .9))), 1.25)), b - .42, .07, .6)
+a, b = at['s_queue']; song(tour40(0, 2, e, 'clar', 1.0), a + .02, at['s_him'][0] + .30, -28.0, fade=.10); X.add(moose_grunt(.5, 88, 2), we(next_, 2) + .20, .10, .1); X.add(beak(1.0, 3), we(next_, 0) + .02, .05, .2) if 'beak' in globals() else None; X.add(np.asarray(bleat40 := at_pitch(unit(np.asarray(spoken('ep40', 'meh', 'Mehhh.', 'am_puck', .9))), 1.25)), we(next_, 2) + .62, .06, .6)
 a, b = at['s_him']; X.add(gulps(1), a + .44, .09, -.2); [X.add(shutter(), a + t_, .13, .2 + .15 * i) for i, t_ in enumerate((.60, .78, .98))]; Mix.add(M, no40(.18), a + .30, .22); z = TOT - 1.0; X.add(click(1500), z + .62, .13, .1); X.add(pop(620), z + .635, .13, .1); M.add(harp(m2(77), 1.0, 5), z + .635, .09, .1)
-if __name__ == '__main__': K.finish('ep40', {'title': 9.5, 'hook': 11, 'ask': 12, 'no': 11}, ((title, 4, .4), (title, 5, .4)))
+if __name__ == '__main__': K.finish('ep40', {'title': 9.5, 'hook': 11, 'ask': 12, 'no': 11}, ((title, 4, .4), (title, 5, .4), (pet, 2, .3), (next_, 2, .4)))
