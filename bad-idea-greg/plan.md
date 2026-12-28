@@ -15,9 +15,9 @@
 - Every new Short goes to YouTube and Instagram at the same time. This section is newer than any line or task text that names only YouTube. Long videos stay YouTube only.
 - A normal Reel, no Trial Reel, AI info label left off (vidIQ sets it only when the owner asks; the caption says it). Caption: the YouTube description. It costs no credits.
 - A draft of its own with only the Instagram destination (media: the uploadId, `publishAt` on the destination), then publish it. Look at `vidiq_social_post_list` with platform INSTAGRAM first: nothing goes out twice.
-- Only chaos videos (GG117 and later). The pulled ones (GG03 to GG07, GL01) never go there either.
-- On Dec 28, 09:20 UTC these were sent or scheduled, **do not post them again**: GG117 (sent at once, postId 5482c127-1b34-43da-a3e2-91fbdb53c1e6), GG121 (Dec 29, 01:00 UTC, 68dc9cea-902d-4aae-bd39-4fe32422e8ee), GG118 (Jan 2, 01:00 UTC, 9f6be524-1cb7-4f58-8afe-197fb5276372), GG119 (Jan 2, 08:00 UTC, 55036ea7-4238-41a4-a5aa-9d3a7263c798), GG120 (Jan 3, 01:00 UTC, e4be9463-2b41-45a2-a837-348ba829055a).
-- **From GG122 on, whoever finishes a Short schedules it on Instagram too, in the same run.** If a YouTube time moves, move the Reel with it (`vidiq_social_post_draft_update` with `replaceScheduled` true, then publish again).
+- Only the new videos, GG122 and later. Never the pulled ones (GG03 to GG07, GL01) and not GG117 to GG121.
+- Dec 28, 09:19 UTC, Evan: "No scrap those videos wait till the new one is done". So GG118, GG119, GG120 and GG121 were taken off Instagram again (vidIQ holds them as drafts without a time) and **stay off Instagram until he says otherwise**. GG117 was already being published and could not be stopped (postId 5482c127-1b34-43da-a3e2-91fbdb53c1e6). This is about Instagram only, their YouTube times did not change.
+- **From GG122 on, whoever finishes a Short schedules it on Instagram too, in the same run, for its YouTube time.** If a YouTube time moves, move the Reel with it (`vidiq_social_post_draft_update` with `replaceScheduled` true, then publish again).
 - Still to post on Instagram: (none)
 
 ## How a run works
