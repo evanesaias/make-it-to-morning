@@ -214,7 +214,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 82 | Feb 9, 5:00 PM | Bridge that sways too much | todo |
 | 83 | Feb 12, 5:00 PM | Locked in a museum after closing | todo |
-| L8 | Feb 14, 3:00 PM | Alone at a polar research hut: 6 nights | todo |
+| L8 | Feb 14, 3:00 PM | Alone at a polar research hut: 6 nights | building (Dec 28, 13:26 UTC) |
 
 ## Week 9: Feb 15 to Feb 21
 
