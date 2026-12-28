@@ -7,7 +7,7 @@ import re, g3d
 g3d.fast(K)
 from script_gl28 import LINES
 GAP = dict(o1=.15, v1=.35, o2=.35, v2=.20, o3=.45, o4=.35, g1=.12, o5=.30, o6=.35, v3=.30, o7=.15, v4=.18, o8=.25, v5=.20, o9=.35, v6=.45, g2=.40, o10=.30, o11=.18, a1=.65, a2=.55, a3=.40, a4=.35, g3=.35, a5=.30, b1=.12, a6=.25, b2=.45, a7=.10, b3=.12, a8=.30, g4=.25, a9=.35, a10=.30, a11=.45, a12=.65, a13=.30, a14=.30, t1=.45, a15=.55, t2=.30, c1=.75, c2=.40, g5=.45, c3=.35, c4=.35, c5=.45, c6=.55, c7=.35, h1=.55, d1=.45, h2=.40, d2=.25, d3=.55, h3=.75, d4=.40, h4=.15, d5=.40, g6=.20, d6=.30, g7=.75, d7=.45, h5=.45, e1=.85, e2=.35, e3=.40, e4=.55, e5=1.90, kv1=.75, e6=.65, g8=.45, e7=.55, e8=.45, e9=.60, g9=1.10, e10=.70, g10=1.10, f1=.30, f2=.55, f3=.55, p1=.25, f4=.25, p2=.25, f5=.35, p3=.20, f6=.30, f7=.95, f8=.35, f9=.35, g11=.35, f10=.25, f11=.45, k1=1.10, k2=.45, k3=.45, g12=3.20, k4=.90, k5=.65, k6=.60, x1=.55, k7=.30, x2=.20, k8=.40, x3=.30, x4=.30, x5=.30, k9=.45, x6=.70, k10=.55, w1=.65, k11=.70, g13=.55, x7=.55)
-HOLD = dict(k11=.55, x7=1.30, e9=.5, e10=.6, a12=.2, h5=.5, c3=.2, d7=.2, k6=.1, g12=.5, a2=.35, b1=.35, b2=.15, e6=.5, o11=.25, v6=.25, f9=.3, d4=.0)
+HOLD = dict(k11=.55, x7=2.1, e9=.5, e10=.6, a12=.2, h5=.5, c3=.2, d7=.2, k6=.1, g12=.5, a2=.35, b1=.35, b2=.15, e6=.5, o11=.25, v6=.25, f9=.3, d4=.0)
 PLAN = [(k, GAP.get(k, .25), HOLD.get(k, .08)) for k, _, _ in LINES]
 L, TOTAL = timeline('gl28', PLAN, 0); TOTAL = round(TOTAL * 30) / 30
 _c = lambda w: re.sub(r"[^a-z0-9']", '', w.lower())
@@ -22,10 +22,10 @@ def talk(key, t, rest='flat', big='yell', small='open'):
     return rest
 def on(t, w, d=.22): return back(ramp(t, w - .06, w - .06 + d))
 # ---------- light ----------
-IN = dict(sun=(.35, .70, .85), sunc=(.55, .50, .42), ambs=(.60, .58, .60), ambg=(.44, .40, .40), low=rgb('F3E3CC'), high=rgb('E9CFAE'), fogd=0); INB = dict(IN, sun=(.35, .70, -.85)); COOL = dict(sun=(.30, .75, .80), sunc=(.44, .46, .50), ambs=(.62, .66, .74), ambg=(.48, .50, .56), low=rgb('DDE6F2'), high=rgb('BFD0E6'), fogd=0); COOLB = dict(COOL, sun=(.3, .75, -.8))
+IN = dict(sun=(.35, .70, .85), sunc=(.55, .50, .42), ambs=(.60, .58, .60), ambg=(.44, .40, .40), low=rgb('F3E3CC'), high=rgb('E9CFAE'), fogd=0); INB = dict(IN, sun=(.35, .70, -.85)); COOL = dict(sun=(.04, .55, .85), sunc=(.44, .46, .50), ambs=(.62, .66, .74), ambg=(.48, .50, .56), low=rgb('DDE6F2'), high=rgb('BFD0E6'), fogd=0); COOLB = dict(COOL, sun=(.3, .75, -.8))
 OUT = dict(sun=(.45, .85, .60), sunc=(.74, .67, .52), ambs=(.50, .55, .66), fogd=.006); OUTB = dict(OUT, sun=(.45, .8, -.6)); RAY = dict(sun=(.30, .70, .85), sunc=(.42, .36, .30), ambs=(.74, .68, .66), ambg=(.58, .50, .48), fogd=0); SHOW = dict(sun=(.2, .8, .7), sunc=(.42, .34, .46), ambs=(.52, .44, .64), ambg=(.38, .28, .46), low=rgb('3A1F5A'), high=rgb('1A0F34'), fogd=0, lampp=(0, 3.2, 1.0), lampc=(.55, .45, .25), lampr=7.0)
-SPOT = dict(SHOW, sunc=(.16, .13, .20), ambs=(.26, .22, .38), ambg=(.16, .13, .26), lampp=(0, 3.4, .9), lampc=(1.0, .88, .62), lampr=5.5)
-EVE = dict(sun=(.75, .42, .45), sunc=(1.0, .70, .42), ambs=(.52, .48, .60), ambg=(.38, .31, .34), low=rgb('FFD09A'), high=rgb('6F8FD8'), fogd=.004); RAINL = dict(sun=(-.3, .9, .4), sunc=(.16, .20, .32), ambs=(.34, .40, .56), ambg=(.22, .25, .36), low=rgb('5A6A86'), high=rgb('39445E'), fogd=.012); LAB = dict(COOL, ambs=(.70, .74, .80), low=rgb('EEF3FA'), high=rgb('D4DEEC')); INK_ = dict(RAY, low=INK, high=INK)
+SPOT = dict(SHOW, sunc=(.34, .30, .30), ambs=(.42, .37, .50), ambg=(.27, .22, .36), lampp=(0, 3.2, .6), lampc=(.9, .78, .55), lampr=6.5)
+EVE = dict(sun=(.75, .42, .45), sunc=(1.0, .70, .42), ambs=(.52, .48, .60), ambg=(.38, .31, .34), low=rgb('FFD09A'), high=rgb('6F8FD8'), fogd=.004); RAINL = dict(sun=(-.3, .8, .7), sunc=(.26, .29, .38), ambs=(.48, .53, .68), ambg=(.33, .36, .46), low=rgb('5A6A86'), high=rgb('39445E'), fogd=.012); LAB = dict(COOL, sun=(.10, .16, .95), sunc=(.40, .40, .42), ambs=(.74, .76, .80), ambg=(.60, .62, .66), low=rgb('EEF3FA'), high=rgb('D4DEEC')); INK_ = dict(RAY, low=INK, high=INK); HALLL = dict(LAB, sunc=(.02, .02, .03), ambs=(.98, .98, 1.0), ambg=(.80, .82, .86)); TUBL = dict(COOL, sun=(-.55, .45, .75), sunc=(.40, .42, .46))
 def rays(c1, c2, t=0.0, z=-1.6, y=1.5): put('box', T(0, y, z - .1) @ S(24, 16, .05), rgb(c1), .8); [put('cone', T(0, y, z) @ RZ(a + t * .8) @ T(0, 4.6, 0) @ RX(math.pi) @ S(1.25, 9.2, .02), rgb(c2), .8) for a in np.arange(12) * math.pi / 6]
 def shot(eye, to, fov, t, light, a=0.0, **k): x, y = a * math.sin(t * 71), a * math.sin(t * 93 + 1); return cam((eye[0] + x, eye[1] + y, eye[2]), (to[0] + x * .4, to[1] + y * .4, to[2]), fov, t, light, **k)
 def punch(u, a, b, d=.16): return lerp(a, b, back(ramp(u, 0, d)))
@@ -43,14 +43,20 @@ def clockf(M, h): put('cyl20', M @ RX(math.pi / 2) @ S(.82, .06, .82), INK); put
 NINE = 9 + 4 / 60
 # ---------- Gary ----------
 PCT = [(0, 60), (A('g2'), 65), (A('a3', 'drink'), 70), (A('g3'), 72), (A('a8', 'drink'), 75), (A('g4'), 78), (A('a9'), 80), (A('a13'), 82), (A('c1'), 84), (A('g5'), 86), (A('c5'), 88), (A('c6'), 90), (A('c7'), 92), (A('h1'), 93), (A('g6'), 94), (A('d6'), 95), (A('e1'), 96), (A('e4'), 97), (A('g8'), 98), (A('g10'), 99), (A('f2'), 100), (A('f6'), 102), (A('g11'), 104), (A('k1'), 105)]
-def pct(t): return [p for a, p in PCT if a <= t][-1]
+TNOW = [0.0]       # the real time of the frame; a shot may draw people at a fixed t, Gary's size and color must not freeze with them
+R0 = A('g12') - 3.05; R1 = R0 + 2.5       # when he finally can
+def pct(t):
+    if R0 <= t: return int(round(105 * (1 - ease(ramp(t, R0, R1)))))
+    return [p for a, p in PCT if a <= t][-1]
 def gsize(t):
     """How big he is: half his width in the scene. An egg at 60, a beach ball at 94, too much at 104."""
+    t = TNOW[0]
+    if t >= R0: return lerp(.47, .10, ease(ramp(t, R0, R1)))
     q = [(a, p) for a, p in PCT if a <= t]; p1 = q[-1][1]; p0 = q[-2][1] if len(q) > 1 else p1; p = lerp(p0, p1, min(1.15, on(t, q[-1][0] + .06, .35))); return float(np.interp(p, [60, 65, 72, 80, 88, 94, 98, 100, 105], [.11, .125, .15, .20, .25, .31, .37, .41, .47]))
 def gcol(p): return mix(rgb('FFE24A'), rgb('FF8A2A'), clamp((p - 70) / 28)) if p < 99 else mix(rgb('FF8A2A'), rgb('FF4A3A'), clamp((p - 98) / 5))
 def gary(M, t, s=None, mouth='smile', brow=.3, by=0, eye=1.05, look_=(0, 0), arms=None, sweat=False, tear=False, col=None, legs=True, wob=1.0, j=0.0, yaw=0.0):
     """A bladder: a water balloon with a face, a knot on top, white gloves and red boots. Stands on y = 0. s is half his width."""
-    s = s or gsize(t); c = col or gcol(pct(t)); w = .035 * math.sin(t * 7.3) * wob; M = M @ T(j * math.sin(t * 61), 0, 0) @ S(s) @ RY(yaw); lg = .34 if legs else 0; B = M @ T(0, 1.0 + lg, 0) @ RZ(.05 * math.sin(t * 5.1) * wob)
+    s = s or gsize(t); c = col or gcol(pct(TNOW[0])); w = .035 * math.sin(t * 7.3) * wob; M = M @ T(j * math.sin(t * 61), 0, 0) @ S(s) @ RY(yaw); lg = .34 if legs else 0; B = M @ T(0, 1.0 + lg, 0) @ RZ(.05 * math.sin(t * 5.1) * wob)
     put('ball2', B @ S(1.06 + w, 1.0 - w, 1.0 + w), c); put('ball2', B @ T(0, -.10, -.02) @ S(1.075 + w, .92 - w, 1.0 + w), mix(c, rgb('FFFFFF'), .10)); put('cone', B @ T(0, 1.02, 0) @ S(.20, .26, .20), mix(c, INK, .12)); ring(B @ T(0, 1.15, 0) @ RX(math.pi / 2), .13, .08, mix(c, INK, .18), 8); put('ball', B @ T(-.42, .56, .62) @ S(.16, .11, .10), WHITE, .5)
     a, b = C.HAIR, C.SKIN; C.HAIR, C.SKIN = rgb('6A3A12'), c; bl = 0.0 if (t % 2.7) < .09 and .4 < eye < 1.2 else eye; q = (round(brow, 1), int(round(by / 4) * 4), round(bl, 1), round(look_[0], 1), round(look_[1], 1), mouth, sweat, False, tear); K.pic(('gary', c) + q, lambda x: face_you(x, *q), B @ T(0, -.04, .02) @ S(1.09 + w, 1.0 - w, 1.03 + w), face=True); C.HAIR, C.SKIN = a, b
     if legs: [(put('cyl', M @ along((x * .36, .55, 0), (x * .40, .16, .05), .09), INK), put('soft', M @ T(x * .40, .11, .16) @ S(.36, .22, .56), RED)) for x in (1, -1)]
@@ -63,7 +69,7 @@ def carry(M, t, s=None, dy=0.0, **k):
 # ---------- the corner: how full ----------
 _bar = {}
 def gauge(a, t):
-    if t < A('g1') - .15 or t > A('g12') + .2 and t < A('g13') - .2 or t > A('g13', end=True) + .4: return a
+    if t < A('g1') - .15 or t > A('g12') + .25 and t < A('g13') - .2 or t > A('g13', end=True) + .4: return a
     late = t > A('g13') - .3; p = pct(t) if not late else 109; key = p
     if key not in _bar:
         w, h = 440, 132; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h); c = cairo.Context(s); c.set_line_join(cairo.LINE_JOIN_ROUND); R = lambda x, y, q, z, r: (c.new_path(), c.arc(x + r, y + r, r, math.pi, 1.5 * math.pi), c.arc(x + q - r, y + r, r, 1.5 * math.pi, 0), c.arc(x + q - r, y + z - r, r, 0, .5 * math.pi), c.arc(x + r, y + z - r, r, .5 * math.pi, math.pi), c.close_path())
@@ -102,8 +108,8 @@ def bath(t, curtain=1.0, open_=0.0, steam=0):
 TX = 2.05
 def tub(t, k=1.0, wob=0.0):
     """k 1: the curtain is shut, 0: pulled to the back."""
-    put('soft', T(TX, .28, -.30) @ S(1.0, .56, 2.3), WHITE); put('soft', T(TX, .50, -.30) @ S(.82, .14, 2.1), rgb('BFDCEA')); put('cyl', T(TX - .48, 2.12, -.30) @ RX(math.pi / 2) @ S(.018, 2.4, .018), METAL); n = 13; z1 = lerp(-1.25, .86, k)
-    for i in range(n): z = lerp(-1.40, z1, i / (n - 1)); put('soft', T(TX - .50 + .035 * math.sin(i * 2.2 + t * 3 * wob) + .05 * wob * math.sin(t * 9 + i), 1.24, z) @ S(.035, 1.72, (z1 + 1.4) / n * 1.25 + .02), rgb('FF9AB0') if i % 2 else rgb('FFD0DA'))
+    put('soft', T(TX, .28, -.30) @ S(1.0, .56, 2.3), WHITE); put('soft', T(TX, .50, -.30) @ S(.82, .14, 2.1), rgb('BFDCEA')); put('cyl', T(TX - .48, 2.86, -.30) @ RX(math.pi / 2) @ S(.018, 2.4, .018), METAL); n = 13; z1 = lerp(-1.25, .86, k)
+    for i in range(n): z = lerp(-1.40, z1, i / (n - 1)); put('soft', T(TX - .50 + .035 * math.sin(i * 2.2 + t * 3 * wob) + .05 * wob * math.sin(t * 9 + i), 1.66, z) @ S(.035, 2.40, (z1 + 1.4) / n * 1.25 + .02), rgb('FF9AB0') if i % 2 else rgb('FFD0DA'))
 def umb(M, c=RED, k=1.0): """Open umbrella, the grip at the origin.""" ; put('cyl', M @ T(0, .45, 0) @ S(.014, .95, .014), INK); [put('cone', M @ T(0, .92, 0) @ RY(i * math.pi / 4) @ S(.56 * k, .28, .56 * k), mix(c, WHITE, .0)) for i in (0,)]; put('ball', M @ T(0, 1.08, 0) @ S(.02), INK)
 # ---------- the goat ----------
 def goat(M, t=0.0, walk=None, mouth=0.0, eye=1.0, key=True, bangs=False, shiny=False, yaw=0.0, nod=0.0, bouquet=False, up=0.0):

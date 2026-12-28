@@ -6,7 +6,10 @@ from gl28_a import SA
 SHOTS_ = list(SA)
 for _m in ('gl28_b', 'gl28_c'):
     if _u.find_spec(_m): SHOTS_ += __import__(_m).SA_
-SHOTS_ = sorted(SHOTS_, key=lambda q: q[0]); play(SHOTS_, TOTAL)
+def clock(f):
+    def g(t, u, d): TNOW[0] = t; return f(t, u, d)
+    g.__name__ = f.__name__; return g
+SHOTS_ = [(a, clock(f)) for a, f in sorted(SHOTS_, key=lambda q: q[0])]; play(SHOTS_, TOTAL)
 CHAPTERS = [('One minute!', 0), ('Customers only', A('a1') - .3), ('Happy Water Day', A('c1') - .3), ('The grand prize', A('h1') - .3), ('The quietest place there is', A('e1') - .4), ('Not a toilet', A('f1') - .2), ('Four minutes past nine', A('k1') - .5)]
 if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'names'

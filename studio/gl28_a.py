@@ -76,7 +76,7 @@ def s_twohundred(t, u, d):
     for i in range(44): s = 1 if i % 2 else -1; q = back(ramp(u, .10 + .032 * i, .30 + .032 * i)); q > .02 and wc(T(s * 4.75, 1.2 + r.uniform(0, 5.2), 1 - i * .85) @ RY(-s * .9), 1.9 * q)
     you(T(0, 0, 2.3) @ BACK, t, hands=((.3, .82, .02), (-.3, .82, .02))); gary(T(.62, 0, 2.2) @ BACK, t, s=.2); return shot((0, 2.0, 7.2 + .4 * u), (0, 1.75, -4), 46, t, OUT, hh=.4, reach=14)
 @cut('o11')
-def s_howhard(t, u, d): town(2.0); H_ = you(T(0, 0, 2.3), t, mouth='smile', eye=.62, brow=-.2, hands=((.27, .82, .06), (-.27, 1.12, .3)), nod=-.06); thumb(T(0, 0, 2.3), (-.27, 1.12, .3), side=-1); gary(T(.60, .72, 2.2), t, s=.2, legs=False, mouth='wobble', brow=1.0, eye=1.2, look_=(-.6, .6)); return shot((.15, 1.35, punch(u, 5.0, 4.45)), (.15, 1.15, 2.3), 36, t, OUT, hh=.1)
+def s_howhard(t, u, d): town(2.0); H_ = you(T(0, 0, 2.3), t, mouth='smile', eye=.62, brow=-.2, hands=((.27, .82, .06), (-.27, 1.12, .3)), nod=-.06); thumb(T(0, 0, 2.3), (-.27, 1.12, .3), side=-1); put('cyl', T(.60, .30, 2.2) @ S(.17, .60, .17), RED); put('ball', T(.60, .60, 2.2) @ S(.17, .10, .17), RED); gary(T(.60, .68, 2.2), t, s=.2, mouth='wobble', brow=1.0, eye=1.2, look_=(-.6, .6)); return shot((.15, 1.35, punch(u, 5.0, 4.45)), (.15, 1.15, 2.3), 36, t, OUT, hh=.1)
 # ---- 2. customers only ----
 def porch(t, k=1.0, **h):
     """The neighbor's front door from outside, the dog in it."""
