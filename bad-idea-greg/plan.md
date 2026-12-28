@@ -1,6 +1,7 @@
 # Bad Idea Greg: plan, Dec 27, 2026 to Jul 4, 2027
 
 ## Evan's decisions (newest first)
+- Dec 27, 2026, evening, about GG06 and GG07: "I want more cussing and also make it more funny this is not funny I want it funny in a mild trend jokes." This counts for all videos from now on (he confirmed it): six to nine strong words in a Short, light trend jokes, see "Funnier" in GUIDE.md. A rewrite of both scripts with three times the swearing was not it either: "Different kind of funny". Which kind is being asked in that chat.
 - Dec 27, 2026, 4:02 AM: "Same schedule as make it till morning." So: two Shorts every day at 2:00 AM and 7:00 PM Central (midnight and 5:00 PM Pacific) and one long video every Sunday at 5:00 PM Central through Jan 31, 2027; from Feb 1 to Jul 4 Shorts on Tuesday and Friday at 7:00 PM and the long video on Sunday. 115 Shorts and 27 long videos. To make that possible the scheduled task runs five times a day, as many as Make It To Morning has.
 - Dec 27, 2026, 3:54 AM: "Then start cranking out 6 months worth of videos 1 long one once a week."
 - Dec 27, 2026, 3:52 AM: "Let's post that video and see how it does." GG01 went out at once: https://youtu.be/7h3UI5p-Uz8

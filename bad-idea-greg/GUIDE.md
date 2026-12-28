@@ -20,8 +20,14 @@ Greg is "you": mint bathrobe, white socks, orange slides, reddish-brown curls, b
 Change the way it is told from video to video, not only the subject: a trial, a job interview, a bill that gets longer, a weather report, a nature film, one shot, backwards, a phone call, an instruction leaflet, the other side's view. No fixed first or last sentence. That is what keeps the channel from looking mass-produced, and YouTube does not pay for mass-produced channels.
 
 ## Swearing (Evan wants it)
-Two to four strong words in a video, spoken plainly, where a person would really say them: shit, ass, asshole, hell, damn, goddamn, fucking. In captions and on signs with a star (SH*T). **Never in titles, descriptions, tags, thumbnails or the channel text.** No slurs, nothing sexual, no jokes about what people are (race, religion, body, disability, illness, sex, country). Animals are never hurt; they win. No drugs, no suicide, no weapons used on people, no politics, no real events. Nothing a kid could copy and get hurt by: the bad ideas are absurd, not dangerous stunts.
+**Six to nine strong words in a Short (Evan, Dec 27, 2026: "I want more cussing"; before that it was two to four)**, spoken plainly, where a person would really say them: shit, ass, asshole, hell, damn, goddamn, fucking. In captions and on signs with a star (SH*T). **Never in titles, descriptions, tags, thumbnails or the channel text.** No slurs, nothing sexual, no jokes about what people are (race, religion, body, disability, illness, sex, country). Animals are never hurt; they win. No drugs, no suicide, no weapons used on people, no politics, no real events. Nothing a kid could copy and get hurt by: the bad ideas are absurd, not dangerous stunts.
 For the voice, give each swear word its sound in `SAYS` of the script (see script_gg01.py), or it comes out wrong.
+
+## Funnier (Evan, Dec 27, 2026, about GG06 and GG07: "this is not funny")
+- He wants more cussing, more jokes and light trend jokes, in every video from now on. Dry and polite is not enough: a real laugh every few seconds, not only a clever story.
+- One or two trend words at most, light ones that everybody knows, and mostly in videos that go out within a few weeks. They get old fast, so go easy on them in videos for spring and summer. No real people, no brands, no jokes taken from other creators.
+- He turned down a first rewrite with more swearing as well ("Different kind of funny"). What kind he means is written in plan.md under "Evan's decisions" as soon as he has said it: read it there before writing.
+- Titles, descriptions, tags and thumbnails stay clean.
 
 ## The voice
 Kokoro `am_puck`, speed 1.16. Nobody else on the other channels uses it. One extra voice for a line or two is fine if that character is on screen.
