@@ -65,7 +65,7 @@ def s_call(c, t, u, d):
     q = on(why, 15); k = out_back(ramp(u, q - .10, q + .12), 1.7)
     with cam(c, lerp(1.0, 1.07, ease(u / d)), 540, 860):
         P = cave36(c, t, 'night', -330, 120); hx, hy, r = 560, 780, 170; shine36(c, hx, hy, 720, .50); bust(c, hx, hy, r, t, hands=(None, None), mood='calm', look=(-.8, .5) if u < q else (.4, .2), halo=False, talk=.8 * abs(math.sin(u * 13)) * (u < q - .15), blink=blink_(u, q + .2)); a = (hx + r * .82, hy + r * 1.75); hold(c, hx, hy, r, (hx + r * 1.12, hy + r * .10)); sleeve(c, a, (hx + r * 1.16, hy + r * .46), r, 1); sleeve(c, (hx - r * .82, hy + r * 1.75), (hx - r * 1.05, hy + r * 3.1), r, 1)
-        f = sea36(c, t, 1452, 560, 80, 380, 12, light=(560, 1380)); three(c, t, f, ((190, 92, 1, (1, -.7)), (900, 80, 0, (-1, -.7)), (352, 60, 2, (1, -.8))), lid=.2)
+        f = sea36(c, t, 1452, 560, 80, 380, 12, light=(560, 1380)); three(c, t, f, ((118, 84, 1, (1, -.7)), (900, 80, 0, (-1, -.7)), (264, 54, 2, (1, -.8))), lid=.2)
     pill(c, 'STAY UP THERE', 540, 452, 74, k, INK, SAY['dispatcher']); vignette(c, .40)
 def s_title(c, t, u, d):
     """From outside one sees a small light."""
@@ -154,14 +154,14 @@ def front36(c, t, u, hx, hh, x, y, s, seals, amp=10, lid=.36, **k):
 def s_lean(c, t, u, d):
     """Left."""
     q0, q1 = on(lean, 1), on(lean, 4); a = out_back(ramp(u, q0 - .04, q0 + .26), 1.4); b = out_back(ramp(u, q1 - .04, q1 + .30), 1.5); hx = 540 - 300 * b
-    with cam(c, lerp(1.0, 1.05, ease(u / d)), 540, 960): front36(c, t, u, hx, 318 - 20 * b, 540 - 30 * a, 1012, 500, ((180, 74, 0, (1 if b < .5 else .4, -.6)), (930, 80, 1, (-1, -.6)), (782, 56, 2, (-1, -.7))), 10 + 10 * lm(u, q1 + .2, 4), lean=-.52 * a, hands=((-.26, .03 * a), (.13, -.12 * a)), feet=((-.10, 0), (.14, -.06 * a)), mood='calm' if u < q1 + .1 else 'shock', look=(-1, .7) if u > q1 - .1 else (0, .5), facing=-1)
+    with cam(c, lerp(1.0, 1.05, ease(u / d)), 540, 960): front36(c, t, u, hx, 318 - 20 * b, 540 - 30 * a, 1012, 500, ((112, 74, 0, (1 if b < .5 else .4, -.6)), (930, 80, 1, (-1, -.6)), (262, 56, 2, (1 if b < .5 else .3, -.7))), 10 + 10 * lm(u, q1 + .2, 4), lean=-.52 * a, hands=((-.26, .03 * a), (.13, -.12 * a)), feet=((-.10, 0), (.14, -.06 * a)), mood='calm' if u < q1 + .1 else 'shock', look=(-1, .7) if u > q1 - .1 else (0, .5), facing=-1)
     vignette(c, .40)
 def s_duck(c, t, u, d):
     """Down. It takes the three of them a moment."""
     q0, q1 = on(lean, 7), on(lean, 9); a = ease(ramp(u, q0 - .04, q0 + .22)) - .16 * ease(ramp(u, q1 + .30, q1 + .55)); b = ease(ramp(u, q1 - .02, q1 + .20)); x = 540
     with cam(c, lerp(1.06, 1.12, ease(u / d)), 540, 960):
         P = cave36(c, t, 'night', -470, 150, True); shine36(c, x, 720 + 240 * a, 640, .52); him(c, x, 1012 + 332 * a, 500, t, mood='calm' if a < .3 else 'scared', look=(0, .5) if u < q1 else (.9 * math.sin(u * 7), .5), hands=((-.17, .12), (.17, .12)), feet=((-.10, 0), (.10, 0)), blink=blink_(u, q0 + .42)); knob36(c, 540, 1010, 330, P); f = sea36(c, t, 1360, 540, lerp(318, 70, b), 300, 10 + 24 * lm(u, q1 + .15, 4), light=(x, 1080))
-        for x_, r, kd, dl in ((180, 78, 0, 0), (930, 84, 1, .05), (782, 60, 2, .11)):
+        for x_, r, kd, dl in ((112, 76, 0, 0), (930, 84, 1, .05), (262, 57, 2, .11)):
             v = u - q1 - .06; hang = .26 + dl; top = surf36(x_, t, 1360, 540, 318, 300, 0) + r * .1; sf = f(x_) + r * .1
             if 0 < v < hang + .16: y = lerp(top, sf, ramp(v, hang, hang + .16) ** 2); whole36(c, x_, y, r, t, kd, .10 * (kd - 1) * math.sin(v * 20), look=(0, .7) if v > .1 else (0, -.4), lid=0, open_=.9 if v > .18 else 0)
             else: ring36(c, x_, f(x_) + r * .5, r, .7, t); seal36(c, x_, sf, r, t, kd, look=(0, -.4), lid=.36 if v <= 0 else .5, up=1 - .5 * lm(v, hang + .16, 5) if v > 0 else 1)

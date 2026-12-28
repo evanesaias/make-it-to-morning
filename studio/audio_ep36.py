@@ -75,7 +75,7 @@ a, b = at['s_ranger']; X.add(click(1700), a + .06, .08, -.2); song(tide36(0, 12,
 a, b = at['s_point']; X.add(slide_whistle(420, 1174.7, .68), a + .03, .034, .1); X.add(ding(1174.7), we(sun, 14) + .04, .12, .1); mar(7, we(sun, 14) + .06, .15, True); mar(4, we(sun, 14) + .24, .12, True); mar(7, we(sun, 14) + .42, .13, True); [X.add(footfall(np.random.default_rng(80 + i)), a + .2 + .5 * i, .04, .2) for i in range(2)]
 # ---- home ----
 a, b = at['s_home']; M.add(epiano(m2(62), 2.0), a + .08, .07, -.1); M.add(epiano(m2(69), 2.0), a + .50, .06, .1)
-a, b = at['s_used']; X.add(cut(crash36(1.6), .62, .30), we(end, 3) + .03, .16, -.3); X.add(cut(crash36(1.8, 84), 1.6), we(end, 12) - .02, .09, -.3); song(tide36(0, 18, .150, 0, True, 'uke', 1.1, .9, drip=.6), a + .02, S1('s_used') + .02, -28.5, fade=.15); X.add(wag(6, .11, 12), we(end, 12) + .05, .13, -.7); X.add(urf(228, .22), we(end, 12) + .16, .10, .5)
+a, b = at['s_used']; X.add(cut(crash36(1.6), .40, .22), we(end, 3) + .02, .15, -.3); X.add(cut(crash36(1.8, 84), 1.6), we(end, 12) - .02, .09, -.3); song(tide36(0, 18, .150, 0, True, 'uke', 1.1, .9, drip=.6), a + .02, S1('s_used') + .02, -28.5, fade=.15); X.add(wag(6, .11, 12), we(end, 12) + .05, .13, -.7); X.add(urf(228, .22), we(end, 12) + .16, .10, .5)
 a, b = at['s_loop']; mar(4, a + .06, .13, True); mar(2, a + .24, .12, True); [M.add(marimba(m2(m_), 1.4, .5, 7), a + .42, .12, 0) for m_ in (50, 62)]; X.add(cork(), TOT - .98, .08); X.add(click(1700), TOT - .40, .11); y = crash36(1.4)[::-1]; X.add(cut(y[-int(.62 * SR):], .62, .004), TOT - .62, .22, -.3)
 for q in (X, M, B): q.b[-int(.008 * SR):] *= np.linspace(1, 0, int(.008 * SR))[:, None]
 def dipword(l, i, g=.22):
@@ -83,4 +83,4 @@ def dipword(l, i, g=.22):
     a_, b_ = l.words[i][1] - .06, l.words[i][2] + .05; t_ = np.arange(n) / SR; k = 1 - (1 - g) * np.clip(np.minimum((t_ - a_) / .05, (b_ - t_) / .06) + 0, 0, 1); [q.b.__imul__(k[:, None]) for q in (X, M, B)]
 if __name__ == '__main__':
     clear_words(E, V, M, X, B, more={k: 10.5 for k, _, _ in E.PLAN} | {'title': 9.5, 'hook': 11, 'end': 11, 'moon': 11})
-    shot_levels(E, V, M, X, B); mixdown(E, 'ep36', V, M, X, B)
+    [dipword(l, i, .12) for l, i in ((end, 4), (end, 5))]; shot_levels(E, V, M, X, B); mixdown(E, 'ep36', V, M, X, B)

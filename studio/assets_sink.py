@@ -14,7 +14,7 @@ from assets_seacave import once36 as once37, put36 as put37, smooth36 as smooth3
 
 BODY = rgb('86C3E4')
 P37 = {
- 'night': dict(sky=('02050F', '071327', '10304A'), far='0A2233', far2='07182A', water=('1C5A6A', '0D3346', '061C2C', '030D18'), edge='8FD8D8', lit=.72, star=1.0, ramp=('4A5C7C', '2B3A58', '182440'), grass='15383C'),
+ 'night': dict(sky=('030818', '0A1C38', '1A4766'), far='0C2A3E', far2='081E32', water=('256F7E', '124256', '082436', '04101E'), edge='8FD8D8', lit=.72, star=1.0, ramp=('4A5C7C', '2B3A58', '182440'), grass='15383C'),
  'dawn':  dict(sky=('5C78CC', 'E09CB8', 'FFC28E', 'FFF1CB'), far='A87E9C', far2='7E6A92', water=('FFDCB0', 'D8A2B8', '8E88BC', '5A6498'), edge='FFF8E4', lit=1.0, star=0.0, ramp=('E4C4B4', 'B898A8', '8C7894'), grass='7C9A74'),
 }
 def night37(c, P, w, y1, seed=37, y0=0, n=150):
@@ -132,3 +132,120 @@ def fish37(c, x, y, s, t=0.0, face=1, kind=0, mood=0.0, rot=0.0, lit=.9, arms=Tr
     c.new_path(); c.arc(.33, -.07, .085, 0, 7); fill_stroke(c, (1, 1, 1), .03, ink); c.new_path(); c.arc(.35, -.065, .042, 0, 7); fillc(c, ink); (line(c, [(.24, -.15), (.42, -.12)], .04, ink) if mood < 0 else None); c.new_path(); c.move_to(.40, .10); c.curve_to(.45, .08, .50, .08, .53, .05); c.set_source_rgb(*ink); c.set_line_width(.032); c.stroke(); ([(c.new_path(), c.move_to(.46, .10), c.curve_to(.56, .18 + j * .06, .60, .24 + j * .07, .54, .32 + j * .07), c.set_source_rgb(*ink), c.set_line_width(.026), c.stroke()) for j in (0, 1)] if kind == 1 else None)
     if arms: path(c, ('M', .10, .06), ('C', .02, .12, -.04, .24, .02, .30), ('C', .12, .28, .20, .18, .20, .08), 'Z'); fill_stroke(c, q(B), .035, ink)
     c.restore()
+
+# ---------------- the lake leans on the door ----------------
+def lean37(c, t, push=0.0, him=None):
+    """Under water, next to the car: a door, and everybody who is leaning on it."""
+    lit = .84; ink = mink(lit); q = lambda v: mt(v, lit); c.rectangle(-300, -300, W + 600, H + 600); lgrad(c, 0, 0, 0, H, ((0, '2C8A90'), (.4, '15586A'), (1, '062230'))); c.fill(); R = random.Random(5)
+    for i in range(7): a = -.25 + .12 * i; poly(c, [(200 + 170 * i, -200), (300 + 170 * i, -200), (300 + 170 * i + 900 * a + 160, 2000), (200 + 170 * i + 900 * a, 2000)]); fillc(c, 'BFF4F0', .05)
+    c.save(); c.translate(-7 * push, 0); rr(c, -420, 330, 1010, 1240, 90); fill_stroke(c, mt(BODY, lit), 24, ink); rr(c, -420, 1000, 1010, 60, 10); fillc(c, mix(mt(BODY, lit), INK, .22)); rr(c, -160, 420, 640, 470, 80); c.save(); c.clip(); c.rectangle(-300, 300, 900, 700); lgrad(c, 0, 400, 0, 900, ((0, q('4A5C6E')), (1, q('2C3C4E')))); c.fill(); glow(c, 160, 700, 420, rgb('FFC070'), .30); (him(c) if him else None); poly(c, [(-40, 380), (120, 380), (-140, 920), (-300, 920)]); fillc(c, (1, 1, 1), .12); c.restore(); rr(c, -160, 420, 640, 470, 80); c.set_source_rgb(*ink); c.set_line_width(24); c.stroke(); rr(c, 330, 1090, 190, 54, 24); fill_stroke(c, q('DCE4EC'), 14, ink); c.restore()
+    for i, (x, y, s, kd, rot) in enumerate(((742, 560, 330, 0, -.42), (756, 840, 400, 1, -.32), (720, 1130, 300, 2, -.46))): b = 5 * math.sin(t * 2.2 + i * 1.7); fish37(c, x + b, y, s, t + i, 1, kd, -1 if kd == 1 else 0, rot, .96)
+    [bubble_(c, x + 12 * math.sin(v * 9 + i), 1700 - 1500 * v, 7 + 9 * R.random(), .7) for i in range(13) for v in [(t * .22 + R.random()) % 1] for x in [R.uniform(560, 1060)]]
+def flow37(c, x, y, k, n=4, s=1.0, col='EFFFFF'):
+    """How hard it pushes."""
+    for i in range(n): yy = y + (i - (n - 1) / 2) * 190 * s; z = out_back(clamp(k * 1.6 - .18 * i), 1.5); (c.save(), c.translate(x, yy), c.scale(max(.01, z), max(.01, z)), poly(c, [(110, -30), (0, -30), (0, -66), (-92, 0), (0, 66), (0, 30), (110, 30)]), c.set_line_join(cairo.LINE_JOIN_ROUND), fill_stroke(c, rgb(col), 13), c.restore()) if z > .02 else None
+
+# ---------------- from above, and in the dark ----------------
+def carTop37(c, x, y, s, rot=0.0, lit=.85, lights=1.0, body=BODY):
+    ink = mink(lit); q = lambda v: mt(v, lit); c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    if lights > .02:
+        for k in (-1, 1): poly(c, [(k * .13, -.48), (k * .13 + k * .10 - .22, -1.6), (k * .13 + k * .10 + .22, -1.6)]); g = cairo.LinearGradient(0, -.48, 0, -1.6); g.add_color_stop_rgba(0, 1, .97, .76, .62 * lights); g.add_color_stop_rgba(1, .8, 1, .9, 0); c.set_source(g); c.fill()
+    rr(c, -.21, -.5, .42, 1.0, .10); fill_stroke(c, mt(body, lit), .026, ink); rr(c, -.165, -.24, .33, .16, .04); fill_stroke(c, q('2C3C4E'), .016, ink); rr(c, -.16, .24, .32, .12, .03); fill_stroke(c, q('2C3C4E'), .016, ink); rr(c, -.165, -.07, .33, .30, .03); fill_stroke(c, mix(mt(body, lit), (1, 1, 1), .22), .012, ink); [(rr(c, k * .15 - .035, -.495, .07, .035, .01), fill_stroke(c, mix(q('8E97A4'), rgb('FFF6C8'), lights), .010, ink), rr(c, k * .15 - .035, .462, .07, .03, .01), fill_stroke(c, mix(q('7E2338'), rgb('FF4A4A'), lights), .010, ink)) for k in (-1, 1)]; c.restore()
+def pond37(c, t, k=0.0):
+    """The whole lake, and how small a car is."""
+    P = P37['night']; c.rectangle(-300, -300, W + 600, H + 600); g = cairo.RadialGradient(560, 1220, 80, 560, 1220, 1150); g.add_color_stop_rgb(0, *rgb('1F6472')); g.add_color_stop_rgb(.5, *rgb('0E3B4E')); g.add_color_stop_rgb(1, *rgb('051A2A')); c.set_source(g); c.fill(); R = random.Random(9)
+    for i in range(70): x, y, L_ = R.uniform(-60, W + 60), R.uniform(840, 1960), R.uniform(30, 120); q = .5 + .5 * math.sin(t * R.uniform(.7, 2) + i); line(c, [(x, y), (x + L_, y + 4)], 4, rgb(P['edge']), .16 * q)
+    for i in range(4): v = (t * .32 + i / 4) % 1; oval(c, 560, 1220, 120 + 560 * v, 96 + 430 * v); c.set_source_rgba(*rgb(P['edge']), .42 * (1 - v)); c.set_line_width(9 - 6 * v); c.stroke()
+    carTop37(c, 560, 1220, 330, .42 + .05 * math.sin(t * 1.1), .92)
+def swim37(c, t, x, y, r, P, lev=1.55, dark=0.0, hand=None, hand2=None, look=(0, 0), mood='scared', glow_=1.0, front=True, **k):
+    """Him in the water up to his chest, with nothing but the light of his own head. lev: the water line, in heads below its middle."""
+    b = 7 * math.sin(t * 2.1); y += b; glow(c, x, y, r * 4.2, rgb('9FB4F2'), .34 * glow_); (sleeve(c, (x - r * .82, y + r * 1.75), hand2, r, 1) if hand2 and not front else None); bust(c, x, y, r, t, hands=(None, None), pack=False, mood=mood, look=look, halo=True, **k); w = water37(c, t, y + r * lev, P, 9, a=.93, glint=.6); oval(c, x, y + r * lev + 12, r * 2.0, r * .22); c.set_source_rgba(*rgb('DCEBFF'), .5); c.set_line_width(7); c.stroke(); soft(c, x, y + r * (lev + 1.3), r * 1.6, r * 1.0, rgb('C9D6FF'), .34 * glow_)
+    if hand2 and front: sleeve(c, (x - r * .95, y + r * 1.62), hand2, r, 1)
+    if hand: sleeve(c, (x + r * .95, y + r * 1.62), hand, r, -1)
+    return w
+def ribbon37(c, pts, t, w=20, col=RIB, a=1.0, amp=9, ink=True):
+    """A long red ribbon on the water."""
+    S = smooth37(pts, 9); S = [(x, y + amp * math.sin(i * .42 - t * 3.2) * min(1, i / 8, (len(S) - i) / 8)) for i, (x, y) in enumerate(S)]
+    if ink: line(c, S, w * 1.75, INK, a)
+    line(c, S, w, col, a); line(c, [(x, y - w * .22) for x, y in S], w * .22, mix(col, (1, 1, 1), .5), .7 * a); return S
+
+# ---------------- on its way down ----------------
+def deep37(c, t, y=900, tilt=.55, lights=1.0, x=520, s=620, deck=1.0, dark=0.0, bub=1.0, floor=None):
+    """Under the lake: the car, with its lights on."""
+    c.rectangle(-300, -300, W + 600, H + 600); lgrad(c, 0, 0, 0, H, ((0, mix(rgb('2C8A90'), rgb('0A2A3A'), dark)), (.35, mix(rgb('12495A'), rgb('061A28'), dark)), (1, '020A14'))); c.fill()
+    if floor: path(c, ('M', -300, floor + 30), ('C', 100, floor - 20, 500, floor + 40, 800, floor), ('C', 1000, floor - 20, 1200, floor + 10, 1400, floor + 20), ('L', 1400, 2400), ('L', -300, 2400), 'Z'); lgrad(c, 0, floor, 0, floor + 500, ((0, '2A5A5E'), (1, '0A1E28'))); c.fill()
+    ca, sa = math.cos(tilt), math.sin(tilt); fx, fy = x + ca * s * .46 - sa * s * .05, y + sa * s * .46 + ca * s * .05; beams37(c, fx, fy, tilt + .06, 1250, lights, spread=.19); R = random.Random(6)
+    for i in range(46): X, Y = R.uniform(-40, W + 40), (R.uniform(0, H) + 26 * t * R.uniform(.4, 1)) % H; c.new_path(); c.arc(X, Y, R.uniform(1.5, 4), 0, 7); fillc(c, 'DFFFF0', .34)
+    bx, by = x - ca * s * .47 - sa * s * .05, y - sa * s * .47 + ca * s * .05; glow(c, bx, by, 170, rgb('FF4A3A'), .55 * lights); c.save(); c.translate(x, y); c.rotate(tilt); glow(c, s * .05, -s * .08, s * .5, rgb('FFB454'), .42 * deck); car(c, 0, s * .27, s, lights=lights, cabin=.72 * deck, cover=0, t=t, body=BODY, beam=False, shade=.34); c.restore()
+    if bub > .02: [bubble_(c, x + 60 + 34 * math.sin(v * 8 + i) + 70 * (R.random() - .5), y - 160 - (y + 100) * v, 8 + 20 * R.random(), .85 * bub * (1 - v * .4)) for i in range(16) for v in [(t * .42 + R.random()) % 1]]
+    return fx, fy
+def note37(c, x, y, s, k=0, col=PAPER, a=1.0, ink=True):
+    """A note that has got into a bubble. k: 0 to 2, which one."""
+    c.save(); c.translate(x, y); c.scale(s, s); c.new_path(); c.arc(0, 0, .5, 0, 7); c.set_source_rgba(.75, 1, .98, .20 * a); c.fill_preserve(); c.set_source_rgba(.90, 1, 1, .95 * a); c.set_line_width(.06); c.stroke(); c.new_path(); c.arc(-.24, -.26, .09, 0, 7); fillc(c, (1, 1, 1), a)
+    for w, q in ((.16, INK), (.075, col)): line(c, [(.10, .16), (.10, -.22)], w, q, a); (line(c, [(.10, -.22), (.25, -.10)], w, q, a) if k % 2 else line(c, [(.10, -.22), (.27, -.24), (.27, -.12)], w, q, a))
+    oval(c, 0, .17, .125, .095, -.3); fillc(c, INK, a); oval(c, 0, .17, .085, .060, -.3); fillc(c, col, a); c.restore()
+
+# ---------------- the shore ----------------
+def reeds37(c, t, x0, x1, y, h, P, n=22, seed=3):
+    R = random.Random(seed); col = rgb('2E5A4E') if P['star'] else rgb('7C9A5E')
+    for i in range(n): x = R.uniform(x0, x1); q = h * R.uniform(.6, 1.1); b = (6 + 5 * math.sin(t * 1.4 + x * .02)) * q / 200; c.new_path(); c.move_to(x, y); c.curve_to(x + b * .2, y - q * .4, x + b * .6, y - q * .7, x + b * 1.6, y - q); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgb(*mix(col, INK, .35 * R.random())); c.set_line_width(max(4, h * .035)); c.stroke(); (rr(c, x + b * 1.4 - h * .035, y - q * 1.04, h * .07, h * .22, h * .035), fillc(c, mix(rgb('8A5A3A'), INK, .3 * P['star']))) if i % 3 == 0 else None
+def post37(c, x, y, h, lit=.8, rib=1.0, t=0.0, tail=None):
+    """The post at the boat ramp. rib: the ribbon that somebody has tied around it."""
+    ink = mink(lit); w = h * .17; line(c, [(x, y), (x + h * .02, y - h)], w * 1.35, ink); line(c, [(x, y), (x + h * .02, y - h)], w, mt('9A7658', lit)); oval(c, x + h * .02, y - h, w * .52, w * .20); fill_stroke(c, mt('C79E78', lit), h * .025, ink); [line(c, [(x - w * .2 + w * .2 * i, y - h * (.2 + .18 * i)), (x - w * .16 + w * .2 * i, y - h * (.42 + .16 * i))], h * .014, ink, .5) for i in range(3)]
+    if rib > .02: yy = y - h * .62; line(c, [(x - w * .62, yy + h * .02), (x + w * .66, yy - h * .02)], h * .085, INK); line(c, [(x - w * .60, yy + h * .02), (x + w * .64, yy - h * .02)], h * .052, RIB); bow(c, x + w * .1, yy, h * .36 * rib, t, .4, 1.0)
+def ramp37(c, t, tod='night', hz=700, wl=1180):
+    """The boat ramp: a slab of concrete that goes into the lake at the lower left."""
+    P = P37[tod]
+    def f(c):
+        R = random.Random(12); night37(c, P, 1960, hz + 200, 21, 0, 170); c.translate(400, 200); c.save(); c.translate(-400, 0); shoreline37(c, P, 1960, hz, 5, 78, .6); c.restore(); c.rectangle(-400, hz, 1960, 1500); lgrad(c, 0, hz, 0, hz + 760, [(p, q) for p, q in zip((0, .3, 1), P['water'])]); c.fill(); [line(c, [(x, y), (x + 40 + 160 * v, y)], 2.5 + 5 * v, rgb(P['edge']), .16) for v in [R.random() ** 1.5 for _ in range(50)] for x, y in [(R.uniform(-380, 1500), hz + 16 + 600 * v)]]
+        path(c, ('M', 1560, 860), ('C', 1240, 880, 1060, 930, 900, 1010), ('C', 720, 1100, 480, 1140, 200, 1240), ('C', 0, 1310, -200, 1360, -400, 1400), ('L', -400, 2200), ('L', 1560, 2200), 'Z'); lgrad(c, 0, 880, 0, 1700, ((0, P['grass']), (1, mix(rgb(P['grass']), INK, .45)))); c.fill(); path(c, ('M', 1560, 1010), ('C', 1300, 1040, 1050, 1080, 760, 1150), ('L', -60, 1330), ('L', 60, 2200), ('L', 1560, 2200), 'Z'); lgrad(c, 0, 1010, 0, 1900, ((0, P['ramp'][0]), (.5, P['ramp'][1]), (1, P['ramp'][2]))); c.fill()
+        for i in range(12): u = i / 12; x0, y0 = lerp(1500, 20, u), lerp(1030, 1320, u); line(c, [(x0, y0), (x0 + 330 + 120 * u, y0 + 900)], 7, INK, .16)
+        [line(c, [(x, y), (x + R.uniform(-8, 8), y - R.uniform(16, 40))], 5, mix(rgb(P['grass']), (1, 1, 1), .12)) for x, y in [(R.uniform(700, 1540), R.uniform(900, 1010)) for _ in range(80)]]
+    put37(c, once37(('ramp', tod, hz), 1960, 2360, f), -400, -200); return P
+def barefeet37(c, x, y, s, a=1.0, lift=0.0, col=(.03, .04, .10), edge='FFF3C9'):
+    """Two bare feet and the ends of two legs, dark, with the light behind them (the one with the light, from below)."""
+    for k in (-1, 1):
+        X = x + k * s * .34; Y = y - lift * s * (k > 0); path(c, ('M', X - s * .13, Y - s * 1.5), ('L', X - s * .14, Y - s * .30), ('C', X - s * .20, Y - s * .10, X - s * .24, Y, X - s * .10, Y + s * .02), ('L', X + s * .20, Y + s * .02), ('C', X + s * .32, Y - s * .02, X + s * .22, Y - s * .16, X + s * .13, Y - s * .30), ('L', X + s * .13, Y - s * 1.5), 'Z'); fillc(c, col, a); c.set_line_join(cairo.LINE_JOIN_ROUND); path(c, ('M', X - s * .13, Y - s * 1.5), ('L', X - s * .14, Y - s * .30), ('C', X - s * .20, Y - s * .10, X - s * .24, Y, X - s * .10, Y + s * .02), ('L', X + s * .20, Y + s * .02), ('C', X + s * .32, Y - s * .02, X + s * .22, Y - s * .16, X + s * .13, Y - s * .30), ('L', X + s * .13, Y - s * 1.5)); c.set_source_rgba(*rgb(edge), .9 * a); c.set_line_width(s * .045); c.stroke(); [(c.new_path(), c.arc(X + s * (-.03 + .062 * i), Y + s * .005, s * (.050 - .004 * i), 0, 7), c.set_source_rgba(*col, a), c.fill_preserve(), c.set_source_rgba(*rgb(edge), .8 * a), c.set_line_width(s * .022), c.stroke()) for i in range(5)]
+
+# ---------------- morning ----------------
+def towtruck37(c, x, y, s, t=0.0, lit=1.0):
+    """A tow truck from the side, looking to the right, its arm at the left. Returns the end of the arm."""
+    ink = mink(lit); q = lambda v: mt(v, lit); c.save(); c.translate(x, y); c.scale(s, s); c.set_line_join(cairo.LINE_JOIN_ROUND); lw = .016
+    rr(c, -.46, -.27, .92, .13, .02); fill_stroke(c, q('F0A93C'), lw, ink); path(c, ('M', .10, -.26), ('L', .10, -.56), ('C', .10, -.60, .13, -.62, .17, -.62), ('L', .33, -.62), ('C', .37, -.62, .39, -.60, .41, -.56), ('L', .47, -.40), ('C', .50, -.38, .52, -.36, .52, -.32), ('L', .52, -.14), ('L', .10, -.14), 'Z'); fill_stroke(c, q('F0A93C'), lw, ink); path(c, ('M', .15, -.40), ('L', .15, -.56), ('L', .34, -.56), ('L', .42, -.40), 'Z'); fill_stroke(c, q('CDEBF4'), lw, ink); rr(c, .16, -.67, .16, .05, .02); fill_stroke(c, mix(q('C96A00'), rgb('FFD45A'), .5 + .5 * math.sin(t * 11)), lw * .8, ink)
+    line(c, [(.02, -.26), (-.50, -.66)], .065, ink); line(c, [(.02, -.26), (-.50, -.66)], .038, q('DCE4EC')); line(c, [(-.18, -.26), (-.24, -.46)], .05, ink); line(c, [(-.18, -.26), (-.24, -.46)], .026, q('DCE4EC')); [(c.new_path(), c.arc(wx, -.10, .10, 0, 7), fill_stroke(c, q('2A2C42'), lw, ink), c.new_path(), c.arc(wx, -.10, .045, 0, 7), fill_stroke(c, q('C9D0DE'), lw * .8, ink)) for wx in (-.30, .34)]; text(c, 'TOW', .28, -.21, .085, INK); c.restore(); return x - s * .50, y - s * .66
+def drain37(c, x, y, w, h, t, a=1.0):
+    """Water that runs out of a car."""
+    path(c, ('M', x - w * .5, y), ('C', x - w * .62, y + h * .4, x - w * .7, y + h * .8, x - w * .9, y + h), ('L', x + w * .7, y + h), ('C', x + w * .6, y + h * .7, x + w * .55, y + h * .3, x + w * .5, y), 'Z'); lgrad(c, 0, y, 0, y + h, ((0, 'F2FFFF', .95 * a), (1, '9FD8E4', .55 * a))); c.fill(); R = random.Random(3); [line(c, [(x + dx, y + h * v), (x + dx * 1.1, y + h * min(1, v + .18))], 6, (1, 1, 1), .8 * a) for dx in [R.uniform(-.4, .4) * w for _ in range(9)] for v in [(t * 1.7 + R.random()) % 1]]
+def diver37(c, x, y, r, t=0.0, look=(0, 0), hand=None, hand2=None, blink=0.0, lit=1.0, up=1.0):
+    """The diver of the county, waist up, with her mask pushed up."""
+    ink = mink(lit); q = lambda v: mt(v, lit); lw = r * .115; suit = q('2B3140'); a = ((x - r * .9, y + r * 1.75), (x + r * .9, y + r * 1.75)); (sleeve(c, a[0], hand2, r, 1, suit, q('4A5670')) if hand2 else None)
+    path(c, ('M', x - r * 1.24, y + r * 9), ('C', x - r * 1.28, y + r * 1.9, x - r * 1.06, y + r * 1.16, x, y + r * 1.02), ('C', x + r * 1.06, y + r * 1.16, x + r * 1.28, y + r * 1.9, x + r * 1.24, y + r * 9), 'Z'); fill_stroke(c, suit, lw, ink); [line(c, [(x + k * r * .55, y + r * 1.25), (x + k * r * .62, y + r * 9)], r * .16, q('F0A93C')) for k in (-1, 1)]; rr(c, x - r * .62, y + r * 2.3, r * 1.24, r * .44, r * .08); fill_stroke(c, q('F0A93C'), lw * .7, ink); text(c, 'DIVE TEAM', x, y + r * 2.62, r * .235, INK)
+    c.new_path(); c.arc(x, y, r * 1.10, 0, 7); fill_stroke(c, suit, lw, ink); oval(c, x, y + r * .12, r * .80, r * .84); fill_stroke(c, q('B87A54'), lw * .8, ink); lx, ly = look[0] * r * .12, look[1] * r * .10
+    for k in (-1, 1): px, py = x + k * r * .32 + lx, y + r * .06 + ly; ((oval(c, px, py, r * .10, r * .145), fillc(c, ink), c.new_path(), c.arc(px + r * .035, py - r * .05, r * .036, 0, 7), fillc(c, (1, 1, 1))) if blink < .5 else line(c, [(px - r * .11, py), (px + r * .11, py)], r * .07, ink)); line(c, [(px - r * .14, py - r * .26), (px + r * .14, py - r * .27)], r * .065, q('3A2A28')); oval(c, x + k * r * .50 + lx * .5, y + r * .36, r * .12, r * .075); fillc(c, 'E8735A', .45)
+    c.new_path(); c.arc(x + lx * 1.2, y + r * .42 + ly, r * .20, .15 * math.pi, .85 * math.pi); c.set_source_rgb(*ink); c.set_line_width(r * .075); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke(); my = y - r * .62 * up; rr(c, x - r * .84, my - r * .34, r * 1.68, r * .58, r * .24); fill_stroke(c, q('F0463C'), lw * .8, ink); rr(c, x - r * .66, my - r * .22, r * 1.32, r * .34, r * .15); fill_stroke(c, q('BFEAF4'), lw * .6, ink); line(c, [(x - r * .42, my - r * .12), (x - r * .20, my - r * .12)], r * .06, (1, 1, 1))
+    if hand: sleeve(c, a[1], hand, r, -1, suit, q('4A5670'))
+
+# ---------------- the room ----------------
+def recorder37(c, x, y, s, t=0.0, press=0.0, spin=0.0, lit=.9, lamp_=1.0, tape=True):
+    """A flat cassette recorder with five keys, a speaker and a handle. press: the PLAY key."""
+    ink = mink(lit); q = lambda v: mt(v, lit); c.save(); c.translate(x, y); c.scale(s, s); c.set_line_join(cairo.LINE_JOIN_ROUND); rr(c, -.36, -.68, .72, .20, .08); c.set_source_rgb(*ink); c.set_line_width(.085); c.stroke_preserve(); c.set_source_rgb(*q('C9D0DE')); c.set_line_width(.045); c.stroke()
+    rr(c, -.52, -.54, 1.04, 1.08, .07); fill_stroke(c, q('E8705A'), .024, ink); rr(c, -.47, -.49, .94, .98, .05); fill_stroke(c, q('F4DFC4'), .012, ink); rr(c, -.38, -.42, .76, .44, .03); fill_stroke(c, mix(q('3A3140'), rgb('6A4A2A'), .4 * lamp_), .018, ink)
+    if tape: tape37(c, 0, -.20, .62, 0, t, spin, lit + .08)
+    poly(c, [(-.36, -.40), (-.18, -.40), (-.28, .0), (-.36, .0)]); fillc(c, (1, 1, 1), .16); [(c.new_path(), c.arc(-.33 + .066 * i, .10 + .056 * j, .014, 0, 7), fillc(c, ink)) for i in range(6) for j in range(4)]; c.new_path(); c.arc(.33, .13, .05, 0, 7); fill_stroke(c, q('8E98AA'), .014, ink); c.new_path(); c.arc(.33, .24, .022, 0, 7); fill_stroke(c, mix(q('6A2A2A'), rgb('FF4A3A'), lamp_ * (spin > 0)), .010, ink)
+    for i in range(5): yy = .33 + (.030 * press if i == 2 else 0); rr(c, -.42 + .17 * i, yy, .155, .125, .015); fill_stroke(c, q('2B3140' if i != 2 else 'FFC23D'), .016, ink); (poly(c, [(-.375 + .17 * i, yy + .032), (-.375 + .17 * i, yy + .092), (-.325 + .17 * i, yy + .062)]), fillc(c, INK)) if i == 2 else line(c, [(-.38 + .17 * i, yy + .062), (-.33 + .17 * i, yy + .062)], .014, q('DCE4EC'))
+    c.restore()
+def _room(c):
+    w, h = 1560, 2360; c.translate(240, 220); c.rectangle(-240, -220, w, h); lgrad(c, 0, 0, 900, 1500, ((0, '232A5C'), (.6, '323C78'), (1, '262E62'))); c.fill(); R = random.Random(4); [(c.new_path(), [c.line_to(x + (15 if i % 2 == 0 else 6) * math.cos(-math.pi / 2 + i * math.pi / 5), y + (15 if i % 2 == 0 else 6) * math.sin(-math.pi / 2 + i * math.pi / 5)) for i in range(10)], c.close_path(), fillc(c, '55619E', .55)) for j in range(9) for k in range(10) for x, y in [(-200 + 160 * k + 80 * (j % 2), 290 + 130 * j)]]; c.rectangle(-240, 1560, w, 700); fillc(c, '1A1E48'); c.rectangle(-240, 1530, w, 40); fillc(c, '45508E')
+def room37(c, t, moon=1.0, wx=560, wy=700, wr=290, look=0.0, open_=0.0, blink=0.0, smile=0.0):
+    """A bedroom with a round window, and in the window the moon."""
+    put37(c, once37(('room',), 1560, 2360, _room), -240, -220); ink = mink(.8); c.save(); c.new_path(); c.arc(wx, wy, wr, 0, 7); c.clip(); c.rectangle(wx - 400, wy - 400, 800, 800); lgrad(c, 0, wy - wr, 0, wy + wr, ((0, '0A1440'), (1, '2C4C92'))); c.fill(); R = random.Random(5); [(c.new_path(), c.arc(wx + R.uniform(-wr, wr), wy + R.uniform(-wr, wr), R.uniform(1.5, 4), 0, 7), fillc(c, (1, 1, 1), .8)) for _ in range(26)]; (moon25(c, wx + 30, wy - 10, wr * .52, t, look, 0, open_, (0, .6), blink, 1.0, 0, smile, 1.0) if moon > .02 else None); c.restore()
+    for w_, col in ((58, ink), (32, mt('F4E9DC', .86))): c.new_path(); c.arc(wx, wy, wr + 14, 0, 7); c.set_source_rgb(*col); c.set_line_width(w_); c.stroke()
+    for a, b in (((wx, wy - wr), (wx, wy + wr)), ((wx - wr, wy), (wx + wr, wy))): line(c, [a, b], 28, ink); line(c, [a, b], 12, mt('F4E9DC', .86))
+    if moon > .02: poly(c, [(wx - wr * .7, wy + wr * .8), (wx + wr * .7, wy + wr * .8), (wx + wr * .2, 1960), (wx - wr * 2.0, 1960)]); fillc(c, 'CFDAFF', .10 * moon)
+def stand37(c, x, y, w, lit=.86): ink = mink(lit); q = lambda v: mt(v, lit); rr(c, x - w * .46, y, w * .92, 700, 14); fill_stroke(c, q('A8704E'), 14, ink); rr(c, x - w * .36, y + 90, w * .72, 150, 14); fill_stroke(c, q('C58A62'), 12, ink); c.new_path(); c.arc(x, y + 165, 20, 0, 7); fill_stroke(c, q('FFC23D'), 9, ink); rr(c, x - w * .54, y - 30, w * 1.08, 60, 20); fill_stroke(c, q('C58A62'), 14, ink)
+def washing37(c, t, tapex=560, P=None):
+    """Everything that was in the lake, in the sun: a jacket, one sock, a cap, and a tape."""
+    P = P or P37['dawn']; c.rectangle(-300, -300, W + 600, H + 600); lgrad(c, 0, 0, 0, 1300, ((0, '5FA4DC'), (.6, 'A9D8F0'), (1, 'FFF0D0'))); c.fill(); R = random.Random(3); [([oval(c, x + dx, y + dy, a, b) or fillc(c, (1, 1, 1), .8) for dx, dy, a, b in ((0, 0, 120, 44), (-70, 14, 80, 32), (76, 12, 90, 34), (10, -26, 70, 40))]) for x, y in ((210 + 8 * t, 520), (860 + 6 * t, 640))]; path(c, ('M', -300, 1360), ('C', 200, 1280, 700, 1300, 1400, 1370), ('L', 1400, 2300), ('L', -300, 2300), 'Z'); lgrad(c, 0, 1290, 0, 1900, ((0, '9CCB6E'), (1, '4E8E54'))); c.fill()
+    sw = 8 * math.sin(t * 1.5); f = lambda x: 760 + 46 * math.sin(math.pi * clamp((x + 100) / 1280)) + sw * .3; line(c, [(x, f(x)) for x in range(-100, 1201, 40)], 13, INK); line(c, [(x, f(x)) for x in range(-100, 1201, 40)], 6, PAPER)
+    def peg(x, y): rr(c, x - 9, y - 26, 18, 60, 7); fill_stroke(c, rgb('F0C27A'), 7, INK)
+    a = .05 * math.sin(t * 1.7); c.save(); c.translate(190, f(190)); c.rotate(a); path(c, ('M', -120, 6), ('L', 120, 6), ('L', 196, 210), ('L', 132, 240), ('L', 104, 150), ('L', 104, 420), ('L', -104, 420), ('L', -104, 150), ('L', -132, 240), ('L', -196, 210), 'Z'); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, TEAL, 15, INK); line(c, [(0, 10), (0, 414)], 8, INK, .5); c.restore(); peg(90, f(90)); peg(290, f(290)); c.save(); c.translate(930, f(930)); c.rotate(-a * 1.6); path(c, ('M', -40, 4), ('L', 40, 4), ('L', 40, 150), ('C', 44, 180, 130, 180, 134, 214), ('C', 130, 250, 20, 250, -10, 236), ('C', -40, 220, -42, 180, -40, 150), 'Z'); fill_stroke(c, rgb('F6E9D8'), 13, INK); c.rectangle(-36, 22, 72, 22); fillc(c, EMBER); c.restore(); peg(930, f(930)); return f(tapex)
