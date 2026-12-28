@@ -34,7 +34,7 @@ def bankpage(mood, talk, text, sub, bar, col):
     return d
 RD, GR, YL = rgb('E23B3B'), rgb('2FA65A'), rgb('F0A020')
 def talkn(o, t): return 0 if not (o.t0 <= t <= o.t1 - .06) or not any(a <= t <= b for _, a, b in o.words) else 1 + int(math.sin(t * 31) > 0)
-def back_room(): room(rgb('7FA7A0'), rgb('A8683F'), -2.4); put('soft', T(1.0, .95, -2.0) @ S(.9, 1.9, .6), rgb('E9EDF2')); put('box', T(.70, 1.2, -1.68) @ S(.04, .5, .04), METAL); frame_('scr', lambda c: (c.set_source_rgb(*rgb('BFE0F2')), c.paint(), c.set_source_rgb(*rgb('F28A2E')), c.arc(256, 230, 90, 0, 7), c.fill()), -.55, 1.75, -2.32, .6, .5)
+def back_room(fridge=True): room(rgb('7FA7A0'), rgb('A8683F'), -2.4); fridge and put('soft', T(1.0, .95, -2.0) @ S(.9, 1.9, .6), rgb('E9EDF2')); fridge and put('box', T(.70, 1.2, -1.68) @ S(.04, .5, .04), METAL); frame_('scr', lambda c: (c.set_source_rgb(*rgb('BFE0F2')), c.paint(), c.set_source_rgb(*rgb('F28A2E')), c.arc(256, 230, 90, 0, 7), c.fill()), -.55, 1.75, -2.32, .6, .5)
 def screen(t, u, d, o, mood, text, sub, bar, col, zoom=0.0, hands=0.0, shake=0.0, finger=None):
     """His own view: the laptop fills the picture, his hands on the keys."""
     back_room(); put('soft', T(0, .74, .2) @ S(3.2, .07, 1.7), WOOD); k = talkn(o, t) if o else 0; M = T(shake * math.sin(t * 60), .778 + abs(shake * math.sin(t * 47)), -.10); laptop(M, ('bank', mood, k, text, sub, round(bar, 2), col), bankpage(mood, k, text, sub, bar, col), h=.589)
@@ -94,7 +94,7 @@ def s_noturn(t, u, d):
     kitchen(); k = ease(ramp(u, .25, 1.0)); diane(T(.27, lerp(.78, .96, k), -.44), 1.0, eye=.5, nod=.05, yaw=-.12); sit(1.0, 0, mouth='grit', brow=1.0, by=8, eye=1.1, look_=(.95 * ease(ramp(u, .45, .60)), 0), sweat=True, hands=((.12, .84, .46), (-.12, .84, .46))); return cam((.08, 1.42, 2.05 - .25 * ease(u / d)), (.10, 1.26, -.1), 34, t, KIT, hh=.12)
 def s_over(t, u, d):
     """From behind her: everything on the screen can be read from here."""
-    back_room(); put('soft', T(0, .74, .0) @ S(2.4, .07, .9), WOOD); laptop(T(-.02, .778, -.22) @ S(1.12), ('bank', 'over'), bankpage('smile', 0, 'Biscuit', 'FAVORITE PET', 1.0, GR), h=.589); you(T(-.52, 0, .72) @ RY(math.pi - .1), 1.0, hip=.60, feet=((.12, 0, .40), (-.12, 0, .40)), hands=((.12, .84, .46), (-.12, .84, .46)), lean=.05); diane(T(.44, .66, 1.35) @ RY(math.pi + .15), t, pearls=True); put('soft', T(.44, .62, 1.35) @ S(.46, .06, .42), WOOD); return cam((.06, 1.62, 4.05 - .35 * ease(u / d)), (0, 1.08, 0), 34, t, KIT, hh=.2)
+    back_room(False); put('soft', T(0, .74, .0) @ S(2.4, .07, .9), WOOD); laptop(T(-.02, .778, -.22) @ S(1.12), ('bank', 'over'), bankpage('smile', 0, 'Biscuit', 'FAVORITE PET', 1.0, GR), h=.589); you(T(-.52, 0, .72) @ RY(math.pi - .1), 1.0, hip=.60, feet=((.12, 0, .40), (-.12, 0, .40)), hands=((.12, .84, .46), (-.12, .84, .46)), lean=.05); diane(T(.44, .66, 1.35) @ RY(math.pi + .15), t, pearls=True); put('soft', T(.44, .62, 1.35) @ S(.46, .06, .42), WOOD); return cam((.06, 1.62, 4.05 - .35 * ease(u / d)), (0, 1.08, 0), 34, t, KIT, hh=.2)
 def catface(t, u, d, z, e): kitchen(); diane(T(0, .82, -.52), 1.0, eye=e, nod=.0); return cam((0, 1.38, z - .10 * u), (0, 1.33, -.52), 34, t, KIT, hh=.08)
 def s_sawfeel(t, u, d): return catface(t, u, d, .85, .55)
 def s_sawboat(t, u, d): return catface(t, u, d, .42, lerp(.62, .30, ease(ramp(u, .15, .5))))
