@@ -32,6 +32,9 @@ def wind38(d=1.4, v0=5.0, v1=13.0, seed=3, f=1480.0, thud=.35, rub=.10):
     while t < d - .06:
         m = int(.050 * SR); u = np.arange(m) / SR; k = filt(r.normal(0, 1, m), [1900, 9000], 'band') * np.exp(-u / .0045) * 1.3 + np.sin(2 * np.pi * f * r.uniform(.97, 1.03) * u) * np.exp(-u / .010) * .6 + thud * np.sin(2 * np.pi * 320 * u) * np.exp(-u / .012); j = int(t * SR); q = min(m, n - j); y[j:j + q] += k[:q] * (1 if i % 2 else .72); t += 1 / lerp_(v0, v1, t / d) * r.uniform(.93, 1.07); i += 1
     return n38(y + rub * filt(r.normal(0, 1, n), [600, 3000], 'band') * adsr(d, .05, .10))
+def gurgle38(d=1.6, seed=5, sl=.665, wet=.69):
+    """Water that has nowhere to go (settings from a search: "Gurgling" .57, "Liquid" .15)."""
+    return cavewater(d, seed, 3.69, 264.0, 959.0, .1035, 0.0, 768.6, 2538.5, wet, sl, 1.0)
 def lerp_(a, b, t): return a + (b - a) * t
 def throughwater(x, cut=900.0): return np.stack([filt(x[:, i], cut) * 1.18 + .05 * x[:, i] for i in (0, 1)], 1)
 FLOAT = ((0, 69, 1), (1, 74, 1), (2, 78, 1), (3, 80, 2), (5, 78, 1), (6, 76, 1), (7, 81, 2), (9, 80, 3), (12, 69, 1), (13, 74, 1), (14, 78, 1), (15, 83, 2), (17, 81, 1), (18, 80, 1), (19, 78, 1), (20, 76, 1), (21, 74, 3))      # beat, note, beats: eight bars of three
