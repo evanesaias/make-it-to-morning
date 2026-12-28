@@ -207,7 +207,7 @@ def s_big2(c, t, u, d):
     v = ease(u / d); r = 186; x, y = 540, lerp(930, 1010, ease(ramp(u, .35, .8))); lit = lerp(.80, 1.0, v)
     with cam(c, lerp(1.0, 1.05, v), 540, 900):
         P = white41(c, t, 'night'); glow(c, 760, 330, lerp(500, 1300, v), SUN, .75 * v); glow(c, 760, 330, lerp(260, 640, v), SUN_L, .95 * v); [block41(c, 64 + 150 * i + 60 * (j % 2), 1100 - 104 * j, 148, 104, P, .02 * (-1) ** i, .80) for j in range(3) for i in range(2 - (j > 1))]; bust(c, x, y, r, t, hands=((-.80, 1.55), (.80, 1.55)), mood='shock', look=(.55, -1.0), spark=lerp(.4, 1.5, v)); snowcap41(c, x, y, r)
-        path(c, ('M', -200, 1270), ('C', 160, 1200, 380, 1250, 540, 1240), ('C', 760, 1230, 900, 1200, 1300, 1260), ('L', 1300, 2200), ('L', -200, 2200), 'Z'); lgrad(c, 0, 1200, 0, 1800, ((0, mix(mix(P[2], (1, 1, 1), .10), rgb('FFE2A0'), .55 * v)), (1, P[0]))); c.fill_preserve(); c.set_source_rgb(*mink(.7)); c.set_line_width(14); c.stroke()
+        path(c, ('M', -200, 1270), ('C', 160, 1200, 380, 1250, 540, 1240), ('C', 760, 1230, 900, 1200, 1300, 1260), ('L', 1300, 2200), ('L', -200, 2200), 'Z'); lgrad(c, 0, 1200, 0, 1800, ((0, mix(P[2], (1, 1, 1), .10)), (1, P[0]))); c.fill_preserve(); c.save(); c.clip(); c.set_operator(cairo.OPERATOR_ADD); glow(c, 760, 1180, lerp(420, 980, v), rgb('FFC24A'), .62 * v); c.restore(); path(c, ('M', -200, 1270), ('C', 160, 1200, 380, 1250, 540, 1240), ('C', 760, 1230, 900, 1200, 1300, 1260), ('L', 1300, 2200), ('L', -200, 2200), 'Z'); c.set_source_rgb(*mink(.7)); c.set_line_width(14); c.stroke()
     vignette(c, .22)
 def s_tie(c, t, u, d):
     """On the side of the pole where nobody has walked."""
@@ -257,12 +257,12 @@ def s_eleven(c, t, u, d):
 def s_next(c, t, u, d):
     """The first picture, with the rest of it."""
     SUNNY[0] = 1.0
-    with cam(c, lerp(1.0, 1.05, ease(u / d)), 620, 860): vista41(c, t, 1.0); shadow41(c, 540, FY, lambda c: away29(c, 540, FY, FS, 0, t), 1, 1.25, .5); [(oval(c, 540 + m * 39 * z, 706 + (FY - 706) * 4 / dd + 6, 17 * z, 11 * z), fillc(c, 'A9A2DA', .8)) for i in range(5) for m in ((-1) ** i,) for dd in (4 - .45 - .5 * i,) for z in (4 / dd,)]; back41(c, 540, FY, FS, 0, t, rib=1)
+    with cam(c, lerp(1.0, 1.05, ease(u / d)), 620, 860): vista41(c, t, 1.0); shadow41(c, 540, FY, lambda c: away29(c, 540, FY, FS, 0, t), 1, 1.25, .5); tracks41(c, 540, FY, FS, P41('dawn'), 0, 9); back41(c, 540, FY, FS, 0, t, rib=1)
     SUNNY[0] = 0
 def s_over(c, t, u, d):
     """All the way across."""
     k = ease(u / d)
-    with cam(c, lerp(1.12, 1.0, k), 560, 900): over41(c, t, 1.0, .75 * ramp(u, .7, d) ** 1.3); top29(c, 330, 1530, math.pi, t, 1.55, .1 * math.sin(t * 3)); pole = (740, 1330); line(c, [pole, (900, 1366)], 12, rgb('9C93D2'), .7); c.new_path(); c.arc(*pole, 13, 0, 7); fill_stroke(c, rgb('2B2F5C'), 6); bow(c, *pole, 66, t, .4)
+    with cam(c, lerp(1.12, 1.0, k), 560, 900): over41(c, t, 1.0, .75 * ramp(u, .7, d) ** 1.3); top29(c, 330, 1530, math.pi, t, 1.55, .1 * math.sin(t * 3)); pole = (800, 1540); line(c, [pole, (960, 1576)], 12, rgb('9C93D2'), .7); c.new_path(); c.arc(*pole, 13, 0, 7); fill_stroke(c, rgb('2B2F5C'), 6); bow(c, *pole, 66, t, .4)
 def s_foot(c, t, u, d):
     """Next to it, his own boot looks very big and very careful."""
     q = on(end, 14) - .02; k = ease(ramp(u, q + .16, q + .46)); b = ease(ramp(u, q + 1.02, q + 1.22)); y = lerp(lerp(2150, 1230, k), 1330, b); cr = u - q - .80; e = u - (d - .95); fog = ease(ramp(u, d - .85, d - .02))

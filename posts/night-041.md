@@ -3,8 +3,8 @@
 - Goes out: Tuesday, Jan 12, 2027, 5:00 PM Pacific (2027-01-13 01:00 UTC) on YouTube, TikTok and Instagram
 - Status: see plan.md. Evan has not seen it: on Dec 25 he asked to schedule every video as soon as it is done
 - Length: 72.1 seconds, 1080x1920, 30 fps
-- vidIQ uploadId: 3f44d059-193f-4edd-af21-3876b55a271c (named "Night 41 - The Cabin")
-- File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/03cfbcb0c6dca8ba3dcd96ea6c37042663a0800b/night-041.mp4 (branch outbox-w3, night-041.mp4)
+- vidIQ uploadId: f3e8a9fa-b852-4a96-855b-f577a4091980 (named "Night 41 - The Cabin")
+- File: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/ff27413f7facbe9a24eee218a4cac8dcfe52a60c/night-041.mp4 (branch outbox-w3, night-041.mp4)
 
 ## YouTube
 
