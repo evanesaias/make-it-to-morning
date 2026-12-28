@@ -127,7 +127,7 @@
 | GG126 | Thu, Dec 31, 2:00 AM | The Alley: he freezes and is taken for a statue. Evan's own script | building Dec 28, 09:10 UTC |
 | GG127 | Thu, Dec 31, 7:00 PM | Parents' Night: he freezes and is taken for a statue. Evan's own script | building Dec 28, 09:10 UTC |
 | GG128 | Fri, Jan 1, 2:00 AM | Seat Belt Sign (plane): he freezes and is taken for a statue. Evan's own script | building Dec 28, 09:10 UTC |
-| GL28 | Sun, Jan 3, 5:00 PM | (new long chaos story, not the lemonade one) | todo |
+| GL28 | Sun, Jan 3, 5:00 PM | (new long chaos story, not the lemonade one) | building Dec 28, 10:42 UTC |
 
 ## Shorts, Tuesday and Friday from Feb 2
 | No. | Goes out (Central) | Seed | Status |
