@@ -2,7 +2,7 @@
 import sys,subprocess,importlib,os
 sys.path.insert(0,'/home/claude/studio'); os.chdir('/home/claude/studio')
 ep,names=sys.argv[1],sys.argv[2].split(','); sys.argv=['x']; E=importlib.import_module(ep); import gg_base as GB
-H=round(E.TOTAL/2*30); N=round(E.TOTAL*30)
+H=int(subprocess.run(['ffprobe','-v','error','-select_streams','v','-count_packets','-show_entries','stream=nb_read_packets','-of','csv=p=0',f'out/v/{ep}-1.mp4'],capture_output=True,text=True).stdout.strip().strip(',')); N=round(E.TOTAL*30)     # where the first half really ends: rounding can move it by a frame
 for half,(a0,b0) in enumerate(((0,H),(H,N)),1):
     P=[]
     for i,(a,f) in enumerate(E.SHOTS):

@@ -45,9 +45,9 @@
 | GG06 | Tue, Dec 29, 7:00 PM | The Password: the bank wants a password with a capital, a number and a feeling. The security question is your favorite pet. The cat is standing right behind you | pulled by Evan, private, do not schedule: https://youtu.be/FBZVC386PME |
 | GG07 | Wed, Dec 30, 2:00 AM | You Too: the waiter says enjoy your meal, you say you too. So he sits down. Told as a bill that gets longer | pulled by Evan, private, do not schedule: https://youtu.be/UVTNKpaFR5I |
 | GG08 | Wed, Dec 30, 7:00 PM | His Name: a man at work has known your name for six years and you do not know his. It is too late to ask. You are the best man at his wedding, and there is a speech (GG03 and GG07 also run on politeness, and GG07 has a wedding cake: swap this one with a later seed, or tell it very differently) | todo |
-| GG09 | Mon, Jan 4, 2:00 AM | Unexpected Item: he wants one banana, leans on the self-checkout, and it scans him. Told over the store loudspeaker | building Dec 28, 22:50 UTC |
+| GG09 | Mon, Jan 4, 2:00 AM | Unexpected Item: he wants one banana, leans on the self-checkout, and it scans him. Told over the store loudspeaker | scheduled for Jan 4, 2027, 2:00 AM Central, https://youtu.be/vOmTqQdooHU |
 | GG10 | Thu, Dec 31, 7:00 PM | The Free Trial: you forget to cancel a free trial and a man named Dennis comes with it. Every month there is one more Dennis | todo |
-| GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | building Dec 28, 22:50 UTC |
+| GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | scheduled for Jan 4, 2027, 7:00 PM Central, https://youtu.be/TM9k9aNWsDQ |
 | GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | scheduled for Jan 3, 2027, 2:00 AM Central, https://youtu.be/SUYu-7Sbzrg |
 | GG13 | Sat, Jan 2, 2:00 AM | (The Door was used for GG119.) The Yawn: he yawns once on a bus. It spreads: the bus, the town, the news, a volcano. Told as a disaster report by people who can hardly stay awake | todo |
 | GG14 | Sat, Jan 2, 7:00 PM | The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film | todo |
@@ -110,7 +110,7 @@
 | GG71 | Sun, Jan 31, 2:00 AM | (write a new seed from what did best) | todo |
 | GG72 | Sun, Jan 31, 7:00 PM | (write a new seed from what did best) | todo |
 
-**Times from Dec 28 on: GG121 to GG128 and then GG118, GG119, GG120 have every slot through Sat, Jan 2, 7:00 PM. The rows GG08 to GG14 have lost their dates: give each open seed the next free slot from Mon, Jan 4, 2:00 AM on (both Shorts of Jan 3 are taken by GG12 and GG23), and look at `vidiq_social_post_list` and the rows below before setting a time.**
+**Times from Dec 28 on: GG121 to GG128 and then GG118, GG119, GG120 have every slot through Sat, Jan 2, 7:00 PM. The rows GG08 to GG14 have lost their dates: give each open seed the next free slot from Tue, Jan 5, 2:00 AM on (Jan 3 is taken by GG12 and GG23, Jan 4 by GG09 and GG11). GG08 ends in a speech like GG12, so leave it for later. If Evan has said nothing about GG126 to GG128, their three times (Dec 31, 2:00 AM and 7:00 PM, Jan 1, 2:00 AM) stay empty, and look at `vidiq_social_post_list` and the rows below before setting a time.**
 
 ## Chaos videos for the pulled times (do these first)
 | No. | Goes out (Central) | Seed | Status |
@@ -209,4 +209,4 @@
 | GL27 | Sun, Jul 4, 5:00 PM | The Last Bad Idea: Greg decides to have no ideas for one whole day. Everything in the town that has ever gone wrong turns out to need him. The dog, the cat, the ghost, all the Dennises and the goose come to the door and ask. He has a good idea. It is terrible | todo |
 
 ## Open uploads
-Nothing is open (Dec 28, 2026, 19:50 UTC). All times and tags were read back on the channel and are right.
+Nothing is open (Dec 28, 2026, 23:25 UTC).
