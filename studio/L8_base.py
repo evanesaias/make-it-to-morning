@@ -38,7 +38,7 @@ def knockhand(t, who, d=.14):
     return clamp(v)
 # where the sunflower looks: -1 the window (left), 1 the heater (right). The ribbon ties it to the knob, so this is also the volume
 BED0, BED1 = A('n3g', 13) - .25, A('j10', 17)      # he pushes the bed from the window to the heater, and June fades out
-FD = [(0, .0), (S0('n2l'), .0), (S1('n2l') - .4, -.75), (BED0 + .2, -.80), (BED1 - .3, .92), (S0('n4e') + 1.0, .92), (S1('n4j') + .35, .92), (S1('n4j') + 1.55, -1.0), (S0('j12') + .9, -1.0), (S1('j12') - .25, .92), (S0('n5g') - .05, .92), (S0('n5h') + .6, -.30), (S1('n5h') + 1.35, -1.0), (S0('m1'), -1.0)]
+FD = [(0, .0), (S0('n2l'), .0), (S1('n2l') - .4, -.75), (BED0 + .2, -.80), (BED1 - .3, .92), (S0('n4e') + 1.0, .92), (S1('n4j') + .35, .92), (S1('n4j') + 1.55, -1.0), (S0('j12') + .9, -1.0), (S1('j12') - .25, .92), (S0('n5g') - .05, .92), (S1('n5g') + .30, .30), (A('n5h', 8) - .10, -.55), (S1('n5h') + .90, -1.0), (S0('m1'), -1.0)]
 def fdir8(t):
     for (a, x), (b, y) in zip(FD, FD[1:]):
         if t <= b: return lerp(x, y, ease(ramp(t, a, b)))
@@ -71,7 +71,7 @@ def cam(u, d, a, b): return lerp(a, b, ease(u / d))
 def lin(u, d, a, b): return lerp(a, b, clamp(u / d))
 def bl(t, s=0.0): q = (t + s) % 3.7; return 1.0 if q < .13 else 0.0      # somebody blinks
 def at_(t, a, d=.4): return ease((t - a) / d)
-CH = recut(CH, dict(h3={5: 6}, h5={6: 3}, n1h={5: 3}, n1k={5: 4}, n2b={12: 13}, n2c={36: 34}, j5={18: 16}, n2g={24: 22}, n2i={5: 4}, n3a={10: 8}, j8={6: None}))      # so that every piece can stand alone
+CH = recut(CH, dict(h3={5: 6}, h5={6: 3}, n1h={5: 3}, n1k={5: 4}, n2b={12: 13}, n2c={36: 34}, j5={18: 16}, n2g={24: 22}, n2i={5: 4}, n3a={10: 8}, j8={6: None}, n3c={22: 19}, j10={14: 12}, n4j={20: 18}, n5d={15: 13}, n5e={6: 4}, m8={6: 2}))      # so that every piece can stand alone
 if __name__ == '__main__' and len(sys.argv) < 2:
     for k, *_ in PLAN: o = L[k]; print(f"{k:6s} {o.t0:7.2f} {o.t1:7.2f}  " + ' '.join(f'{i}:{w[0]}' for i, w in enumerate(o.words)))
     print('TOTAL', round(TOTAL, 1), f'{int(TOTAL // 60)}:{int(TOTAL % 60):02d}'); print('cards', {k: round(v, 1) for k, v in CS.items()}); print('knocks', [(round(a, 1), b) for a, b in KNOCKS]); print('bed', round(BED0, 1), round(BED1, 1), 'dance', round(T_DANCE, 1), round(T_DANCE1, 1), 'plug', round(T_PLUG, 1))

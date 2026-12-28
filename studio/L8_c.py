@@ -16,7 +16,7 @@ def c_wow(c, t, u, d):
 def c_hundred(c, t, u, d):
     """Outside a hundred below, in the freezer zero."""
     f = lerp(-40, -100, ease((t - S0('n3b')) / 1.1)); plain8(c, 'night8', 640, t, turn=turn8(t))
-    with light_('night8', .72): [flag8(c, 120 + 150 * i, 760 + 14 * i, 110 + 12 * i, t, .9, seed=i) for i in range(5)]; thermo8(c, 480, 900, 640, f, t)
+    with light_('night8', .72): [flag8(c, 120 + 150 * i, 760 + 14 * i, 110 + 12 * i, t, .9, seed=i) for i in range(5)]; thermo8(c, 480, 800, 600, f, t)
     k = at_(t, A('n3b', 5) - .15, .35)
     if k > .01:
         c.save(); x0 = lerp(W + 200, 1000, k); poly(c, [(x0, -20), (W + 40, -20), (W + 40, H + 20), (x0 - 130, H + 20)]); c.clip()
@@ -50,7 +50,7 @@ def c_flags(c, t, u, d):
     w = lerp(260, 1500, clamp(u / (d - 1.5))); cx = lerp(300, 900, ease(u / (d - 1.2))); go = u < d - 1.5; plain8(c, 'night8', 640, t, dx=-cx * .25, turn=turn8(t), aur=.55)
     c.save(); c.translate(-cx + 300, 0)
     with light_('night8', .66):
-        hut_out(c, 90, 800, 420, 'him', t, win=1, face=-1); [flag8(c, FLX[i] + 260, 850, 230, t, .8, seed=i) for i in range(6)]; thermo8(c, 1760, 880, 420, -98, t)
+        hut_out(c, 90, 800, 420, 'him', t, win=1, face=-1); [flag8(c, FLX[i] + 260, 850, 230, t, .8, seed=i) for i in range(6)]; thermo8(c, 1760, 806, 390, -98, t)
         with light_('night8', .84): (walk8(c, w, 930, 360, t * 9, t, lan=1, hands=((-.20, .18), (.27, .06)), muff=1, frost=.5, mood='calm', look=(1, 0)) if go else red8(c, w, 930, 360, lan=None, hands=((.12, .10), (.24, .02 + .015 * math.sin(t * 20))), muff=1, frost=.6, mood='calm', look=(1, .3)))
     screen(c, w + 100, 860, 420, 'FFB45A', .30); k = popk(u - (d - 1.35), .25)
     if k > .02:
@@ -108,8 +108,8 @@ def c_dance1(c, t, u, d):
     for i in range(7): v = (t * .22 + i / 7) % 1; note8(c, 300 + 1330 * ((i * .37) % 1) + 30 * math.sin(t * 2 + i), 470 - 380 * v if i % 2 else 610 + 380 * v, 60, .9 * math.sin(math.pi * v), .3 * math.sin(t * 2 + i), i % 3 == 0, SUN if i % 2 else rgb('E8506A'))
 def shoe8(c, x, y, s, rot=0.0, who='him', facing=1):
     with At(c, x, y, s, rot, facing):
-        if who == 'him': rr(c, -.13, -1.4, .26, 1.05, .05); fillc(c, INK); rr(c, -.42, -.42, .92, .42, .18); fs(c, EMBER, .075); rr(c, -.42, -.10, .92, .11, .04); fs(c, mix(EMBER, INK, .3), .05)
-        else: rr(c, -.20, -1.6, .30, 1.1, .05); fs(c, DENIM, .06); jboot8(c, 0, 0, 1.0)
+        if who == 'him': rr(c, -.13, -3.4, .26, 3.05, .05); fillc(c, INK); rr(c, -.42, -.42, .92, .42, .18); fs(c, EMBER, .075); rr(c, -.42, -.10, .92, .11, .04); fs(c, mix(EMBER, INK, .3), .05)
+        else: rr(c, -.20, -3.4, .30, 2.9, .05); fs(c, DENIM, .06); jboot8(c, 0, 0, 1.0)
 def c_dance2(c, t, u, d):
     """You lead. She thinks she's leading."""
     a = A('n3f', 2); wr = (t - a) if t > a else 0; tug = .5 * math.sin(math.pi * clamp(wr / 1.3)); w = waltz(t); x = 960 + 330 * w['x']; xj = 960 + 330 * w['x'] + 260 * tug; xh = x + 190 * math.sin(math.pi * clamp((wr - .55) / 1.3)) * (wr > .55)
@@ -151,10 +151,10 @@ def c_seven(c, t, u, d):
 # ---------------- June's gone ----------------
 def card4(c, t, u, d): card8(c, t, u, d, lambda c: (plain8(c, 'night8', 640, t, turn=turn8(t)), snow(c, t, 1.6, .7, .8, (0, 1), .9)), 'snow', 'STILL JUNE')
 def d_gone(c, t, u, d):
-    with Look(c, 1210, 560, lin(u, d, 1.95, 1.85)): himroom(c, t, 1, .52, out=False, clock_=430, mic=False, cal=('JUN', None, 21), sleeper=lambda c: hlie8(c, 0, 0, 56, t, up=.74, mood='sad', look=(-1, -.1), blink=bl(t)))
+    with Look(c, 1210, 560, lin(u, d, 1.95, 1.85)): himroom(c, t, 1, .52, out=False, clock_=430, mic=False, cal=None, sleeper=lambda c: hlie8(c, 0, 0, 56, t, up=.74, mood='sad', look=(-1, -.1), blink=bl(t)))
 def d_wait(c, t, u, d):
     w = t > A('n4b', 6) - .3; lean = at_(t, A('n4b', 6) - .4, .5)
-    with Look(c, 1080, 520, 1.9): himroom(c, t, 1, .50, out=False, showbed=False, mic=False, clock_=441)
+    with Look(c, 1080, 520, 1.9): himroom(c, t, 1, .50, out=False, showbed=False, mic=False, clock_=441, cal=None)
     X, Y, r = lerp(1560, 1500, lean), lerp(480, 560, lean), 180; bust(c, X, Y, r, t, hands=((-.62, 1.35) if not w else (-1.3, 1.9), (1.1, 3.1)), bends=(1, -1), pack=False, mood='calm' if t < A('n4b', 5) else 'sad' if not w else 'shock', look=(-1, 0), tilt=-.30 * lean, talk=.8 * abs(math.sin(t * 13)) if t < Z('n4b', 3) else 0, blink=bl(t, 1.1)); mic8(c, X - .62 * r, Y + 1.35 * r - 46, 120, -.2, (980, 960), 1) if not w else None
 def plug8(c, x, y, s, rot=0.0, cord=None):
     if cord: P = sagline((x - s * .5 * math.cos(rot), y - s * .5 * math.sin(rot)), cord, 40, 24); line(c, P, s * .20, INK); line(c, P, s * .09, rgb('5B6688'))
@@ -181,9 +181,9 @@ def d_storm(c, t, u, d):
 def d_rule(c, t, u, d):
     """How far one can see."""
     c.set_source_rgb(*rgb('9AADC8')); c.paint(); plain8(c, 'white8', 640, t); k = pop(t, A('n4d', 9) - .1); st = t > A('n4d', 12) - .08
-    with light_('white8', .74): [flag8(c, 1040 - 190 * i, 860 - 12 * i, 230 - 16 * i, t, 1.0, a=max(0, 1 - i * .27), seed=i) for i in range(5)]; hut_out(c, 1480, 860, 520, 'him', t, win=1, snow_=1, smoke_=0)
+    with light_('white8', .74): [flag8(c, 1040 - 190 * i, 800 - 12 * i, 230 - 16 * i, t, 1.0, a=max(0, 1 - i * .27), seed=i) for i in range(5)]; hut_out(c, 1480, 800, 520, 'him', t, win=1, snow_=1, smoke_=0)
     snow(c, t, 3.2, .5, 1, (0, 1, 2), 1.0); gust8(c, t, .8, 24); white8(c, .16)
-    if k > .02: line(c, [(560, 926), (lerp(560, 1240, min(1, k)), 926)], 10, INK); [line(c, [(q, 906), (q, 946)], 10, INK) for q in (560, lerp(560, 1240, min(1, k)))]; label8(c, '100 FEET', 900, 800, 66, k * (0 if st else 1), PAPER)
+    if k > .02: line(c, [(560, 848), (lerp(560, 1240, min(1, k)), 848)], 10, INK); [line(c, [(q, 828), (q, 868)], 10, INK) for q in (560, lerp(560, 1240, min(1, k)))]; label8(c, '100 FEET', 900, 480, 84, k * (0 if st else 1), PAPER)
     ks = t - A('n4d', 12) + .08
     if ks > 0:
         from longform import stamp
@@ -191,7 +191,7 @@ def d_rule(c, t, u, d):
 def d_nine(c, t, u, d):
     n = int(clamp((t - A('n4d', 23)) / (S1('n4d') + .25 - A('n4d', 23))) * 9 + .001); fl = .9 + .1 * math.sin(t * 31)
     with Look(c, 1780, 560, 1.5):
-        himroom(c, t, fl, .52, him=(1660, 640), showbed=False, mic=False, dfrost=1, clock_=(t * 1500) % 720, cal=None, wallextra=lambda c: tally8(c, n, 1330, 330, 10, 46, 'FFF1DC'), front=lambda c: red8(c, 1660, FL8 + 10, HS * .94, crouch=.9, feet=((.10, 0), (.20, 0)), hands=((.06, .22), (.18, .22)), lan=1, facing=1, mood='tired', look=(1, -.1), blink=bl(t))) 
+        himroom(c, t, fl, .52, him=(1660, 640), showbed=False, mic=False, dfrost=1, clock_=(t * 1500) % 720, cal=None, wallextra=lambda c: tally8(c, n, 1330, 330, 10, 46, 'FFF1DC'), front=lambda c: red8(c, 1660, FL8 + 10, HS * .94, crouch=.9, feet=((.10, 0), (.20, 0)), hands=((.06, .22), (.18, .22)), lan=1, facing=1, mood='sad' if n < 9 else 'calm', look=(1, -.1), blink=bl(t))) 
     snow(c, t, 2.0, .5, .0, (0,))
 # the way to the mast: flags every 420, he reaches one at every "flag"
 FT = [A('n4e', 6), A('n4e', 8), A('n4e', 10)]
@@ -218,7 +218,7 @@ def d_climb(c, t, u, d):
     """Every wire."""
     k = clamp((t - A('n4f', 3)) / (Z('n4f', 6) - A('n4f', 3))); plain8(c, 'aur8', 1500, t, turn=turn8(t), aur=.9); X = 960; up = clamp((t - S0('n4f')) / 1.2); yo = lerp(260, 0, ease(up)); ph = t * 8 * (up < 1)
     with light_('aur8', .80):
-        c.save(); c.translate(0, yo); mast8(c, X, 2240, 2300, t, .5 + .5 * math.sin(t * 3)); c.restore(); Y = 860; hb = lerp(-300, 320, k) if k > 0 else -60
+        c.save(); c.translate(0, yo); mast8(c, X, 2240, 2130, t, .5 + .5 * math.sin(t * 3)); c.restore(); Y = 860; hb = lerp(-300, 320, k) if k > 0 else -60
         with light_('aur8', .92): lan_ = (X - 210, 700); line(c, [(X - 30, 560), lan_], 7, INK); glow(c, *lan_, 520, rgb('FFB45A'), .55); lantern(c, lan_[0], lan_[1] + 34, 130, 1); red8(c, X + 6, Y + 40 * math.sin(ph) * .2, 560, feet=((-.06, -.02 - .05 * math.sin(ph)), (.07, -.06 + .05 * math.sin(ph))), hands=((-.10, -.06 - .04 * math.sin(ph)), ((X + hb - X) / 560 * .55 if k > 0 else .10, -.30 if k > 0 else -.12 + .04 * math.sin(ph))), mood='calm' if t < A('n4f', 7) - .1 else 'sad', look=(clamp(hb / 300, -1, 1) if k < 1 else 0, -1 if k < 1 else .1), frost=.6)
     if 0 < k < 1: star8(c, X + hb * .55 + 40, Y - 560 * .54 - 180, 30 + 8 * math.sin(t * 20))
     tick8(c, 1420, 300, 86, pop(t, A('n4f', 9) - .05))
@@ -244,12 +244,28 @@ def d_hold(c, t, u, d):
     with light_('white8', .84):
         flag8(c, 1010, 960, 560, t, 1.0, lean=.05 * math.sin(t * 6)); hx = ((.05, .02), (.26, .06)) if h < .5 else ((.24, -.10), (.27, .04)); red8(c, x, 962, 500, feet=((-.12, 0), (.10, 0)) if h > .5 else ((-.09, 0), (.09, 0)), hands=hx, lean=.16 * h + .02 * math.sin(t * 5), frost=1, mood='shock' if go else 'cold', look=(math.sin(u * 3.4), 0) if h < .5 else (.4, 0))
     snow(c, t, 3.4, .5, 1, (0, 1, 2), 1.0); gust8(c, t, .9, 34); white8(c, .10); label8(c, 'STOP', 1480, 330, 110, pop(t, A('n4i', 8) - .06) * (1 if t < A('n4i', 16) else 0), PAPER, rgb('E23B3B'))
-def d_tell(c, t, u, d):
-    """He tells the flag a story, and stops at the best part."""
-    whiteout(c, t); z = lin(u, d, 1.0, 1.10); st = t > A('n4j', 28) - .1; tl = .8 * abs(math.sin(t * 12)) if S0('n4j') + 1.4 < t < A('n4j', 25) else 0
-    with Cam(c, z, 900, 480):
+def d_grip(c, t, u, d):
+    """Two mittens on a stick."""
+    whiteout(c, t); k = [at_(t, A('n4i', 17) + .32 * i, .20) for i in (0, 1)]; sh = 5 * math.sin(t * 31); fl = flick(t)
+    with light_('white8', .90):
+        flag8(c, 960 + sh, 1700, 1560, t, 1.0, lean=.03 * math.sin(t * 6)); glow(c, 1290, 640, 520, rgb('FFB45A'), .55 * fl); curve(c, f'M{975 + sh} 560 C1040 520 1180 520 1290 560', 16, 'E23B3B'); lantern(c, 1290 + sh, 760, 230, 1)
+        for i, (yy, th) in enumerate(((700, 1), (470, -1))):
+            x0 = lerp(420, 930, k[i]) + sh
+            with At(c, x0, yy, 150, .05 * (1 if i else -1)): rr(c, -9, -.52, 8.6, 1.04, .3); fs(c, RED8, .10); rr(c, -.62, -.60, .34, 1.20, .14); fs(c, FURC, .085); rr(c, -.36, -.50, 1.10, 1.0, .42); fs(c, '27356F', .10); oval(c, .10, -.52 * th, .30, .17, .2 * th); fs(c, '27356F', .085)
+    snow(c, t, 3.4, .5, .9, (0, 1, 2), 1.0); gust8(c, t, .8, 26); white8(c, .06)
+def d_tell(c, t, u, d, close=0):
+    """He tells the flag a story."""
+    whiteout(c, t); z = lin(u, d, 1.0, 1.07); st = t > A('n4j', 28) - .1; tl = .8 * abs(math.sin(t * 12)) if S0('n4j') + 1.4 < t < A('n4j', 25) else 0
+    with Cam(c, z * (1.14 if close else 1), 900, 480):
         with light_('white8', .88): flag8(c, 1150, 1240, 1050, t, .9 if not st else .75, lean=.03 * math.sin(t * 5)); rbust8(c, 720, 520, 205, t, hands=((-.6, 3.2), (2.15, 1.7)), bends=(1, 1), frost=1, shiver=.6, mood='shock' if A('n4j', 9) < t < A('n4j', 15) else 'cold' if not st else 'smug', look=(1, -.3), talk=tl, blink=bl(t, .6))
     snow(c, t, 3.2, .5, .9, (0, 1), 1.0); gust8(c, t, .7, 22); white8(c, .06)
+def d_lost(c, t, u, d):
+    """A small red dot in a lot of white, telling."""
+    whiteout(c, t)
+    with Cam(c, lin(u, d, 1.12, .96), 960, 560):
+        with light_('white8', .74): flag8(c, 1012, 690, 210, t, 1.0, lean=.05 * math.sin(t * 6)); w = .5 + .5 * math.sin(t * 6); red8(c, 950, 692, 190, feet=((-.10, 0), (.10, 0)), hands=((-.24, lerp(-.02, -.20, w)), (.27, .04)), lan=None, frost=1, mood='shock', look=(1, 0)); glow(c, 1000, 640, 150, rgb('FFB45A'), .5)
+    snow(c, t, 3.4, .5, 1, (0, 1, 2), 1.0); gust8(c, t, .95, 40); white8(c, .16)
+def d_stop(c, t, u, d): d_tell(c, t, u, d, 1)
 def d_room(c, t, u, d):
     """And nobody is in."""
     v = vol8(t); tk = talk('j11', t); z = path8([(S1('n4j') + .9, 1.05), (S0('j11') + 1.6, 1.12), (S0('j11') + 4.8, 1.75)])(t); q = clamp((z - 1.05) / .7)
@@ -262,7 +278,7 @@ def poster8(c, x, y, s, rot, word='VOLUME!'):
     with At(c, x, y, s, rot): rr(c, -.5, -.62, 1.0, 1.24, .02); fs(c, 'FFFBF0', .022); disc(c, 0, -.12, .27); fs(c, 'FF9A5E', .03); ln(c, [(0, -.12), (.15, -.27)], .05, INK); c.new_path(); c.arc(0, -.12, .38, -.4, 1.1); c.set_line_width(.035); c.set_source_rgb(*rgb('E23B3B')); c.stroke(); poly(c, [(.42, -.36), (.28, -.28), (.42, -.18)]); fillc(c, 'E23B3B'); text(c, word, 0, .48, .20, rgb('E23B3B'), font='Patrick Hand', bold=True)
 def d_june(c, t, u, d):
     tk = talk('j11', t); sad = t > A('j11', 27) - .1; X, Y, r = 900, 440, 190
-    with Look(c, 1000, 450, 1.45): juneroom(c, t, out=False, showbed=False, mic=False, clock_=-1, cal=None, view=lambda c: jview(c, t, bear='sit', boot=True), wallextra=lambda c: [poster8(c, *q) for q in ((720, 190, 210, -.08), (1060, 150, 210, .05), (1450, 210, 220, -.04), (1690, 380, 200, .08))])
+    with Look(c, 1000, 450, 1.45): juneroom(c, t, out=False, showbed=False, mic=False, clock_=-1, cal=None, view=lambda c: jview(c, t, bear='sit', boot=True), wallextra=lambda c: [poster8(c, *q) for q in ((742, 262, 200, -.08), (1180, 262, 200, .05), (1452, 330, 210, -.05), (1690, 420, 200, .08))])
     jbust8(c, X, Y, r, t, hands=((-1.2, 3.0), (.80, 1.5)), bends=(1, 1), mood='cross' if t < A('j11', 21) else 'calm' if not sad else 'sad', talk=tk, look=(.5, .3) if not sad else (.2, .8), blink=bl(t, .3)); mic8(c, X + .80 * r, Y + 1.5 * r - 52, 124, .25, (1300, 1000), 1)
 def flowerwin(c, t, d=0.0, a=1.0):
     """The flower in the window, from outside."""
@@ -283,12 +299,12 @@ def d_window(c, t, u, d):
 def d_in(c, t, u, d):
     """He comes in, the flower turns to him, and she is gone in the middle of a word."""
     o = at_(t, S0('j12') + .15, .25) * (1 - at_(t, S0('j12') + 1.5, .35)); x = path8([(S0('j12') + .2, 2080), (S0('j12') + 1.2, 1960), (S1('j12') - .2, 1640), (S1('j12') + 3, 1620)])(t); tk = talk('j12', t); v = vol8(t); wk = S0('j12') + .3 < t < S1('j12') - .1
-    with Look(c, 1230, 486, 1.02): himroom(c, t, 1, .50, him=HB(x), door=o, dfrost=1, talk=tk * v, mic=False, frost=.4, view=lambda c: hview(c, t, 'white8', snowing=.8), dout=lambda c: (c.set_source_rgb(*rgb('A9B9D0')), c.paint()), clock_=300, cal=('JUL', None, 1), lampsw=.2 * o * math.sin(t * 8), front=lambda c: (red8(c, x, FL8 + 10, HS, facing=-1, feet=((.15 * math.cos(t * 9), -.04 * max(0, math.sin(t * 9))), (-.15 * math.cos(t * 9), -.04 * max(0, -math.sin(t * 9)))) if wk else ((-.09, 0), (.09, 0)), hands=((.20, .18), (-.22, .12)), lan=0, frost=1, mood='cold', look=(-.2, .2)) if t > S0('j12') + .25 else None))
+    with Look(c, 1230, 440, 1.06): himroom(c, t, 1, .50, him=HB(x), door=o, dfrost=1, talk=tk * v, mic=False, frost=.4, view=lambda c: hview(c, t, 'white8', snowing=.8), dout=lambda c: (c.set_source_rgb(*rgb('A9B9D0')), c.paint()), clock_=300, cal=('JUL', None, 1), lampsw=.2 * o * math.sin(t * 8), front=lambda c: (red8(c, x, FL8 + 10, HS, facing=-1, feet=((.15 * math.cos(t * 9), -.04 * max(0, math.sin(t * 9))), (-.15 * math.cos(t * 9), -.04 * max(0, -math.sin(t * 9)))) if wk else ((-.09, 0), (.09, 0)), hands=((.20, .18), (-.22, .12)), lan=0, frost=1, mood='cold', look=(-.2, .2)) if t > S0('j12') + .25 else None))
     if tk * v > .05: waves8(c, 1000, 600, t, tk * v, r=110)
     if o > .05: snow(c, t, 2.4, .5, .8 * o, (0, 1), 1.0); gust8(c, t, .6 * o, 18)
 def d_nothing(c, t, u, d):
     w = at_(t, A('n4l', 3) - .2, .4); n = at_(t, S1('n4l') - .5, 1.6)
-    with Look(c, lerp(1500, 1300, w) - 120 * n, 560, lerp(1.62, 1.42, w) + .30 * n): himroom(c, t, 1, .52, him=(1640, 640), frost=.4, mic=False, clock_=330, cal=('JUL', None, 1), sleeper=None, showbed=True, back=None, front=lambda c: (seat8(c, 'him', 1600, 786, HS * .96, 1, facing_=1) if False else None, sit(c, 1650, FL8 + 20, 330, t, hug=1.0, mood='tired' if w < .5 else 'sad', look=(.6, .3) if w < .5 else (-1, -.2), blink=bl(t)), ln(c, [(1580, 760), (1720, 760)], 1, 'E23B3B', 0)))
-SHOTS_C = [(CS[3], card3), (S0('n3a') - .05, c_worst), (S0('j8') - .15, c_wow), (S0('n3b') - .15, c_hundred), (A('n3b', 9) - .12, c_infreezer), (S0('n3c') - .15, c_dress), (A('n3c', 16) - .10, c_skin), (A('n3c', 23) - .12, c_flags), (S0('n3d') - .15, c_middle), (A('n3d', 13) - .12, c_noon), (A('n3d', 22) - .12, c_dinner), (S0('n3e') - .15, c_song), (T_DANCE + 2 * BEAT8 * 1.0, c_dance1), (T_DANCE + 9 * BEAT8 + .02, c_dance2), (T_DANCE + 18 * BEAT8 + .02, c_dance3), (S0('n3g') - .15, c_ice), (A('n3g', 10) - .12, c_bed), (S0('n3h') - .15, c_knock), (A('n3h', 5) - .15, c_seven), (CS[4], card4), (S0('n4a') - .10, d_gone), (S0('n4b') - .12, d_wait), (S0('n4c') - .12, d_check), (A('n4c', 8) - .12, d_mast), (S0('n4d') - .12, d_storm), (A('n4d', 5) - .12, d_rule), (A('n4d', 22) - .12, d_nine), (S0('n4e') - .12, d_flag), (A('n4e', 11) - .12, d_torch), (S0('n4f') - .12, d_climb), (S0('n4g') - .15, d_her), (S0('n4h') - .15, d_wind), (S0('n4i') - .12, d_hold), (S0('n4j') - .12, d_tell), (S1('n4j') + .30, d_room), (A('j11', 10) - .10, d_knob), (A('j11', 20) - .20, d_june), (S0('n4k') - .15, d_light), (A('n4k', 13) - .12, d_window), (S0('j12') - .12, d_in), (S0('n4l') - .15, d_nothing)]
+    with Look(c, lerp(1500, 1300, w) - 120 * n, 560, lerp(1.62, 1.42, w) + .30 * n): himroom(c, t, 1, .52, him=(1640, 640), frost=.4, mic=False, clock_=330, cal=None, front=lambda c: sit(c, 1650, FL8 + 20, 330, t, hug=1.0, mood='cold' if w < .5 else 'sad', look=(.6, .3) if w < .5 else (-1, -.2), blink=bl(t)))
+SHOTS_C = [(CS[3], card3), (S0('n3a') - .05, c_worst), (S0('j8') - .15, c_wow), (S0('n3b') - .15, c_hundred), (A('n3b', 9) - .12, c_infreezer), (S0('n3c') - .15, c_dress), (A('n3c', 16) - .10, c_skin), (A('n3c', 23) - .12, c_flags), (S0('n3d') - .15, c_middle), (A('n3d', 13) - .12, c_noon), (A('n3d', 22) - .12, c_dinner), (S0('n3e') - .15, c_song), (T_DANCE + 2 * BEAT8 * 1.0, c_dance1), (T_DANCE + 9 * BEAT8 + .02, c_dance2), (T_DANCE + 18 * BEAT8 + .02, c_dance3), (S0('n3g') - .15, c_ice), (A('n3g', 10) - .12, c_bed), (S0('n3h') - .15, c_knock), (A('n3h', 5) - .15, c_seven), (CS[4], card4), (S0('n4a') - .10, d_gone), (S0('n4b') - .12, d_wait), (S0('n4c') - .12, d_check), (A('n4c', 8) - .12, d_mast), (S0('n4d') - .12, d_storm), (A('n4d', 5) - .12, d_rule), (A('n4d', 22) - .12, d_nine), (S0('n4e') - .12, d_flag), (A('n4e', 11) - .12, d_torch), (S0('n4f') - .12, d_climb), (S0('n4g') - .15, d_her), (S0('n4h') - .15, d_wind), (S0('n4i') - .12, d_hold), (A('n4i', 16) - .10, d_grip), (S0('n4j') - .12, d_tell), (A('n4j', 13) - .10, d_lost), (A('n4j', 23) - .12, d_stop), (S1('n4j') + .30, d_room), (A('j11', 10) - .10, d_knob), (A('j11', 20) - .20, d_june), (S0('n4k') - .15, d_light), (A('n4k', 13) - .12, d_window), (S0('j12') - .12, d_in), (S0('n4l') - .15, d_nothing)]
 NOHUD = {'c_middle', 'c_noon', 'c_dance2', 'c_dance3', 'c_dinner', 'c_dance1', 'd_knob'}
 FACTS = [(A('n3c', 16) + .3, A('n3c', 22) + .5, 'National Weather Service'), (A('n3c', 24), S1('n3c') + .2, 'British Antarctic Survey'), (A('n4d', 6), A('n4d', 21) + .5, 'U.S. Antarctic Program'), (A('n4e', 12), A('n4e', 16) + .6, 'U.S. Forest Service'), (A('n4i', 1), A('n4i', 15) + .4, 'U.S. Antarctic Program')]
