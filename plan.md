@@ -37,7 +37,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (This is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
-   Nights 38 and 39 (handed in Dec 28, 10:35 UTC) are numbers 11 and 12 in the line, so they go up a day later than the ten above them, around Dec 29, 19:00 UTC.
+   Nights 38 and 39 (handed in Dec 28, 10:35 UTC) are numbers 11 and 12 in the line and L8 (handed in Dec 28, 16:43 UTC) is number 13, so they go up a day later than the ten above them, around Dec 29, 19:00 UTC.
 4. If one still waits, leave it. If one says `failed` with `limitReached`: send that destination again with all its settings and `allowDeferral` true (see "Posting" in log.md). Never a new draft.
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
@@ -54,6 +54,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | L5 | 2027-01-24T23:00:00Z | 1f496313-e6c6-4a9a-8596-940b7051eb23 | ac9dc86e-bcef-42c4-bce7-3e572b58a34f |
 | L6 | 2027-01-31T23:00:00Z | 3d6dee1c-1392-4ad9-9c45-b292aa94e2c2 | e2d1e2be-abb2-4c47-b0be-4676b48f9447 |
 | L7 | 2027-02-07T23:00:00Z | ab338cc6-73c2-4564-b08e-df7d78aae33c | c9981a21-2961-46c6-830a-893afb90486f |
+| L8 | 2027-02-14T23:00:00Z | 03094615-7a36-446c-8e9d-554364dcafb6 | 12292a80-5ef6-4cc1-a017-fec26e5ccacf |
 
 **The line is open again (Dec 26, 19:10 UTC).** L1, L2, Extra 1 and Nights 16 to 22 are up, with their times and tags, read back. So a finished video is handed in right away again, YouTube and TikTok together (YouTube with `allowDeferral` true), and gets a row here. Nothing is kept back as a draft any more. Only if a video is due in less than two days: count how many are waiting, because number eleven goes up a day later. Ten a day are enough for everything (about 130 uploads until January 17).
 
@@ -214,7 +215,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 82 | Feb 9, 5:00 PM | Bridge that sways too much | todo |
 | 83 | Feb 12, 5:00 PM | Locked in a museum after closing | todo |
-| L8 | Feb 14, 3:00 PM | Alone at a polar research hut: 6 nights | building (Dec 28, 13:26 UTC) |
+| L8 | Feb 14, 3:00 PM | A job at the South Pole for one night, and the night lasts six months; a voice on the radio says good morning from the other end of the world ("Only One Night"; was "Alone at a polar research hut: 6 nights") | YouTube waits in vidIQ (see "Open uploads") |
 
 ## Week 9: Feb 15 to Feb 21
 
@@ -340,7 +341,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 112 | May 25, 5:00 PM | Treehouse in a windstorm | todo |
 | 113 | May 28, 5:00 PM | A desert gas station with no phone | todo |
-| L23 | May 30, 3:00 PM | Moon base, seven nights that last two weeks each | todo |
+| L23 | May 30, 3:00 PM | Moon base, seven nights that last two weeks each (not again a night that will not end, and nobody far away on a radio: that was L8) | todo |
 
 ## Week 24: May 31 to Jun 6
 
@@ -372,7 +373,7 @@ Same pace and rules as February and March.
 |---|---|---|---|
 | 120 | Jun 22, 5:00 PM | The bell tower and the storm | todo |
 | 121 | Jun 25, 5:00 PM | Motel with a flooded parking lot | todo |
-| L27 | Jun 27, 3:00 PM | A town with no clocks: 7 nights | todo |
+| L27 | Jun 27, 3:00 PM | A town with no clocks: 7 nights (L8 already has a night counter that stands still) | todo |
 
 ## Week 28: Jun 28 to Jul 4
 
