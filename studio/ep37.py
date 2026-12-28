@@ -211,7 +211,7 @@ def s_sing(c, t, u, d):
 def s_bubbles(c, t, u, d):
     """The last ones."""
     Q = [here(x) for x in POPS + [EMPTY]]; dead = ramp(u, Q[2] + .05, Q[2] + .5); sp = [(400, 1090), (590, 1130), (470, 1050), (540, 1100)]
-    with cam(c, lerp(1.0, 1.10, u / d), 500, 1000):
+    with cam(c, lerp(1.24, 1.34, u / d), 590, 930):
         lakebg37(c, t, N37, 700); spark37(c, 900, 692, 1, t); water37(c, t, 706, N37, 5, a=.15, edge=.0, glint=.4); soft(c, 500, 1180, 460, 230, rgb('FFC060'), .55 * (1 - dead) * (.85 + .15 * noise(t * 8))); swim37(c, t, lerp(690, 742, u / d), 806, 34, N37, look=(-1, .3), mood='sad', glint=.5, a=.985, amp=4)
         for i, (x, y) in enumerate(sp):
             q = Q[i]; v = ramp(u, q - .62, q); r = lerp(16, 58 if i < 3 else 40, v)

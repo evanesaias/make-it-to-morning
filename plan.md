@@ -33,7 +33,7 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
 ## Open uploads (first thing in every run after Dec 28, 2026, 19:00 UTC, 11:00 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 27 ten went up between 18:59 and 19:22 UTC (Nights 23 to 30, L3, L4), they have their times and tags, read back at 19:23 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 28, 18:59 UTC, one every two minutes, in the order they came in (Night 31, L5, Night 32, Night 33, L6, Night 34, Night 35, Night 36, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 27 ten went up between 18:59 and 19:22 UTC (Nights 23 to 30, L3, L4), they have their times and tags, read back at 19:23 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 28, 18:59 UTC, one every two minutes, in the order they came in (Night 31, L5, Night 32, Night 33, L6, Night 34, Night 35, Night 36, Night 37, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (This is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
@@ -47,6 +47,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | Night 34 | 2027-01-09T08:00:00Z | 427a2cc8-64a9-4775-8e39-82b8a8a60d0f | 952b0436-ea6c-4a48-8835-1ec6a2e10f4d |
 | Night 35 | 2027-01-10T01:00:00Z | ee9b1092-4905-45d4-ac43-bd92e3002d8c | 2aab6ced-b64c-4537-a2a4-c43e2b1a1aa3 |
 | Night 36 | 2027-01-10T08:00:00Z | d7b76a7b-1ba7-4571-98b4-6932ed4c8753 | 7b71404b-134a-401d-9dd2-446f7cf10dcf |
+| Night 37 | 2027-01-11T01:00:00Z | 99977aba-5fed-4673-897c-aaf45adc7c15 | 556337e1-de9b-470d-8885-886d5f31f57d |
 | L5 | 2027-01-24T23:00:00Z | 1f496313-e6c6-4a9a-8596-940b7051eb23 | ac9dc86e-bcef-42c4-bce7-3e572b58a34f |
 | L6 | 2027-01-31T23:00:00Z | 3d6dee1c-1392-4ad9-9c45-b292aa94e2c2 | e2d1e2be-abb2-4c47-b0be-4676b48f9447 |
 
@@ -130,7 +131,7 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 34 | Jan 9, 12:00 AM (TikTok and Instagram 5:00 AM) | Eye of the hurricane (you are the pelican) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 35 | Jan 9, 5:00 PM | Snakebite far from the road (the bag that talks) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 36 | Jan 10, 12:00 AM (TikTok and Instagram 5:00 AM) | Cut off by the tide in a sea cave (a piece of the ocean stays, it thinks he is the moon) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 37 | Jan 10, 5:00 PM | Car sinking in a lake | building Dec 28, 01:20 UTC |
+| 37 | Jan 10, 5:00 PM | Car sinking in a lake (one minute in real time, his mom's tape) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 38 | Jan 11, 12:00 AM (TikTok 5:00 AM) | Bison in the campground | todo |
 | 39 | Jan 11, 5:00 PM | Volcano ash falling at night | todo |
 | 40 | Jan 12, 12:00 AM (TikTok 5:00 AM) | Heat wave with the power out | todo |
@@ -278,7 +279,7 @@ Same pace and rules as February and March.
 | No. | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
 | 98 | Apr 6, 5:00 PM | A drive-in movie after the last car leaves | todo |
-| 99 | Apr 9, 5:00 PM | Beach cave with a high-water line above your head | todo |
+| 99 | Apr 9, 5:00 PM | Beach cave with a high-water line above your head (Night 36 already is a sea cave with a high-water mark: take another place, or something quite different about it) | todo |
 | L16 | Apr 11, 3:00 PM | A circus train stopped in the prairie: 4 nights | todo |
 
 ## Week 17: Apr 12 to Apr 18
