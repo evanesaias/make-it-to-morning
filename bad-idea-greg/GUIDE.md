@@ -26,7 +26,10 @@ For the voice, give each swear word its sound in `SAYS` of the script (see scrip
 ## Funnier (Evan, Dec 27, 2026, about GG06 and GG07: "this is not funny")
 - He wants more cussing, more jokes and light trend jokes, in every video from now on. Dry and polite is not enough: a real laugh every few seconds, not only a clever story.
 - One or two trend words at most, light ones that everybody knows, and mostly in videos that go out within a few weeks. They get old fast, so go easy on them in videos for spring and summer. No real people, no brands, no jokes taken from other creators.
-- He turned down a first rewrite with more swearing as well ("Different kind of funny"). What kind he means is written in plan.md under "Evan's decisions" as soon as he has said it: read it there before writing.
+- **The kind of funny he picked: TOTAL CHAOS.** Fast, loud and stupid, something insane every two seconds, no logic needed. This wins over rules 2, 4 and 5 under "Writing" and over "dry narrator" under "The show": no more polite chains of "so" and "unfortunately". His sample: "You too." The waiter EXPLODES into tears. The soup starts clapping. A horse walks in. He's the manager. "Who the f*ck said you too?" Everybody points at Greg.
+- So: things that should not talk do (soup, lamp, horse), people overreact at once, somebody yells in nearly every shot, the narrator is as lost as Greg. 30 to 40 seconds, short lines, two or three loud extra voices, hard zooms, shaking camera, big sounds and one sudden silence before the best line. Every beat has to be a picture that is funny with the sound off.
+- It still needs a stupid little want at the start and a last line that hits it again. Chaos is not a list of random words.
+- Everything else stays: nobody really hurt, animals win, no slurs, nothing sexual.
 - Titles, descriptions, tags and thumbnails stay clean.
 
 ## The voice

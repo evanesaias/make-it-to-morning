@@ -1,7 +1,7 @@
 # Bad Idea Greg: plan, Dec 27, 2026 to Jul 4, 2027
 
 ## Evan's decisions (newest first)
-- Dec 27, 2026, evening, about GG06 and GG07: "I want more cussing and also make it more funny this is not funny I want it funny in a mild trend jokes." This counts for all videos from now on (he confirmed it): six to nine strong words in a Short, light trend jokes, see "Funnier" in GUIDE.md. A rewrite of both scripts with three times the swearing was not it either: "Different kind of funny". Which kind is being asked in that chat.
+- Dec 27, 2026, evening, about GG06 and GG07: "I want more cussing and also make it more funny this is not funny I want it funny in a mild trend jokes." This counts for all videos from now on (he confirmed it): six to nine strong words in a Short, light trend jokes, see "Funnier" in GUIDE.md. A rewrite of both scripts with three times the swearing was not it either: "Different kind of funny". Out of four samples he picked **Total chaos** (see "Funnier" in GUIDE.md), and: "I want all schedule videos pulled and new CHAOS CUSSING ONES PUBLISHED INSTEAD." GG03, GG04, GG05, GG06, GG07 and GL01 are private without a time since Dec 28, 2026, 04:00 UTC: **never schedule them again.** Their times are free for new chaos videos, the rows are under "Chaos videos for the pulled times". The other seeds are still fine as subjects, but every one is told as chaos now, long videos too.
 - Dec 27, 2026, 4:02 AM: "Same schedule as make it till morning." So: two Shorts every day at 2:00 AM and 7:00 PM Central (midnight and 5:00 PM Pacific) and one long video every Sunday at 5:00 PM Central through Jan 31, 2027; from Feb 1 to Jul 4 Shorts on Tuesday and Friday at 7:00 PM and the long video on Sunday. 115 Shorts and 27 long videos. To make that possible the scheduled task runs five times a day, as many as Make It To Morning has.
 - Dec 27, 2026, 3:54 AM: "Then start cranking out 6 months worth of videos 1 long one once a week."
 - Dec 27, 2026, 3:52 AM: "Let's post that video and see how it does." GG01 went out at once: https://youtu.be/7h3UI5p-Uz8
@@ -26,11 +26,11 @@
 |---|---|---|---|
 | GG01 | Sun, Dec 27, 2026, 3:56 AM | The Sign: the neighbor's dog, a lawn, a sign, a dog who learns to read | public, https://youtu.be/7h3UI5p-Uz8 |
 | GG02 | Sun, Dec 27, 7:00 PM | The Chirp: a smoke alarm chirps once at 3 AM. You change the battery, then the alarm, then the ceiling, then the house. Alone in an empty field, silence at last. Chirp. It is in the pocket of the robe | scheduled for Dec 27, 2026, 7:00 PM Central, https://youtu.be/lUnIHbY1QYo |
-| GG03 | Mon, Dec 28, 2:00 AM | The Wave: you wave back at somebody who was waving at someone else. To save face you turn it into hailing a taxi. The taxi stops. You are too polite to explain, and now you live in Portugal | scheduled for Dec 28, 2026, 2:00 AM Central, https://youtu.be/05G5FZVDmRU |
-| GG04 | Mon, Dec 28, 7:00 PM | One Fry: you give one pigeon one fry. He tells people. By Friday there is a line, by Monday a manager, and you are the one with a shift | scheduled for Dec 28, 2026, 7:00 PM Central, https://youtu.be/RToRN-Q0fvc |
-| GG05 | Tue, Dec 29, 2:00 AM | The Shelf: you build a shelf and one screw is left over. You look for where it belongs, and every screw you put in pushes a bigger one out. The last hole is in the moon (told as the leaflet) | scheduled for Dec 29, 2026, 2:00 AM Central, https://youtu.be/_zVzRb_Bncc |
-| GG06 | Tue, Dec 29, 7:00 PM | The Password: the bank wants a password with a capital, a number and a feeling. The security question is your favorite pet. The cat is standing right behind you | scheduled for Dec 29, 2026, 7:00 PM Central, https://youtu.be/FBZVC386PME |
-| GG07 | Wed, Dec 30, 2:00 AM | You Too: the waiter says enjoy your meal, you say you too. So he sits down. Told as a bill that gets longer | scheduled for Dec 30, 2026, 2:00 AM Central, https://youtu.be/UVTNKpaFR5I |
+| GG03 | Mon, Dec 28, 2:00 AM | The Wave: you wave back at somebody who was waving at someone else. To save face you turn it into hailing a taxi. The taxi stops. You are too polite to explain, and now you live in Portugal | pulled by Evan, private, do not schedule: https://youtu.be/05G5FZVDmRU |
+| GG04 | Mon, Dec 28, 7:00 PM | One Fry: you give one pigeon one fry. He tells people. By Friday there is a line, by Monday a manager, and you are the one with a shift | pulled by Evan, private, do not schedule: https://youtu.be/RToRN-Q0fvc |
+| GG05 | Tue, Dec 29, 2:00 AM | The Shelf: you build a shelf and one screw is left over. You look for where it belongs, and every screw you put in pushes a bigger one out. The last hole is in the moon (told as the leaflet) | pulled by Evan, private, do not schedule: https://youtu.be/_zVzRb_Bncc |
+| GG06 | Tue, Dec 29, 7:00 PM | The Password: the bank wants a password with a capital, a number and a feeling. The security question is your favorite pet. The cat is standing right behind you | pulled by Evan, private, do not schedule: https://youtu.be/FBZVC386PME |
+| GG07 | Wed, Dec 30, 2:00 AM | You Too: the waiter says enjoy your meal, you say you too. So he sits down. Told as a bill that gets longer | pulled by Evan, private, do not schedule: https://youtu.be/UVTNKpaFR5I |
 | GG08 | Wed, Dec 30, 7:00 PM | His Name: a man at work has known your name for six years and you do not know his. It is too late to ask. You are the best man at his wedding, and there is a speech (GG03 and GG07 also run on politeness, and GG07 has a wedding cake: swap this one with a later seed, or tell it very differently) | todo |
 | GG09 | Thu, Dec 31, 2:00 AM | Unexpected Item: the self-checkout says there is an unexpected item in the bagging area. It is you. You are scanned, sold, and later brought back without a receipt | todo |
 | GG10 | Thu, Dec 31, 7:00 PM | The Free Trial: you forget to cancel a free trial and a man named Dennis comes with it. Every month there is one more Dennis | todo |
@@ -97,6 +97,16 @@
 | GG71 | Sun, Jan 31, 2:00 AM | (write a new seed from what did best) | todo |
 | GG72 | Sun, Jan 31, 7:00 PM | (write a new seed from what did best) | todo |
 
+## Chaos videos for the pulled times (do these first)
+| No. | Goes out (Central) | Seed | Status |
+|---|---|---|---|
+| GG117 | Mon, Dec 28, 2:00 AM | You Too, as chaos: the soup claps, the manager is a horse, he blames the lamp | building 2026-12-28 04:00 UTC |
+| GG118 | Mon, Dec 28, 7:00 PM | The Password, as chaos: the bank screams at him, and the whole kitchen has an opinion | building 2026-12-28 04:00 UTC |
+| GG119 | Tue, Dec 29, 2:00 AM | (new chaos idea) | todo |
+| GG120 | Tue, Dec 29, 7:00 PM | (new chaos idea) | todo |
+| GG121 | Wed, Dec 30, 2:00 AM | (new chaos idea) | todo |
+| GL28 | Sun, Jan 3, 5:00 PM | (new long chaos story, not the lemonade one) | todo |
+
 ## Shorts, Tuesday and Friday from Feb 2
 | No. | Goes out (Central) | Seed | Status |
 |---|---|---|---|
@@ -148,7 +158,7 @@
 ## Long videos, every Sunday, 5:00 PM Central
 | No. | Goes out (Central) | Seed | Status |
 |---|---|---|---|
-| GL01 | Sun, Jan 3, 5:00 PM | The Lemonade Stand: a kid across the street sells lemonade for 50 cents. You sell it for 45. Eight minutes later there are lobbyists, a lemon shortage, and she has a tower. You carry her bag | scheduled for Jan 3, 2027, 5:00 PM Central, https://youtu.be/rtF4Z3Aa-9M |
+| GL01 | Sun, Jan 3, 5:00 PM | The Lemonade Stand: a kid across the street sells lemonade for 50 cents. You sell it for 45. Eight minutes later there are lobbyists, a lemon shortage, and she has a tower. You carry her bag | pulled by Evan, private, do not schedule: https://youtu.be/rtF4Z3Aa-9M |
 | GL02 | Sun, Jan 10, 5:00 PM | House Rules: the home owners' club says your mailbox is one inch too tall. You run for president of the club to change one rule. You win. Now you must enforce the other 611, and the first letter goes to yourself | todo |
 | GL03 | Sun, Jan 17, 5:00 PM | The Heist: your dog-lawyer neighbor has your good spatula. You put together a crew. Everybody in the crew has a specialty, and none of them is this | todo |
 | GL04 | Sun, Jan 24, 5:00 PM | The Roommate: the ghost, the spider and a man named Dennis all answer the same ad for one room. You are the one who has to move out | todo |
