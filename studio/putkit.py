@@ -152,7 +152,7 @@ def buoy7(c, x, y, s, t=0.0, tilt=0.0, fl=0.0, num='6', bird=None, sub=0.0, rust
     for k in (-1, 1): line(c, [(k * .105, -.17), (k * .040, -.74)], .024, ink); line(c, [(k * .105, -.17), (k * .040, -.74)], .011, Q(RED_D))
     # drum
     D = lambda: (c.new_path(), c.move_to(-.245, -.13), c.curve_to(-.245, -.175, .245, -.175, .245, -.13), c.line_to(.235, .10), c.curve_to(.20, .15, -.20, .15, -.235, .10), c.close_path())
-    D(); f7(col); c.save(); D(); c.clip(); c.rectangle(.09, -.2, .2, .4); c.set_source_rgba(*Q(RED_D), .55); c.fill(); c.rectangle(-.215, -.2, .035, .4); c.set_source_rgba(*Q('F4756A'), .55); c.fill(); c.rectangle(-.3, .015, .6, .2); c.set_source_rgba(*Q('5E1826'), .85); c.fill(); [oval(c, q, .02 + .012 * math.sin(i * 2.2), .028, .012 + .008 * (i % 3)) or fillc(c, Q('3E7A5A'), .8) for i, q in enumerate([-.22 + .036 * j for j in range(13)])]
+    D(); f7(col); c.save(); D(); c.clip(); c.rectangle(.09, -.2, .2, .4); c.set_source_rgba(*Q(RED_D), .55); c.fill(); c.rectangle(-.215, -.2, .035, .4); c.set_source_rgba(*Q('F4756A'), .55); c.fill(); (c.rectangle(-.3, .015, .6, .2), c.set_source_rgba(*Q('5E1826'), .85 if rust else .30), c.fill()); [oval(c, q, .02 + .012 * math.sin(i * 2.2), .028, .012 + .008 * (i % 3)) or fillc(c, Q('3E7A5A'), .8) for i, q in enumerate([-.22 + .036 * j for j in range(13 if rust else 0)])]
     if rust: R = random.Random(8); [line(c, [(xx, -.14 + .01 * R.random()), (xx, -.14 + R.uniform(.03, .11))], .009, Q('8E3A2A'), .55 * rust) for xx in [R.uniform(-.22, .22) for _ in range(9)]]
     c.restore(); oval(c, 0, -.142, .232, .030); f7('E85A54', .8)
     # front legs, braces
@@ -392,7 +392,7 @@ def wheelroom7(c, t, view, tod='one', x=960, y=540, z=1.0, rot=0.0, dark=.35, la
             c.save(); c.translate(1400, 612); c.rectangle(-34, -66, 62, 66); fill_stroke(c, rgb('E8743C'), 9); c.new_path(); c.arc(32, -34, 18, -math.pi / 2, math.pi / 2); c.set_source_rgb(*INK); c.set_line_width(16); c.stroke_preserve(); c.set_source_rgb(*rgb('E8743C')); c.set_line_width(7); c.stroke(); c.restore()
             c.new_path(); c.move_to(700, 612); c.curve_to(705, 575, 745, 560, 790, 560); c.curve_to(835, 560, 875, 575, 880, 612); c.close_path(); fill_stroke(c, rgb('8E6238'), 9); compass7(c, 790, 520, 84, brg, t, .06 * math.sin(t * .9) * sway, lost=lost, ghost=ghost)
         if bird: bird(c)
-        c.save(); c.translate(1770, 96); c.rotate(sw); line(c, [(0, -10), (0, 26)], 9, INK); lcol = lanterncol or SUN; lantern(c, 0, 132, 190, lit=lamp_); (glow(c, 0, 140, 330, lcol, .50 * lamp_), glow(c, 0, 140, 120, SUN_L, .7 * lamp_)) if lamp_ > .02 else None; c.restore()
+        c.save(); c.translate(1770, 96); c.rotate(sw); line(c, [(0, -10), (0, 26)], 9, INK); lcol = lanterncol or SUN; lantern(c, 0, 132, 190, lit=lamp_); bow(c, 0, 26, 40, t, .25); (glow(c, 0, 140, 330, lcol, .50 * lamp_), glow(c, 0, 140, 120, SUN_L, .7 * lamp_)) if lamp_ > .02 else None; c.restore()
         if actors: actors(c)
         if wheel: wheel3(c, 1010, 1010, 250, wrot + .04 * math.sin(t * .8) * sway, 1.0, 'B9784A')
         if dark > .01: night(c, dark, ((1770, 230, 620, .85),) if lamp_ > .3 else (), (.03, .04, .13))

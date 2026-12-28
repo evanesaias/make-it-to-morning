@@ -393,16 +393,16 @@ def s_lied(c, t, u, d):
     v = pulse4(t); tl = .035 * math.sin(t * 1.1); soft_ = t > A('n4e', 27); c.save(); c.translate(960, 540); c.rotate(tl); c.scale(1.05, 1.05); c.translate(-960, -540)
     def view(c):
         def bu(c, w, tod):
-            with in_(tod): buoy7(c, 700, 560 + 24 * math.sin(t * 1.4), 380, t, .14 * math.sin(t * 1.3), v)
+            with in_(tod): buoy7(c, 985, 560 + 24 * math.sin(t * 1.4), 400, t, .14 * math.sin(t * 1.3), v)
         c.save(); c.translate(0, -50); storm_(c, t, v, 420, 2.4, ins=[(3, bu)], rain=.6); c.restore()
-    def act(c): bustv(c, 1170, 540, 160, t, mood='tired' if not soft_ else 'calm', look=(-1, -.2), tilt=-.05, blink=bl(t)); corm7(c, 1470, 614, 250, t, face=-1, mood='calm', blink=1.0 if t % 2.9 > 2.6 else 0)
-    wheelroom7(c, t, view, 'storm', 1000, 470, lin(u, d, 1.12, 1.22), dark=.42, fl=v * .5, actors=act, wheel=False, radio_on=0, sway=2.4, drop=1.0, lost=1.0); c.restore()
+    def act(c): bustv(c, 1400, 560, 160, t, mood='tired' if not soft_ else 'calm', look=(-1, -.2), tilt=-.05, blink=bl(t)); corm7(c, 560, 614, 250, t, face=1, mood='calm', blink=1.0 if t % 2.9 > 2.6 else 0)
+    wheelroom7(c, t, view, 'storm', 1000, 470, lin(u, d, 1.10, 1.18), dark=.42, fl=v * .5, actors=act, wheel=False, radio_on=0, sway=2.4, drop=1.0, lost=1.0, things=False); c.restore()
 def s_straight(c, t, u, d):
     """The bow, and a rope that hangs straight down."""
     hz = 470; k = ease((u - .5) / 1.3); sky7(c, 'pre', hz, t, ((500, 170, 800, 90, 3, 14), (1500, 280, 640, 74, 5, 11))); w = Sea7('pre', hz, 1.3, .4, foam=.2); X = 480; w.draw(c, t, upto=5)
-    y = 720 + 12 * math.sin(t * 1.2) + 26 * k
+    y = 800 + 12 * math.sin(t * 1.2) + 26 * k
     with light_('pre'):
-        stay7(c, X, y, 1150, t, .035 * k + .02 * math.sin(t * 1.2), win=.4); b = bp7(X, y, 1150, .035 * k + .02 * math.sin(t * 1.2), 1, *CLEAT_B); e = (lerp(1900, b[0] + 26, k), lerp(560, 1130, k)); rope(c, sagline(b, e, 30 * (1 - k)), 17, 'F2C27A'); herov(c, X + 470, b[1] + 8, 400, mood='shock' if k > .6 else 'calm', look=(1, .9), lean=.14, hands=((.12, .16), (.20, .12)))
+        stay7(c, X, y, 1150, t, .035 * k + .02 * math.sin(t * 1.2), win=.4); b = bp7(X, y, 1150, .035 * k + .02 * math.sin(t * 1.2), 1, *CLEAT_B); e = (lerp(1900, b[0] + 26, k), lerp(560, 1130, k)); rope(c, sagline(b, e, 30 * (1 - k)), 17, 'F2C27A'); herov(c, X + 470, b[1] + 8, 360, mood='shock' if k > .6 else 'calm', look=(1, .9), lean=.14, hands=((.12, .16), (.20, .12)))
     w.draw(c, t, start=6); k > .8 and ripples(c, b[0] + 26, 1000, t, 130, 3, .22, .8, 1.8, rgb('E0F0F2'))
 def s_full(c, t, u, d):
     """It lies on its side and drinks."""
@@ -415,7 +415,7 @@ def s_letgo4(c, t, u, d):
     a = A('n4g', 12) + .1; v = max(0, t - a); hz = 520; sky7(c, 'pre', hz, t, ((900, 170, 800, 90, 3, 14),)); w = Sea7('pre', hz, 1.1, .35, foam=.1); w.draw(c, t)
     with light_('pre'):
         if v < .5: rope(c, [(520 + 900 * v * 2, 730 + 200 * v), (900 + 500 * v * 2, 800 + 200 * v), (1500, 900 + 200 * v)], 20, 'F2C27A')
-        bustv(c, 520, 470, 200, t, hands=((.7, 1.75 - .2 * min(1, v * 4)), (1.5, 1.45 - .2 * min(1, v * 4))), bends=(-1, -1), mood='sad' if v > .15 else 'cross', look=(1, .5)); rail7(c, t, 930, coil=False)
+        bustv(c, 520, 470, 200, t, hands=((.95, 2.30 - .10 * min(1, v * 4)), (1.75, 2.12 - .10 * min(1, v * 4))), bends=(1, 1), mood='sad' if v > .15 else 'cross', look=(1, .5)); rail7(c, t, 930, coil=False)
     ripples(c, 1450, 900, t, 210, 3, .24, .9, 1.6, rgb('E0F0F2'))
 def sink_(c, t, x, y, s, rot, v, kind='black', dy=0.0, dim=1.0, bub=1.0):
     under7(c, t, kind, None, .12, 50, dy, h=2400); glow(c, x, y - s * .8, 1100, RIB, .55 * v * dim); glow(c, x, y - s * .8, 460, RIB, .5 * v * dim)
