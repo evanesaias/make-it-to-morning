@@ -8,8 +8,11 @@ def store(t=0):
     room(rgb('DDEBE4'), FLOORT, -3.0); put('soft', T(0, .45, -1.5) @ S(6.5, .9, 1.0), rgb('6A9A6A')); fr = [rgb(c) for c in ('E8503A', '8AC84A', 'F08A3C', 'B04AA0')]
     for i, x in enumerate((-2.4, -1.25, 1.25, 2.4)): crate(T(x, .92, -1.45) @ RX(.28)); [put('ball', T(x + a, 1.20 + .03 * (j % 2), -1.45 + b) @ S(.10), mix(fr[i], WHITE, .1 * (j % 3))) for j, (a, b) in enumerate((p * .19 - .32, q * .17 - .18) for p in range(4) for q in range(3))]
 def s_empty(t, u, d):
-    store(); crate(T(0, .92, -1.45) @ RX(.28)); k = ease(u / d); plate(T(0, 1.95, -1.75), 'lem', ['LEMONS'], 1.15, .34, WOOD, ink=INK, col=YEL2); plate(T(.02, 1.18, -1.12) @ RX(-.15) @ RZ(-.05), 'sry', ['SORRY'], .55, .24, WHITE, ink=RED)
-    you(T(.95, 0, -.3) @ RY(math.pi + .7), t, look_=(0, 0)); folk(3, T(-1.2, 0, -.5) @ RY(math.pi - .6), t); return cam((-.3 + .3 * k, 1.65, 2.6 - .4 * k), (.1, 1.18, -1.4), 36, t, COOL, hh=.3)
+    """The lemons go one by one. The sign comes when there are none."""
+    w0, w1 = A('b1') + .1, A('b1', 'runs'); n = int(26 * (1 - ramp(t, w0, w1)) + .999) if t < w1 else 0; store(); crate(T(0, .92, -1.45) @ RX(.28), n); k = ease(u / d); plate(T(0, 1.95, -1.75), 'lem', ['LEMONS'], 1.15, .34, WOOD, ink=INK, col=YEL2); q = back(ramp(t, A('b1', 'out') - .05, A('b1', 'out') + .2)) if t > A('b1', 'out') - .05 else 0
+    plate(T(.02, 1.18 + .5 * (1 - min(1, q)), -1.12) @ RX(-.15) @ RZ(-.05), 'sry', ['SORRY'], .55, .24, WHITE, ink=RED) if q else None
+    if 0 < n < 26: p = ((t - w0) / (w1 - w0) * 26) % 1; s_ = 1 if n % 2 else -1; lemon(T(.75 * s_ * p, 1.15 + .5 * math.sin(math.pi * .7 * p), -1.2 + .25 * p) @ RY(t * 9), 1.1)
+    h = .06 * math.sin(t * 16) * (n > 0); you(T(.95, 0, -.3) @ RY(math.pi + .7), t, look_=(0, 0), hands=((.27, .82, .08), (-.20, 1.20 + h, .36))); folk(3, T(-1.2, 0, -.5) @ RY(math.pi - .6), t, hands=((.20, 1.20 - h, .36), (-.27, .82, .08))); return cam((-.3 + .3 * k, 1.65, 2.6 - .4 * k), (.1, 1.18, -1.4), 36, t, COOL, hh=.3)
 def s_guard(t, u, d):
     store(); put('soft', T(0, .55, .2) @ S(.55, 1.1, .55), WHITE); put('soft', T(0, 1.14, .2) @ S(.36, .10, .36), rgb('B8203A')); lemon(T(0, 1.25, .2) @ RY(t * .9), 1.3); [put('box', T(x * .24, 1.38, .2 + z * .24) @ S(.015, .56, .015), rgb('BFE6F7')) for x in (1, -1) for z in (1, -1)]; [put('box', T(0, 1.66, .2 + z * .24) @ S(.49, .015, .015), rgb('BFE6F7')) for z in (1, -1)]
     person(T(-.72, 0, .1) @ RY(.15), t, **GUARD, brow=-.5, eye=.75, look_=(.6 * math.sin(u * 2), 0), hands=((.12, 1.06, .24), (-.12, 1.02, .26))); you(T(.95, 0, .5) @ RY(-1.1), t, mouth='open', brow=.7, look_=(-.3, .1), hands=((.27, .8, .1), (-.12, 1.10 + .03 * math.sin(t * 6), .36))); return cam((.2, 1.55, 3.0 - .15 * u), (.05, 1.12, .2), 34, t, COOL, hh=.3)
@@ -71,7 +74,7 @@ def s_note_(t, u, d):
     street(.45, t=t); put('box', T(0, .40, DZ) @ S(.05, .8, .05), WOOD_D); w = A('b9', 'closed') - .10; k = ease(u / d); plate(T(0, .92, DZ - .04) @ RY(math.pi) @ RZ(.03), 'clo', ['CLOSED'] if t > w else [' '], .66, .34, WHITE, ink=PURP, col=rgb('FFFDF4'), sizes=[150]); return cam((-.35 + .25 * k, 1.05, .8 + .55 * k), (0, .78, DZ), 32, t, SUNB, hh=.3)
 def s_won(t, u, d): street(.45, t=t); y = .34 * abs(math.sin(u * 7)); you(T(-.5, y, -4.4), t, mouth='yell' if math.sin(u * 9) > -.3 else 'grin', brow=.4, by=8, eye=1.1, hands=((.36, 1.66, .05), (-.36, 1.66, .05)), feet=((.12, .05, .0), (-.12, .05, .0))); return cam((.3, 1.3, -1.0), (-.4, 1.15, -4.4), 36, t, SUNNY, hh=.5)
 def s_900(t, u, d):
-    street(.45, t=t); M = gregstand(['$900'], t, ropes=True, col=rgb('F0D9A0')); w = A('b10', 'genius') - .15; H_ = you(GP @ T(0, 0, -.1), t, mouth='smile', brow=-.2, eye=.8, look_=(0, 0), hands=((.40, 1.42, -.02), (-.40, 1.42, -.02)) if t > w else ((.3, .86, .3), (-.3, .86, .3)), nod=-.06)
+    street(.45, t=t); wp = A('b10', 'nine') - .1; M = gregstand(None, t, ropes=True, col=rgb('F0D9A0')); flipsign(t, wp, ['$39.95'], ['$900'], M @ T(0, .44, .36), False, w=1.15, h=.52); w = A('b10', 'genius') - .15; H_ = you(GP @ T(0, 0, -.1), t, mouth='smile', brow=-.2, eye=.8, look_=(0, 0), hands=((.40, 1.42, -.02), (-.40, 1.42, -.02)) if t > w else ((.3, .86, .3), (-.3, .86, .3)), nod=-.06)
     if t > w: q = out(ramp(t, w, w + .15)); [put('soft', H_ @ T(s * .078, .035 + .5 * (1 - q), .222) @ RY(s * .3) @ S(.135, .085, .02), INK) for s in (1, -1)]; put('box', H_ @ T(0, .055 + .5 * (1 - q), .235) @ S(.05, .014, .012), INK)
     put('ball2', T(-2.4, -.02, -4.3) @ S(1.15, 1.05, .85), mix(YEL, rgb('C98A10'), .5)); heap(240, (-3.6, -1.2, 0, .1, -5.2, -3.4), 5, 1, lambda x, z: 1.1 * max(0, 1 - ((x + 2.4) / 1.25) ** 2 - ((z + 4.3) / .95) ** 2)); k = ease(u / d); return cam((1.3 - .7 * k, 1.35, .35 - .35 * k), (-.1, 1.0, GZ - .2), 36, t, SUNNY, hh=.3)
 def folder(M): put('soft', M @ S(.34, .44, .035), rgb('E0B86A')); put('soft', M @ T(-.08, .23, 0) @ S(.14, .05, .03), rgb('E0B86A'))
@@ -147,7 +150,7 @@ def s_fk(t, u, d): street(.5, t=t); H_ = you(T(-2.0, 0, 3.6), 1.0, mouth='grit' 
 def s_two(t, u, d):
     """Both signs in one picture, from the side."""
     street(.6, t=t); dotstand(['LEMONADE', '$60'], t, sizes=[112, 190]); w = A('c9', 'yours', 2) - .15; gregstand(['YELLOW DRINK', '45¢'] if t > w else [' '], t, sizes=[84, 190] if t > w else [10]); q = ease(ramp(t, A('c9', 'yours') - .2, A('c9', 'yours') + .3)); dotat(t, eye=.7, look_=(0, 0)); you(GP, t, mouth='flat', brow=.6, eye=.9)
-    [folk(i, T(-1.9 + .62 * i, 0, 1.1 + .2 * (i % 2)), t, mouth='smile') for i in range(3) if q < .5 or i != 1]
+    [folk(i, T(-2.45 + .52 * i, 0, 1.3 + .2 * (i % 2)), t, mouth='smile') for i in range(3) if q < .5 or i != 1]
     return cam((-.3, 1.75, -2.2), (0, .60, DZ), 38, t, SUNB, hh=.3) if q < .5 else cam((.5, 1.3, .35), (0, .84, GZ), 34, t, SUNNY, hh=.3)
 def s_notthat(t, u, d):
     street(.6, t=t); w = A('c10', end=False); w2 = A('c10', "it") - .62; gregstand(['YELLOW DRINK', '45¢'] if t < w2 else ['YELLOW DRINK', '45¢', '(NOT THAT)'], t, sizes=[84, 190] if t < w2 else [84, 130, 78]); you(GP, t, mouth='flat' if t < w2 else 'sad', brow=.7, eye=.9, look_=(0, .6 if t < w2 + .6 else 0), nod=.1); q = t > A('c10', "it") - .1
