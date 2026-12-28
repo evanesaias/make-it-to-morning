@@ -133,8 +133,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 35 | Jan 9, 5:00 PM | Snakebite far from the road (the bag that talks) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 36 | Jan 10, 12:00 AM (TikTok and Instagram 5:00 AM) | Cut off by the tide in a sea cave (a piece of the ocean stays, it thinks he is the moon) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 37 | Jan 10, 5:00 PM | Car sinking in a lake (one minute in real time, his mom's tape) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 38 | Jan 11, 12:00 AM (TikTok 5:00 AM) | Bison in the campground | todo |
-| 39 | Jan 11, 5:00 PM | Volcano ash falling at night | todo |
+| 38 | Jan 11, 12:00 AM (TikTok and Instagram 5:00 AM) | Bison in the campground (38 is a true-story night: setting may be swapped) | building Dec 28, 09:25 UTC |
+| 39 | Jan 11, 5:00 PM | Volcano ash falling at night | building Dec 28, 09:25 UTC |
 | 40 | Jan 12, 12:00 AM (TikTok 5:00 AM) | Heat wave with the power out | todo |
 | 41 | Jan 12, 5:00 PM | Whiteout on a summit | todo |
 | 42 | Jan 13, 12:00 AM (TikTok 5:00 AM) | Bee swarm on the trail | todo |
