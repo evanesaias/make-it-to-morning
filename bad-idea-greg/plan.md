@@ -11,12 +11,14 @@
 - From before, still true for this channel: finished videos are scheduled right away without asking him, several builds a day. January 17, 2027 is a hard end: his Claude plan runs out, so a video only counts when it is on YouTube with its time set.
 
 ## Instagram (Evan, Dec 28, 2026, 09:10 UTC: "I connected vid iq to bad idea Greg instagram set it up for me please and put the new videos we are making post it tonight")
-- Account @bad_idea_greg. **Check first with `vidiq_social_account_list` (platform INSTAGRAM):** post only when a row with username bad_idea_greg has `canPublish` true, and use the platformAccountId of that row. On Dec 28 it was only a typed-in name (source manual, cannot publish) and Evan was sent the sign-in link. While that is so, skip Instagram, leave the Short under "Still to post on Instagram" here, and do not hold up YouTube. Never use @makeit_to_morning (29529505996676514) for this channel.
+- Account @bad_idea_greg, platformAccountId 30564023823184518, connected since Dec 28, 2026, 09:18 UTC (it can publish). It belongs to Bad Idea Greg only. Never use @makeit_to_morning (29529505996676514) for this channel. If it cannot publish any more, do not hold up YouTube, write the Short under "Still to post on Instagram" here and tell Evan.
 - Every new Short goes to YouTube and Instagram at the same time. This section is newer than any line or task text that names only YouTube. Long videos stay YouTube only.
 - A normal Reel, no Trial Reel, AI info label left off (vidIQ sets it only when the owner asks; the caption says it). Caption: the YouTube description. It costs no credits.
 - A draft of its own with only the Instagram destination (media: the uploadId, `publishAt` on the destination), then publish it. Look at `vidiq_social_post_list` with platform INSTAGRAM first: nothing goes out twice.
 - Only chaos videos (GG117 and later). The pulled ones (GG03 to GG07, GL01) never go there either.
-- Still to post on Instagram: GG117 (as soon as the account can publish), GG118 (Dec 29, 01:00 UTC), GG119 (Dec 29, 08:00 UTC), GG120 (Dec 30, 01:00 UTC), GG121 (its YouTube time). The chat of Dec 28 does these five; a build run does them only if the account can publish and they are not in the post list. If a time has passed, take the next free one.
+- On Dec 28, 09:20 UTC these were sent or scheduled, **do not post them again**: GG117 (sent at once, postId 5482c127-1b34-43da-a3e2-91fbdb53c1e6), GG121 (Dec 29, 01:00 UTC, 68dc9cea-902d-4aae-bd39-4fe32422e8ee), GG118 (Jan 2, 01:00 UTC, 9f6be524-1cb7-4f58-8afe-197fb5276372), GG119 (Jan 2, 08:00 UTC, 55036ea7-4238-41a4-a5aa-9d3a7263c798), GG120 (Jan 3, 01:00 UTC, e4be9463-2b41-45a2-a837-348ba829055a).
+- **From GG122 on, whoever finishes a Short schedules it on Instagram too, in the same run.** If a YouTube time moves, move the Reel with it (`vidiq_social_post_draft_update` with `replaceScheduled` true, then publish again).
+- Still to post on Instagram: (none)
 
 ## How a run works
 1. `git pull --rebase` (see "Learned" in crooked-getaway/log.md if the pull is too large). Do first what is open under "Open uploads".
