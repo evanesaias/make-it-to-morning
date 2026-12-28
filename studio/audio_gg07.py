@@ -50,4 +50,4 @@ a, b = at['s_safe']; X.add(footsteps(b - a, 3.4, 8), a, .14); a, b = at['s_love'
 a, b = at['s_waits']; [M.add(string(f, 1.2, .5), a + .02 + .11 * i, .34) for i, f in enumerate((C5, E5, 880.0, 1046.5))]; a, b = at['s_coat']; X.add(footsteps(.5, 6, 9), a, .22); X.add(rub(.35, 200, 1500), end.at(4), .16)
 k = tar(end.t0 - .02, TOT - .30, 2, .185, 0, .62, 1.0); [M.add(pad(c, 1.5, .3, .6, 1800), end.t0 + i * 1.11, .24) for i, c in enumerate(((A3, C4, Es, A4), (A3, C4, Es, A4)))]; a, b = at['s_end']; X.add(footsteps(b - a, 3.8, 12, many=2), a, .13)
 M.b *= .60
-clear_words(E, V, M, X, B, more={'soup': 10, 'kitch': 9, 'bye': 11, 'end': 9, 'house': 9}); shot_levels(E, V, M, X, B); mixdown(E, 'gg07', V, M, X, B)
+clear_words(E, V, M, X, B, more={'soup': 10, 'kitch': 11, 'lob': 13, 'two': 12, 'well': 11, 'steak': 11, 'five': 11, 'bye': 11, 'end': 13, 'house': 9}); shot_levels(E, V, M, X, B); mixdown(E, 'gg07', V, M, X, B)
