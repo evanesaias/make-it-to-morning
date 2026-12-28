@@ -45,9 +45,9 @@
 | GG06 | Tue, Dec 29, 7:00 PM | The Password: the bank wants a password with a capital, a number and a feeling. The security question is your favorite pet. The cat is standing right behind you | pulled by Evan, private, do not schedule: https://youtu.be/FBZVC386PME |
 | GG07 | Wed, Dec 30, 2:00 AM | You Too: the waiter says enjoy your meal, you say you too. So he sits down. Told as a bill that gets longer | pulled by Evan, private, do not schedule: https://youtu.be/UVTNKpaFR5I |
 | GG08 | Wed, Dec 30, 7:00 PM | His Name: a man at work has known your name for six years and you do not know his. It is too late to ask. You are the best man at his wedding, and there is a speech (GG03 and GG07 also run on politeness, and GG07 has a wedding cake: swap this one with a later seed, or tell it very differently) | todo |
-| GG09 | Thu, Dec 31, 2:00 AM | Unexpected Item: the self-checkout says there is an unexpected item in the bagging area. It is you. You are scanned, sold, and later brought back without a receipt | todo |
+| GG09 | Mon, Jan 4, 2:00 AM | Unexpected Item: he wants one banana, leans on the self-checkout, and it scans him. Told over the store loudspeaker | building Dec 28, 22:50 UTC |
 | GG10 | Thu, Dec 31, 7:00 PM | The Free Trial: you forget to cancel a free trial and a man named Dennis comes with it. Every month there is one more Dennis | todo |
-| GG11 | Fri, Jan 1, 2:00 AM | The Spider: you let a spider stay if he pays rent. He pays on time. He has notes. In the end somebody puts a glass over you and slides a sheet of paper under it | todo |
+| GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | building Dec 28, 22:50 UTC |
 | GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | scheduled for Jan 3, 2027, 2:00 AM Central, https://youtu.be/SUYu-7Sbzrg |
 | GG13 | Sat, Jan 2, 2:00 AM | (The Door was used for GG119.) The Yawn: he yawns once on a bus. It spreads: the bus, the town, the news, a volcano. Told as a disaster report by people who can hardly stay awake | todo |
 | GG14 | Sat, Jan 2, 7:00 PM | The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film | todo |
