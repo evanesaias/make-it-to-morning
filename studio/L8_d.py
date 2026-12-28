@@ -232,8 +232,8 @@ def f_plane(c, t, u, d):
         X, Y, r = 1500, 500, 185; flower8(c, X - 1.55 * r, Y + 3.0 * r, 620, 1, .5, t, ribbon=1.0); rbust8(c, X, Y, r, t, hands=((-1.45, 2.45), (1.2, 3.2)), bends=(1, -1), hood=0, mood='happy' if not ask else 'calm', look=(-1, 0) if not ask or t < Z('m6', 10) + .15 else (0, -.7), blink=bl(t))
 def f_sign(c, t, u, d, close=0):
     """Every direction there is."""
-    k = path8([(A('m6', 11), 0), (A('m6', 13) + .1, 1), (A('m6', 18), 3.2), (A('m6', 21) + .2, 9), (S1('m6') + 9, 9)])(t); z = lin(u, d, 1.0, 1.06) if not close else lin(u, d, 1.62, 1.74)
-    with Cam(c, z, 1180, 560 if not close else 380):
+    k = path8([(A('m6', 11), 0), (A('m6', 13) + .1, 1), (A('m6', 18), 3.2), (A('m6', 21) + .2, 9), (S1('m6') + 9, 9)])(t); z = lin(u, d, 1.0, 1.06) if not close else lin(u, d, 1.30, 1.37)
+    with Cam(c, z, 1180, 560 if not close else 440):
         plain8(c, 'day8', 760, t, (300, 4.2, 82))
         with light_('day8'):
             hut_out(c, 1720, 800, 250, 'him', t, win=0, smoke_=0); [flag8(c, 1500 - 90 * i, 806 + 10 * i, 66 + 10 * i, t, .8, seed=i) for i in range(4)]; plane8(c, 220, 830, 420, t, spin=1); shadow8(c, 1180, 940, 320, 26, .35, .22, tod='day8'); sign8(c, 1180, 950, 780, t, k=k); s_ = 400; x, y = 760, 960; look = (.6, -1); red8(c, x, y, s_, hands=((-.18, .16), (.23, .06)), mood='calm' if t < A('m6', 26) - .1 else 'happy', look=look, feet=((-.10, 0), (.10, 0))); flower8(c, x + s_ * .27, y - s_ * .30, s_ * .56, 1, .6, t, ribbon=1.0)

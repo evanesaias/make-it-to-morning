@@ -16,7 +16,7 @@ def c_wow(c, t, u, d):
 def c_hundred(c, t, u, d):
     """Outside a hundred below, in the freezer zero."""
     f = lerp(-40, -100, ease((t - S0('n3b')) / 1.1)); plain8(c, 'night8', 640, t, turn=turn8(t))
-    with light_('night8', .72): [flag8(c, 120 + 150 * i, 760 + 14 * i, 110 + 12 * i, t, .9, seed=i) for i in range(5)]; thermo8(c, 480, 800, 600, f, t)
+    with light_('night8', .72): [flag8(c, 120 + 150 * i, 760 + 14 * i, 110 + 12 * i, t, .9, seed=i) for i in range(5)]; thermo8(c, 480, 768, 570, f, t)
     k = at_(t, A('n3b', 5) - .15, .35)
     if k > .01:
         c.save(); x0 = lerp(W + 200, 1000, k); poly(c, [(x0, -20), (W + 40, -20), (W + 40, H + 20), (x0 - 130, H + 20)]); c.clip()

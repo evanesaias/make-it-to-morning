@@ -57,7 +57,7 @@ def o_dinners(c, t, u, d):
     with Cam(c, z, 960, 800): blit(c, once('wall183', W, H, _wall183, False)); night(c, .34, [(960, 620, 900, .9, .9)]); hero(c, 960, 1010, 380, hands=((-.16, .06), (.16, .06)), pack=False, mood='shock', look=(0, -1)); dinner8(c, 960, 1010 - 380 * .56 + 24, 150)
     k = pop(t, A('h3', 3) - .02, .28); label8(c, '183', 960, 250, 210, k, SUN, rot=-.04)
 def o_sept(c, t, u, d):
-    dd = path8([(A('h4', 3) - .1, 0), (Z('h4', 6) - .1, 10), (A('h4', 8) + .1, 90), (A('h4', 11), 178), (Z('h4', 11), 183)])(t); sky8(c, 'night8', 420, t, turn=turn8(t)); nm = path8([(S0('h4') - .3, 0), (A('h4', 6), .12), (Z('h4', 6) + .5, .16), (A('h4', 11) - .15, .86), (A('h4', 11) + .2, 1.0)])(t); under8(c, t, dd, names=nm, y=430)
+    dd = path8([(A('h4', 3) - .1, 0), (Z('h4', 6) - .1, 10), (A('h4', 8) + .1, 90), (A('h4', 11), 178), (Z('h4', 11), 183)])(t); sky8(c, 'night8', 420, t, turn=turn8(t)); nm = path8([(S0('h4') - .3, 0), (A('h4', 6), .12), (Z('h4', 6) + .5, .16), (A('h4', 11) - .15, .86), (A('h4', 11) + .2, 1.0)])(t); under8(c, t, dd, names=nm, y=430, h=366)
     with light_('night8', .8): hut_out(c, 960, 436, 250, 'him', t, win=1); hero(c, 1160, 432, 150, mood='calm' if dd < 100 else 'shock', look=(0, .6), pack=False)
 def o_alone(c, t, u, d):
     k = lerp(1, .15, ease(u / (d - .5))); plain8(c, 'night8', 640, t, turn=turn8(t) * 2)
