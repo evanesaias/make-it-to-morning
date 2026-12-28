@@ -48,7 +48,7 @@
 | GG09 | Thu, Dec 31, 2:00 AM | Unexpected Item: the self-checkout says there is an unexpected item in the bagging area. It is you. You are scanned, sold, and later brought back without a receipt | todo |
 | GG10 | Thu, Dec 31, 7:00 PM | The Free Trial: you forget to cancel a free trial and a man named Dennis comes with it. Every month there is one more Dennis | todo |
 | GG11 | Fri, Jan 1, 2:00 AM | The Spider: you let a spider stay if he pays rent. He pays on time. He has notes. In the end somebody puts a glass over you and slides a sheet of paper under it | todo |
-| GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | finished, waits at vidIQ for YouTube's daily limit, time not set yet (see Open uploads); Instagram is scheduled |
+| GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | scheduled for Jan 3, 2027, 2:00 AM Central, https://youtu.be/SUYu-7Sbzrg |
 | GG13 | Sat, Jan 2, 2:00 AM | (The Door was used for GG119.) The Yawn: he yawns once on a bus. It spreads: the bus, the town, the news, a volcano. Told as a disaster report by people who can hardly stay awake | todo |
 | GG14 | Sat, Jan 2, 7:00 PM | The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film | todo |
 | GG15 | Sun, Jan 3, 2:00 AM | The Ghost: the house is cheap because it is haunted. The ghost is fine. He just has opinions about your couch | todo |
@@ -59,7 +59,7 @@
 | GG20 | Tue, Jan 5, 7:00 PM | The Wi-Fi: the neighbor names his Wi-Fi after you. You answer. The whole argument is told in the list of networks, and it ends in a peace treaty nobody can connect to | todo |
 | GG21 | Wed, Jan 6, 2:00 AM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
 | GG22 | Wed, Jan 6, 7:00 PM | The Snowman: you build a snowman, and the home owners' club sends him a letter. He gets a lawyer. By March he is not well | todo |
-| GG23 | Sun, Jan 3, 7:00 PM | The Haircut: he says he loves a terrible haircut, and by Friday the whole town has it | finished, waits at vidIQ for YouTube's daily limit, time not set yet (see Open uploads); Instagram is scheduled |
+| GG23 | Sun, Jan 3, 7:00 PM | The Haircut: he says he loves a terrible haircut, and by Friday the whole town has it | scheduled for Jan 3, 2027, 7:00 PM Central, https://youtu.be/wI6mE9sz57w |
 | GG24 | Thu, Jan 7, 7:00 PM | The Squeak: one stair squeaks. You fix it, and now all the others do, because it had been holding the note. Told as a concert | todo |
 | GG25 | Fri, Jan 8, 2:00 AM | The Parrot: you buy a parrot who says one sentence, in your ex-roommate's voice, about money you owe | todo |
 | GG26 | Fri, Jan 8, 7:00 PM | The Lost Sock: you go into the dryer after a sock. There is a whole town. They are doing well and have elected a left one | todo |
@@ -122,12 +122,12 @@
 | GG121 | Mon, Dec 28, 7:00 PM | One Second: he leans on a wall in a wax museum and is taken for a figure | scheduled for Dec 28, 2026, 7:00 PM Central, https://youtu.be/uADKId5Rek8 |
 | GG122 | Tue, Dec 29, 2:00 AM | The Moving Truck: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 29, 2026, 2:00 AM Central, https://youtu.be/lj8JI6TXRF4 |
 | GG123 | Tue, Dec 29, 7:00 PM | The Porta Potty: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 29, 2026, 7:00 PM Central, https://youtu.be/AfxYRMK3h_c |
-| GG124 | Wed, Dec 30, 2:00 AM | The Diaper: he freezes and is taken for a statue. Evan's own script | finished, waits at vidIQ for YouTube's daily limit, time not set yet (see Open uploads) |
-| GG125 | Wed, Dec 30, 7:00 PM | Code Brown (hospital): he freezes and is taken for a statue. Evan's own script | finished, waits at vidIQ for YouTube's daily limit, time not set yet (see Open uploads) |
+| GG124 | Wed, Dec 30, 2:00 AM | The Diaper: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 30, 2026, 2:00 AM Central, https://youtu.be/B8pWzmLlyv4 |
+| GG125 | Wed, Dec 30, 7:00 PM | Code Brown (hospital): he freezes and is taken for a statue. Evan's own script | scheduled for Dec 30, 2026, 7:00 PM Central, https://youtu.be/mmXPKsoWtEM |
 | GG126 | Thu, Dec 31, 2:00 AM | The Alley: he freezes and is taken for a statue. Evan's own script | on hold: not drawn yet, Evan wants to work on the places first. His voice recording (vidIQ's Liam) is only in the session that made GG121 to GG125. Evan was asked on Dec 28, 19:40 UTC, do not ask him again |
 | GG127 | Thu, Dec 31, 7:00 PM | Parents' Night: he freezes and is taken for a statue. Evan's own script | on hold: not drawn yet, Evan wants to work on the places first. His voice recording (vidIQ's Liam) is only in the session that made GG121 to GG125. Evan was asked on Dec 28, 19:40 UTC, do not ask him again |
 | GG128 | Fri, Jan 1, 2:00 AM | Seat Belt Sign (plane): he freezes and is taken for a statue. Evan's own script | on hold: not drawn yet, Evan wants to work on the places first. His voice recording (vidIQ's Liam) is only in the session that made GG121 to GG125. Evan was asked on Dec 28, 19:40 UTC, do not ask him again |
-| GL28 | Sun, Jan 3, 5:00 PM | One Minute!: he lives alone and somebody is in his bathroom, so he looks for another toilet with Gary, his bladder, under his arm | finished, waits at vidIQ for YouTube's daily limit, time not set yet (see Open uploads) |
+| GL28 | Sun, Jan 3, 5:00 PM | One Minute!: he lives alone and somebody is in his bathroom, so he looks for another toilet with Gary, his bladder, under his arm | scheduled for Jan 3, 2027, 5:00 PM Central, https://youtu.be/YNca1kukfB4 |
 
 ## Shorts, Tuesday and Friday from Feb 2
 | No. | Goes out (Central) | Seed | Status |
@@ -209,12 +209,4 @@
 | GL27 | Sun, Jul 4, 5:00 PM | The Last Bad Idea: Greg decides to have no ideas for one whole day. Everything in the town that has ever gone wrong turns out to need him. The dog, the cat, the ghost, all the Dennises and the goose come to the door and ask. He has a good idea. It is terrible | todo |
 
 ## Open uploads
-YouTube counts ten uploads in any 24 hours, not per day: one place comes free 24 hours after each upload. The next places: Dec 29 at about 01:18, 03:08, 03:17, 04:11 and 04:19 UTC. The posts below are handed in as private and go up by themselves in that order. **They have no time yet:** as soon as one has a video ID, `vidiq_update_video` (5 credits) with private and `publishAt`, then put the link into its row, its posts file and log.md.
-
-| No. | postId | publishAt |
-|---|---|---|
-| GG124 | b4951cff-b4e0-47ba-9151-517e980dc724 | 2026-12-30T08:00:00Z |
-| GG125 | 87986a6a-b4d1-4a11-b645-b5551e486b72 | 2026-12-31T01:00:00Z |
-| GL28 | 5f0a9c9e-378b-4be0-a92c-c4a6b6fd9d65 (look whether the thumbnail was taken) | 2027-01-03T23:00:00Z |
-| GG12 | ce1302dc-7b84-4d97-9eae-9675ae3136ab | 2027-01-03T08:00:00Z |
-| GG23 | 0b8f80a5-2702-4a83-8498-f5ecfcae25cf | 2027-01-04T01:00:00Z |
+Nothing is open (Dec 28, 2026, 19:50 UTC). All times and tags were read back on the channel and are right.
