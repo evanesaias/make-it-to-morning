@@ -327,3 +327,80 @@ def astronaut(M, t=0.0, **k):
 def ropepost(M): put('cyl20', M @ T(0, .02, 0) @ S(.13, .04, .13), GOLD); put('cyl', M @ T(0, .42, 0) @ S(.025, .80, .025), GOLD); put('ball', M @ T(0, .85, 0) @ S(.05), GOLD)
 def rope(a, b, sag=.16, n=7): P = [tuple(lerp(a[i], b[i], k) - (sag * 4 * k * (1 - k) if i == 1 else 0) for i in range(3)) for k in np.linspace(0, 1, n)]; [put('cyl', along(p, q, .025), rgb('B8202C')) for p, q in zip(P, P[1:])]
 def smartphone(M, key=None, draw=None): put('soft', M @ S(.17, .33, .025), INK); draw and K.pic(key, draw, M @ T(0, 0, .015) @ S(.155, .305, 1), 512, 1008, 1.0)
+# ---------- GG11: a spider family (scale 1: the head is as big as Greg's; he stands .8 high and 1.3 wide). arms: where the two front legs go, in his own space ----------
+FRANK = dict(col='6A4A78', cap='4A5A4A'); DONNA = dict(col='C0628E', curl=True, lips=True, stache=False, cap=None)
+def spider(M, t=0.0, col='6A4A78', cap='4A5A4A', curl=False, lips=False, stache=True, eye=1.0, brow=0.0, look_=(0, 0), mouth=0.0, yaw=0.0, nod=0.0, tilt=0.0, walk=None, arms=None, spread=1.0, y=.56, legs=True, slippers=None, tie=False):
+    c = rgb(col); d = mix(c, INK, .30); l = mix(c, WHITE, .14); b = .010 * math.sin(t * 4)
+    put('ball2', M @ T(0, y + .10 + b, -.36) @ S(.30, .27, .33), c); [put('rock', M @ T(x, y + .10 + b + yy, -.36 + z) @ S(.075), l) for x, yy, z in ((0, .25, -.02), (.16, .20, -.08), (-.16, .20, -.08), (0, .20, -.20))]
+    for s in (1, -1):
+        for i, (a, r) in enumerate(((.55, .62), (.05, .72), (-.45, .72), (-1.0, .66))):
+            up = 0 if walk is None else max(0, math.sin(walk + i * math.pi / 2 + (0 if s > 0 else math.pi))) * .12; sw = 0 if walk is None else .10 * math.cos(walk + i * math.pi / 2 + (0 if s > 0 else math.pi))
+            p0 = (s * .16, y - .04 + b, -.02 - .07 * i); f = (s * r * spread * math.cos(a), up, .02 - .07 * i + r * .75 * math.sin(a) + sw)
+            if i == 0 and arms is not None and arms[0 if s > 0 else 1] is not None: f = arms[0 if s > 0 else 1]; k = tuple((q + w) / 2 + e for q, w, e in zip(p0, f, (s * .16, -.02, .02)))
+            elif not legs: continue
+            else: k = (s * (.16 + r * spread * .58 * math.cos(a)), y + .26 + up * .5, (p0[2] + f[2]) / 2 + .10 * math.sin(a))
+            put('cyl', M @ along(p0, k, .042, .034), d); put('ball', M @ T(*k) @ S(.045), l); put('cyl', M @ along(k, f, .034, .022), d); put('ball', M @ T(*f) @ S(.042), l if not slippers else rgb(slippers))
+            if slippers and f[1] < .2: put('soft', M @ T(f[0], f[1] + .02, f[2] + .03) @ S(.10, .06, .15), rgb(slippers))
+    H_ = M @ T(0, y + .03 + b, .10) @ RY(yaw) @ RX(nod) @ RZ(tilt); put('ball2', H_ @ S(.245, .225, .215), c)
+    for s in (1, -1):
+        E = H_ @ T(s * .092, .055, .170); put('ball2', E @ S(.088, .092 * max(.10, min(1.2, eye)), .060), (1, 1, 1)); put('ball', E @ T(look_[0] * .030, look_[1] * .030 * min(1, eye), .046) @ S(.034 if eye < 1.2 else .024, (.038 if eye < 1.2 else .026) * max(.2, min(1, eye)), .022), INK)
+        if eye < .85: put('soft', E @ T(0, .092 - .080 * (1 - eye), .012) @ S(.196, .10 * (1.15 - eye) + .02, .110), mix(c, INK, .12))
+        put('soft', E @ T(0, .118, .012) @ RZ(-s * brow * .5) @ S(.150, .034, .040), d)
+        for x, yy, r in ((.185, .115, .034), (.135, .175, .026)): Q = H_ @ T(s * x, yy, .125); put('ball', Q @ S(r, r * max(.2, min(1, eye)), r), (1, 1, 1)); put('ball', Q @ T(0, 0, r * .8) @ S(r * .45), INK)
+        if lips: [put('box', E @ T(s * (.03 + .035 * i), .100 + .012 * (2 - i), .030) @ RZ(-s * (.25 + .3 * i)) @ S(.012, .060, .012), INK) for i in range(3)]
+        put('cone', H_ @ T(s * .045, -.150 - .05 * mouth, .185) @ RX(math.pi) @ S(.017, .045, .017), WHITE)
+    mw = .13 if not lips else .15; put('soft', H_ @ T(0, -.112 - .03 * mouth, .190) @ S(mw, .026 + .100 * mouth, .045), rgb('7A1F2B') if mouth > .1 else INK)
+    if lips: [put('soft', H_ @ T(0, -.112 - .03 * mouth + s * (.022 + .052 * mouth), .200) @ S(mw + .03, .030, .045), RED) for s in (1, -1)]
+    if stache: [put('soft', H_ @ T(s * .060, -.062, .215) @ RZ(-s * .28) @ S(.130, .050, .045), INK) for s in (1, -1)]
+    if cap: q = rgb(cap); put('cyl20', H_ @ T(0, .205, -.01) @ RX(-.10) @ S(.200, .075, .185), q); put('soft', H_ @ T(0, .190, .175) @ RX(.12) @ S(.27, .028, .17), mix(q, INK, .2)); put('ball', H_ @ T(0, .250, -.01) @ S(.025), q)
+    if curl: [put('cyl', H_ @ T(x, yy, z) @ RZ(math.pi / 2) @ S(.050, .115, .050), rgb('FFB3D0')) for x, yy, z in ((0, .235, .05), (.125, .205, .02), (-.125, .205, .02), (0, .22, -.09), (.13, .19, -.10), (-.13, .19, -.10))]
+    if tie: put('taper', M @ T(0, y - .16, .255) @ RX(math.pi) @ S(.075, .20, .025), RED)
+    return H_
+def ling(M, t=0.0, i=0, far=False, wave=0.0, mouth=False):
+    """One of the four hundred. Stands .20 high."""
+    c = [rgb(q) for q in ('8A5AA0', 'C0628E', '6A8AC8', '9A6A58', '7AA868')][i % 5]; b = .03 * abs(math.sin(t * 9 + i * 1.7)); B = M @ T(0, .11 + b, 0); put('ball', B @ S(.085, .080, .080), c); d = mix(c, INK, .35)
+    [put('box', B @ T(s * .10, -.045 + (wave * (.13 + .03 * math.sin(t * 14 + i)) if j == 0 else 0), .05 - .05 * j) @ RZ(s * (-.8 if not (wave and j == 0) else .9)) @ S(.018, .13, .018), d) for s in (1, -1) for j in range(2 if far else 3)]
+    [put('ball', B @ T(s * .034, .025, .070) @ S(.032), (1, 1, 1)) for s in (1, -1)]; [put('rock', B @ T(s * .034, .025, .098) @ S(.014), INK) for s in (1, -1)]
+    if not far: put('soft', B @ T(0, .01, -.09) @ S(.10, .11, .05), [RED, rgb('2F7FD8'), GOLD][i % 3]); mouth and put('soft', B @ T(0, -.032, .078) @ S(.040, .030, .02), rgb('7A1F2B'))
+EXTERM = dict(skin='D9A074', hair='3A2A22', top='5A8A4A', legs='5A8A4A', stache=True, wide=1.2, hat='5A8A4A')
+def exterm(M, t=0.0, **k):
+    H_ = person(M, t, **{**EXTERM, **k}); put('cyl20', M @ T(0, 1.18, -.26) @ S(.15, .52, .15), rgb('E8B23A')); put('cyl20', M @ T(0, 1.20, -.26) @ S(.155, .10, .155), INK); put('ball', M @ T(0, 1.46, -.26) @ S(.10), rgb('C9D0DE')); return H_
+def showercap(H_, c=rgb('8FD0F0')): put('ball2', H_ @ T(0, .21, -.05) @ RX(-.18) @ S(.285, .19, .270), c); [put('ball', H_ @ T(.27 * math.cos(a), .17 + .04 * math.sin(a), -.05 + .262 * math.sin(a)) @ S(.04), WHITE) for a in np.arange(14) * math.pi / 7]
+# ---------- GG09: the store ----------
+KYLE = dict(skin='F0C09A', hair='D98A3A', top='D8362F', legs='3A4160', style='long')
+def vestcap(H_, c=rgb('D8362F')): put('ball2', H_ @ T(0, .20, -.02) @ S(.250, .165, .240), c); put('cyl20', H_ @ T(0, .19, 0) @ S(.225, .09, .215), c); put('soft', H_ @ T(0, .165, .23) @ RX(.15) @ S(.28, .03, .20), mix(c, INK, .2)); put('soft', H_ @ T(0, .205, .215) @ S(.11, .07, .02), WHITE)
+def nametag(M, s, y=1.10, x=.10, z=.165): put('soft', M @ T(x, y, z) @ S(.17, .075, .02), WHITE); K.pic(('ntag', s), lambda c: ctext(c, s, 128, 44, 46, INK), M @ T(x, y, z + .014) @ S(.16, .062, 1), 256, 64)
+def banana(M, s=1.0): M = M @ S(s); y = rgb('FFD83A'); P = [(-.13, .055, 0), (-.07, .005, 0), (0, -.015, 0), (.07, .005, 0), (.13, .055, 0)]; [put('cyl6', M @ along(a, b, .034, .034), y) for a, b in zip(P, P[1:])]; [put('ball', M @ T(*p) @ S(.034), y) for p in P[1:4]]; put('cyl6', M @ along((.13, .055, 0), (.155, .095, 0), .014), WOOD_D); put('ball', M @ T(-.135, .060, 0) @ S(.020), WOOD_D)
+def scface(c, mood='flat', lines=(), col='1F5FBF', talk=0, look_=0.0):
+    """The screen of the self-checkout, 640 x 800: two square eyes, a mouth, and up to two lines of text."""
+    c.set_source_rgb(*rgb(col)); c.paint(); c.set_source_rgb(1, 1, 1); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for s in (-1, 1):
+        x = 320 + s * 130; h = dict(flat=46, angry=80, wide=100, smug=40)[mood]; c.rectangle(x - 62, 250 - h, 124, 2 * h); c.set_source_rgb(1, 1, 1); c.fill(); c.arc(x + look_ * 34, 250 + (10 if mood == 'smug' else 0), 30, 0, 7); c.set_source_rgb(*INK); c.fill()
+        if mood in ('angry', 'smug'): c.set_source_rgb(*rgb(col)); c.move_to(x - 90, 250 - h - (40 if s < 0 else -40) * (mood == 'angry') - 2); c.line_to(x + 90, 250 - h + (40 if s < 0 else -40) * (mood == 'angry') - 2); c.line_to(x + 90, 60); c.line_to(x - 90, 60); c.fill(); c.set_source_rgb(1, 1, 1); c.set_line_width(26); c.move_to(x - 74, 250 - h - (34 if s < 0 else -34) * (mood == 'angry')); c.line_to(x + 74, 250 - h + (34 if s < 0 else -34) * (mood == 'angry')); c.stroke()
+    c.set_source_rgb(1, 1, 1); c.set_line_width(22)
+    if talk: c.rectangle(230, 410, 180, 40 + 60 * talk); c.fill(); c.set_source_rgb(*rgb('7A1F2B')); c.rectangle(246, 424, 148, 12 + 60 * talk); c.fill()
+    elif mood == 'smug': c.move_to(230, 430); c.curve_to(290, 480, 370, 470, 410, 410); c.stroke()
+    else: c.move_to(236, 440); c.line_to(404, 440); c.stroke()
+    for i, s in enumerate(lines): ctext(c, s, 320, 630 + 120 * i, min(130, 1040 / max(4, len(s))), GOLD if i else WHITE)
+def checkout(M, mood='flat', lines=(), col='1F5FBF', talk=0, look_=0.0, lit=0.0, key=None):
+    """Self-checkout, the front looks to +z. The tower with the screen on the left, the scanner in the middle, the scale (bagging area) on the right, .92 high."""
+    g = rgb('D5DAE4'); put('soft', M @ T(0, .42, 0) @ S(1.45, .84, .62), g); put('box', M @ T(0, .16, .315) @ S(1.40, .20, .01), RED); put('soft', M @ T(-.03, .865, 0) @ S(.44, .05, .50), rgb('4A5062')); put('box', M @ T(-.03, .893, 0) @ S(.30, .01, .32), rgb('FF5A4A') if lit else rgb('241A1E'), lit)
+    put('soft', M @ T(.46, .890, 0) @ S(.46, .06, .54), rgb('9AA3B5')); put('box', M @ T(.46, .923, 0) @ S(.40, .01, .46), rgb('C9D0DE'))
+    B = M @ T(-.47, 1.36, 0); put('soft', B @ T(0, -.30, -.02) @ S(.26, .60, .16), rgb('8A93A8')); put('soft', B @ T(0, .14, 0) @ S(.56, .70, .12), INK); q = (mood, tuple(lines), col, round(talk * 2) / 2, round(look_, 1)); K.pic(('scf',) + q, lambda c: scface(c, *q), B @ T(0, .14, .065) @ S(.50, .625, 1), 640, 800, .75)
+    put('cyl', B @ T(0, .60, 0) @ S(.02, .26, .02), INK); put('cyl20', B @ T(0, .74, 0) @ S(.055, .12, .055), rgb('FF4A3A') if mood in ('angry', 'wide') else rgb('6BE08A'), .9)
+def cart(M):
+    """A shopping cart that rolls to +z; the basket is .55 to 1.0 high."""
+    g = rgb('A9B4C8'); L_ = lambda a, b, r=.012, c=g: put('cyl6', M @ along(a, b, r), c)
+    for y, w, z0, z1 in ((.50, .26, -.34, .40), (.74, .29, -.37, .46), (.98, .32, -.40, .52)): [L_((s * w, y, z0), (s * w, y, z1)) for s in (1, -1)]; L_((-w, y, z1), (w, y, z1)); L_((-w, y, z0), (w, y, z0))
+    [L_((s * .26, .50, z), (s * .32, .98, z * 1.25)) for s in (1, -1) for z in (-.32, -.14, .04, .22, .40)]; [L_((x, .50, .40), (x * 1.23, .98, .52)) for x in (-.13, 0, .13)]; [L_((x, .50, -.34), (x, .50, .40)) for x in (-.13, 0, .13)]
+    L_((-.34, 1.06, -.50), (.34, 1.06, -.50), .028, RED); [L_((s * .32, .98, -.40), (s * .32, 1.06, -.50)) for s in (1, -1)]; [L_((s * .25, .50, z), (s * .25, .10, z)) for s in (1, -1) for z in (-.32, .36)]; [put('cyl', M @ T(s * .25, .07, z) @ RZ(math.pi / 2) @ S(.07, .04, .07), INK) for s in (1, -1) for z in (-.32, .36)]
+def goods(x0, x1, z, rows=4, seed=1, y0=.10, dy=.62, face=1):
+    """A store shelf full of boxes and cans, looks to +z (face 1)."""
+    r = np.random.default_rng(seed); w = x1 - x0; m = (x0 + x1) / 2; put('box', T(m, y0 + dy * rows / 2, z - face * .24) @ S(w, dy * rows + .2, .05), rgb('E8E2D4')); P = ('EE3B3B', 'FFC533', '4F9BE8', '6BC84F', 'F08AC0', 'FF8A3A', '8A5AC0', 'FBF7EE')
+    for j in range(rows):
+        put('box', T(m, y0 + dy * j, z) @ S(w, .05, .46), WHITE); put('box', T(m, y0 + dy * j, z + face * .235) @ S(w, .06, .01), RED); x = x0 + .06; q = int(r.integers(0, 8))
+        while x < x1 - .12:
+            k = r.integers(0, 3); bw = (.20, .14, .26)[k]; bh = (.42, .24, .30)[k]; c = rgb(P[q % 8]); n = int(r.integers(2, 4)); q += 1
+            for i in range(n):
+                if x > x1 - .12: break
+                Q = T(x + bw / 2, y0 + dy * j + .025 + bh / 2, z + face * .04); put('cyl' if k == 1 else 'soft', Q @ (S(bw * .46, bh, bw * .46) if k == 1 else S(bw * .92, bh, .20)), c); put('box' if k != 1 else 'cyl', Q @ (T(0, .02, face * .101) @ S(bw * .6, bh * .4, .006) if k != 1 else S(bw * .47, bh * .4, bw * .47)), mix(c, WHITE, .65)); x += bw
