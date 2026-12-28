@@ -268,11 +268,11 @@ a, b = st('g_weeks'); seg(a, b, -26.5, 'uke', None, 'saw', 'maj', c0=0, a=.01, r
 a, b = st('g_brought'); seg(a, st('g_outside')[0], -27.5, 'harp', 'clar', 'flute', 'par', c0=0, a=.05, r=.6); har((50, 57, 62, 66, 69, 74), a + .1, .13, .05); X.add(laughter_ := np.asarray(whoof(.7)), a + .05, .06)
 a, b = st('g_outside'); drone((26, 38, 45), a, b, .09, .8, .6, 420); win([(0, 3, 62), (3, 3, 57)], a + .6, .08, 'clar', -.2, .5)
 # "it's only one night": the tune again up to one bar before the end; and this time he does not stop
-a = st('g_only')[0]; T7 = st('g_dance')[0]; seg(a + .1, T7, -28.0, 'harp', 'clar', None, 'par', c0=14, a=.3, r=.3); seg(T7, TOT - .02, -21.5, 'full', ('clar', 'cello'), 'flute', 'par', c0=12, a=.02, r=None, tail=TOT - T7 - 4 * BAR8 + .3, auto=[(T7, 0), (T7 + 3 * BAR8, 0), (TOT - .8, -1), (TOT, -5)]); q = T7 + 3 * BAR8; har((38, 45, 50, 57, 62, 66, 69, 74, 78, 81), q, .20, .06, 5.0); [gl(m, q + 1.5 + .5 * i, .07 - .01 * i, .1 * i) for i, m in enumerate((74, 81, 86))]
-for i in range(3): q = T7 + BAR8 * i; [X.add(filt(footfall(np.random.default_rng(i * 3 + j), .9), 1500), q + BEAT8 * j, .06, -.1 + .1 * j) for j in range(3)] if q < st('g_end')[0] - .3 else None
+a = st('g_only')[0]; T7 = st('g_dance')[0]; seg(a + .1, T7, -27.5, 'harp', 'clar', None, 'par', c0=14, a=.3, r=.3, beat=(T7 - a - .1) / 3); seg(T7, T7 + BAR8, -21.5, 'full', ('clar', 'cello'), 'flute', 'par', c0=15, a=.02, r=.35); T8 = T7 + BAR8; seg(T8, TOT - .02, -21.5, 'full', ('clar', 'cello'), 'flute', 'par', c0=12, a=.02, r=None, tail=TOT - T8 - 4 * BAR8 + .3); q = T8 + 3 * BAR8; har((38, 45, 50, 57, 62, 66, 69, 74, 78, 81), q, .20, .06, 5.0); [gl(m, q + 1.5 + .5 * i, .07 - .01 * i, .1 * i) for i, m in enumerate((74, 81, 86))]
+for i in range(5): q = T7 + BAR8 * i; [X.add(filt(footfall(np.random.default_rng(i * 3 + j), .9), 1500), q + BEAT8 * j, .06, -.1 + .1 * j) for j in range(3)] if q < st('g_end')[0] - .3 else None
 [knock2(TOT - 1.9, .0)] if False else None
 if __name__ == '__main__':
     import sys
-    k = int(.03 * SR); r_ = np.linspace(1, 0, k)[:, None].astype(np.float32); [m.b.__setitem__(slice(n - k, n), m.b[n - k:n] * r_) for m in (M, X, B)]
+    k = int(1.3 * SR); r_ = (np.cos(np.linspace(0, np.pi / 2, k)) ** 1.2)[:, None].astype(np.float32); [m.b.__setitem__(slice(n - k, n), m.b[n - k:n] * r_) for m in (M, X, B)]
     if 'levels' in sys.argv: shot_levels(E, V, M, X, B, .80, 1.0)
     mixdown_long(E, 'L8', V, M, X, B, music=.80)

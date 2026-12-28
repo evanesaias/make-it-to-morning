@@ -91,7 +91,7 @@ def c_song(c, t, u, d):
     with Look(c, 1040, 470, 1.55): juneroom(c, t, out=False, showbed=False, mic=False, cal=('JUN', None, 20), clock_=722)
     on = t > T_DANCE; jbust8(c, X, Y, r, t, hands=((-1.1, 3.0), (lerp(3.2, 2.9, dn), lerp(1.4, 1.75, dn))) if not on else ((-.3, 2.6), (2.4, 1.0 + .06 * math.sin(t * 4))), bends=(1, 1), mood='calm' if not on else 'happy', look=(1, .5), hat=.9, tilt=.05 * math.sin(t * 3.6) if on else 0); c.rectangle(-20, 860, W + 40, 300); fill_stroke(c, rgb('E9A978'), 14); record8(c, 1200, 770, 560, t, dn, 1 if on else .3); mic8(c, X + 2.4 * r, Y + 1.0 * r - 50, 120, .5, (1500, 1000), 1) if on else None
     if on: [note8(c, 1150 + 90 * i + 40 * math.sin(t * 3 + i), 560 - 300 * v, 90, 1 - v, .2 * math.sin(t * 4 + i), i % 2 == 0, SUN if i % 2 else PAPER) for i in range(4) for v in (((t - T_DANCE) * .7 + i * .25) % 1,) if t - T_DANCE > i * .25]
-def bar8(t): return (t - T_DANCE) / (3 * BEAT8)
+def bar8(t): return (t - (T_DANCE if t < CS[4] else T_DANCE2)) / (3 * BEAT8)
 def waltz(t, side=1, pull=0.0):
     """Feet, hands, lean and bounce of one waltz step. One bar to the left, one to the right."""
     b = bar8(t); i = math.floor(b); f = b - i; dr = 1 if i % 2 else -1; beat = f * 3; st = ease(clamp(beat)); cl = ease(clamp(beat - 1)); up = math.sin(math.pi * clamp((beat - .9) / 2.0)); x = dr * (st * .5 + cl * .5 - .5)       # where the body is, -.5 .. .5

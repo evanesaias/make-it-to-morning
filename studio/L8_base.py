@@ -50,6 +50,7 @@ def bedx8(t): return lerp(BEDL, BEDR, ease(ramp(t, BED0, BED1)))
 T_PLUG = Z('n5f', 18)                        # his hand is on the plug
 T_SUNUP = S1('m1') + .15                     # morning
 T_DANCE, T_DANCE1 = S1('n3e') + .35, S1('n3f') + 3.70
+T_DANCE2 = S1('m15') + .55                    # they dance again, in one room
 BEAT8 = 60 / 104                             # the waltz: a quarter note; three of them are a bar
 T_OPEN = S1('m11') + .35                     # the door opens
 T_JUMP = S0('m13')

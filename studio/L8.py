@@ -30,7 +30,7 @@ def draw(c, t):
     for a, b, src in FACTS: fact_tag(c, t, a, b, src, y=880)
     subscribe_card(c, t - A('n5k', 14) + .15, S1('n5k') + .85 - A('n5k', 14) + .15)
     draw_caption(c, CH, t, hide=('title',))
-CHAPTERS = [(0, 'Only one night'), (CS[1], 'Night 1: March'), (CS[2], 'Night 1, still: May'), (CS[3], 'Night 1: June'), (CS[4], "Night 1: June's gone"), (CS[5], 'Night 1: August'), (S0('m1'), 'Morning'), (CS[6], 'Night 2')]
+CHAPTERS = [(0, 'Only one night'), (CS[1], 'Night 1: March'), (CS[2], 'Night 1, still: April and May'), (CS[3], 'Night 1: June'), (CS[4], "Night 1: June's gone"), (CS[5], 'Night 1: July and August'), (S0('m1'), 'Morning'), (CS[6], 'Night 2')]
 
 if __name__ == '__main__':
     durs = [b - a for a, b in zip(STARTS, STARTS[1:])]; print(f'length {TOTAL:.1f} s ({int(TOTAL // 60)}:{int(TOTAL % 60):02d}), {len(SHOTS)} shots, average {sum(durs) / len(durs):.1f} s, longest {max(durs):.1f} s'); m = sys.argv[1] if len(sys.argv) > 1 else 'info'
