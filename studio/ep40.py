@@ -17,7 +17,7 @@ from follow import night_tag, follow_button
 
 NIGHT = 40
 PLAN = [('hook', .10, .16), ('pet', .10, .10), ('no', .14, .42), ('title', .30, .42), ('calm', .12, .36), ('fast', .12, .14), ('half', .12, .42), ('hoof', .14, .42), ('arm', .14, .55), ('count', .26, 4.55), ('pass', .10, 3.75), ('why', .10, .20), ('ask', .12, 1.15), ('sun', .28, .42), ('likes', .12, .14), ('meas', .14, .42), ('tour', .14, 3.10), ('next', .12, 1.75)]
-L, TOTAL = timeline('ep40', PLAN); TOTAL = round(TOTAL * 30) / 30; SAY['guide'] = rgb('8FE6C0'); SAY['calf'] = rgb('FF9A5C'); CH = caption_chunks(L); CH = [ch for ch in CH if ch['key'] != 'title']
+L, TOTAL = timeline('ep40', PLAN); TOTAL = round(TOTAL * 30) / 30; SAY['guide'] = SAY['guide2'] = rgb('8FE6C0'); SAY['calf'] = rgb('FF9A5C'); CH = caption_chunks(L); CH = [ch for ch in CH if ch['key'] != 'title']
 hook, pet, no, title, calm, fast, half, hoof, arm, count, pass_, why, ask, sun, likes, meas, tour, next_ = [L[k] for k, _, _ in PLAN]
 M0, M1 = 1301, 1777      # 9:41 PM, 5:37 AM: the middle of June
 CLOCK = clock([(0, 1301), (no.t1, 1302), (title.t0, 1302.9), (calm.t0 - .1001, 1303), (calm.t0 - .10, 1310), (calm.t1, 1311.9), (fast.t0 - .1001, 1312), (fast.t0 - .10, 1324), (half.t1, 1325.9), (hoof.t0 - .1001, 1326), (hoof.t0 - .10, 1342), (hoof.t1, 1344.9), (arm.t0 - .1001, 1345), (arm.t0 - .10, 1378), (arm.t1, 1381.9), (count.t0 - .2001, 1382), (count.t0 - .20, 1632), (pass_.t0, 1633.5), (why.t0, 1636), (ask.t1, 1638.9), (sun.t0 - .2001, 1639), (sun.t0 - .20, 1777), (sun.t1, 1779), (likes.t0, 1781), (meas.t1, 1782.9), (tour.t0 - .1001, 1783), (tour.t0 - .10, 1790), (tour.t1 + 2.2, 1794), (next_.t0, 1797), (TOTAL, 1799)])
