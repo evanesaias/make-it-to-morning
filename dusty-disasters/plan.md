@@ -60,7 +60,7 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 |---|---|---|---|
 | DS09 | Jan 22, 2027, 7:00 PM | The Great Moon Hoax, 1835 | scheduled |
 | DS10 | Jan 26, 2027, 7:00 PM | The Boise City bombing, Oklahoma, 1943: a US crew bombs the wrong town | scheduled |
-| DL05 | Jan 23, 2027, 7:00 PM | The 1904 Olympic marathon | building 2026-12-28 07:40 UTC |
+| DL05 | Jan 23, 2027, 7:00 PM | The 1904 Olympic marathon | scheduled |
 
 ## Week 6: Jan 29, 2027 to Feb 2, 2027
 
