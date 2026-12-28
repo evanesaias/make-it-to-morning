@@ -31,7 +31,7 @@ def e_iris(c, t, u, d):
 def e_no(c, t, u, d):
     """You can't stop there."""
     sh = 7 * math.sin(t * 43); R = random.Random(3); X, Y, r = 960 + sh, 470, 200
-    with Look(c, 640, 560, 1.5): juneroom(c, t, out=False, curtain=1, leak=.5, dark=.62, tint=(.07, .07, .28), sunbeam=0, clock_=-1, cal=None, showbed=False, holes=[hole(640, 520, 520, .45)])
+    with Look(c, 640, 560, 1.5): juneroom(c, t, curtain=1, leak=.5, dark=.62, tint=(.07, .07, .28), sunbeam=0, clock_=-1, cal=None, showbed=False, holes=[hole(640, 520, 520, .45)])
     jbust8(c, X, Y, r, t, hands=((-1.05, -.35), (1.05, -.35)), bends=(1, -1), mood='shock' if t < A('j14', 4) - .1 else 'cross', talk=talk('j14', t), look=(0, .1), phones=1)
     c.save(); rr(c, X - 520, 880, 1040, 400, 90); fill_stroke(c, rgb('FF9FB6'), 18); [(disc(c, X - 400 + 200 * i, 980, 30), fillc(c, 'FFF6E4', .9)) for i in range(5)]; c.restore()
     for i in range(22):      # popcorn
@@ -47,7 +47,7 @@ def gaugeface(c, x, y, r, v, t):
     a = a0 + (a1 - a0) * v; line(c, [(x, y + r * .12), (x + r * .60 * math.cos(a), y + r * .12 + r * .60 * math.sin(a))], r * .085, INK); line(c, [(x, y + r * .12), (x + r * .58 * math.cos(a), y + r * .12 + r * .58 * math.sin(a))], r * .040, EMBER); disc(c, x, y + r * .12, r * .10); fill_stroke(c, rgb('3C4468'), 9)
 def e_gauge(c, t, u, d):
     v = path8([(S0('n5d') - .2, .46), (A('n5d', 5), .22), (S1('n5d'), .05), (S1('n5d') + 5, .05)])(t) if False else lerp(.42, .055, ease(u / 2.2)) + .010 * math.sin(t * 13)
-    with Look(c, 1700, 560, 1.7): himroom(c, t, 0, .66, out=False, showbed=False, mic=False, heat=.65 + .25 * math.sin(t * 17) * (math.sin(t * 5) > 0), cal=None, holes=[hole(1560, 560, 520, .55)])
+    with Look(c, 1700, 560, 1.7): himroom(c, t, 0, .66, showbed=False, mic=False, heat=.65 + .25 * math.sin(t * 17) * (math.sin(t * 5) > 0), cal=None, holes=[hole(1560, 560, 520, .55)])
     X, Y, r = 520, 500, 185; lantern(c, 850, 900, 250, 1); glow(c, 850, 800, 620, rgb('FFB45A'), .45); bust(c, X, Y, r, t, hands=((-1.1, 3.1), (1.35, 1.5)), bends=(1, 1), pack=False, mood='calm' if u < 1.2 else 'sad', look=(1, -.1), blink=bl(t)); gaugeface(c, 1290, 450, 330, v, t)
 def toaster8(c, x, y, s, t=0.0, rot=0.0, toast=0.0):
     with At(c, x, y, s, rot): [(rr(c, dx - .16, -.62 - .28 * toast, .32, .50, .08), fs(c, 'D9984E', .035), rr(c, dx - .11, -.57 - .28 * toast, .22, .40, .05), fl8(c, 'F2C078')) for dx in (-.24, .24)] if toast > .02 else None; curve(c, 'M.55 .20 C.95 .30 .80 .62 1.15 .60', .07, INK); rr(c, -.62, -.36, 1.24, .80, .20); fs(c, 'C9D3EC', .055); rr(c, -.46, -.36, .92, .10, .03); fs(c, '3C4468', .035); rr(c, .44, -.10, .10, .22, .03); fs(c, 'E23B3B', .035); [(rr(c, k * .42 - .10, .42, .20, .10, .03), fs(c, '3C4468', .035)) for k in (-1, 1)]; line(c, [(-.44, -.12), (-.44, .20)], .06, (1, 1, 1), .8)
@@ -88,7 +88,7 @@ def dawnview(c, t, k=1.0):
     hview(c, t, 'glow8'); glow(c, 0, 30, 130, rgb('FF8A3C'), .55 * k); line(c, [(-160, 9), (160, 9)], 5, rgb('FFC86A'), .9 * k)
 def e_window(c, t, u, d):
     z = lin(u, d, 1.42, 1.54)
-    with Look(c, 700, 390, z): himroom(c, t, 0, .66, out=False, view=lambda c: dawnview(c, t), frost=.18, showbed=False, clock_=-1, mic=False, holes=[hole(WINX, WINY, 420, .85), hole(870, 420, 300, .55), hole(1010, 590, 260, .5)], mid=lambda c: hero(c, 1010, FL8 + 8, HS, pack=False, facing=-1, mood='shock', look=(-1, -.3), hands=((-.17, .17), (.17, .17))))
+    with Look(c, 700, 390, z): himroom(c, t, 0, .66, view=lambda c: dawnview(c, t), frost=.18, showbed=False, clock_=-1, mic=False, holes=[hole(WINX, WINY, 420, .85), hole(870, 420, 300, .55), hole(1010, 590, 260, .5)], mid=lambda c: hero(c, 1010, FL8 + 8, HS, pack=False, facing=-1, mood='shock', look=(-1, -.3), hands=((-.17, .17), (.17, .17))))
     screen(c, 960 + (WINX - 700) * z, 540 + (WINY - 390) * z, 900, 'FF8A3C', .30, .2)
 def e_voice(c, t, u, d):
     """And then the radio says something."""
@@ -99,7 +99,7 @@ def e_voice(c, t, u, d):
 def e_still(c, t, u, d):
     """June, on day seventy-one of explaining a knob."""
     X, Y, r = 880, 560, 200
-    with Look(c, 1010, 460, 1.5): juneroom(c, t, out=False, showbed=False, mic=False, clock_=-1, cal=None, view=lambda c: jview(c, t, bear='sit', boot=True), wallextra=lambda c: [poster8(c, *q) for q in ((742, 262, 200, -.08), (1180, 262, 200, .05), (1452, 330, 210, -.05), (1690, 420, 200, .08))])
+    with Look(c, 1010, 460, 1.5): juneroom(c, t, showbed=False, mic=False, clock_=-1, cal=None, view=lambda c: jview(c, t, bear='sit', boot=True), wallextra=lambda c: [poster8(c, *q) for q in ((742, 262, 200, -.08), (1180, 262, 200, .05), (1452, 330, 210, -.05), (1690, 420, 200, .08))])
     f = t > A('j15', 11) - .05; jbust8(c, X, Y, r, t, hands=((-.80, .92), (1.25, 1.75) if not f else (1.75, .70 + .06 * math.sin(t * 9))), bends=(-1, 1), mood='flat', talk=talk('j15', t) * .8, look=(0, 0) if not f else (.7, -.2), tilt=-.16, blink=1 if (u % 2.3) < .16 else 0); c.rectangle(-20, 900, W + 40, 240); fill_stroke(c, rgb('E9A978'), 14); mic8(c, 1330, 860, 130, 1.2, (1700, 1100), 1)
 def e_june(c, t, u, d):
     a, b = A('n5i', 2), S0('j16'); tk = talk('j16', t)
@@ -126,7 +126,7 @@ def e_there(c, t, u, d):
 def e_antenna(c, t, u, d):
     """You climbed an antenna."""
     k = pop(t, A('j17', 3) - .15, .28)
-    with Look(c, 1010, 460, 1.5): juneroom(c, t, out=False, showbed=False, mic=False, clock_=-1, cal=None)
+    with Look(c, 1010, 460, 1.5): juneroom(c, t, showbed=False, mic=False, clock_=-1, cal=None)
     X, Y, r = 620, 480, 190; jbust8(c, X, Y, r, t, hands=((-1.15, 2.9), (2.15, 1.55) if k > .1 else (1.1, 3.0)), bends=(1, 1), mood='flat', talk=talk('j17', t), look=(0, 0), blink=1 if (u % 2.6) < .15 else 0)
     if k > .02:
         with At(c, 1370, 500, k, .04 + .01 * math.sin(t * 2)):      # her drawing of it
@@ -216,7 +216,7 @@ def f_night(c, t, u, d):
 def f_fine(c, t, u, d):
     """I'm fine."""
     X, Y, r = 1000, 480, 195; e = t > S1('j19') + .10; dk = lerp(.40, .62, ease(u / d))
-    with Look(c, 560, 470, 1.62): juneroom(c, t, out=False, tod='nlast8', dark=dk, tint=(.07, .045, .21), lamp=0, heat=1, clock_=-1, cal=None, radio_on=1, showbed=False, mic=False, view=lambda c: jview(c, t, 'nlast8', bear='sleep', boot=True), holes=[hole(WINX, WINY, 330, .6), hole(600, 480, 520, .55)])
+    with Look(c, 560, 470, 1.62): juneroom(c, t, tod='nlast8', dark=dk, tint=(.07, .045, .21), lamp=0, heat=1, clock_=-1, cal=None, radio_on=1, showbed=False, mic=False, view=lambda c: jview(c, t, 'nlast8', bear='sleep', boot=True), holes=[hole(WINX, WINY, 330, .6), hole(600, 480, 520, .55)])
     jbust8(c, X, Y, r, t, hands=((-.72, 1.5), (1.1, 3.0)), bends=(1, -1), mood='happy' if t < A('j19', 2) - .1 else 'calm' if t < S1('j19') - .05 else 'sad', talk=talk('j19', t), look=(0, 0) if t < A('j19', 6) - .1 or e else (-.8, -.1), blink=bl(t, .4)); mic8(c, X - .72 * r, Y + 1.5 * r - 52, 124, -.2, (640, 1000), 1)
 def daywall(c): c.rectangle(-100, -200, 2700, 1100); fillc(c, 'FFD9A0', .34)
 def f_floor(c, t, u, d):
@@ -289,7 +289,7 @@ def rays8(c, x, y, t, a=1.0, n=14, r=1900, col=(1, .82, .36)):
 def g_open(c, t, u, d):
     """Somebody has brought the light."""
     o = ease(u / .45); X, Y = 1180, 1000; w = lerp(20, 330, o)
-    with Look(c, 1960, 560, 1.7): juneroom(c, t, tod='nnight8', out=False, lamp=0, dark=lerp(.62, .18, o), tint=(.10, .06, .14), clock_=-1, cal=None, radio_on=.6, mic=False, showbed=False)
+    with Look(c, 1960, 560, 1.7): juneroom(c, t, tod='nnight8', lamp=0, dark=lerp(.62, .18, o), tint=(.10, .06, .14), clock_=-1, cal=None, radio_on=.6, mic=False, showbed=False)
     c.save(); c.new_path(); c.move_to(X - w, Y); c.line_to(X - w, 330); c.curve_to(X - w, 10, X + w, 10, X + w, 330); c.line_to(X + w, Y); c.close_path(); c.clip_preserve(); c.set_source_rgb(*INK); c.paint(); plain8(c, 'nnight8', 760, t, turn=-turn8(t), kind='n', aur=.3); glow(c, X, 430, 900, rgb('FFC23D'), .85); rays8(c, X, 440, t, o * .8)
     with light_('sun8'): flower8(c, X + 190, 900, 520, 1, -.7, t, ribbon=1.0, glow_=.4); red8(c, X - 20, 1010, 760, hands=((-.20, .18), (.25, .10)), mood='happy', look=(-.7, 0), frost=.5)
     c.restore(); c.new_path(); c.move_to(X - w, Y + 20); c.line_to(X - w, 330); c.curve_to(X - w, 10, X + w, 10, X + w, 330); c.line_to(X + w, Y + 20); c.set_line_width(44); c.set_source_rgb(*INK); c.stroke_preserve(); c.set_line_width(24); c.set_source_rgb(*rgb('FFE39A')); c.stroke(); c.save(); c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.rectangle(-20, -20, W + 40, H + 40); c.move_to(X - w, Y); c.line_to(X - w, 330); c.curve_to(X - w, 10, X + w, 10, X + w, 330); c.line_to(X + w, Y); c.close_path(); c.clip(); rays8(c, X, 440, t, o); glow(c, X, 460, 1500, rgb('FFCF5A'), .50 * o); c.restore(); glow(c, X, 460, 700, rgb('FFCF5A'), .16 * o)
@@ -345,7 +345,7 @@ def g_brought(c, t, u, d):
     zx, zy = 960 + (X - 1000) * 1.12, 540 + (570 - 500) * 1.12; glow(c, zx, zy, 1250, rgb('FFC23D'), .30 * k); rays8(c, zx, zy, t, .26 * k)
 def g_long(c, t, u, d):
     X, Y, r = 900, 500, 210
-    with Look(c, 560, 470, 1.55): goldroom(c, t, out=False, src=(1000, 480), showbed=False, mic=False, clock_=-1, cal=None)
+    with Look(c, 560, 470, 1.55): goldroom(c, t, src=(1000, 480), showbed=False, mic=False, clock_=-1, cal=None)
     screen(c, 1800, 380, 1800, 'FFC23D', .50, .3); jbust8(c, X, Y, r, t, hands=((-.9, 3.1), (.9, 3.1)), mood='calm', look=(1, -.25), talk=talk('j21', t), gold=1.0, blink=bl(t, .3))
 def g_outside(c, t, u, d):
     """It's dark outside."""

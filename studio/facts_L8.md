@@ -1,0 +1,34 @@
+# Facts for Long 8 "Only One Night" (a job at the South Pole for one night, and the night lasts six months), all pages opened Dec 28, 2026
+
+What the pages say is written here in my own words, not as quotes.
+
+| What the film says or shows | Source, and what it says |
+|---|---|
+| Down here, the sun sets in March and comes up in September: one night, 183 dinners | NOAA: https://www.noaa.gov/stories/sunset-at-south-pole-signals-6-months-of-darkness (six months of darkness begin with the sunset in March). U.S. Antarctic Program paper: https://antarcticsun.usap.gov/features/contenthandler.cfm?id=4035 (sunset March 23, back on September 21). NASA: https://science.nasa.gov/earth/earth-observatory/science-in-a-dark-freezer/ (down on March 21). Computed for 2027 with NOAA's solar equations, with refraction: last edge of the sun gone on March 22, 23:10 UTC, first edge back on September 21, 02:40 UTC. March 22 to September 21 is 183 days |
+| It goes around, and every time it is a tiny bit lower | Same NOAA pages, and NOAA Global Monitoring Laboratory: https://gml.noaa.gov/news/pdfs/4077.pdf (at the Pole the sun circles the horizon; one sees it go about two days after the equinox, because the air bends its light) |
+| Most winters there are forty people | National Science Foundation: https://www.nsf.gov/od/opp/ail/amundson-scott-south-pole-station (up to 42 in winter) |
+| The next plane comes in November, until then it is too cold to fly | NOAA: https://www.noaa.gov/stories/photo-feature-welcoming-sun-returns-to-south-pole (planes again in November) and https://www.noaa.gov/news/photo-feature-last-light-at-south-pole-brings-6-months-of-darkness (nine months without flights). gml.noaa.gov, same file: too cold for the planes in winter. The Antarctic Program's guide says mid-February to late October: https://www.usap.gov/USAPgov/travelAndDeployment/documents/ParticipantGuide-Chapter7.pdf |
+| Nobody for eight hundred miles | Same guide: McMurdo, the next American station, is farther away than that. Vostok, the next one of all that is open in winter, is about 800 miles away (worked out from its latitude) |
+| When the sun goes down here, it comes up there: June at the North Pole | NOAA Pacific Marine Environmental Laboratory: https://www.pmel.noaa.gov/arctic-zone/gallery_np_seasons.html (up around March 21, down around September 21, dark from October to March) |
+| Nobody on Earth is farther away from you; 7,900 miles through the planet | NOAA: https://www.noaa.gov/jetstream/global/learning-lesson-shadow-knows-ii (about 24,860 miles around over the poles, so half of it is the farthest anybody can be). NASA, layers of the Earth: https://science.nasa.gov/earth/facts/ . The diameter from pole to pole is about 7,900 miles |
+| Almost two miles of ice, then rock, then it gets hot, then rock, then an ocean, then her floor | NASA, "Science in a Dark Freezer", see above (ice almost two miles thick). NASA facts, see above (crust, mantle, core). No land at the North Pole: https://www.nesdis.noaa.gov/news/five-things-you-didnt-know-about-the-north-pole . Ocean and ice there: https://www.pmel.noaa.gov/arctic-zone/faq.html |
+| The clock in you runs a little slow, and the sun sets it right every morning | National Institutes of Health: https://www.nhlbi.nih.gov/health/sleep/sleep-wake-cycle (a little longer than 24 hours, light resets it) |
+| Get up at the same time every day, turn on the brightest light; June covers her window | CDC/NIOSH: https://www.cdc.gov/niosh/bulletin/2020/sleep.html |
+| No dirt to Antarctica, so the flower lives in a can with water | U.S. Antarctic Program: https://www.usap.gov/USAPgov/travelAndDeployment/documents/ParticipantGuide-Chapter4.pdf (no soil that is not sterile; the station has a garden without soil) |
+| Young sunflowers follow the sun | UC Davis: https://www.ucdavis.edu/news/sunflowers-move-clock . Grown ones stop and look east. His never had a sun, so in the story it takes him |
+| A hundred below zero | gml.noaa.gov, see above (−100 °F and colder in winter); the guide, Chapter 7 (record −117 °F in June 1982) |
+| Skin would freeze in five minutes, so nothing sticks out | National Weather Service: https://www.weather.gov/mkx/wwa-wind_chill (five minutes at a wind chill of −48 °F or colder), what to wear: https://www.weather.gov/dlh/extremecold |
+| Stay on the line of flags | British Antarctic Survey: https://www.bas.ac.uk/project/the-sustainable-flag-project/ (flags mark safe ways when one cannot see far) |
+| The twenty-first of June is the middle of the night, and it is a holiday | U.S. Antarctic Program: https://www.usap.gov/news/4757/ . British Antarctic Survey: https://www.bas.ac.uk/news/happy-midwinters-day/ |
+| If you can't see a hundred feet, you stay in | U.S. Antarctic Program guide 2024: https://www.usap.gov/usapgov/travelanddeployment/documents/usap-participant-guide-2024.pdf (Condition One: one of its signs is less than 100 feet of sight; nobody goes out) |
+| The cold kills the flashlight first | U.S. Forest Service: https://www.fs.usda.gov/r06/deschutes/safety-ethics/winter-recreation (batteries run down in the cold) |
+| If you can't see where you're going, you stop and stay there until you can | U.S. Antarctic Program field manual: https://www.usap.gov/usapgov/travelAndDeployment/documents/Continental-Field-Manual-2024_WeatherSeaIce.pdf (whiteout: stop and wait until something can be seen) |
+| End of August: the first light | NOAA, "sun returns", see above (the first colors in late August) |
+| Day seventy-one | June 21 to August 31 is 71 days |
+| For four days one can see the sun from both ends | NASA (Goddard, "From Stargazers to Starships"): https://pwg.gsfc.nasa.gov/stargaze/IstarFAQ6.htm (at the equinox both poles have light). Computed for 2027: South Pole from September 21, 02:40 UTC, North Pole until September 25, 09:20 UTC, so a little more than four days |
+| At the North Pole the sun comes up in March, now it is November | PMEL, see above |
+| Radio from the Pole reaches every continent | Antarctic Sun: https://antarcticsun.usap.gov/features/1701/ (ham radio at the South Pole) |
+| Alone for long: a routine, and somebody to talk to every day | NASA: https://www.nasa.gov/humans-in-space/isolation-what-can-we-learn-from-the-experiences-of-nasa-astronauts/ |
+| No polar bear at his end | NSF, "A Kid's Guide to Antarctica": https://nsf-gov-resources.nsf.gov/files/A-Kids-Guide-to-Antarctica.pdf |
+
+Made up, and said so in the description: the two round huts, June, the bear, the one-night contract, the radio that hears her through the whole planet, the sunflower that turns the knob, the sign with nine times NORTH, and that somebody jumps out of a plane in November to say good morning. He goes out alone in the film. Nobody is allowed to do that down there, and the description says that, too.

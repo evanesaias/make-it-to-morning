@@ -101,7 +101,7 @@ def b_curtain(c, t, u, d):
             for i in range(46): x, y = R.uniform(150, 1500), R.uniform(40, 520); a = max(0, math.sin(t * R.uniform(1, 2.4) + i)) * k * clamp((k * 1500 - abs(x - 1130)) / 300 + .2); star8(c, x, y, R.uniform(7, 17), (1, 1, .95)) if a > .45 else (disc(c, x, y, 3), fillc(c, (1, 1, 1), a))
 def b_tell(c, t, u, d):
     k = pop(t, A('n2g', 17) + .1, .35)
-    with Look(c, 560, 470, 1.55): himroom(c, t, 0, .64, out=False, radio_on=.5, showbed=False, holes=[hole(560, 420, 620, .34)])
+    with Look(c, 560, 470, 1.55): himroom(c, t, 0, .64, radio_on=.5, showbed=False, holes=[hole(560, 420, 620, .34)])
     X, Y, r = 520, 560, 180; g = t * 4.4; bust(c, X, Y, r, t, hands=((-1.35 + .15 * math.sin(g), 1.45 + .2 * math.cos(g)), (1.05, 1.7)), bends=(-1, 1), pack=False, mood='shock' if math.sin(t * 1.9) > .5 else 'calm', look=(.4, -.2), talk=.85 * abs(math.sin(t * 13))); mic8(c, X + 1.05 * r, Y + 1.7 * r - 52, 116, .2, (900, 1000), 1)
     if k > .02:
         with At(c, 1330, 400, k):      # what he tells: a car in a storm, and a light far away
@@ -109,7 +109,7 @@ def b_tell(c, t, u, d):
             rr(c, -470, -290, 940, 540, 90); fill_stroke(c, PAPER, 14); rr(c, -440, -262, 880, 484, 70); c.save(); c.clip(); c.save(); c.translate(-960, -560); plain8(c, 'night8', 640, t, turn=turn8(t)); c.restore(); far = 1; glow(c, 270, 40, 90, rgb('FFC23D'), .9); disc(c, 270, 40, 8); fillc(c, 'FFF3C9')
             car(c, -110, 190, 430, .3, .6, .7, .25, 0, 150, t, dict(mood='scared', look=(1, 0)), shade=.12); snow(c, t, 1.4, .8, .8, (0, 1), .8); c.restore(); rr(c, -440, -262, 880, 484, 70); c.set_source_rgb(*INK); c.set_line_width(9); c.stroke()
 def b_best(c, t, u, d):
-    with Look(c, 560, 470, 1.55): himroom(c, t, 0, .62, out=False, radio_on=.5, showbed=False, holes=[hole(560, 420, 620, .34)])
+    with Look(c, 560, 470, 1.55): himroom(c, t, 0, .62, radio_on=.5, showbed=False, holes=[hole(560, 420, 620, .34)])
     st = t > A('n2g', 32); X, Y, r = 640, 540, 195; bust(c, X, Y, r, t, hands=((-1.1, 3.1), (1.05, 1.7 if not st else 2.0)), bends=(1, 1), pack=False, mood='smug' if st else 'calm', look=(.2, 0) if st else (.5, -.2), talk=0 if st else .85 * abs(math.sin(t * 13)), blink=1 if st and u % 1.6 < .14 else 0); mic8(c, X + 1.05 * r, Y + (1.7 if not st else 2.0) * r - 52, 122, .2, (1100, 1000), 0 if st else 1); k = pop(t, A('n2g', 35) - .1); text(c, 'TO BE CONTINUED', 1370, 420, 88 * max(.01, k), PAPER, stroke=13) if k > .02 else None
 def b_then(c, t, u, d):
     sl = t > S1('j7') - .1; tk = talk('j7', t)

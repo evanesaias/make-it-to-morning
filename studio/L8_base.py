@@ -38,7 +38,7 @@ def knockhand(t, who, d=.14):
     return clamp(v)
 # where the sunflower looks: -1 the window (left), 1 the heater (right). The ribbon ties it to the knob, so this is also the volume
 BED0, BED1 = A('n3g', 13) - .25, A('j10', 17)      # he pushes the bed from the window to the heater, and June fades out
-FD = [(0, .0), (S0('n2l'), .0), (S1('n2l') - .4, -.75), (BED0 + .2, -.80), (BED1 - .3, .92), (S0('n4e') + 1.0, .92), (S1('n4j') + .35, .92), (S1('n4j') + 1.55, -1.0), (S0('j12') + .9, -1.0), (S1('j12') - .25, .92), (S0('n5g') - .05, .92), (S1('n5g') + .30, .30), (A('n5h', 8) - .10, -.55), (S1('n5h') + .90, -1.0), (S0('m1'), -1.0)]
+FD = [(0, .0), (S0('n2l'), .0), (S1('n2l') - .4, -.75), (BED0 + .2, -.80), (S1('j10') - .25, .92), (S0('n4e') + 1.0, .92), (S1('n4j') + .35, .92), (S1('n4j') + 1.55, -1.0), (S0('j12') + .9, -1.0), (S1('j12') - .25, .92), (S0('n5g') - .05, .92), (S1('n5g') + .30, .30), (A('n5h', 8) - .10, -.55), (S1('n5h') + .90, -1.0), (S0('m1'), -1.0)]
 def fdir8(t):
     for (a, x), (b, y) in zip(FD, FD[1:]):
         if t <= b: return lerp(x, y, ease(ramp(t, a, b)))

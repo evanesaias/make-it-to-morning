@@ -30,7 +30,7 @@ def c_infreezer(c, t, u, d):
 def c_dress(c, t, u, d):
     """One thing after the other, until nothing sticks out."""
     K = (S0('n3c') + .9, S0('n3c') + 1.6, S0('n3c') + 2.3, A('n3c', 13) - .05); i = sum(t >= q for q in K); q = t - ([0] + list(K))[i] if i else 9; z = 1 + .05 * math.exp(-q * 9)
-    with Look(c, 1960, 520, 1.55): himroom(c, t, 1, .40, out=False, showbed=False, mic=False)
+    with Look(c, 1960, 520, 1.55): himroom(c, t, 1, .40, showbed=False, mic=False)
     with Cam(c, z, 860, 560):
         X, Y, r = 860, 440, 185
         if i == 0: bust(c, X, Y, r, t, hands=((-1.1, 3.1), (1.1, 3.1)), pack=False, mood='calm', look=(.4, 0))
@@ -278,7 +278,7 @@ def poster8(c, x, y, s, rot, word='VOLUME!'):
     with At(c, x, y, s, rot): rr(c, -.5, -.62, 1.0, 1.24, .02); fs(c, 'FFFBF0', .022); disc(c, 0, -.12, .27); fs(c, 'FF9A5E', .03); ln(c, [(0, -.12), (.15, -.27)], .05, INK); c.new_path(); c.arc(0, -.12, .38, -.4, 1.1); c.set_line_width(.035); c.set_source_rgb(*rgb('E23B3B')); c.stroke(); poly(c, [(.42, -.36), (.28, -.28), (.42, -.18)]); fillc(c, 'E23B3B'); text(c, word, 0, .48, .20, rgb('E23B3B'), font='Patrick Hand', bold=True)
 def d_june(c, t, u, d):
     tk = talk('j11', t); sad = t > A('j11', 27) - .1; X, Y, r = 900, 440, 190
-    with Look(c, 1000, 450, 1.45): juneroom(c, t, out=False, showbed=False, mic=False, clock_=-1, cal=None, view=lambda c: jview(c, t, bear='sit', boot=True), wallextra=lambda c: [poster8(c, *q) for q in ((742, 262, 200, -.08), (1180, 262, 200, .05), (1452, 330, 210, -.05), (1690, 420, 200, .08))])
+    with Look(c, 1000, 450, 1.45): juneroom(c, t, showbed=False, mic=False, clock_=-1, cal=None, view=lambda c: jview(c, t, bear='sit', boot=True), wallextra=lambda c: [poster8(c, *q) for q in ((742, 262, 200, -.08), (1180, 262, 200, .05), (1452, 330, 210, -.05), (1690, 420, 200, .08))])
     jbust8(c, X, Y, r, t, hands=((-1.2, 3.0), (.80, 1.5)), bends=(1, 1), mood='cross' if t < A('j11', 21) else 'calm' if not sad else 'sad', talk=tk, look=(.5, .3) if not sad else (.2, .8), blink=bl(t, .3)); mic8(c, X + .80 * r, Y + 1.5 * r - 52, 124, .25, (1300, 1000), 1)
 def flowerwin(c, t, d=0.0, a=1.0):
     """The flower in the window, from outside."""
