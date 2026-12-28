@@ -127,7 +127,7 @@
 | GG126 | Thu, Dec 31, 2:00 AM | The Alley: he freezes and is taken for a statue. Evan's own script | building Dec 28, 09:10 UTC |
 | GG127 | Thu, Dec 31, 7:00 PM | Parents' Night: he freezes and is taken for a statue. Evan's own script | building Dec 28, 09:10 UTC |
 | GG128 | Fri, Jan 1, 2:00 AM | Seat Belt Sign (plane): he freezes and is taken for a statue. Evan's own script | building Dec 28, 09:10 UTC |
-| GL28 | Sun, Jan 3, 5:00 PM | (new long chaos story, not the lemonade one) | building Dec 28, 10:42 UTC |
+| GL28 | Sun, Jan 3, 5:00 PM | One Minute!: he lives alone and somebody is in his bathroom, so he looks for another toilet with Gary, his bladder, under his arm | finished, waits at vidIQ for YouTube's daily limit, time not set yet (see Open uploads) |
 
 ## Shorts, Tuesday and Friday from Feb 2
 | No. | Goes out (Central) | Seed | Status |
@@ -209,4 +209,5 @@
 | GL27 | Sun, Jul 4, 5:00 PM | The Last Bad Idea: Greg decides to have no ideas for one whole day. Everything in the town that has ever gone wrong turns out to need him. The dog, the cat, the ghost, all the Dennises and the goose come to the door and ask. He has a good idea. It is terrible | todo |
 
 ## Open uploads
-(none)
+- **GL28** (postId 5f0a9c9e-378b-4be0-a92c-c4a6b6fd9d65): handed in Dec 28, 12:43 UTC as private, waits for YouTube's daily limit. When it has a video ID: `vidiq_update_video` with private and `publishAt` 2027-01-03T23:00:00Z, look whether the thumbnail was taken, then put the link into the row above, posts/GL28.md and log.md.
+- **GG122, GG123, GG124** (Evan's own; postIds 94b8a4f7, 2b10eb51, b4951cff) also wait at vidIQ until about Dec 28, 19:25 UTC and go first. **They have no time either.** Unless the run that made them has done it: GG122 2026-12-29T08:00:00Z, GG123 2026-12-30T01:00:00Z, GG124 2026-12-30T08:00:00Z. GG125 was not in the list of posts for YouTube at 12:40 UTC, only for Instagram.
