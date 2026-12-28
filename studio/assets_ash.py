@@ -109,6 +109,7 @@ def out39(c, t, tod='ash', ash=0.6, px=470, fall=1.0, big=None, front=None, lamp
         for i, (x, s_, col, rf) in enumerate(((-1330, 420, '9FC4D8', '5A5F8A'), (-700, 400, 'E8B8A0', '7A4E5A'), (-90, 430, 'B9D6A8', '4E6A72'), (500, 400, 'E6D3A0', '6E5A86'), (1580, 430, 'C9B4DC', '5A4E72'))): little39(c_, x, 884, s_, P, col, rf, 1.0 if P['lit'] < .8 else .25, A)
         c_.rectangle(-1720, 880, 3760, 90); c_.set_source_rgb(*mix(rgb(P['road']), ashc(P, .1), .85 * A)); c_.fill(); line(c_, [(-1720, 880), (2020, 880)], 6, mink(P['lit']), .5); c_.rectangle(-1720, 966, 3760, 34); c_.set_source_rgb(*mix(rgb(P['walk']), ashc(P, .5), .8 * A)); c_.fill(); line(c_, [(-1720, 968), (2020, 968)], 5, mink(P['lit']), .45); c_.rectangle(-1720, 998, 3760, 1000); g0, g1 = P['lawn']; lgrad(c_, 0, 998, 0, 1900, ((0, mix(rgb(g0), ashc(P, .55), .86 * A)), (1, mix(rgb(g1), ashc(P, 0), .80 * A)))); c_.fill(); line(c_, [(-1720, 1000), (2020, 1000)], 5, mink(P['lit']), .5)
         poly(c_, [(-1240, 998), (-420, 998), (-300, 1990), (-1500, 1990)]); lgrad(c_, 0, 998, 0, 1900, ((0, mix(mt('B9B2C4', P['lit']), ashc(P, .6), .8 * A)), (1, mix(mt('9A93A8', P['lit']), ashc(P, .1), .8 * A)))); c_.fill(); grass39(c_, P, A, -240, 1990, 1004, 1880, 3, 330)
+    c.rectangle(-300, -400, W + 600, 404); fillc(c, P['sky'][0])
     put39(c, once39(key, 3700, 2000, bg), -1700 - px, 0); c.save(); c.translate(-px, 0)
     if back: back(c)
     lamp39(c, 372, 984, 560, P, P['lamp'] if lamp is None else lamp, ash); car39(c, -800, 1130, 700, P, ash, 1); mailbox39(c, 0, 1044, 250, P, ash); bx, by = BIG39
@@ -327,7 +328,18 @@ def wrist39(c, t, k, P, warm=1.0):
     if k > .02:
         c.save(); c.translate(x, y); c.rotate(-.48); c.scale(max(.02, min(1, k * 1.4)), 1); rr(c, -40, -118, 80, 250, 30); fill_stroke(c, RIB, 13); line(c, [(-16, -96), (-16, 110)], 7, (1, 1, 1), .35); c.restore(); kb = out_back(clamp((k - .45) / .55), 1.6); (bow(c, x - 6, y + 6, 250 * max(.02, kb), t, .5, 1.0) if kb > .02 else None)
     return x, y
-def darkarm39(c, a, e, h, w=92, spread=(-30, 26), up=-60):
-    """An arm of the one with the light: dark, with a thin edge of lamplight."""
-    for w_, col in ((w + 16, rgb('FFE9B0')), (w, (.03, .04, .10))): line(c, [a, e, h], w_, col, .8 if w_ > w else 1); [line(c, [h, (h[0] + dx, h[1] + up)], w_ * .46 if w_ == w else w * .46 + 12, col, .8 if w_ > w else 1) for dx in spread]
-    line(c, [a, e, h], w, (.03, .04, .10))
+def darkarm39(c, a, e, h, m=1, w=58, turn=0.0):
+    """An arm of the one with the light, from near: dark, with a thin edge of lamplight, and a mitten with a thumb. m: which side the thumb is on."""
+    G, K = rgb('FFE9B0'), (.03, .04, .10); d = math.atan2(h[1] - e[1], h[0] - e[0]) + turn
+    def hand(col, o): c.save(); c.translate(*h); c.rotate(d); oval(c, w * .62, 0, w * .92 + o, w * .66 + o); fillc(c, col); line(c, [(w * .45, m * w * .30), (w * 1.05, m * w * 1.02)], w * .46 + 2 * o, col); c.restore()
+    line(c, [a, e, h], w + 13, G); hand(G, 6.5); line(c, [a, e, h], w, K); hand(K, 0)
+def armup39(c, S, E, Hd, w=78):
+    """An arm of his that reaches up, from behind."""
+    c.set_line_cap(cairo.LINE_CAP_ROUND); line(c, [S, E, Hd], w, INK); line(c, [S, E, Hd], w - 28, TEAL); d = math.atan2(Hd[1] - E[1], Hd[0] - E[0]); c.save(); c.translate(*Hd); c.rotate(d); rr(c, -w * .42, -w * .46, w * .30, w * .92, 8); fill_stroke(c, PAPER, 11); c.arc(w * .34, 0, w * .44, 0, 2 * math.pi); fill_stroke(c, EMBER, 12); c.restore()
+def grip39(c, x, y, s, P, k=1.0):
+    """Four very large fingers on somebody's shoulder, and only the ash that is still on them."""
+    if k < .02: return
+    q = ashc(P, .55); dk = mix(TEAL, INK, .42)
+    for i in range(4):
+        u = (i - 1.5) * .47; L_ = s * (1.22 - .14 * abs(i - 1.3)) * k; c.save(); c.translate(x + s * u, y + s * (.34 * u + .10 * u * u)); c.rotate(.16 - .10 * (i - 1.5)); w = s * .45
+        path(c, ('M', -w / 2, -s * .16), ('L', -w / 2, L_ - w / 2), ('C', -w / 2, L_ + w * .18, w / 2, L_ + w * .18, w / 2, L_ - w / 2), ('L', w / 2, -s * .16), 'Z'); c.set_source_rgba(*q, .88); c.fill_preserve(); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_source_rgba(*dk, .9); c.set_line_width(s * .075); c.stroke(); oval(c, 0, L_ - w * .36, w * .27, w * .24); c.set_source_rgba(1, 1, 1, .45); c.fill(); c.restore()

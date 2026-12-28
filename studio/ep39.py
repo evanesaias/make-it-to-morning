@@ -8,7 +8,7 @@ from follow import night_tag, follow_button
 
 NIGHT = 39
 PLAN = [('hook', .10, .25), ('why', .10, .36), ('title', .32, .42), ('radio', .12, .36), ('land', .10, .42), ('gap', .20, .55), ('grow', .12, .60), ('know', .14, .60), ('spots', .16, .70), ('light', .15, .55), ('sun', .20, .60), ('gone', .14, .70), ('end', .16, 1.80)]
-L, TOTAL = timeline('ep39', PLAN); TOTAL = round(TOTAL * 30) / 30; SAY['soft'] = SAY['narrator']; CH = [ch for ch in caption_chunks(L) if ch['key'] != 'title']
+L, TOTAL = timeline('ep39', PLAN); TOTAL = round(TOTAL * 30) / 30; SAY['soft'] = SAY['narrator']; CH = recut([ch for ch in caption_chunks(L) if ch['key'] != 'title'], {'why': {13: 14}, 'radio': {4: 3}, 'land': {3: 4}, 'spots': {3: 4, 6: 7, 10: 9}, 'light': {4: 5, 7: None}})
 hook, why, title, radio, land, gap, grow, know, spots, light, sun, gone, end = [L[k] for k, _, _ in PLAN]
 M0, M1 = 1241, 1755      # 8:41 PM, 5:15 AM
 CLOCK = clock([(0, 1241), (hook.t1, 1242), (why.t0, 1243), (why.t1, 1246.9), (radio.t0 - .1001, 1248), (radio.t0 - .10, 1255), (radio.t1, 1257.9), (land.t0 - .1001, 1258), (land.t0 - .10, 1325), (land.at(8) - .1, 1326), (land.t1 + .2, 1410), (gap.t0 - .1201, 1411), (gap.t0 - .12, 1432), (gap.t1, 1432.9), (grow.t0 - .1001, 1433), (grow.t0 - .10, 1475), (grow.at(5) - .12, 1476), (grow.at(5) - .11, 1504), (grow.t1, 1504.9), (know.t0 - .1001, 1505), (know.t0 - .10, 1531), (know.t1, 1535), (light.t0 - .1001, 1536), (light.t0 - .10, 1580), (light.t1, 1583), (sun.t0 - .1001, 1584), (sun.t0 - .10, 1755), (sun.t1, 1768), (gone.t0 - .1001, 1769), (gone.t0 - .10, 1812), (gone.t1, 1813), (end.t0, 1816), (TOTAL, 1819)])
@@ -66,7 +66,7 @@ def s_radio(c, t, u, d):
     with cam(c, lerp(1.0, 1.06, ease(u / d)), 540, 820, 0, j):
         def hand(c_):
             a = ease(ramp(u, q - .72, q - .30))
-            if a > .01: hy = lerp(1900, 1420, a); y = lerp(420, 1020, k); [sleeve(c_, (540 + m * 190, hy + 230), (540 + m * 236, lerp(hy + 60, y - 6, ease(ramp(u, q - .56, q - .24)))), 140, m) for m in (-1, 1)]; backof39(c_, 540, hy, 150, t, .95)
+            if a > .01: hy = lerp(1900, 1420, a); y = lerp(420, 1020, k); hh = lerp(hy + 60, y - 6, ease(ramp(u, q - .56, q - .24))); [armup39(c_, (540 + m * 130, hy + 330), (540 + m * 300, lerp(hy + 250, (hh + hy + 250) / 2, .9)), (540 + m * 232, hh)) for m in (-1, 1)]; backof39(c_, 540, hy, 150, t, .95)
         sill39(c, t, 'dusk', .1, k, front=lambda c_: (radio39(c_, 560, 1052, 300, t), hand(c_)))
     vignette(c, .28, (.14, .08, .12))
 def s_towel(c, t, u, d):
@@ -170,7 +170,7 @@ def s_walks(c, t, u, d):
 def s_upto(c, t, u, d):
     """Right up to it."""
     q = on(light, 9); x = lerp(1400, 1352, ease(ramp(u, 0, q - .1))); st = u < q - .1; up = ease(ramp(u, q - .1, d))
-    with cam(c, lerp(1.12, 1.18, ease(u / d)), 640, 900, 10, 44):
+    with cam(c, lerp(1.10, 1.15, ease(u / d)), 640, 900, 10, 86):
         def ft(c_): glow(c_, x - 30, 860, 640, SUN, .30); [print29(c_, X, 1206 + (10 if i % 2 else -4), 42, -1.57, 1 if i % 2 else -1, dict(dark='1E1C26'), .95) for i, X in enumerate(np.arange(1720, x + 20, -46))]; carrier(c_, x, 1206, 440, t, 1 if st else 0, -1, lift=1.0, reach=None if st else (x - 40, lerp(1080, 1050, up)))
         out39(c, t, 'late', 1.0, 540, 1.0, big=lambda c_: (big_(c_, t, tilt=.22 * ease(ramp(u, 0, q))), ontop(c_, t, .7, asleep=u < q)), front=ft)
     vignette(c, .40)
@@ -179,7 +179,7 @@ def s_ties(c, t, u, d):
     q = on(light, 12); k = ramp(u, .10, q + .28); sx = 5 * math.sin(t * 2.1); c.save(); c.translate(W, 0); c.scale(-1, 1)
     with cam(c, lerp(1.0, 1.07, ease(u / d)), 640, 830, sx, 0):
         c.rectangle(-200, -200, W + 400, H + 400); lgrad(c, 0, 0, 0, H, ((0, '1A1820'), (.6, '33302F'), (1, '4A443C'))); c.fill(); glow(c, 190, 560, 980, SUN, .52); glow(c, 150, 500, 360, SUN_L, .9); oval(c, 150, 500, 92, 92); fillc(c, 'FFF9E0'); x, y = wrist39(c, t, k, LA); j0, j1 = 24 * math.sin(u * 9), 20 * math.sin(u * 9 + 1)
-        darkarm39(c, (240, 1700), (600, 1420), (x + 112 - j1, y + 120), 96, (-52, 2), -62); darkarm39(c, (-60, 1360), (300, 1240), (x - 104 + j0, y + 112), 96, (4, 56), -62); ashfall39(c, t, 1.0, LA)
+        darkarm39(c, (140, 1960), (560, 1500), (x + 104 - j1, y + 176), -1, turn=-.35); darkarm39(c, (-120, 1560), (330, 1270), (x - 116 + j0, y + 150), 1, turn=.30); ashfall39(c, t, 1.0, LA)
     c.restore(); vignette(c, .40)
 def s_leaves(c, t, u, d):
     """And looks at it."""
@@ -200,12 +200,12 @@ def s_rain(c, t, u, d):
 def s_wash(c, t, u, d):
     """One after the other."""
     q = on(sun, 11) - .08; one = u < q; v = u / q if one else (u - q) / (d - q); A = lerp(.7, 0, ease(ramp(v, .05, .75))); px, X = (-1335, 535) if one else (-540, 540)
-    with cam(c, lerp(1.12, 1.18, ease(v)), 540, 1000, 0, -30): out39(c, t, 'rain', round(A * 10) / 10, px, 0, rain=1.0); R = random.Random(5); [line(c, [(x, y), (x, y + 60)], 9, ashc(RA, .3), .8 * (1 - v)) for x, y in [(R.uniform(260, 820), 900 + 300 * ((R.random() + t * 1.4) % 1)) for _ in range(12)]]
+    with cam(c, lerp(1.12, 1.18, ease(v)), 540, 1000, 0, -30): out39(c, t, 'rain', round(A * 10) / 10, px, 0, rain=1.0)
     vignette(c, .22, (.1, .1, .2))
 def s_shoulders2(c, t, u, d):
     """What stays."""
     q = on(sun, 14); a = 1 - ease(ramp(u, q - .12, q + .52)); 
-    with cam(c, lerp(1.10, 1.16, ease(u / d)), 560, 800, 0, 20):
+    with cam(c, lerp(1.08, 1.13, ease(u / d)), 560, 800, 0, 56):
         def bg(c_):
             (big39(c_, *B, BS, t, RA, 1.0, .55 * a, a=a) if a > .02 else None); R = random.Random(6); [line(c_, [(B[0] + x, y), (B[0] + x, y + 50)], 9, ashc(RA, .5), .9 * a) for x, y in [(R.uniform(-290, 290), B[1] - 560 + 560 * ((R.random() + t * 1.3) % 1)) for _ in range(20)]]; ontop(c_, t, 1.0, asleep=False, ash=0, P=RA); air39(c_, *bighand(), 86, t, .05 * math.sin(t * 3), .7)
         out39(c, t, 'rain', .1, 470, 0, big=bg, rain=lerp(1, .5, u / d))
@@ -218,12 +218,12 @@ def s_empty(c, t, u, d):
     vignette(c, .20, (.1, .2, .1))
 def s_always(c, t, u, d):
     """Two of them go to the door."""
-    a = ease(ramp(u, .05, d)); st = u * 7.4; bob = abs(math.sin(st)) * 16; bx = lerp(YARD39[0], 520, a); by = lerp(YARD39[1], 1090, a); s_ = lerp(1.0, .88, a)
+    a = ease(ramp(u, .05, d)); st = u * 7.4; bob = abs(math.sin(st)) * 16; bx = lerp(YARD39[0], 650, a); by = lerp(YARD39[1], 1062, a); s_ = lerp(1.0, .85, a)
     with cam(c, lerp(1.06, 1.12, ease(u / d)), 540, 880, 0, 46):
         def fr(c_):
-            for i in range(5):
+            for i in range(1, 6):
                 v = i / 5
-                if v < a + .05: X, Y = lerp(YARD39[0], 520, v) + (-54 if i % 2 else 54), lerp(YARD39[1], 1090, v); c_.save(); c_.translate(X, Y); c_.scale(72, 22); path(c_, ('M', -.5, -.7), ('C', -.9, -.3, -.8, .5, -.5, .7), ('L', .5, .8), ('C', .9, .4, .8, -.5, .4, -.8), 'Z'); fillc(c_, '2E7A44', .55); [(oval(c_, -.58 + .29 * j, 1.0 + .12 * math.sin(j), .17, .24), fillc(c_, '2E7A44', .55)) for j in range(5)]; c_.restore()
+                if v < a + .04: X, Y = lerp(YARD39[0], 650, v) + (-30 if i % 2 else 30), lerp(YARD39[1], 1062, v) + (7 if i % 2 else -7); c_.save(); c_.translate(X, Y); c_.scale(46, 13); path(c_, ('M', -.5, -.7), ('C', -.9, -.3, -.8, .5, -.5, .7), ('L', .5, .8), ('C', .9, .4, .8, -.5, .4, -.8), 'Z'); fillc(c_, '2A6E40', .72); [(oval(c_, -.58 + .29 * j, 1.15 + .12 * math.sin(j), .17, .30), fillc(c_, '2A6E40', .72)) for j in range(5)]; c_.restore()
             air39(c_, bx + 270 * s_ + 26 * math.sin(st), by - 130 * s_ - bob * .5, 96 * s_, t, .16 * math.sin(st), .8)
         yard39(c, t, 'day', 0, 0, birdat=(bx + 6, by - 800 * s_ - bob), front=fr, glow_=0, inwin=lambda c_: head(c_, -60, 40, 62, mood='happy', look=(-1, 0), sun=1.0, halo=False))
     vignette(c, .20, (.1, .2, .1))
@@ -232,7 +232,7 @@ def s_door(c, t, u, d):
     q0, q1 = on(end, 2), on(end, 4); op = ease(ramp(u, .0, .36)) * (1 - ease(ramp(u, q1 - .55, q1 - .22))); inn = ease(ramp(u, .30, .95)); back = ease(ramp(u, q1 - .05, d - .25)); tx = 250 * ease(ramp(u, .0, .34)) * (1 - back); j = lm(u, q1 - .22, 10, 7) * math.sin(u * 80); st = u * 8
     if back < .02: hx, hy = lerp(420, 700, inn), lerp(900, 980, inn) - 14 * abs(math.sin(st)) * (inn < .98)
     else: hx, hy = 540 + tx + 150, lerp(980, 1120, min(1, back * 5) * (1 - ease(ramp(back, .8, 1)) * .6))
-    with cam(c, lerp(1.0, 1.05, ease(u / d)), 540, 900, j, j * .4): room39(c, t, .85, op, 1.0, tx, 0, .30 + .70 * inn, hand=lambda c_: air39(c_, hx, hy, 118, t, .10 * math.sin(st), .7) if u > .22 else None)
+    with cam(c, lerp(1.0, 1.05, ease(u / d)), 540, 900, j, j * .4): room39(c, t, .85, op, 1.0, tx, 0, inn, hand=lambda c_: air39(c_, hx, hy, 118, t, .10 * math.sin(st), .7) if u > .22 else None)
     vignette(c, .26, (.14, .08, .1))
 def s_behind(c, t, u, d):
     """Good morning."""
@@ -241,7 +241,7 @@ def s_behind(c, t, u, d):
     with cam(c, lerp(1.0, 1.05, ease(u / d)), 540, 860):
         k = .55; c.rectangle(-200, -200, W + 400, H + 400); lgrad(c, 0, 0, 0, H, ((0, '4A3A5E'), (.6, '7A5464'), (1, '5A3E4E'))); c.fill(); [(oval(c, x + (42 if j % 2 else 0), y, 9, 9), fillc(c, 'FFF6E9', .10)) for j, y in enumerate(range(80, 1500, 74)) for x in range(-20, W + 60, 84)]; rr(c, 90, 470, 300, 640, 6); fill_stroke(c, rgb('3A6A66'), 12); rr(c, 160, 540, 160, 170, 6); fill_stroke(c, rgb('CFEFFF'), 9); oval(c, 356, 810, 16, 16); fill_stroke(c, SUN, 7); radio39(c, 930, 1150, 190, t, .9, .5); c.rectangle(820, 1150, 400, 60); fill_stroke(c, rgb('8A5A46'), 11)
         glow(c, 540, 900, 900, SUN_L, .28); bust(c, 520, 850, 178, t, hands=((-.55, 1.72), None), mood='happy' if u < q + .30 else 'calm' if u < q + .52 else 'shock' if e < .1 else 'scared', look=lk, pack=False, blink=blink_(u, q + .30)); mug39(c, 432, 1120, 132, t); sleeve(c, (520 + 146, 850 + 311), (520 + 170, 850 + 311 + 380), 178, -1)
-        if dn > .7 and up < .5: [(oval(c, 646 + 32 * i, 1118 + 9 * abs(i - 1.5) + 7 * i, 15, 44, .20 * (i - 1.5) - .10), c.set_source_rgba(*mix(TEAL, INK, .35), .8 * ramp(dn, .7, 1)), c.set_line_width(7), c.stroke_preserve(), fillc(c, ashc(RA, .7), .85 * ramp(dn, .7, 1))) for i in range(4)]
+        if up < .5: grip39(c, 634, 1092, 86, RA, ease(ramp(dn, .72, 1)))
         air39(c, rx, ry, 128, t, .10 * math.sin(t * 3), .6) if a > .02 else None
     vignette(c, .34, (.12, .06, .12)); SUNNY[0] = 0.0
 
