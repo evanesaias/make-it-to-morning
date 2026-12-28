@@ -1,6 +1,7 @@
 # Bad Idea Greg: plan, Dec 27, 2026 to Jul 4, 2027
 
 ## Evan's decisions (newest first)
+- Dec 28, 2026: he sent a Short he wants as the model for how a video is told: one friend tells it with a straight face, his voice jumps between fast and high and slow and deep on the punch lines, one stupid decision followed to the end. He wrote GG121 himself (`studio/script_gg121.py`), and ten more scripts are in `evan-scripts.md`. **GG121 and those ten are on hold until he answers: do not build or schedule them.** Go on with the other rows.
 - Dec 27, 2026, evening, about GG06 and GG07: "I want more cussing and also make it more funny this is not funny I want it funny in a mild trend jokes." This counts for all videos from now on (he confirmed it): six to nine strong words in a Short, light trend jokes, see "Funnier" in GUIDE.md. A rewrite of both scripts with three times the swearing was not it either: "Different kind of funny". Out of four samples he picked **Total chaos** (see "Funnier" in GUIDE.md), and: "I want all schedule videos pulled and new CHAOS CUSSING ONES PUBLISHED INSTEAD." GG03, GG04, GG05, GG06, GG07 and GL01 are private without a time since Dec 28, 2026, 04:00 UTC: **never schedule them again.** Their times are free for new chaos videos, the rows are under "Chaos videos for the pulled times". The other seeds are still fine as subjects, but every one is told as chaos now, long videos too.
 - Dec 27, 2026, 4:02 AM: "Same schedule as make it till morning." So: two Shorts every day at 2:00 AM and 7:00 PM Central (midnight and 5:00 PM Pacific) and one long video every Sunday at 5:00 PM Central through Jan 31, 2027; from Feb 1 to Jul 4 Shorts on Tuesday and Friday at 7:00 PM and the long video on Sunday. 115 Shorts and 27 long videos. To make that possible the scheduled task runs five times a day, as many as Make It To Morning has.
 - Dec 27, 2026, 3:54 AM: "Then start cranking out 6 months worth of videos 1 long one once a week."
@@ -104,7 +105,7 @@
 | GG118 | Mon, Dec 28, 7:00 PM | The Password, as chaos: the bank screams at him, and the whole kitchen has an opinion | scheduled for Dec 28, 2026, 7:00 PM Central, https://youtu.be/hWe-wBRdP_4 |
 | GG119 | Tue, Dec 29, 2:00 AM | The Door, as chaos (the seed of GG13): two sports commentators scream about a man who holds a door for a woman 200 yards away. It is an automatic door | scheduled for Dec 29, 2026, 2:00 AM Central, https://youtu.be/jCgxOdO85lY |
 | GG120 | Tue, Dec 29, 7:00 PM | Forty Floors: a fart in a packed elevator, a detective, a confession. The crime was something else | scheduled for Dec 29, 2026, 7:00 PM Central, https://youtu.be/2xgphF_-FOo |
-| GG121 | Wed, Dec 30, 2:00 AM | One Second: he leans on a wall in a wax museum and is taken for a figure | building Dec 28, 08:22 UTC |
+| GG121 | Wed, Dec 30, 2:00 AM | One Second: he leans on a wall in a wax museum and is taken for a figure | on hold, waits for Evan (which voice) |
 | GL28 | Sun, Jan 3, 5:00 PM | (new long chaos story, not the lemonade one) | todo |
 
 ## Shorts, Tuesday and Friday from Feb 2
