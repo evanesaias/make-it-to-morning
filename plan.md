@@ -139,8 +139,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 37 | Jan 10, 5:00 PM | Car sinking in a lake (one minute in real time, his mom's tape) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 38 | Jan 11, 12:00 AM (TikTok and Instagram 5:00 AM) | Water in a space helmet (true story, July 16, 2013: a spacewalk, a night that is half an hour long). Swapped on Dec 28 for "Bison in the campground": 38 is a true-story night, and the bison fit Night 40 | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 39 | Jan 11, 5:00 PM | Volcano ash falling at night | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 40 | Jan 12, 12:00 AM (TikTok 5:00 AM) | Bison in the campground (from the bison's side; came from Night 38, "Heat wave with the power out" is free again) | todo |
-| 41 | Jan 12, 5:00 PM | Whiteout on a summit | todo |
+| 40 | Jan 12, 12:00 AM (TikTok and Instagram 5:00 AM) | Bison in the campground (from the bison's side; came from Night 38, "Heat wave with the power out" is free again) | building Dec 28, 17:22 UTC |
+| 41 | Jan 12, 5:00 PM | Whiteout on a summit | building Dec 28, 17:22 UTC |
 | 42 | Jan 13, 12:00 AM (TikTok 5:00 AM) | Bee swarm on the trail | todo |
 | 43 | Jan 13, 5:00 PM | Locked out on a roof in January | todo |
 | 44 | Jan 14, 12:00 AM (TikTok 5:00 AM) | Small boat in thick fog | todo |
