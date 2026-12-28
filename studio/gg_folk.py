@@ -266,3 +266,51 @@ def blender(M, t=0.0, on=1.0, mouth=True):
     for s in (1, -1): put('ball', M @ T(s * .065, .47, .150) @ S(.042, .046, .03), (1, 1, 1)); put('ball', M @ T(s * .065, .47, .176) @ S(.018), INK); put('soft', M @ T(s * .065, .535, .165) @ RZ(s * .5) @ S(.10, .022, .03), INK)
     mouth and (put('soft', M @ T(0, .37, .150) @ S(.14, .07, .02), INK), [put('cone', M @ T(-.05 + .033 * i, .385, .164) @ RX(math.pi) @ S(.013, .034, .01), WHITE) for i in range(4)])
 def shrimp(M, s=1.0): M = M @ S(s); c = rgb('FF9A7A'); [put('ball', M @ T(.10 * math.cos(a), .10 * math.sin(a), 0) @ S(.050 - .004 * i, .045 - .003 * i, .045 - .004 * i), mix(c, WHITE, .25 * (i % 2))) for i, a in enumerate(np.linspace(2.4, -1.6, 8))]; [put('soft', M @ T(-.02 + .03 * s_, -.13, 0) @ RZ(s_ * .5) @ S(.05, .07, .02), RED) for s_ in (1, -1)]
+# ---------- the stadium (GG119) ----------
+RICK = dict(skin='F0B48A', hair='D9B45A', top='E8772E', legs='3A4160', tie='27335C'); DALE = dict(skin='C98A5E', hair='3A2A22', top='2F6FC0', legs='3A4160', tie='EE3B3B', stache=True, wide=1.16)
+def headset(H_): c = rgb('2A2A38'); [put('box', H_ @ T(.245 * math.cos(a), .02 + .275 * math.sin(a), -.02) @ RZ(a) @ S(.03, .085, .05), c) for a in np.linspace(.15, math.pi - .15, 10)]; [put('cyl20', H_ @ T(s * .235, -.01, -.01) @ RZ(math.pi / 2) @ S(.075, .06, .075), c) for s in (1, -1)]; put('cyl', H_ @ along((-.24, -.05, .02), (-.10, -.165, .235), .010), c); put('ball', H_ @ T(-.095, -.168, .24) @ S(.030), c)
+def crowdpic(ph, n=22, rows=5, seed=3):
+    """A stand full of people, drawn flat. ph 0 or 1: who is up, 2: nobody."""
+    def d(c):
+        r = np.random.default_rng(seed); c.set_source_rgb(*rgb('4A5470')); c.paint(); C_ = [rgb(x) for x in ('EE5A4A', 'FFC533', '4F9BE8', 'FBF7EE', '4DB356', 'F08AC0', 'F08A3C')]; K_ = [rgb(x) for x in ('F2B98C', '8A5638', 'E3A67A', 'F4C6A0', '6E4530')]
+        for j in range(rows):
+            c.set_source_rgb(*rgb('6A7490')); c.rectangle(0, 100 * j + 92, 1024, 8); c.fill()
+            for i in range(n):
+                x = (i + .5 * (j % 2) + .25) * 1024 / n; up = 16 * ((i * 7 + j * 3 + ph) % 2) * (ph < 2); y = 100 * j + 52 - up * .8; a = C_[r.integers(0, 7)]; k = K_[r.integers(0, 5)]; c.set_source_rgb(*a); c.rectangle(x - 13, y + 8, 26, 46); c.fill(); c.set_line_width(8)
+                if up: [(c.move_to(x + s * 11, y + 16), c.line_to(x + s * 21, y - 18), c.stroke()) for s in (1, -1)]
+                c.set_source_rgb(*k); c.arc(x, y, 12.5, 0, 7); c.fill(); c.set_source_rgb(*INK); [(c.arc(x + s * 4.5, y - 1, 1.9, 0, 7), c.fill()) for s in (1, -1)]; c.arc(x, y + 6, 3.4 if up else 1.6, 0, 7); c.fill()
+    return d
+def stand(M, t, w=26.0, h=9.0, rate=5.0, seed=3): ph = int(t * rate) % 2 if rate else 2; put('box', M @ T(0, .55, .10) @ S(w, 1.1, .2), rgb('2F6FC0')); K.pic(('crowd', ph, seed), crowdpic(ph, seed=seed), M @ T(0, 1.0, 0) @ RX(-.55) @ T(0, h / 2, 0) @ S(w, h, 1), 1024, 500, .55)
+def cow(M, t=0.0, walk=None, mouth=0.0, eye=1.0):
+    w, b, p = WHITE, INK, rgb('F5A3B5'); put('soft', M @ T(0, .86, -.10) @ S(.60, .62, 1.15), w); [put('soft', M @ T(x, y, z) @ S(sx, sy, sz), b) for x, y, z, sx, sy, sz in ((.20, 1.02, .10, .24, .34, .36), (-.22, .90, -.30, .20, .40, .40), (.05, 1.10, -.42, .34, .18, .30))]; put('ball', M @ T(0, .56, -.42) @ S(.14, .10, .14), p)
+    for i, (s, z) in enumerate(((1, .32), (-1, .32), (1, -.52), (-1, -.52))): q = 0 if walk is None else math.sin(walk + (0 if i in (0, 3) else math.pi)); put('cyl', M @ along((s * .20, .62, z), (s * .20, .08, z + .16 * q), .075), w); put('cyl', M @ along((s * .20, .12, z + .15 * q), (s * .20, .0, z + .17 * q), .085), b)
+    H_ = M @ T(0, 1.28, .62) @ RX(.06 * math.sin(t * 6)); put('soft', H_ @ S(.36, .42, .36), w); put('soft', H_ @ T(.11, .06, .02) @ S(.17, .30, .345), b); put('soft', H_ @ T(0, -.16, .17) @ S(.42, .24, .24), p); [put('ball', H_ @ T(s * .09, -.13, .29) @ S(.030, .036, .02), rgb('A8485A')) for s in (1, -1)]; put('soft', H_ @ T(.03 * math.sin(t * 9), -.225, .275) @ S(.20, .03 + .05 * mouth, .03), rgb('7A1F2B'))
+    for s in (1, -1): E = H_ @ T(s * .105, .075, .175); put('ball', E @ S(.066, .072 * eye, .04), (1, 1, 1)); put('ball', E @ T(0, 0, .035) @ S(.028), INK); put('soft', H_ @ T(s * .27, .10, -.02) @ RZ(s * -.35) @ S(.22, .11, .06), b if s > 0 else w); put('cone', H_ @ T(s * .12, .27, 0) @ RZ(-s * .35) @ S(.04, .15, .04), rgb('F2E2B8'))
+    put('cyl', M @ T(0, 1.06, .42) @ RX(1.1) @ S(.19, .06, .19), RED); put('taper', M @ T(0, .86, .56) @ S(.13, .15, .11), GOLD)
+BANDC = rgb('C8283A')
+def bandman(M, t, kind='tuba', skin='F0B48A', **k):
+    """A marching band: red coat, tall hat. kind: tuba, drum, trumpet."""
+    b = .06 * abs(math.sin(t * 9)); M = M @ T(0, b, 0); hd = dict(tuba=((.26, 1.05, .30), (-.20, .95, .32)), drum=((.24, .98 + .10 * math.sin(t * 18), .42), (-.24, .98 - .10 * math.sin(t * 18), .42)), trumpet=((.06, 1.42, .46), (-.06, 1.42, .40)))[kind]; H_ = person(M, t, **{**dict(skin=skin, hair='3A2A22', top='C8283A', legs='FBF7EE', stripe='FFC533', hands=hd, eye=1.1, brow=.2, feet=((.11, .16 * max(0, math.sin(t * 9)), .06), (-.11, .16 * max(0, -math.sin(t * 9)), .06)), mouth='open'), **k})
+    put('cyl20', H_ @ T(0, .33, -.01) @ S(.19, .30, .19), BANDC); put('cyl20', H_ @ T(0, .19, -.01) @ S(.205, .05, .205), INK); put('soft', H_ @ T(0, .17, .19) @ S(.26, .03, .13), INK); put('cone', H_ @ T(0, .58, 0) @ S(.05, .22, .05), WHITE); put('ball', H_ @ T(0, .33, .19) @ S(.05, .05, .02), GOLD)
+    if kind == 'tuba': put('cone20', M @ T(.30, 1.86, .02) @ RX(math.pi) @ S(.34, .52, .34), GOLD); put('cyl20', M @ T(.30, 2.115, .02) @ S(.33, .015, .33), rgb('8A6A1A')); put('cyl', M @ T(.30, 1.25, .10) @ S(.075, .80, .075), GOLD); ring(M @ T(.10, 1.0, .30), .20, .09, GOLD, 12)
+    if kind == 'drum': put('cyl20', M @ T(0, .80, .42) @ S(.26, .26, .26), WHITE); [put('cyl20', M @ T(0, y, .42) @ S(.27, .04, .27), BANDC) for y in (.68, .93)]
+    if kind == 'trumpet': put('cyl', M @ along((0, 1.44, .30), (0, 1.44, .78), .025), GOLD); put('cone20', M @ T(0, 1.44, .84) @ RX(-math.pi / 2) @ S(.12, .22, .12), GOLD)
+def canoe(M, col=rgb('3F8A5A')): put('soft', M @ S(3.0, .30, .55), col); [put('taper', M @ T(s * 1.68, .0, 0) @ RZ(-s * math.pi / 2) @ S(.30, .50, .52), col) for s in (1, -1)]; put('box', M @ T(0, -.10, 0) @ S(3.1, .05, .57), rgb('F2D9A8'))
+def foamfinger(M, col=RED): put('soft', M @ T(0, .10, 0) @ S(.26, .28, .09), col); put('soft', M @ T(.04, .38, 0) @ S(.10, .36, .08), col); put('soft', M @ T(-.15, .12, 0) @ RZ(.5) @ S(.08, .16, .08), col)
+# ---------- the elevator (GG120) ----------
+COPLOOK = dict(skin='EBB58E', hair='4A4038', top='B98F55', legs='4A4038', coat=True, stache=True, tie='5A2A2A'); BOSSY = dict(skin='F0B48A', hair='3A2A22', top='5A6480', legs='4A4E62', tie='EE3B3B'); OLDLADY = dict(skin='F4C6A0', hair='E4E6EE', top='D0609A', legs='7A4A8A', style='bun', skirt=True)
+def fedora(H_, col=rgb('7A5A34'), s=1.0): H_ = H_ @ T(0, .15, -.01) @ RX(-.06) @ S(s); put('cyl20', H_ @ S(.36, .03, .36), col); put('taper', H_ @ T(0, .11, 0) @ S(.42, .22, .42), col); put('cyl20', H_ @ T(0, .035, 0) @ S(.222, .05, .222), INK)
+def specs(H_): [ring(H_ @ T(s * .085, .015, .222), .062, .012, INK, 10) for s in (1, -1)]
+def baby(M, t=0.0, mouth='flat', eye=1.0, brow=0.0, shades=False, hands=((.17, .30, .10), (-.17, .30, .10)), look_=(0, 0), yaw=0.0):
+    """Sits or stands, about .75 high. A diaper, one curl, a face that has seen a lot."""
+    sk = SKIN; put('ball2', M @ T(0, .16, 0) @ S(.17, .14, .15), WHITE); put('ball2', M @ T(0, .31, 0) @ S(.14, .15, .12), rgb('BFE0F7')); [(put('cyl', M @ along((s * .08, .12, .04), (s * .13, .05, .20), .05), sk), put('ball', M @ T(s * .13, .06, .23) @ S(.052, .06, .06), sk)) for s in (1, -1)]
+    for s, h in zip((1, -1), hands): put('cyl', M @ along((s * .11, .38, .02), h, .038), rgb('BFE0F7')); put('ball', M @ T(*h) @ S(.045), sk)
+    H_ = M @ T(0, .60, .02) @ RY(yaw) @ S(.92); put('ball2', H_ @ S(.215, .205, .20), sk); [put('ball', H_ @ T(s * .21, -.02, -.01) @ S(.035, .05, .04), sk) for s in (1, -1)]; put('ball', H_ @ T(0, -.045, .20) @ S(.03), mix(sk, RED, .2)); [put('rock', H_ @ T(.02 * i, .20 + .03 * i, .06 - .02 * i) @ S(.04), HAIR) for i in range(3)]
+    q = (round(brow, 1), 0, round(eye, 1), round(look_[0], 1), round(look_[1], 1), mouth, False, False, False); K.pic(('baby',) + q, lambda c: face_you(c, *q), H_ @ S(.219, .209, .206), face=True)
+    if shades: [put('soft', H_ @ T(s * .085, .02, .205) @ RY(s * .3) @ S(.145, .10, .03), INK) for s in (1, -1)]; put('box', H_ @ T(0, .045, .215) @ S(.10, .02, .02), INK)
+    return H_
+def pottedplant(M, t=0.0, eyes=True, droop=0.0):
+    """It has eyes. droop 0..1."""
+    put('taper', M @ T(0, .16, 0) @ RX(math.pi) @ S(.36, .32, .36), rgb('D8703A')); put('cyl20', M @ T(0, .31, 0) @ S(.19, .05, .19), rgb('B8562A')); g = rgb('3FA34D'); put('cyl', M @ T(0, .55, 0) @ S(.03, .50, .03), WOOD_D)
+    for i in range(9): a = i * .7; h = .62 + .045 * i; r = lerp(.9, 2.3, droop) - .06 * i; put('soft', M @ T(0, h, 0) @ RY(a) @ RX(r) @ T(0, .22, 0) @ S(.13, .44, .02), mix(g, WHITE if i % 2 else INK, .10))
+    if eyes: [(put('ball', M @ T(s * .075, .20, .165) @ S(.05, .055 if droop < .5 else .012, .03), (1, 1, 1)), put('ball', M @ T(s * .075, .20, .192) @ S(.018), INK) if droop < .5 else None) for s in (1, -1)]; put('soft', M @ T(0, .10, .165) @ S(.09, .02 if droop < .5 else .05, .02), INK)
