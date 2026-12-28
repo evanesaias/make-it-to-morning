@@ -18,7 +18,9 @@
 - Only the new videos, GG122 and later. Never the pulled ones (GG03 to GG07, GL01) and not GG117 to GG121.
 - Dec 28, 09:19 UTC, Evan: "No scrap those videos wait till the new one is done". So GG118, GG119, GG120 and GG121 were taken off Instagram again (vidIQ holds them as drafts without a time) and **stay off Instagram until he says otherwise**. GG117 was already being published and could not be stopped (postId 5482c127-1b34-43da-a3e2-91fbdb53c1e6). This is about Instagram only, their YouTube times did not change.
 - **From GG122 on, whoever finishes a Short schedules it on Instagram too, in the same run, for its YouTube time.** If a YouTube time moves, move the Reel with it (`vidiq_social_post_draft_update` with `replaceScheduled` true, then publish again).
-- Still to post on Instagram: (none)
+- Dec 28, 09:30 UTC, Evan, after watching GG121 to GG125: "Post them to the new instagram we need to work on the setting a little bit later". So these five Reels are sent for Dec 28 and not for their YouTube times: GG121 at once (postId 68dc9cea), GG122 12:30 UTC (8855b0b0), GG123 16:00 UTC (664510f3), GG124 20:00 UTC (37ab1ff4), GG125 Dec 29, 00:00 UTC (1450bc2f). Nobody posts them there again. GG118, GG119 and GG120 still stay off Instagram.
+- He wants to work on the settings (the places) of these videos later: ask him before more of this kind are built.
+- Still to post on Instagram: GG126, GG127, GG128, when he has said go on.
 
 ## How a run works
 1. `git pull --rebase` (see "Learned" in crooked-getaway/log.md if the pull is too large). Do first what is open under "Open uploads".
