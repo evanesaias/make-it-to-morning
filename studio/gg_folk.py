@@ -135,3 +135,72 @@ def moon(M, r=1.0, hole=True, e=.55, seed=8):
     for a, b, q in ((-.55, .45, .20), (.62, .30, .16), (.45, -.55, .22), (-.50, -.42, .15), (-.05, .72, .13), (.05, -.80, .12), (-.82, .02, .12)): z = math.sqrt(max(0, 1 - a * a - b * b)); n = np.array((a, b, z)); put('cyl', M @ along(tuple(n * r * .93), tuple(n * r * 1.005), q * r), mix(c, rgb('C9A860'), .45), e * .8)
     if hole: put('cyl20', M @ T(0, 0, r * .955) @ RX(math.pi / 2) @ S(r * .17, r * .10, r * .17), rgb('3A3040'), .1); put('cyl20', M @ T(0, 0, r * .95) @ RX(math.pi / 2) @ S(r * .21, r * .08, r * .21), mix(c, rgb('C9A860'), .7), .3)
 def ladder(M, h, w=.42, col=rgb('E8B23A')): [put('box', M @ T(s * w / 2, h / 2, 0) @ S(.05, h, .05), col) for s in (1, -1)]; [put('box', M @ T(0, .25 + .30 * i, 0) @ S(w, .035, .04), mix(col, WHITE, .2)) for i in range(int((h - .2) / .30))]
+# ---------- the bank and the brother (GG06) ----------
+KEVIN = dict(skin='F2B98C', hair='7A3B22', top='3E6FA8', legs='4A4E62', style='curl', wide=1.06)
+BANKB = rgb('2F7FD8')
+def safeface(c, x, y, s, mood='smile', talk=0):
+    """The bank: a small steel safe with a face (cairo, about 300 x 280 at s = 1). talk 0..2 opens the mouth."""
+    c.save(); c.translate(x, y); c.scale(s, s); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND); R = lambda a, b, w, h, col: (c.set_source_rgb(*col), c.rectangle(a, b, w, h), c.fill()); st = rgb('8FA6C4')
+    [R(q, 128, 44, 26, INK) for q in (-118, 74)]; R(-154, -138, 308, 276, INK); R(-144, -128, 288, 256, st); R(-122, -106, 244, 212, mix(st, WHITE, .35)); [R(-150, q, 24, 44, GOLD) for q in (-84, 42)]
+    hot = dict(pity=1, joy=1).get(mood, 0)
+    for e in (-1, 1):
+        ex, r = e * 54, dict(shock=40, joy=34, pity=38).get(mood, 32); c.arc(ex, -34, r, 0, 7); c.set_source_rgb(1, 1, 1); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(7); c.stroke()
+        c.arc(ex, -34 + (6 if mood == 'pity' else 0), dict(shock=9, pity=22, joy=20).get(mood, 15), 0, 7); c.fill()
+        if hot: c.arc(ex - 7, -44, 7, 0, 7); c.set_source_rgb(1, 1, 1); c.fill()
+        b = dict(pity=.42, strict=-.42, shock=.15).get(mood, 0); by = dict(shock=-98, joy=-90, strict=-68).get(mood, -84); c.set_source_rgb(*INK); c.set_line_width(13); c.move_to(ex + e * 28, by + b * 26); c.line_to(ex - e * 28, by - b * 26); c.stroke()
+        if hot: c.set_source_rgba(*rgb('FF8A9A'), .75); c.arc(e * 96, 22, 18, 0, 7); c.fill()
+    c.set_source_rgb(*INK); c.set_line_width(10)
+    if mood == 'shock': c.save(); c.translate(0, 52); c.scale(1, 1.0 + .25 * talk); c.arc(0, 0, 20, 0, 7); c.restore(); c.fill()
+    elif talk and mood in ('strict', 'pity'): c.save(); c.translate(0, 58 + 5 * talk); c.scale(40, -(16 + 12 * talk)); c.move_to(-1, 0); c.curve_to(-.8, 1.25, .8, 1.25, 1, 0); c.close_path(); c.restore(); c.set_source_rgb(*rgb('7A1F2B')); c.fill_preserve(); c.set_source_rgb(*INK); c.stroke()
+    elif talk: c.save(); c.translate(0, 40); c.scale(46, 20 + 16 * talk); c.move_to(-1, 0); c.curve_to(-.8, 1.25, .8, 1.25, 1, 0); c.close_path(); c.restore(); c.set_source_rgb(*rgb('7A1F2B')); c.fill_preserve(); c.set_source_rgb(*INK); c.stroke()
+    elif mood == 'joy': c.save(); c.translate(0, 34); c.scale(58, 44); c.move_to(-1, 0); c.curve_to(-.8, 1.3, .8, 1.3, 1, 0); c.close_path(); c.restore(); c.set_source_rgb(*rgb('7A1F2B')); c.fill_preserve(); c.set_source_rgb(*INK); c.stroke()
+    elif mood == 'strict': c.move_to(-34, 54); c.line_to(34, 54); c.stroke()
+    elif mood == 'pity': c.move_to(-28, 60); c.curve_to(-12, 44, 12, 44, 28, 60); c.stroke()
+    else: c.move_to(-42, 40); c.curve_to(-24, 70, 24, 70, 42, 40); c.stroke()
+    c.restore()
+def laptop(M, key=None, draw=None, glow=.92, h=.448):
+    """The hinge is the origin, the screen looks to +z, the keys lie in front of it."""
+    c = rgb('4A5268'); put('soft', M @ T(0, .012, .21) @ S(.66, .026, .44), c); [put('box', M @ T(-.25 + .0835 * i + .012 * j, .029, .10 + .062 * j) @ S(.068, .012, .048), mix(c, WHITE, .35)) for i in range(7) for j in range(4)]; L_ = M @ RX(-.16) @ T(0, .021 + h / 2, -.012); put('soft', L_ @ S(.68, h + .042, .024), c); put('ball', L_ @ T(0, .02, -.016) @ S(.05, .05, .006), GOLD)
+    if draw: K.pic(key, draw, L_ @ T(0, .002, .0145) @ S(.64, h, 1), 1000, round(1000 * h / .64), glow)
+def kevin(M, t=0.0, wet=1.0, cap=True, **k):
+    """Greg's brother: the same curls, a captain's cap and an orange life jacket. wet: weed, a small crab on the cap."""
+    H_ = person(M, t, **{**KEVIN, **k}); hip, lean = k.get('hip', .80), k.get('lean', 0); B = M @ T(0, hip, 0) @ RX(lean); o = rgb('FF6A1F'); [put('soft', B @ T(s * .098, .27, .125) @ RX(-.12) @ S(.165, .40, .11), o) for s in (1, -1)]; put('soft', B @ T(0, .27, -.13) @ S(.36, .40, .10), o); [put('box', B @ T(0, y, .160) @ RX(-.12) @ S(.40, .035, .05), INK) for y in (.18, .32)]; [put('soft', B @ T(0, y, .192) @ S(.07, .05, .02), METAL) for y in (.18, .32)]; put('cyl', B @ T(0, .475, .02) @ S(.155, .07, .135), o)
+    if cap: put('cyl20', H_ @ T(0, .185, -.01) @ S(.225, .09, .225), WHITE); put('cyl20', H_ @ T(0, .255, -.01) @ RX(.08) @ S(.275, .06, .275), WHITE); put('cyl20', H_ @ T(0, .150, -.01) @ S(.232, .045, .232), NAVY); put('soft', H_ @ T(0, .130, .20) @ RX(.25) @ S(.30, .025, .17), INK); put('ball', H_ @ T(0, .225, .232) @ S(.035, .035, .015), GOLD)
+    if wet:
+        g = rgb('3F8A5A'); [put('soft', q @ RZ(a) @ S(.045, h, .025), mix(g, WHITE, .12 * (i % 2))) for i, (q, a, h) in enumerate(((B @ T(.17, .40, .19), .3, .34), (B @ T(-.20, .12, .18), -.2, .30), (H_ @ T(-.205, .02, .10), .1, .34), (H_ @ T(.16, .30, .12), 1.1, .22)))]; q = H_ @ T(.06, .31, .06); r = rgb('FF5A3C')
+        put('ball', q @ S(.055, .035, .042), r); [(put('ball', q @ T(s * .075, .02, .03) @ S(.024), r), put('cyl', q @ along((s * .022, .02, .02), (s * .026, .055, .025), .006), r), put('ball', q @ T(s * .026, .060, .025) @ S(.012), INK), put('box', q @ along((s * .05, -.01, 0), (s * .09, -.04, .01), .008), r)) for s in (1, -1)]
+    return H_
+def drips(M, t, w=.5, h=1.5, n=12, seed=3): r = np.random.default_rng(seed); [put('ball', M @ T(x, h * (1 - ((t * 1.1 + p) % 1) ** 2) * y, z) @ S(.013, .026, .013), rgb('8FDCFF'), .35) for x, y, z, p in zip(r.uniform(-w, w, n), r.uniform(.35, 1, n), r.uniform(.02, .24, n), r.uniform(0, 1, n))]
+def rowboat(M, col=rgb('E8503A')):
+    """Points to +x, 2.2 long, with a small cabin mast and a name on the side."""
+    [put('soft', M @ T(-.15, .20, s * .42) @ RX(s * .20) @ S(1.9, .42, .08), col) for s in (1, -1)]; put('soft', M @ T(-.15, .04, 0) @ S(1.9, .08, .80), mix(col, INK, .25)); put('soft', M @ T(-1.08, .20, 0) @ S(.08, .42, .90), col); [put('soft', M @ along((.76, .20, s * .42), (1.22, .24, 0), .20, .04), col) for s in (1, -1)]; [put('soft', M @ T(x, .28, 0) @ S(.20, .05, .82), WOOD) for x in (-.55, .15)]; [put('soft', M @ T(-.15, .42, s * .46) @ S(1.95, .05, .07), WHITE) for s in (1, -1)]
+def handset(M, col=RED): put('soft', M @ S(.045, .22, .04), col); [put('soft', M @ T(0, y, .035) @ S(.062, .062, .07), col) for y in (.095, -.095)]
+# ---------- the restaurant (GG07) ----------
+WAITER = dict(skin='D9A074', hair='1D1512', top='FBF7EE', legs='23212E', shoe='14121C', stache=True); CHEF = dict(skin='EBB58E', hair='5A4038', top='FFFFFF', legs='6A7080', stache=True, wide=1.18, hat=None); CLOTH = rgb('FFF8EA'); BURN = rgb('2A2328')
+def bow(B, col=RED): [put('taper', B @ T(s * .045, 0, 0) @ RZ(s * math.pi / 2) @ S(.075, .075, .03), col) for s in (1, -1)]; put('ball', B @ S(.018), mix(col, INK, .2))
+def waiter(M, t=0.0, coat=False, apron=True, **k):
+    """Vest, bow tie, apron. coat: he is ready to go."""
+    H_ = person(M, t, **{**WAITER, **(dict(top='B5803F', coat=True) if coat else {}), **k}); B = M @ T(0, k.get('hip', .80), 0) @ RX(k.get('lean', 0)); v = rgb('2C2A3A')
+    if not coat: [put('soft', B @ T(s * .105, .22, .100) @ RX(-.14) @ RZ(s * .06) @ S(.150, .40, .12), v) for s in (1, -1)]; [put('ball', B @ T(.012, .10 + .09 * i, .175 - .012 * i) @ S(.012), GOLD) for i in range(3)]; bow(B @ T(0, .435, .155))
+    else: [put('soft', B @ T(s * .06, .30, .150) @ RX(-.15) @ RZ(s * .22) @ S(.07, .38, .035), rgb('8A5E2C')) for s in (1, -1)]; [put('ball', B @ T(.0, y, .20 + .03 * (y < 0)) @ S(.020), INK) for y in (.18, .04, -.12)]; put('cyl', B @ T(0, .475, .01) @ S(.135, .10, .125), RED); put('soft', B @ T(.10, .30, .185) @ RX(-.15) @ RZ(.08) @ S(.085, .34, .03), RED)
+    if apron and not coat: put('bell2', B @ T(0, -.18, .015) @ S(.235, .40, .20), WHITE)
+    return H_
+def toque(H_, s=1.0): H_ = H_ @ T(0, .16, -.01) @ RX(-.05) @ S(s); put('cyl20', H_ @ T(0, .06, 0) @ S(.215, .16, .215), WHITE); [put('ball', H_ @ T(.13 * math.cos(a), .20 + .02 * (i % 2), .13 * math.sin(a)) @ S(.125), WHITE) for i, a in enumerate(np.arange(6) * 1.0472)]; put('ball', H_ @ T(0, .26, 0) @ S(.15), WHITE)
+def chef(M, t=0.0, bags=True, **k):
+    H_ = person(M, t, **{**CHEF, **k}); toque(H_); B = M @ T(0, k.get('hip', .80), 0) @ RX(k.get('lean', 0)); [put('ball', B @ T(s * .06, .10 + .10 * i, .200 - .012 * i) @ S(.014), INK) for s in (1, -1) for i in range(3)]; bow(B @ T(0, .455, .165), rgb('3FA36A'))
+    if bags: [put('soft', H_ @ T(s * .078, -.016, .197) @ RZ(s * .10) @ S(.070, .020, .016), mix(rgb('EBB58E'), rgb('6A3A5A'), .45)) for s in (1, -1)]
+    return H_
+def flames(M, t, n=9, w=1.0, h=.8, seed=1, z=.12):
+    r = np.random.default_rng(seed)
+    for i, (x, a, p, q) in enumerate(zip(np.linspace(-w / 2, w / 2, n), r.uniform(.6, 1.1, n), r.uniform(0, 6, n), r.uniform(-z, z, n))):
+        k = h * a * (.80 + .20 * math.sin(t * 13 + p) + .08 * math.sin(t * 29 + p * 2)); L = M @ T(x, 0, q) @ RZ(.12 * math.sin(t * 9 + p)); g = w / n * 1.15; put('cone', L @ T(0, k * .5, 0) @ S(g, k, g), rgb('FF6A1F'), .85); put('ball', L @ T(0, .04, 0) @ S(g, g * .8, g), rgb('FF6A1F'), .85); put('cone', L @ T(0, k * .34, g * .45) @ S(g * .62, k * .66, g * .62), rgb('FFD23F'), 1.0)
+def soup(M, t=0.0, spoon=True): put('taper', M @ T(0, .035, 0) @ RX(math.pi) @ S(.01), WHITE); put('cyl20', M @ T(0, .008, 0) @ S(.19, .016, .19), WHITE); put('cyl20', M @ T(0, .045, 0) @ S(.135, .07, .135), WHITE); put('cyl20', M @ T(0, .078, 0) @ S(.120, .012, .120), rgb('F08A2E')); [put('ball', M @ T(x, .086, z) @ S(.014, .006, .014), rgb('4DB356')) for x, z in ((.03, .02), (-.04, .03), (.01, -.05))]; spoon and put('soft', M @ T(.10, .10, .04) @ RZ(.9) @ S(.018, .20, .02), METAL)
+def steak(M, burnt=False): c = rgb('9A4F32') if not burnt else rgb('1C181C'); put('cyl20', M @ T(0, .010, 0) @ S(.20, .02, .20), WHITE); put('soft', M @ T(0, .042, 0) @ RY(.4) @ S(.25, .055, .17), c); [put('box', M @ T(-.06 + .045 * i, .071, 0) @ RY(.4) @ S(.014, .006, .14), mix(c, INK, .6)) for i in range(4)]; burnt or put('soft', M @ T(.09, .044, .05) @ S(.05, .05, .05), rgb('F4D9B0'))
+def bottle(M, label=True): g = rgb('2F5A3A'); put('cyl', M @ T(0, .15, 0) @ S(.055, .30, .055), g); put('cone', M @ T(0, .345, 0) @ S(.055, .10, .055), g); put('cyl', M @ T(0, .38, 0) @ S(.020, .14, .020), g); put('cyl', M @ T(0, .445, 0) @ S(.023, .05, .023), rgb('8A2436')); label and put('cyl', M @ T(0, .15, 0) @ S(.057, .13, .057), CLOTH)
+def cake(M, left=1.0):
+    """A wedding cake, two small people on top. left 0: what is left of it."""
+    p = rgb('F7A8B8'); put('cyl20', M @ T(0, .012, 0) @ S(.36, .024, .36), METAL)
+    if left <= 0: put('rock', M @ T(-.10, .06, .02) @ S(.10, .07, .09), rgb('F2D9A8')); [put('rock', M @ T(x, .035, z) @ S(.026), rgb('F2D9A8') if i % 2 else WHITE) for i, (x, z) in enumerate(((.10, .12), (.18, -.05), (.02, -.16), (-.20, .16), (.22, .10), (-.02, .20)))]; put('soft', M @ T(.13, .04, .08) @ RZ(1.5) @ S(.045, .15, .04), INK); put('ball', M @ T(.045, .045, .08) @ S(.03), SKIN); return
+    for r, y, h in ((.30, .10, .15), (.22, .245, .14), (.14, .38, .13)): put('cyl20', M @ T(0, y, 0) @ S(r, h, r), WHITE); [put('ball', M @ T(r * math.cos(a), y - h * .42, r * math.sin(a)) @ S(.026), p) for a in np.arange(14) * .4488]
+    [(put('soft', M @ T(s * .04, .50, 0) @ S(.05, .12, .05), INK if s > 0 else WHITE), put('ball', M @ T(s * .04, .58, 0) @ S(.030), SKIN)) for s in (1, -1)]
+def longtable(M, z0, z1, w=.92): L_ = z1 - z0; m = (z0 + z1) / 2; put('soft', M @ T(0, .76, m) @ S(w, .05, L_), CLOTH); put('box', M @ T(0, .52, m) @ S(w * .97, .46, L_ * .985), mix(CLOTH, rgb('B8A890'), .22)); put('box', M @ T(0, .765, m) @ S(w * .30, .046, L_ * 1.003), RED)
