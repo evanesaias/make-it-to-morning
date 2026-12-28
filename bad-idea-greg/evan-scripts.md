@@ -1,5 +1,5 @@
 # Ten scripts from Evan, Dec 28, 2026 ("These are the next 10 videos scrips")
-**ON HOLD: do not build or schedule any of these until Evan has answered.** Asked: all ten have the same story and ending as GG121, and most are about drugs. His words, not edited.
+**Evan, Dec 28, 2026: "cut the drug dealer stuff I got 10 more scripts coming". So 2, 4, 7 and 9 are out: never build them. The others wait for his next ten: do not build or schedule them before he has said so.** If number 3 is ever built, the group are drunk adults, not teenagers. His words, not edited.
 
 1. You're taking a piss at a gas station when some tweaker runs in screaming about the cops. You freeze mid-stream. Two seconds later the door flies open and three cops rush in with guns out. They look at you standing there dick in hand and one of them goes, "Holy shit, they got a new undercover model. This motherfucker looks dead inside already." They leave you there for four hours while they search the place. Closing time hits and every "customer" sits down. The guy in the stall next to you says, "I've been constipated since 2017. Don't you fucking move."
 

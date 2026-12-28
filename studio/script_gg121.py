@@ -2,7 +2,7 @@
 # One friend tells it, and his voice jumps: fast and high for the story (H), slow and very deep for the punch lines (D), a whisper at the end (W). Evan's wish.
 # {shown|spoken}, [.3] is a pause. After the last word: nobody moves, and the next family walks up with a phone.
 H, D, W = 'narrator', 'deep', 'whisper'
-SAYS = {'shit': ('ʃˈɪt', 'SH IH T'), 'goddamn': ('ɡˌɑːddˈæm', 'G AA D AE M'), 'fucking': ('fˈʌkɪŋ', 'F AH K IH NG'), 'fuck': ('fˈʌk', 'F AH K'), 'nah': ('nˈæː', 'N AE'), 'pissed': ('pˈɪst', 'P IH S T'), 'blowjob': ('blˈoʊdʒɑːb', 'B L OW JH AA B')}
+SAYS = {"dude's": ('dˈuːdz', 'D UW D Z'), 'shit': ('ʃˈɪt', 'SH IH T'), 'goddamn': ('ɡˌɑːddˈæm', 'G AA D AE M'), 'fucking': ('fˈʌkɪŋ', 'F AH K IH NG'), 'fuck': ('fˈʌk', 'F AH K'), 'nah': ('nˈæː', 'N AE'), 'pissed': ('pˈɪst', 'P IH S T'), 'blowjob': ('blˈoʊdʒɑːb', 'B L OW JH AA B')}
 CAST = {H: ('am_puck', 1.20, 1.13), D: ('am_puck', 1.22, .74), W: ('am_puck', 1.02, 1.0)}
 LINES = [
  ('lean',    H, "So you're so {f*cking|fucking} tired at the wax museum, that you lean on the wall for one second."),
