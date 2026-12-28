@@ -48,7 +48,7 @@
 | GG09 | Thu, Dec 31, 2:00 AM | Unexpected Item: the self-checkout says there is an unexpected item in the bagging area. It is you. You are scanned, sold, and later brought back without a receipt | todo |
 | GG10 | Thu, Dec 31, 7:00 PM | The Free Trial: you forget to cancel a free trial and a man named Dennis comes with it. Every month there is one more Dennis | todo |
 | GG11 | Fri, Jan 1, 2:00 AM | The Spider: you let a spider stay if he pays rent. He pays on time. He has notes. In the end somebody puts a glass over you and slides a sheet of paper under it | todo |
-| GG12 | Fri, Jan 1, 7:00 PM | The Sick Day: you call in sick, and your boss is worried. Soup, a card, a choir. The hard part is the funeral, because you are asked to say a few words | todo |
+| GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: you call in sick, and your boss is worried. Soup, a card, a choir. The hard part is the funeral, because you are asked to say a few words | building Dec 28, 18:55 UTC |
 | GG13 | Sat, Jan 2, 2:00 AM | (The Door was used for GG119.) The Yawn: he yawns once on a bus. It spreads: the bus, the town, the news, a volcano. Told as a disaster report by people who can hardly stay awake | todo |
 | GG14 | Sat, Jan 2, 7:00 PM | The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film | todo |
 | GG15 | Sun, Jan 3, 2:00 AM | The Ghost: the house is cheap because it is haunted. The ghost is fine. He just has opinions about your couch | todo |
@@ -59,7 +59,7 @@
 | GG20 | Tue, Jan 5, 7:00 PM | The Wi-Fi: the neighbor names his Wi-Fi after you. You answer. The whole argument is told in the list of networks, and it ends in a peace treaty nobody can connect to | todo |
 | GG21 | Wed, Jan 6, 2:00 AM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
 | GG22 | Wed, Jan 6, 7:00 PM | The Snowman: you build a snowman, and the home owners' club sends him a letter. He gets a lawyer. By March he is not well | todo |
-| GG23 | Thu, Jan 7, 2:00 AM | The Haircut: the barber asks if you like it. You say yes. He is so happy that he does everyone like that | todo |
+| GG23 | Sun, Jan 3, 7:00 PM | The Haircut: the barber asks if you like it. You say yes. He is so happy that he does everyone like that | building Dec 28, 18:55 UTC |
 | GG24 | Thu, Jan 7, 7:00 PM | The Squeak: one stair squeaks. You fix it, and now all the others do, because it had been holding the note. Told as a concert | todo |
 | GG25 | Fri, Jan 8, 2:00 AM | The Parrot: you buy a parrot who says one sentence, in your ex-roommate's voice, about money you owe | todo |
 | GG26 | Fri, Jan 8, 7:00 PM | The Lost Sock: you go into the dryer after a sock. There is a whole town. They are doing well and have elected a left one | todo |
