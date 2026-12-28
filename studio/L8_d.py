@@ -136,7 +136,7 @@ def e_volume(c, t, u, d):
     """The knob. The ribbon. The flower."""
     K = (A('j17', 15) - .1, S1('j17') + .25); i = sum(t > q for q in K); p = path8([(K[0] - .3, 0), (K[0] + .3, 1), (K[1], 1), (K[1] + .5, 2), (K[1] + 9, 2)])(t); P = [(1130, 500), KNOB8, (CANX, 200)]; j = min(1, int(p)); q = ease(p - j); fx, fy = lerp(P[j][0], P[j + 1][0], q), lerp(P[j][1], P[j + 1][1], q)
     with Look(c, 1090, 396, 1.6): himroom(c, t, 0, .44, out=False, showbed=False, mic=False, clock_=-1, cal=None, holes=[hole(1000, 520, 700, .5)])
-    X, Y, r = 1530, 500, 190; sx, sy = 960 + (fx - 1090) * 1.6, 540 + (fy - 396) * 1.6; bust(c, X, Y, r, t, hands=((-1.1, 3.0), (1.1, 3.0)), pack=False, mood='calm' if i == 0 else 'shock' if i == 1 else 'cross', look=(clamp((sx - X) / 520, -1, 1) if i else (-.7), clamp((sy - Y) / 260, -1, 1) if i else 0)); g = 1 if i else 0
+    X, Y, r = 1530, 500, 190; sx, sy = 960 + (fx - 1090) * 1.6, 540 + (fy - 396) * 1.6; bust(c, X, Y, r, t, hands=((-1.1, 3.0), (1.1, 3.0)), pack=False, mood='sad' if i == 0 else 'shock' if i == 1 else 'cross', look=(clamp((sx - X) / 520, -1, 1) if i else (-.7), clamp((sy - Y) / 260, -1, 1) if i else 0)); g = 1 if i else 0
     if i == 1: c.new_path(); c.arc(sx, sy, 128, 0, 2 * math.pi); c.set_line_width(13); c.set_source_rgba(*SUN, .95); c.stroke()
 def tale8(c, i, s=1.0):
     """What June drew when he told his stories. In a box from -1 to 1."""
