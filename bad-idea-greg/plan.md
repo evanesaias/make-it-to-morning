@@ -147,7 +147,7 @@
 ## Long videos, every Sunday, 5:00 PM Central
 | No. | Goes out (Central) | Seed | Status |
 |---|---|---|---|
-| GL01 | Sun, Jan 3, 5:00 PM | The Lemonade Stand: a kid across the street sells lemonade for 50 cents. You sell it for 45. Eight minutes later there are lobbyists, a lemon shortage, and she has a tower. You carry her bag | building 2026-12-27 22:41 UTC (script, pictures, sound and thumbnail are finished and committed; only drawing with finish_long.py and posting are left) |
+| GL01 | Sun, Jan 3, 5:00 PM | The Lemonade Stand: a kid across the street sells lemonade for 50 cents. You sell it for 45. Eight minutes later there are lobbyists, a lemon shortage, and she has a tower. You carry her bag | scheduled for Jan 3, 2027, 5:00 PM Central, https://youtu.be/rtF4Z3Aa-9M |
 | GL02 | Sun, Jan 10, 5:00 PM | House Rules: the home owners' club says your mailbox is one inch too tall. You run for president of the club to change one rule. You win. Now you must enforce the other 611, and the first letter goes to yourself | todo |
 | GL03 | Sun, Jan 17, 5:00 PM | The Heist: your dog-lawyer neighbor has your good spatula. You put together a crew. Everybody in the crew has a specialty, and none of them is this | todo |
 | GL04 | Sun, Jan 24, 5:00 PM | The Roommate: the ghost, the spider and a man named Dennis all answer the same ad for one room. You are the one who has to move out | todo |
