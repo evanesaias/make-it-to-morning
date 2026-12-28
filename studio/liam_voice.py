@@ -4,7 +4,7 @@ import sys, json, re, os, subprocess, importlib, numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 from pocketsphinx import Decoder, Config, get_model_path
 ep = sys.argv[1]; S_ = importlib.import_module(f'script_{ep}'); SR = 24000; out = f'audio/{ep}'; os.makedirs(out, exist_ok=True); mp = get_model_path() + '/en-us'
-FX = {'narrator': (1.13, 1.45), 'deep': (.74, 1.10), 'whisper': (1.0, 1.14)}     # pitch, speed on top
+FX = {'narrator': (1.13, 1.45), 'deep': (.79, 1.10), 'whisper': (1.0, 1.14)}     # pitch, speed on top
 parts = json.load(open(f'{out}/starts.json')); src = []
 for f, P in zip(sys.argv[2:], parts):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32); src += [x[int(a * SR):int((a + d) * SR)] for a, d in P]

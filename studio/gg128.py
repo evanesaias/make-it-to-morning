@@ -1,0 +1,5 @@
+"""GG128, one of the frozen-statue stories, Evan's script. Everything is in gg_freeze.py. python3 gg128.py sheet"""
+from gg_freeze import *
+L, TOTAL, PLAN, DEEP = setup('gg128', dict(place='plane', pose='sit', vis=STEW, col=('1F4A8A', '7FC4FF'), door='D8D4CA', shk=.014, other=PILOT, trim=lambda H_: (put('cyl20', H_ @ T(0, .17, -.01) @ S(.23, .10, .23), rgb('1D2A4A')), put('cyl20', H_ @ T(0, .24, -.01) @ S(.27, .06, .27), rgb('1D2A4A')), put('soft', H_ @ T(0, .13, .20) @ RX(.25) @ S(.30, .025, .17), INK), put('ball', H_ @ T(0, .20, .235) @ S(.04, .04, .015), GOLD)), year='TAKEOFF', hrs=(3, 9), plate=('I SH*T MYSELF', 'AT 30,000', 'FEET'), hot=('SH*T', 'PLANE', 'TURBULENCE,', 'ATTENDANTS', 'NUMB.', 'SHAKING.', 'STATUE,', 'LAND,'),
+    shots=[[wide, (.55, alarm)], [passers], [freeze], [visit, (.6, stare)], [quote, (.34, label)], [leave], [hours], [numb, (.5, shakes)], [passers], [turn], [since], [warn], [pair]], **{'pass': [CROWD[0], CROWD[7], CROWD[2]]}))
+if __name__ == '__main__': main('gg128')
