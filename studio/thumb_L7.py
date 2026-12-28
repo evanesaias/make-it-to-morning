@@ -17,7 +17,7 @@ def draw(c, t=2.0):
         buoy7(c, 205, 1000, 800, t, -.06, 1.0)
     redlight(c, 205, 318, .60, 620, .0)
     with light_('thumb7', 1.0): bustv(c, 740, 470, 270, t, hands=((-1.0, 3.1), (1.0, 3.1)), mood='shock', look=(1.0, -.15), spark=1.1); c.rectangle(-20, 900, W + 40, 300); fsq(c, RED, 16); c.rectangle(-20, 850, W + 40, 62); fsq(c, CREAM, 16)
-    text(c, 'IT MOVED', 1262, 1022, 222, PAPER, stroke=48); vignette(c, .08)
+    c.rectangle(830, 900, 880, 96); fsq(c, INK, 1); text(c, 'IT MOVED', 1262, 1022, 222, PAPER, stroke=48); vignette(c, .08)      # the bar: no boat inside the O
 if __name__ == '__main__':
     import cv2, numpy as np, os
     s, c = surface(); draw(c); s.flush(); a = np.frombuffer(s.get_data(), np.uint8).reshape(H, s.get_stride() // 4, 4)[:, :W, :3].copy(); im = cv2.resize(a, (1280, 720), interpolation=cv2.INTER_AREA); cv2.imwrite('out/thumb-L7.jpg', im, [cv2.IMWRITE_JPEG_QUALITY, 94])

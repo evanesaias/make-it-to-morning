@@ -33,7 +33,7 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
 ## Open uploads (first thing in every run after Dec 28, 2026, 19:00 UTC, 11:00 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 27 ten went up between 18:59 and 19:22 UTC (Nights 23 to 30, L3, L4), they have their times and tags, read back at 19:23 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 28, 18:59 UTC, one every two minutes, in the order they came in (Night 31, L5, Night 32, Night 33, L6, Night 34, Night 35, Night 36, Night 37, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 27 ten went up between 18:59 and 19:22 UTC (Nights 23 to 30, L3, L4), they have their times and tags, read back at 19:23 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 28, 18:59 UTC, one every two minutes, in the order they came in (Night 31, L5, Night 32, Night 33, L6, Night 34, Night 35, Night 36, Night 37, L7, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (This is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
@@ -50,6 +50,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | Night 37 | 2027-01-11T01:00:00Z | 99977aba-5fed-4673-897c-aaf45adc7c15 | 556337e1-de9b-470d-8885-886d5f31f57d |
 | L5 | 2027-01-24T23:00:00Z | 1f496313-e6c6-4a9a-8596-940b7051eb23 | ac9dc86e-bcef-42c4-bce7-3e572b58a34f |
 | L6 | 2027-01-31T23:00:00Z | 3d6dee1c-1392-4ad9-9c45-b292aa94e2c2 | e2d1e2be-abb2-4c47-b0be-4676b48f9447 |
+| L7 | 2027-02-07T23:00:00Z | ab338cc6-73c2-4564-b08e-df7d78aae33c | c9981a21-2961-46c6-830a-893afb90486f |
 
 **The line is open again (Dec 26, 19:10 UTC).** L1, L2, Extra 1 and Nights 16 to 22 are up, with their times and tags, read back. So a finished video is handed in right away again, YouTube and TikTok together (YouTube with `allowDeferral` true), and gets a row here. Nothing is kept back as a draft any more. Only if a video is due in less than two days: count how many are waiting, because number eleven goes up a day later. Ten a day are enough for everything (about 130 uploads until January 17).
 
@@ -202,7 +203,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 80 | Feb 2, 5:00 PM | Attic of a flooded house | todo |
 | 81 | Feb 5, 5:00 PM | Elevator at the bottom of a flooding shaft | todo |
-| L7 | Feb 7, 3:00 PM | Fishing boat with a dead engine: 5 nights adrift | building Dec 28, 06:10 UTC (film and sound are done, being pressed) |
+| L7 | Feb 7, 3:00 PM | Fishing boat with a dead engine: 5 nights adrift, tied to a buoy that never moves, and every night the lighthouse is somewhere else ("Stay Put") | YouTube waits in vidIQ (see "Open uploads") |
 
 ## Week 8: Feb 8 to Feb 14
 
