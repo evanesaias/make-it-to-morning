@@ -132,8 +132,8 @@
 | GG123 | Tue, Dec 29, 7:00 PM | The Porta Potty: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 29, 2026, 7:00 PM Central, https://youtu.be/AfxYRMK3h_c |
 | GG124 | Wed, Dec 30, 2:00 AM | The Diaper: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 30, 2026, 2:00 AM Central, https://youtu.be/B8pWzmLlyv4 |
 | GG125 | Wed, Dec 30, 7:00 PM | Code Brown (hospital): he freezes and is taken for a statue. Evan's own script | scheduled for Dec 30, 2026, 7:00 PM Central, https://youtu.be/mmXPKsoWtEM |
-| GG129 | Thu, Dec 31, 2:00 AM | The Shoes: Evan's own script, word for word, last list in `evan-scripts.md` | building 2026-12-29 06:52 UTC |
-| GG130 | Thu, Dec 31, 7:00 PM | The Beard: Evan's own script, word for word, last list in `evan-scripts.md` | building 2026-12-29 06:52 UTC |
+| GG129 | Thu, Dec 31, 2:00 AM | The Shoes: Evan's own script, word for word, last list in `evan-scripts.md` | building, half done: voices, scenes and sound files are in studio (ggNNN, script_, audio_, gg_money.py); left: mix, draw (fin3d.sh), check, hand in. Evan stopped it on Dec 29 and was asked whether to go on |
+| GG130 | Thu, Dec 31, 7:00 PM | The Beard: Evan's own script, word for word, last list in `evan-scripts.md` | building, half done: voices, scenes and sound files are in studio (ggNNN, script_, audio_, gg_money.py); left: mix, draw (fin3d.sh), check, hand in. Evan stopped it on Dec 29 and was asked whether to go on |
 | GG131 | Fri, Jan 1, 2:00 AM | The Dog: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GL28 | Sun, Jan 3, 5:00 PM | One Minute!: he lives alone and somebody is in his bathroom, so he looks for another toilet with Gary, his bladder, under his arm | scheduled for Jan 3, 2027, 5:00 PM Central, https://youtu.be/YNca1kukfB4 |
 
