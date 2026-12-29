@@ -1,11 +1,17 @@
 # Bad Idea Greg: how to make a video
 
-Channel @BadIdeaGreg, ID UCT3vQmeQHYBzxNZrYl9qacQ. Until Dec 27, 2026 it was Crooked Getaway (true crime); those ten videos are private and stay private. The calendar is in plan.md, what was used is in log.md. Read all three, then the tools part of GUIDE.md and log.md at the top of the repo.
+Channel @BadIdeaGreg, ID UCT3vQmeQHYBzxNZrYl9qacQ. Until Dec 27, 2026 it was Crooked Getaway (true crime); those ten videos are private and stay private. The calendar is in plan.md, what was used is in log.md. Read all three (the "Three rules for every Short" first), then the tools part of GUIDE.md and log.md at the top of the repo.
 
 ## The show
 One small everyday problem. Greg has an idea. **Every fix works, and makes it worse.** Shorts of 30 to 45 seconds and one long video a week, low-poly 3D, told to "you" by a cheerful, dry narrator who is never surprised. Evan loved GG01, "The Sign" (`studio/gg01.py`, `script_gg01.py`, `audio_gg01.py`): that is the bar. Watch the finished file or a sheet of it before writing anything.
 
 Greg is "you": mint bathrobe, white socks, orange slides, reddish-brown curls, big round eyes. The same Greg in every video. The dog next door (sometimes in a suit) and the cat (shades, pearls) may come back, not in every video. All characters, stories, jokes and pictures are our own. Never take a line, a story, a character or a scene from another creator, and never use a famous character, a real person, a brand or a logo.
+
+## Three rules for every Short (Evan, Dec 28, 2026, evening: "lets implement those"; they win over older lines here)
+Why: every Short so far stopped at 1,100 to 1,400 views, and on Make It To Morning about half the people swipe away.
+1. **The craziest picture comes first.** In frame 1 Greg is already in trouble, large, and one can see what is wrong with the sound off. The first word comes within .2 seconds. No walking in, no setting up, nobody standing around. If the best picture is in the middle of the story, start there and let the next line say how it came to that, but keep the last turn a secret. Look at `python3 ggNN.py open`: would a stranger stop at that?
+2. **Never over 45 seconds, 32 to 42 is best.** That is about 90 to 115 words with the pauses. Too long: cut a whole step, do not just speed up the voice. `ggNN.py` prints TOO LONG over 45. Only scripts that Evan wrote himself may be longer: his words are not cut without him.
+3. **Something to send to a friend.** Loud and stupid, about a thing everybody knows (a waiter, a password, a self-checkout, a spider). Before building write down in one sentence who sends it to whom and with which words ("this is you at the self-checkout"). No such sentence: take another idea. One line in it should be good enough to quote. Never ask for shares or subscribers. The sentence goes into the row in log.md.
 
 ## Writing (this is where a video is won)
 1. The first line is the problem, in under 3 seconds, and it is already funny or odd to look at. No greeting, no title card.
@@ -14,7 +20,7 @@ Greg is "you": mint bathrobe, white socks, orange slides, reddish-brown curls, b
 4. The logic is serious. Nobody in the story knows it is a joke. The narrator reports.
 5. The stakes climb: annoying, expensive, legal, absurd. One short moment of hope just before the worst part.
 6. The ending is a turn, not a stop: the first picture comes back with the roles swapped, or a small thing from the start pays off. The last line has to be the best line. It should run back into the first line.
-7. About 105 to 130 words. Read it aloud. Cut every line that only explains.
+7. About 90 to 115 words. Read it aloud. Cut every line that only explains.
 8. Write three different endings and keep the best. Then ask: would a stranger send this to a friend? If not, take another idea. A video that is only fine is not posted.
 
 Change the way it is told from video to video, not only the subject: a trial, a job interview, a bill that gets longer, a weather report, a nature film, one shot, backwards, a phone call, an instruction leaflet, the other side's view. No fixed first or last sentence. That is what keeps the channel from looking mass-produced, and YouTube does not pay for mass-produced channels.
@@ -55,7 +61,7 @@ Kokoro `am_puck`, speed 1.16. Nobody else on the other channels uses it. One ext
 - If one run cannot finish it well, commit what is there, write the state in plan.md (`building, half done: ...`) and let the next run go on.
 
 ## Checks before posting
-1. A still of every shot, large enough to read. 2. A frame every half second of the finished file: nothing cut off, nothing through a wall, captions free. 3. `hear.py` on the finished file, line by line against the script. 4. Length, 1080x1920, sound at about -14 LUFS. 5. Read the story once more as a stranger. Not good enough: set it back to todo and say why in log.md.
+1. A still of every shot, large enough to read. 2. A frame every half second of the finished file: nothing cut off, nothing through a wall, captions free. 3. `hear.py` on the finished file, line by line against the script. 4. Length (45 seconds at most), 1080x1920, sound at about -14 LUFS. The first second once more (`open`). 5. Read the story once more as a stranger. Not good enough: set it back to todo and say why in log.md.
 
 ## Title, text, settings
 - Title: one odd sentence and what came of it, clean, under 100 characters with hashtags. Third person ("He Taught the Neighbor's Dog to Read. Now the Dog Owns His House."). No vidiq_score_title on this channel (credits are short).

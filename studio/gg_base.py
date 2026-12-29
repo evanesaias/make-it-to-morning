@@ -51,7 +51,9 @@ def render(path, a, b):
     p.stdin.close(); assert p.wait() == 0; os.replace(tmp, path)
 def main(name):
     m = sys.argv[1] if len(sys.argv) > 1 else 'sheet'; D = [round(b - a, 2) for a, b in zip(STARTS, STARTS[1:])]; print('length', round(STARTS[-1], 2), len(SHOTS), 'shots; longest', max(D), 'shortest', min(D))
-    if m == 'sheet': sheet([a + (b - a) * .62 for a, b in zip(STARTS, STARTS[1:])], f'/tmp/s/{name}.jpg')
+    if len(name) > 2 and name.startswith('gg') and STARTS[-1] > 45: print(f'TOO LONG: {STARTS[-1]:.1f} s, a Short may have 45 at most (GUIDE.md, "Three rules"). Only Evan\'s own scripts may be longer.')
+    if m == 'open': sheet([0, .2, .5, 1.0], f'/tmp/s/{name}-open.jpg', 4, .34)
+    elif m == 'sheet': sheet([a + (b - a) * .62 for a, b in zip(STARTS, STARTS[1:])], f'/tmp/s/{name}.jpg')
     elif m == 'at': sheet([float(x) for x in sys.argv[3:]], sys.argv[2], 7, .30)
     elif m == 'shot': n = sys.argv[3].split(','); sheet([STARTS[i] + (STARTS[i + 1] - STARTS[i]) * float(k) for i in range(len(SHOTS)) if SHOTS[i][1].__name__ in n for k in (sys.argv[4] if len(sys.argv) > 4 else '.1,.5,.95').split(',')], sys.argv[2], 6, .34)
     elif m == 'names': [print(f'{a:6.2f} {d:5.2f} {f.__name__}') for (a, f), d in zip(SHOTS, D)]
