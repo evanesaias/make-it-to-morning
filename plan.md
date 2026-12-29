@@ -32,26 +32,16 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - Decided: Shorts from Night 32 on and long videos from L6 on carry the four things in GUIDE.md, "Follow him" (night number, more of the one with the light, asking once, a promise that is true). Where a task text says nothing about it, this counts.
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
-## Open uploads (first thing in every run after Dec 29, 2026, 19:30 UTC, 11:30 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), they have their times and tags, read back at 19:37 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 29, 19:29 UTC, one every two minutes, in the order they came in (Night 38, Night 39, L8, Night 40, Night 41, Night 42, Night 43, L9, Night 44, Night 45, L10, Night 46, Night 47, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
+## Open uploads (first thing in every run after Dec 30, 2026, 19:50 UTC, 11:50 AM Pacific)
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), on Dec 29 ten more between 19:29 and 19:48 UTC (Nights 38 to 45, L8, L9). All twenty have their times and tags, read back on Dec 29 at 19:50 UTC. The ones below wait at vidIQ (status `submitted`). They go up by themselves after Dec 30, about 19:50 UTC, one every two minutes, in the order they came in (L10, Night 46, Night 47, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (This is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
-   Ten were waiting before L10, so Dec 29 is full. L10 (handed in Dec 29, 16:19 UTC), Nights 46 and 47 (18:40 UTC) and whatever is handed in from here on go up a day later, on Dec 30 after about 19:50 UTC (never cancel it because of that; vidIQ may show an earlier `waitingUntil` and then wait again).
+   Dec 29 is full. Whatever is handed in from here on goes up on Dec 30 after about 19:50 UTC, the first ten of it (never cancel one because it waits; vidIQ may show an earlier `waitingUntil` and then wait again).
 4. If one still waits, leave it. If one says `failed` with `limitReached`: send that destination again with all its settings and `allowDeferral` true (see "Posting" in log.md). Never a new draft.
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
 |---|---|---|---|
-| Night 38 | 2027-01-11T08:00:00Z | 15da4b97-0682-4716-9b24-a7c8eac6de7f | c5a1edd7-05ac-4e37-a26c-c0fd7637c5f5 |
-| Night 39 | 2027-01-12T01:00:00Z | b493cb18-ba2b-4a9a-adc5-cc275b53720a | 851c1663-d04c-43ba-ba6a-d59afbb733b4 |
-| Night 40 | 2027-01-12T08:00:00Z | 1f2a781c-7954-4cd8-8afd-3e28c4e15b73 | 158db54b-c3f7-455c-a55c-8b2d2ec5363e |
-| Night 41 | 2027-01-13T01:00:00Z | 7dd99983-8669-48ef-945a-5de7b91a7e7d | f533b1d9-d15e-4737-b44d-7d50d5cd18f0 |
-| Night 42 | 2027-01-13T08:00:00Z | 067b26a7-d066-48d5-9fb4-ccece5893ac8 | 01aba39b-7709-4d6b-a096-4a2ac7cff4d8 |
-| Night 43 | 2027-01-14T01:00:00Z | bbf2e369-d0de-4ceb-bf4b-ac13bc46c193 | 3e77fd62-74e4-4961-90d2-d2d29fce578a |
-| Night 44 | 2027-01-14T08:00:00Z | c12178c5-b77c-48ec-a7de-2247ea430f02 | d6600551-4873-4649-8735-662d7e4d303b |
-| Night 45 | 2027-01-15T01:00:00Z | a19ad033-e55b-48d3-88ee-cc4f96eb7701 | 1ad87ec7-c8f2-4c33-9716-bee034d06541 |
-| L8 | 2027-02-14T23:00:00Z | 03094615-7a36-446c-8e9d-554364dcafb6 | 12292a80-5ef6-4cc1-a017-fec26e5ccacf |
-| L9 | 2027-02-21T23:00:00Z | e03a4497-d60d-4987-8ea5-83c139559b4e | bdf8a6df-364a-4b6b-a751-6758f62a4530 |
 | L10 | 2027-02-28T23:00:00Z | 6a4db7d4-a671-4ff0-aaa5-5ac8cf6d704a | ae1d49ed-2e74-4eee-8b28-e0c74d67d284 |
 | Night 46 | 2027-01-15T08:00:00Z | 19dad300-5247-414b-9228-6dd867cae746 | 86ce1882-7d92-4c35-a105-0dbd3f811f58 |
 | Night 47 | 2027-01-16T01:00:00Z | 7cd077bb-8fc0-4003-8026-1935c42d3c28 | 0f5c5a81-1218-4b25-bdc6-f18a5a383404 |
@@ -137,14 +127,14 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 35 | Jan 9, 5:00 PM | Snakebite far from the road (the bag that talks) | scheduled |
 | 36 | Jan 10, 12:00 AM (TikTok and Instagram 5:00 AM) | Cut off by the tide in a sea cave (a piece of the ocean stays, it thinks he is the moon) | scheduled |
 | 37 | Jan 10, 5:00 PM | Car sinking in a lake (one minute in real time, his mom's tape) | scheduled |
-| 38 | Jan 11, 12:00 AM (TikTok and Instagram 5:00 AM) | Water in a space helmet (true story, July 16, 2013: a spacewalk, a night that is half an hour long). Swapped on Dec 28 for "Bison in the campground": 38 is a true-story night, and the bison fit Night 40 | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 39 | Jan 11, 5:00 PM | Volcano ash falling at night | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 40 | Jan 12, 12:00 AM (TikTok and Instagram 5:00 AM) | Bison in the campground (from the bison's side: a guided tour; came from Night 38, "Heat wave with the power out" is free again) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 41 | Jan 12, 5:00 PM | Whiteout on a summit (a cabin that does not get any bigger) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 42 | Jan 13, 12:00 AM (TikTok and Instagram 5:00 AM) | Bee swarm on the trail (he is in the car, the bees are on it, and they vote) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 43 | Jan 13, 5:00 PM | Locked out on a roof in January (forty-one pigeons, and the man who feeds them) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 44 | Jan 14, 12:00 AM (TikTok and Instagram 5:00 AM) | Overboard forty miles out with two rubber boots, a true story (was "Small boat in thick fog", which is free again) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 45 | Jan 14, 5:00 PM | Flash flood in a slot canyon (and who has stitched it) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 38 | Jan 11, 12:00 AM (TikTok and Instagram 5:00 AM) | Water in a space helmet (true story, July 16, 2013: a spacewalk, a night that is half an hour long). Swapped on Dec 28 for "Bison in the campground": 38 is a true-story night, and the bison fit Night 40 | scheduled |
+| 39 | Jan 11, 5:00 PM | Volcano ash falling at night | scheduled |
+| 40 | Jan 12, 12:00 AM (TikTok and Instagram 5:00 AM) | Bison in the campground (from the bison's side: a guided tour; came from Night 38, "Heat wave with the power out" is free again) | scheduled |
+| 41 | Jan 12, 5:00 PM | Whiteout on a summit (a cabin that does not get any bigger) | scheduled |
+| 42 | Jan 13, 12:00 AM (TikTok and Instagram 5:00 AM) | Bee swarm on the trail (he is in the car, the bees are on it, and they vote) | scheduled |
+| 43 | Jan 13, 5:00 PM | Locked out on a roof in January (forty-one pigeons, and the man who feeds them) | scheduled |
+| 44 | Jan 14, 12:00 AM (TikTok and Instagram 5:00 AM) | Overboard forty miles out with two rubber boots, a true story (was "Small boat in thick fog", which is free again) | scheduled |
+| 45 | Jan 14, 5:00 PM | Flash flood in a slot canyon (and who has stitched it) | scheduled |
 
 ## Week 4: Jan 15 to Jan 21
 
@@ -215,7 +205,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 82 | Feb 9, 5:00 PM | Bridge that sways too much | todo |
 | 83 | Feb 12, 5:00 PM | Locked in a museum after closing | todo |
-| L8 | Feb 14, 3:00 PM | A job at the South Pole for one night, and the night lasts six months; a voice on the radio says good morning from the other end of the world ("Only One Night"; was "Alone at a polar research hut: 6 nights") | YouTube waits in vidIQ (see "Open uploads") |
+| L8 | Feb 14, 3:00 PM | A job at the South Pole for one night, and the night lasts six months; a voice on the radio says good morning from the other end of the world ("Only One Night"; was "Alone at a polar research hut: 6 nights") | scheduled |
 
 ## Week 9: Feb 15 to Feb 21
 
@@ -223,7 +213,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 84 | Feb 16, 5:00 PM | Snowplow driver, alone on the pass | todo |
 | 85 | Feb 19, 5:00 PM | Rowboat with one oar on a foggy lake | todo |
-| L9 | Feb 21, 3:00 PM | A town with no lake fills up with water, four nights on the roofs, and a hopscotch rhyme that comes true one line a night ("One for the Cow"; was "A flooded valley: 4 nights on the roofs") | YouTube waits in vidIQ (see "Open uploads") |
+| L9 | Feb 21, 3:00 PM | A town with no lake fills up with water, four nights on the roofs, and a hopscotch rhyme that comes true one line a night ("One for the Cow"; was "A flooded valley: 4 nights on the roofs") | scheduled |
 
 ## Week 10: Feb 22 to Feb 28
 
