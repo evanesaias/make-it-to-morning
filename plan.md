@@ -33,11 +33,11 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
 ## Open uploads (first thing in every run after Dec 29, 2026, 19:30 UTC, 11:30 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), they have their times and tags, read back at 19:37 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 29, 19:29 UTC, one every two minutes, in the order they came in (Night 38, Night 39, L8, Night 40, Night 41, Night 42, Night 43, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), they have their times and tags, read back at 19:37 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 29, 19:29 UTC, one every two minutes, in the order they came in (Night 38, Night 39, L8, Night 40, Night 41, Night 42, Night 43, L9, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (This is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
-   Seven wait now, so there is room for three more on Dec 29. Number eleven goes up a day later.
+   Eight wait now, so there is room for two more on Dec 29. Number eleven goes up a day later.
 4. If one still waits, leave it. If one says `failed` with `limitReached`: send that destination again with all its settings and `allowDeferral` true (see "Posting" in log.md). Never a new draft.
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
@@ -49,6 +49,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | Night 42 | 2027-01-13T08:00:00Z | 067b26a7-d066-48d5-9fb4-ccece5893ac8 | 01aba39b-7709-4d6b-a096-4a2ac7cff4d8 |
 | Night 43 | 2027-01-14T01:00:00Z | bbf2e369-d0de-4ceb-bf4b-ac13bc46c193 | 3e77fd62-74e4-4961-90d2-d2d29fce578a |
 | L8 | 2027-02-14T23:00:00Z | 03094615-7a36-446c-8e9d-554364dcafb6 | 12292a80-5ef6-4cc1-a017-fec26e5ccacf |
+| L9 | 2027-02-21T23:00:00Z | e03a4497-d60d-4987-8ea5-83c139559b4e | bdf8a6df-364a-4b6b-a751-6758f62a4530 |
 
 **The line is open again (Dec 26, 19:10 UTC).** L1, L2, Extra 1 and Nights 16 to 22 are up, with their times and tags, read back. So a finished video is handed in right away again, YouTube and TikTok together (YouTube with `allowDeferral` true), and gets a row here. Nothing is kept back as a draft any more. Only if a video is due in less than two days: count how many are waiting, because number eleven goes up a day later. Ten a day are enough for everything (about 130 uploads until January 17).
 
@@ -217,7 +218,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 84 | Feb 16, 5:00 PM | Snowplow driver, alone on the pass | todo |
 | 85 | Feb 19, 5:00 PM | Rowboat with one oar on a foggy lake | todo |
-| L9 | Feb 21, 3:00 PM | A flooded valley: 4 nights on the roofs | building Dec 29, 04:25 UTC |
+| L9 | Feb 21, 3:00 PM | A town with no lake fills up with water, four nights on the roofs, and a hopscotch rhyme that comes true one line a night ("One for the Cow"; was "A flooded valley: 4 nights on the roofs") | YouTube waits in vidIQ (see "Open uploads") |
 
 ## Week 10: Feb 22 to Feb 28
 
