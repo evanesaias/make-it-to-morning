@@ -71,8 +71,8 @@ def s_wedge47(c, t, u, d):
     """The upper corner, from near."""
     q = ease(ramp(u, .20, .60))
     with view(c, lerp(1.24, 1.44, ease(u / d)), 800, 640, 590, 700):
-        corner47(c, t, th_('door') * 1.15, math.exp(-((u % .55) - .12) ** 2 * 80) if u < 1.2 else 0); g_ = math.tan(th_('door') * 1.15)
-        c.save(); poly(c, [(848, 602), (560 + 290 + (760 - 590) * g_, 598), (848 - 6, 1400)]); c.clip(); c.rectangle(500, 500, 700, 1000); fillc(c, 'FFD23C', .62 * q * (.8 + .2 * math.sin(u * 9))); c.restore()
+        corner47(c, t, th_('door') * 1.15, math.exp(-((u % .55) - .12) ** 2 * 80) if u < 1.2 else 0); g_ = math.tan(th_('door') * 1.15); f_ = lambda y: 560 + 340 - g_ * (y - 760)
+        poly(c, [(845, 612), (f_(600) - 3, 596), (846, 760 + 54 / g_)]); fillc(c, 'FFE04A', q * (.80 + .20 * math.sin(u * 13)))
 def s_sand47(c, t, u, d):
     """There. Now it is as crooked as the house."""
     th = th_('door'); v = .5 - .5 * math.cos(u * 11); X = lerp(330, 700, v); R = random.Random(3)

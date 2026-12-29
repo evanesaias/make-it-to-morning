@@ -159,7 +159,7 @@ def bed47(c, t, th, kind='dark', him=None, slip=0.0, clockt='2:41', glass=True, 
 def corner47(c, t, th, k=0.0, light_=1.0):
     """The upper corner of the door and its frame, from near: they have not been the same shape for an hour. k: how hard somebody pulls."""
     lit = 1.0; put47(c, once47(('wall', 'lamp'), 1700, 2100, lambda g: _wall47(g, 'lamp')), -310, -60); sk = th; j = 4 * k * math.sin(t * 46)
-    c.save(); c.translate(560, 760); c.transform(cairo.Matrix(1, 0, -math.tan(sk), 1, 0, 0)); rr(c, -760, -300, 1140, 2300, 8); fs47(c, 'FBF3E2', 17, INK); line(c, [(-760, -240), (330, -240), (330, 1900)], 8, INK, .25); c.rectangle(-900, -170, 1190, 2300); c.set_source_rgb(*rgb('2A2440')); c.fill(); c.restore()
+    c.save(); c.translate(560, 760); c.transform(cairo.Matrix(1, 0, -math.tan(sk), 1, 0, 0)); rr(c, -760, -300, 1210, 2300, 8); fs47(c, 'FBF3E2', 17, INK); line(c, [(-760, -240), (398, -240), (398, 1900)], 8, INK, .25); c.rectangle(-900, -170, 1240, 2300); c.set_source_rgb(*rgb('2A2440')); c.fill(); c.restore()
     D_ = [(-300, 604 + j), (836 + j, 604 + j), (836 + j, 2100), (-300, 2100)]; poly(c, D_); c.set_line_join(cairo.LINE_JOIN_ROUND); fs47(c, 'E9B85E', 17, INK); rr(c, 200 + j, 720 + j, 520, 700, 22); fs47(c, 'D9A24A', 13, INK); rr(c, 240 + j, 760 + j, 440, 620, 14); st47(c, 'F2CE86', 8, .8)
     R = random.Random(int(t * 7)); [(oval(c, 846 + R.uniform(-30, 14), 640 + 520 * ((t * 1.3 + i / 9) % 1), R.uniform(3, 7), R.uniform(3, 6)), fillc(c, 'E9B85E', .9 * (1 - (t * 1.3 + i / 9) % 1))) for i in range(9)] if k > .02 else None
 def shaving47(c, x, y, s, rot, lit=1.0):

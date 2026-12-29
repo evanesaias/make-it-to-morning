@@ -221,7 +221,7 @@ def s_mouse2_46(c, t, u, d):
     with cam(c, lerp(1.0, 1.05, ease(u / d)), 560, 1000):
         burnt46(c, t, sun=False); X, Y, a = 680, 1190, 262
         def ins(g): snake46(g, 838, 1200, 168, t, .95, (0, 0), 1, 0, 1, 1, .0); tface46(g, 612, 1202, 160, t, lit=.95, look=(-1, .1), lid=.36, stem=0, shadow=0, talk=.6 * say_(sun, t))
-        door46(c, X, Y, a, 'dawn', t, inside=ins, grass=False, glow_=.55); sign46(c, 1010, 1214, 210, 'FULL', .06, 1, 1.0, t, burnt=.4); run46(c, 'mouse', x, 1216, 230, t * 26, t, 1, -1); [line(c, [(x + 150 + 40 * i, 1130 + 26 * i), (x + 260 + 50 * i, 1130 + 26 * i)], 9, PAPER, .5) for i in range(3)] if u > q else None
+        door46(c, X, Y, a, 'dawn', t, inside=ins, grass=False, glow_=.55); sign46(c, 330, 1030, 200, 'FULL', -.06, 1, 1.0, t, burnt=.4); run46(c, 'mouse', x, 1216, 230, t * 26, t, 1, -1); [line(c, [(x + 150 + 40 * i, 1130 + 26 * i), (x + 260 + 50 * i, 1130 + 26 * i)], 9, PAPER, .5) for i in range(3)] if u > q else None
         if u > q: pill(c, str(min(10, n)), 868, 850, 70, .85 + .15 * math.exp(-((u - q) % .30) * 14), INK, SUN_L)
 def s_comes46(c, t, u, d):
     """One leg, then the other one."""
