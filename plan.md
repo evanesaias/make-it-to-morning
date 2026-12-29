@@ -33,11 +33,11 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
 ## Open uploads (first thing in every run after Dec 29, 2026, 19:30 UTC, 11:30 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), they have their times and tags, read back at 19:37 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 29, 19:29 UTC, one every two minutes, in the order they came in (Night 38, Night 39, L8, Night 40, Night 41, Night 42, Night 43, L9, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), they have their times and tags, read back at 19:37 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 29, 19:29 UTC, one every two minutes, in the order they came in (Night 38, Night 39, L8, Night 40, Night 41, Night 42, Night 43, L9, Night 44, Night 45, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (This is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
-   Eight wait now, so there is room for two more on Dec 29. Number eleven goes up a day later.
+   Ten wait now, so Dec 29 is full. Whatever is handed in from here on goes up a day later, on Dec 30 after about 19:50 UTC (never cancel it because of that).
 4. If one still waits, leave it. If one says `failed` with `limitReached`: send that destination again with all its settings and `allowDeferral` true (see "Posting" in log.md). Never a new draft.
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
@@ -48,6 +48,8 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | Night 41 | 2027-01-13T01:00:00Z | 7dd99983-8669-48ef-945a-5de7b91a7e7d | f533b1d9-d15e-4737-b44d-7d50d5cd18f0 |
 | Night 42 | 2027-01-13T08:00:00Z | 067b26a7-d066-48d5-9fb4-ccece5893ac8 | 01aba39b-7709-4d6b-a096-4a2ac7cff4d8 |
 | Night 43 | 2027-01-14T01:00:00Z | bbf2e369-d0de-4ceb-bf4b-ac13bc46c193 | 3e77fd62-74e4-4961-90d2-d2d29fce578a |
+| Night 44 | 2027-01-14T08:00:00Z | c12178c5-b77c-48ec-a7de-2247ea430f02 | d6600551-4873-4649-8735-662d7e4d303b |
+| Night 45 | 2027-01-15T01:00:00Z | a19ad033-e55b-48d3-88ee-cc4f96eb7701 | 1ad87ec7-c8f2-4c33-9716-bee034d06541 |
 | L8 | 2027-02-14T23:00:00Z | 03094615-7a36-446c-8e9d-554364dcafb6 | 12292a80-5ef6-4cc1-a017-fec26e5ccacf |
 | L9 | 2027-02-21T23:00:00Z | e03a4497-d60d-4987-8ea5-83c139559b4e | bdf8a6df-364a-4b6b-a751-6758f62a4530 |
 
@@ -138,8 +140,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 41 | Jan 12, 5:00 PM | Whiteout on a summit (a cabin that does not get any bigger) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 42 | Jan 13, 12:00 AM (TikTok and Instagram 5:00 AM) | Bee swarm on the trail (he is in the car, the bees are on it, and they vote) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 43 | Jan 13, 5:00 PM | Locked out on a roof in January (forty-one pigeons, and the man who feeds them) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 44 | Jan 14, 12:00 AM (TikTok 5:00 AM) | Small boat in thick fog | building 2026-12-29 09:21 UTC |
-| 45 | Jan 14, 5:00 PM | Flash flood in a slot canyon | building 2026-12-29 09:21 UTC |
+| 44 | Jan 14, 12:00 AM (TikTok and Instagram 5:00 AM) | Overboard forty miles out with two rubber boots, a true story (was "Small boat in thick fog", which is free again) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 45 | Jan 14, 5:00 PM | Flash flood in a slot canyon (and who has stitched it) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 
 ## Week 4: Jan 15 to Jan 21
 
