@@ -75,7 +75,7 @@ T_SUN = A('p3', 3)                           # the sun
 # ---------------- small helpers ----------------
 def fade_in(c, u, d=.25, col=(.02, .02, .06)): wash(c, col, 1 - ease(u / d)) if u < d else None
 def fade_out(c, u, d, k=.3, col=(.02, .02, .06)): wash(c, col, ease((u - d + k) / k)) if u > d - k else None
-def popk(t, a, d=.25, k=1.6): return max(0.0, out_back((t - a) / d, k)) if t > a else 0.0
+def popt(t, a, d=.25, k=1.6): return max(0.0, out_back((t - a) / d, k)) if t > a else 0.0
 def talk(k, t): return talk_amt(L[k], t) if S0(k) <= t < S1(k) else 0.0
 def lin(u, d, a, b): return lerp(a, b, clamp(u / d))
 def eas(u, d, a, b): return lerp(a, b, ease(u / d))
