@@ -113,6 +113,7 @@ LINES = [
  ('kv2', KV, "Anybody with half a brain could run this better!"),
  ('e4', N, "And you don't say a word. You just, very slowly, [.6] smile."),
  ('v3', G, "Is that a nomination?"),
+ # d2 is said with am_adam (.95, pitch .93, sˈɛːkənd): am_onyx is heard as "slackened". The wav was put in by hand, at the same length.
  ('d2', O, "{Second.|second!}"),
 ]
 if __name__ == '__main__':

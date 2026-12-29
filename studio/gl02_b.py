@@ -51,7 +51,7 @@ def s_dontcare(t, u, d): mine(t, saw_=False); you(G(.45, 3.7, .4), t, mouth='smi
 @cut('n6', "it's", 1)
 def s_legal(t, u, d): mine(t, saw_=False); tape(MBX @ T(-.17, 0, .30), 46); K.pic('spk', spark, MBX @ T(.12, 1.18, .3) @ S(.12 + .12 * abs(math.sin(t * 4))), 128, 128, 1.0); return shot((1.2, 1.25, punch(u, 6.2, 5.5)), (1.2, 1.0, 3.9), 34, t, OUT, hh=.06)
 @cut('n6', "it's", 3)
-def s_beautiful2(t, u, d): mine(t, saw_=False); H_ = you(G(.62, 3.9, .75), t, mouth='smile', eye=1.05, brow=1.0, tear=True, lean=.10, hands=((.42, 1.10, .32), (.18, .98, .40)), look_=(.4, -.3)); return shot((.95, 1.5, 5.7 - .2 * u), (.95, 1.28, 3.9), 34, t, OUT, hh=.05)
+def s_beautiful2(t, u, d): mine(t, saw_=False); H_ = you(G(.62, 3.9, .75), t, mouth='smile', eye=1.05, brow=1.0, tear=True, lean=.10, hands=((.42, 1.10, .32), (.18, .98, .40)), look_=(.4, -.3)); return shot((.95, 1.5, 6.5 - .2 * u), (.92, 1.30, 3.9), 34, t, OUT, hh=.05)
 @cut('n6', 'and', 4)
 def s_across(t, u, d): across(t, 'camo', 'castle', 47, 0); M = G(-.2, 4.0, math.pi - .1); you(M, t, mouth='smile', **SEEZ); mailbox(T(1.3, 0, 3.9), 46, open_=0) if 0 else None; k = ease(u / d); return shot((.6, 1.6, lerp(1.4, 5.0, k)), (1.2, 1.25, 10), 38, t, OUTB, hh=.08, reach=11)
 @cut('n6', 'and', 5)
@@ -64,7 +64,7 @@ def racebox(t, inch, me=True, w0=0.0, face='grit'):
 @cut('n8')
 def s_48(t, u, d): mine(t, saw_=False, box=False); h = lerp(46, 48, back(ramp(u, .3, .45))); mailbox(MBX, h); tape(MBX @ T(-.17, 0, .30), 48 if u > .3 else 46); M = G(.55, 3.9, .7); q = abs(math.sin(t * 11)); you(M, t, mouth='grit', brow=-1.0, eye=1.0, hands=((.42, 1.25 + .4 * q, .35), (-.2, 1.0, .3)), look_=(.4, -.2)); mallet(M @ T(.42, 1.25 + .4 * q, .40) @ RX(1.2)); return shot((.95, 1.45, 6.3), (.95, 1.2, 3.9), 36, t, OUT, .01, hh=.05)
 @cut('n8', 'he')
-def s_50(t, u, d): across(t, 'camo', None, 0, 0, extra=False); h = lerp(47, 50, back(ramp(u, .25, .42))); P = T(*PB) @ BACK; mailbox(P, h, PHC, '14'); tape(P @ T(-.17, 0, .30), 50 if u > .25 else 47); M = T(.55, 0, 10.3) @ RY(math.pi - .7); q = abs(math.sin(t * 11)); phil(M, t, mouth='grit', brow=-1.0, eye=1.0, hands=((.42, 1.25 + .4 * q, .35), (-.2, 1.0, .3))); mallet(M @ T(.42, 1.25 + .4 * q, .40) @ RX(1.2)); return shot((1.0, 1.45, 7.6), (1.0, 1.25, 10.2), 36, t, OUTB, .01, hh=.05)
+def s_50(t, u, d): across(t, 'camo', None, 0, 0, extra=False); h = lerp(47, 50, back(ramp(u, .25, .42))); P = T(*PB) @ BACK; mailbox(P, h, PHC, '14'); tape(P @ T(-.17, 0, .30), 50 if u > .25 else 47); M = T(.55, 0, 10.3) @ RY(math.pi - .7); q = abs(math.sin(t * 11)); phil(M, t, mouth='grit', brow=-1.0, eye=1.0, hands=((.2, 1.0, .3), (-.46, 1.25 + .4 * q, .30))); mallet(M @ T(-.46, 1.25 + .4 * q, .35) @ RX(1.2)); return shot((1.0, 1.45, 7.6), (1.0, 1.25, 10.2), 36, t, OUTB, .01, hh=.05)
 @cut('n8', 'you', 2)
 def s_6ft(t, u, d): mine(t, saw_=False, box=False); h = lerp(48, 72, back(ramp(u, .2, .45))); mailbox(MBX, h); tape(MBX @ T(-.17, 0, .30), 72, h / 72, tag=False); K.pic('6ft', lambda c: ctext(c, '6 FEET', 256, 120, 120, YEL, stroke=24), T(1.95, 1.7, 4.0) @ S(.75, .23, 1), 512, 157, 1.0) if u > .35 else None; you(G(.5, 3.8, .6), t, mouth='yell', brow=-.9, eye=1.15, look_=(.5, .7), nod=-.12, hands=((.38, 1.6, .2), (-.38, 1.6, .2))); return shot((1.05, 1.5, 7.2), (1.05, 1.35, 3.9), 38, t, OUT, .01, hh=.06)
 @cut('n8', 'and')
@@ -128,7 +128,7 @@ def s_leanback(t, u, d): w = L['n13'].t1; k = ease(ramp(t, A('n13', 'lean') - .1
 # ---- 5. eleven hundred feet ----
 def tilted(t, a, y0=-9): return T(0, y0, 0) @ RZ(a) @ T(0, -y0, 0)
 @cut('f1', -1.15)
-def s_creak(t, u, d): a = -.02 - .34 * ease(ramp(u, .3, d)) ** 2; summit(t, lean=a, sway=0); snowfall(t, 50); W_ = tilted(t, a); you(W_ @ T(.15, 0, .15), t, mouth='wobble', brow=1.0, eye=1.25, hands=((.45, 1.1, .1), (-.45, 1.1, .1)), look_=(.6, -.4)); postman(W_ @ T(-.75, 0, -.2) @ RY(.4), t, beard=1, snow=1, mouth='flat', eye=1.1, brow=.6); return shot((.2, 1.5, 5.2), (.3, .9, -.2), 42, t, HIGH, .004 + .01 * u, hh=.05, roll=.0)
+def s_creak(t, u, d): a = -.02 - .34 * ease(ramp(u, .3, d)) ** 2; summit(t, lean=a, sway=0); snowfall(t, 50); W_ = tilted(t, a); you(W_ @ T(.15, 0, .15), t, mouth='wobble', brow=1.0, eye=1.25, hands=((.45, 1.1, .1), (-.45, 1.1, .1)), look_=(.6, -.4)); postman(W_ @ T(-.75, 0, -.2) @ RY(.4), t, beard=1, snow=1, mouth='flat', eye=1.1, brow=.6); dx = 8.6 * math.sin(-a); return shot((.2 + .7 * dx, 1.5 - .1 * dx, 5.4), (.1 + .95 * dx, .9 - .22 * dx, -.2), 42, t, HIGH, .004 + .01 * u, hh=.05, roll=.0)
 def falling(t, u, spin=1.0, g=True, m=True, **k):
     """In the air: the clouds go up, he goes down."""
     r = np.random.default_rng(5); [put('ball2', T(x, ((q * 22 + t * 11) % 22) - 11, z) @ S(1.6 * s, .7 * s, 1.1 * s), WHITE, .5) for x, q, z, s in zip(r.uniform(-11, 11, 26), r.uniform(0, 1, 26), r.uniform(-15, -5, 26), r.uniform(.6, 1.3, 26))]; [put('box', T(x, ((q * 9 + t * 16) % 9) - 4.5, z) @ S(.015, .9, .015), WHITE, .6) for x, q, z in zip(r.uniform(-4, 4, 26), r.uniform(0, 1, 26), r.uniform(-3, 1.4, 26))]
