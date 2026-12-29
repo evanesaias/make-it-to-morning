@@ -57,7 +57,7 @@
 | GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/TM9k9aNWsDQ |
 | GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/SUYu-7Sbzrg |
 | GG13 | Tue, Jan 5, 7:00 PM | The Yawn: he yawns on a bus, and the breaking news cannot stay awake. It dares you not to yawn | pulled by Evan on Dec 29 before it was on YouTube, do not upload or schedule |
-| GG14 | Fri, Jan 1, 7:00 PM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
+| GG14 | Fri, Jan 1, 7:00 PM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | building 2026-12-29 07:21 UTC |
 | GG15 | Wed, Jan 6, 7:00 PM | The Doctor. Evan's script 5, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG16 | Sat, Jan 2, 2:00 AM | The Vacay: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG17 | Thu, Jan 7, 7:00 PM | Family Dinner. Evan's script 7, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
