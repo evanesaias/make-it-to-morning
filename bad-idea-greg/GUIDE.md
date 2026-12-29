@@ -48,6 +48,7 @@ Kokoro `am_puck`, speed 1.16. Nobody else on the other channels uses it. One ext
 - Names: `ggNN.py`, `script_ggNN.py`, `audio_ggNN.py`. `python3 ggNN.py sheet` draws a still of every shot, `at out.jpg 1.2 3` single moments. `sh studio/fin3d.sh ggNN "GGNN - Name"` renders and mixes (about 5 minutes, two cores).
 - 1080x1920, 30 fps, 25 to 35 shots, a cut every 1 to 2 seconds. Every shot shows the thing the narrator is naming, at the moment he names it, never before (a joke seen early is dead). Faces do most of the work: eyes, brows, a look into the camera.
 - Things that went wrong in GG01: shots cut off at the sides (widen with `WIDE`), captions over a face or a sign (captions sit at y 1210 to 1510, keep that band free), a label over the caption, the music too loud (voice at least 7.5 dB clear), a character on screen a word too soon.
+- `gg_genius.py` (GG132 to GG140): yellow stickers for on-screen text (`TEXT` in the script), the open car `ride`, `street`, `road`, `porch`, cup, can, wing, pizza, milk, phone chat, guards. `audio_genius.py`: `Sound(ep)` with `play` (tune), `x` (effect), `done`. gg140.py has a moving blanket (a mesh made new for every frame).
 - Sound: a small band that belongs to the story (GG01: ukulele and tuba, a tango in court). Not the same tune twice. A sound for every joke, and silence before the best one.
 
 ## Long videos (one a week, Sunday)
