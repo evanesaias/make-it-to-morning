@@ -1,10 +1,10 @@
-# GG14, "The Watch". Evan's own script (Dec 29, 2026), word for word; the brands are plain "watch", the first joke is bleeped ("then bleep it out"). {shown|spoken}, [.3] is a pause.
+# GG14, "The Watch". Evan's own script (Dec 29, 2026), word for word; the brands are plain "watch", the first joke was bleeped until Evan had the bleep taken out (Dec 29, 2026). {shown|spoken}, [.3] is a pause.
 # Sent to: the friend with the big watch. The last picture is silent: she is having dinner with the security guard.
 H, D = 'narrator', 'deep'
 SAYS = {'ex': ('ˈɛks', 'EH K S'), 'penis': ('pˈiːnɪs', 'P IY N IH S')}
 CAST = {H: ('am_puck', 1.20, 1.13), D: ('am_puck', 1.12, .80)}
 LINES = [
- ('small', H, "Your {[BEEP]|penis} is so small, you buy a {$14,000|fourteen thousand dollar} watch"),
+ ('small', H, "Your penis is so small, you buy a {$14,000|fourteen thousand dollar} watch"),
  ('dist',  D, "to distract people."),
  ('ex',    H, "Your girl's ex shows up"),
  ('ex2',   D, "wearing a {$28,000|twenty eight thousand dollar} watch."),

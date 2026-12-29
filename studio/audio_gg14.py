@@ -6,10 +6,7 @@ from sound_river import marimba
 import gg14 as E
 # GG14. Money music: a slow heavy swagger in C minor for tuba, low reeds, finger snaps and a ticking clock that is always there and gets bigger with every watch (a wrist watch, a mantel clock, a church). A light surf guitar for the ex. Harp for the gold. In the restaurant the same tune on vibes, dead at the forty dollar watch, which only beeps twice. The diamond watch gets a fanfare; the silent last picture has the restaurant tune and two beeps.
 ep = 'gg14'; EFFECT.update(narrator=tight, deep=deep); GAIN.update(narrator=1.0, deep=1.12); TOT = E.TOTAL; V, M, X, B = Mix(TOT), Mix(TOT), Mix(TOT), Mix(TOT); L = E.L; w = E.w
-def bleep():
-    """The word is not in the sound at all: a tone stands in its place."""
-    o = L['small']; x, sr = sf.read(f'audio/{ep}/small.wav'); a, b = [(p - o.t0, q - o.t0) for z, p, q in o.words if 'BEEP' in z.upper()][0]; i, j = int((a - .015) * sr), int((b + .015) * sr); t = np.arange(j - i) / sr; y = .42 * np.sin(2 * np.pi * 1000 * t); f = int(.006 * sr); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); x[i:j] = y; sf.write(f'audio/{ep}/small_b.wav', x, sr); o.wav = f'audio/{ep}/small_b.wav'
-bleep(); put_voices(E, V); at = {f.__name__: (a, b) for (a, f), b in zip(E.SHOTS, E.STARTS[1:])}; s = lambda n: at[n][0]
+put_voices(E, V); at = {f.__name__: (a, b) for (a, f), b in zip(E.SHOTS, E.STARTS[1:])}; s = lambda n: at[n][0]
 ME = (0, None, None, 0, 3, None, 5, None, 6, None, 5, None, 3, None, 0, None, None, None, 0, None, 3, None, 5, None, 7, None, None, 6, 5, None, 3, None); BS = (0, None, 7, None, 0, None, 6, 5); R = 261.6
 def swag(a, b, k=0, z=.138, g=1.0, lead='reed', big=0, up=0):
     t = a; F = lambda n: R * 2 ** ((n + up) / 12)

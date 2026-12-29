@@ -1,6 +1,7 @@
 # Bad Idea Greg: plan, Dec 27, 2026 to Jul 4, 2027
 
 ## Evan's decisions (newest first)
+- Dec 29, 2026, about 08:24 UTC: "I want to get rid of the bleep in the watch one". Only The Watch (GG14); he said nothing about other videos.
 - Dec 29, 2026, 07:10 UTC: "just scrap the other sheduled ones and replace it with the new videos". Asked which, he picked: all but the statue ones. So GG09, GG10, GG11, GG12, GG13, GG23, GG118, GG119, GG120 and the long GL28 are private without a time on YouTube and off Instagram: **never schedule them again.** GG122 to GG125 stay. The free times go to his own scripts first (GG129, GG130, GG131, then The Watch, The Vacay, The Apartment), from Dec 31, 2:00 AM Central on without a gap. For all later videos: his kind of story, told to "you" in the voice that jumps from high to deep.
 - Dec 29, 2026: his six new scripts (The Watch, The Shoes, The Beard, The Apartment, The Dog, The Vacay) are the ones to build now, word for word: GG129, GG130, GG131, GG14, GG16, GG18. GG15, GG17, GG19 and GG20 stay on hold and empty unless he sends more; a run that finds nothing else of his takes a seed for them.
 - Dec 29, 2026, about the six scripts: "these are horrible". None of them is built, and GG129 to GG131 and GG14 to GG20 are on hold. He is writing new ones with Grok and will send them. Until then runs take the open seeds from GG21 on.
@@ -57,7 +58,7 @@
 | GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/TM9k9aNWsDQ |
 | GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/SUYu-7Sbzrg |
 | GG13 | Tue, Jan 5, 7:00 PM | The Yawn: he yawns on a bus, and the breaking news cannot stay awake. It dares you not to yawn | pulled by Evan on Dec 29 before it was on YouTube, do not upload or schedule |
-| GG14 | Fri, Jan 1, 7:00 PM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | made, waits for YouTube's limit, see "Open uploads" |
+| GG14 | Fri, Jan 1, 7:00 PM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | made again without the bleep, waits for Evan's yes, see "Open uploads" |
 | GG15 | Wed, Jan 6, 7:00 PM | The Doctor. Evan's script 5, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG16 | Sat, Jan 2, 2:00 AM | The Vacay: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG17 | Thu, Jan 7, 7:00 PM | Family Dinner. Evan's script 7, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
@@ -220,5 +221,5 @@
 
 ## Open uploads
 - **GG129 (postId ffba840c-fd18-4b7a-b66a-34454c68c160, uploadId a0762e61-cb1c-47ac-9a0f-83e5ff198664) and GG130 (postId fc4c5923-f7ac-41d7-81ca-8bf1faa2bf84, uploadId 64f33690-cec7-4604-8bd7-3185de3b439b).** Handed in on Dec 29, 07:20 UTC. Do not upload them again. **When they have a video ID: `vidiq_update_video` private with `publishAt` 2026-12-31T08:00:00Z for GG129 and 2027-01-01T01:00:00Z for GG130**, then the links into the rows here, log.md and posts/. Instagram is scheduled for the same times.
-- **GG14, The Watch (postId b3b39c2a-06a7-41ea-874c-95bbdb0ac567, uploadId 72b0cdf4-236c-427c-8e9c-b7278ca6b8d2).** Handed in on Dec 29, 07:32 UTC, waits like the two above. When it has a video ID: private with `publishAt` 2027-01-02T01:00:00Z. Instagram is scheduled for the same time.
+- **GG14, The Watch, new version without the bleep (gg14-v2.mp4 on outbox-greg-15, commit 71c45155, uploadId 77079ec3-6e33-4c52-9a42-26b6cdff7f82).** Evan, Dec 29, 2026, about 08:24 UTC: "I want to get rid of the bleep in the watch one". The word is now heard and in the caption. **Never upload the old one again (gg14.mp4, uploadId 72b0cdf4).** Both posts are drafts with the new file and wait for Evan's yes in the chat where he asked, no run publishes them on its own: YouTube postId b3b39c2a-06a7-41ea-874c-95bbdb0ac567, Instagram postId 80b66e20-9057-49d1-b75e-961c650ef4ca. Its time stays reserved: 2027-01-02T01:00:00Z.
 - The waiting uploads of GG10, GG11 (second version) and GG13 were cancelled on Dec 29 because Evan pulled them; their posts are drafts now, leave them.

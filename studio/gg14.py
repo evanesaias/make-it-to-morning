@@ -1,7 +1,7 @@
 """GG14, The Watch (Evan's script): every watch is bigger than the last one. python3 gg14.py sheet"""
 from gg_money import *
 import script_gg14 as SC
-L, TOTAL, w = start('gg14', SC, dict(small=.03, dist=.30, ex2=.30, buy=.12, rip=.65, ext=.10, fit=.45, tail2=.35, din=.12, guy=.65, order=.06, end=2.35), dict(small=.10), {'[BEEP]', 'DISTRACT', 'HEAVY', 'RIPS', 'SOLID-GOLD', 'SLEEVE.', 'SLEEVES', 'SLEEVELESS', 'DIAMOND-ENCRUSTED', 'GUARD.', 'SECURITY'})
+L, TOTAL, w = start('gg14', SC, dict(small=.03, dist=.30, ex2=.30, buy=.12, rip=.65, ext=.10, fit=.45, tail2=.35, din=.12, guy=.65, order=.06, end=2.35), dict(small=.10), {'PENIS', 'DISTRACT', 'HEAVY', 'RIPS', 'SOLID-GOLD', 'SLEEVE.', 'SLEEVES', 'SLEEVELESS', 'DIAMOND-ENCRUSTED', 'GUARD.', 'SECURITY'})
 HOME = dict(sun=(.35, .70, .85), sunc=(.52, .46, .38), ambs=(.66, .62, .62), ambg=(.46, .40, .40), fogd=0); DIN = dict(sun=(.30, .70, .85), sunc=(.46, .38, .28), ambs=(.60, .52, .50), ambg=(.44, .36, .34), fogd=0)
 def dial(style):
     def d(c):
