@@ -148,8 +148,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 46 | Jan 15, 12:00 AM (TikTok 5:00 AM) | Wildfire crossing the only road out | todo |
-| 47 | Jan 15, 5:00 PM | Mudslide after the rain stops | todo |
+| 46 | Jan 15, 12:00 AM (TikTok 5:00 AM) | Wildfire crossing the only road out | building 2026-12-29 17:22 UTC |
+| 47 | Jan 15, 5:00 PM | Mudslide after the rain stops | building 2026-12-29 17:22 UTC |
 | 48 | Jan 16, 12:00 AM (TikTok 5:00 AM) | Life raft, first night | todo |
 | 49 | Jan 16, 5:00 PM | Frostbite on the walk home | todo |
 | 50 | Jan 17, 12:00 AM (TikTok 5:00 AM) | Black ice on a bridge | todo |
