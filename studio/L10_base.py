@@ -84,7 +84,7 @@ def blend10(c, a, fa, fb):
 def title10(c, u, y=330, size=1.0):
     g = cairo.LinearGradient(0, y - 80, 0, y + 140); [g.add_color_stop_rgb(q, *rgb(col)) for q, col in ((0, 'FFE79A'), (.45, 'FFC23D'), (1, 'FF6438'))]
     with Cam(c, max(.02, popk(u, .26, 1.5)) * size, 960, y, rot=-.02 * (1 - ease(u / .3))): text(c, 'CAN YOU MAKE IT TO', 960, y - 80, 118, PAPER, stroke=17, track=2); text(c, 'MORNING?', 960, y + 125, 220, source=g, stroke=24, track=2)
-RECUT = {}
+RECUT = {'a1': {15: 13}, 'a2': {5: 6}, 'a5': {5: 7}, 'n1c': {5: 3}, 'n1e': {18: 17}, 'n1f': {19: 18}, 'n2b': {6: 4, 33: 32}, 'n3f': {9: 6, 15: 16}, 'n4h': {14: 12}, 'n6e': {5: 4}, 'm3': {5: 4}, 'm5': {20: 19}}
 CH = recut(CH, RECUT) if RECUT else CH
 if __name__ == '__main__' and len(sys.argv) < 2:
     for k, *_ in PLAN: o = L[k]; print(f"{k:6s} {o.t0:7.2f} {o.t1:7.2f}  " + ' '.join(f'{i}:{w[0]}' for i, w in enumerate(o.words)))

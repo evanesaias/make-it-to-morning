@@ -18,7 +18,7 @@ def b_card(c, t, u, d):
 def evening_small(c, t):
     with light_('dep10', .94): evening10(c, t, None, sign=False, front=False)
 def b_closed(c, t, u, d):
-    with light_('shut10', .95), Look(c, eas(u, d, 960, 1000), 560, eas(u, d, 1.0, 1.07), box=(0, 0, W, H)):
+    with light_('shut10', .95), Look(c, eas(u, d, 960, 1000), 560, eas(u, d, 1.01, 1.07), box=(0, 0, W, H)):
         shutland10(c, t, 40, None, sun=False, items=False); [sheet10(c, x, 745, w, h, k, i, t, lw=8) for i, (x, w, h, k) in enumerate(((130, 240, 270, 'tree'), (1840, 250, 260, 'tree')))]
         rr(c, 500, 420, 900, 420, 10); fs(c, 'C9CEDD', 13); poly(c, [(430, 440), (950, 220), (1470, 440)]); fs(c, '8E96B4', 13); [(rr(c, x, 520, 170, 200, 8), fs(c, '6E7694', 10), [line(c, [(x + 8, 540 + 24 * j), (x + 162, 540 + 24 * j)], 6, inkk(), .5) for j in range(8)]) for x in (560, 1170)]; rr(c, 810, 500, 280, 340, 8); fs(c, '6E7694', 11); [line(c, [(818, 524 + 26 * j), (1082, 524 + 26 * j)], 6, inkk(), .5) for j in range(12)]
         clock_ = 372; clockface10(c, 950, 350, 56, clock_, lit=0); sheet10(c, 950, 420, 170, 150, 'post', 5, t, 'E6E9F2', 7) if u > 99 else None; c.rectangle(-60, 878, W + 120, 14); fl8(c, 'B4BACC')
@@ -60,7 +60,7 @@ def b_save(c, t, u, d):
         if t > q3: c.save(); c.translate(X, Y); a0 = -math.pi / 2 + 3 * math.pi / 2; c.new_path(); c.move_to(0, 0); c.arc(0, 0, R_ * .9, a0, a0 + math.pi / 2); c.close_path(); c.set_source_rgba(1, 1, 1, .55); c.set_line_width(8); c.set_dash([18, 14]); c.stroke(); c.restore(); label10(c, '3 / 4', X, Y + 390 - 20, 84, popt(t, A('n1c', 30)), SUN)
 def b_stop(c, t, u, d):
     q = A('n1d', 7); v = 1 - ease(ramp(t, q - .1, q + .75)); x = 1190 - 150 * (1 - ease(ramp(u, 0, q + .75 - (t - u)))) ** 1.0
-    with light_('shut10', .88), Look(c, 1000, 560, eas(u, d, 1.05, 1.0), box=(0, 0, W, H)): shutland10(c, t, 330 + 0 * v, lambda c: train10(c, x, 838, .86, t if v > .05 else 0, 5 * v), sun=True, quarter=1500); [spark10(c, x - 200 - 330 * i, 846, t, v) for i in range(5)] if q - .1 < t < q + .7 else None
+    with light_('shut10', .88), Look(c, 1000, 560, eas(u, d, 1.06, 1.01), box=(0, 0, W, H)): shutland10(c, t, 330 + 0 * v, lambda c: train10(c, x, 838, .86, t if v > .05 else 0, 5 * v), sun=True, quarter=1500); [spark10(c, x - 200 - 330 * i, 846, t, v) for i in range(5)] if q - .1 < t < q + .7 else None
 def spark10(c, x, y, t, a): R = random.Random(int(t * 30) + int(x)); [line(c, [(x, y), (x - R.uniform(14, 60), y - R.uniform(4, 40))], 4, rgb('FFE08A'), .9 * a) for _ in range(6)]
 def b_short(c, t, u, d):
     with light_('car10'), Look(c, 960, 560, eas(u, d, 1.0, 1.05)): lounge10(c, t, OUT(0, 'shut'), n=4, x0=-320); [b10(c, w, x, y, 118, t, mood=m, look=l, blink=bl(t, x), tilt=q, talk=.4 if w == 'dad' else 0) for w, x, y, m, l, q in (('dad', 330, 620, 'sleep', (0, 0), .2), ('man', 1600, 600, 'flat', (-.9, -.1), 0))]; b10(c, 'cond', 960, 430, 170, t, hands=((-1.2, .30), (1.1, 3.0)), bends=(-1, -1), mood='calm', talk=talk('c2', t), look=(0, 0), blink=bl(t))

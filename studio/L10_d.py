@@ -121,10 +121,10 @@ def crumbs10(c, t, x, y, a=1.0, n=14):
 def w_write(c, t, u, d):
     q = WRITE1[0]; n = written(t, WRITE1); k = ease(ramp(u, 0, 1.2)); dark10(c, t, 960, 420, 1.0, '1E2750')
     with Look(c, 960, 540, eas(u, d, 1.03, 1.0)):
-        tip = bigsky10(c, t, n, WRITE1[2], pencil=False)
+        tip = bigsky10(c, t, n, WRITE1[2], pencil=False, y=250, size=158)
         under10(c, t, lambda c: (jimstand10(c, t, 1130, 868, 200, look=(.2, -1.0), mood='soft' if u < 2 else 'wide'), himlan10(c, 960, 868, 185, t, look=(.2, -1.0), mood='shock' if t > q else 'calm')), holes=[(1050, 800, 420, .95, .97), (360, 760, 420, .95, .7)])
-        if t < q: y = lerp(-520, -120, ease(ramp(t, q - .9, q))); tip = (LX - 210 + 30 * math.sin(t * 3), LY - 130 + y * (1 - ease(ramp(t, q - .5, q))))
-        elif n >= 16: v = ramp(t, q + WRITE1[1] + .15, q + WRITE1[1] + .7); tip = (LX + 530 + 500 * v, LY + 170 - 700 * v)
+        if t < q: y = lerp(-520, -120, ease(ramp(t, q - .9, q))); tip = (LX - 210 + 30 * math.sin(t * 3), 125 + y * (1 - ease(ramp(t, q - .5, q))))
+        elif n >= 16: v = ramp(t, q + WRITE1[1] + .15, q + WRITE1[1] + .7); tip = (LX + 500 + 500 * v, 420 - 600 * v)
         if t >= q and n < 16 and tip: crumbs10(c, t, tip[0], tip[1])
         pencil10(c, tip[0] + 5 * math.sin(t * 31), tip[1] + 4 * math.sin(t * 37), 1080, .52 + .012 * math.sin(t * 29))
 def w_gus(c, t, u, d):
@@ -151,7 +151,7 @@ def w_eighty(c, t, u, d):
     with Look(c, lerp(900, 1010, k), 540, lerp(1.0, 1.16, k)):
         pencilsky10(c, 'YOU?', 99, t, 900, 640, 560, 1.35, False, seed=8); kk = ease(ramp(t, A('n4h', 8) - .2, q + .2)); c.push_group(); oldhand10(c, 1370 + 5 * math.sin(t * 23), 560 + 5 * math.sin(t * 29), 330); g = c.pop_group(); c.set_source_rgba(.95, .80, .55, .34 * kk); c.mask(g)
         with At(c, 1340, 640, 1): pencil10(c, 6 * math.sin(t * 31), 5 * math.sin(t * 37), 1200, .62)
-    if t > q: label10(c, '83', 300, 250, 150, popt(t, q), SUN, rot=-.05)
+    if t > q: label10(c, '83', 260, 820, 116, popt(t, q), SUN, rot=-.05)
 def oldhand10(c, x, y, s):
     """The shadow of an old hand behind the paper."""
     with At(c, x, y, s, -.35): sv(c, 'M-.30 .10 C-.50 -.10 -.42 -.42 -.20 -.44 L.10 -.62 C.20 -.66 .30 -.56 .24 -.46 L.02 -.24 C.20 -.40 .44 -.44 .56 -.30 C.80 -.10 1.0 .10 1.6 .20 L1.6 .90 C1.0 .80 .5 .70 .10 .50 C-.10 .40 -.24 .26 -.30 .10 Z'); c.set_source_rgb(1, 1, 1); c.fill(); [line(c, [(-.24 + .10 * i, .16 + .10 * i), (-.42 + .09 * i, .02 + .12 * i)], .13, (1, 1, 1)) for i in range(4)]
@@ -160,7 +160,7 @@ def w_prob(c, t, u, d):
     q = A('n4i', 2) - .05
     if t < q - .15: 
         dark10(c, t, 960, 420, 1.0, '1E2750')
-        with Look(c, 960, eas(u, d, 560, 590), eas(u, d, 1.10, 1.18)): bigsky10(c, t, 99, WRITE1[2], pencil=False); under10(c, t, lambda c: (jimstand10(c, t, 1080, 868, 250, look=(0, -1.0), mood='worry'), himlan10(c, 860, 868, 230, t, look=(.9, 0), mood='sad')), holes=[(980, 780, 480, .95, .97)], trainx=430)
+        with Look(c, 960, eas(u, d, 560, 590), eas(u, d, 1.10, 1.18)): bigsky10(c, t, 99, WRITE1[2], pencil=False, y=250, size=150); under10(c, t, lambda c: (jimstand10(c, t, 1080, 868, 250, look=(0, -1.0), mood='worry'), himlan10(c, 860, 868, 230, t, look=(.9, 0), mood='sad')), holes=[(980, 780, 480, .95, .97)], trainx=430)
     else:
         dark10(c, t, 960, 480, 1.0, '2A3468'); y = A('n4i', 3); n = .5 * max(0, math.sin((t - q) * 5)) * (t < q + .7)
         with light_('lamp10', .97), Look(c, 960, 540, 1.0 + .03 * (t - q)): b10(c, 'jim', 1400, 500, 175, t, hands=((-1.0, 3.2), (1.0, 3.2)), mood='worry' if t < y + .3 else 'soft', look=(-.9, 0) if t < y + .5 else (0, -.9), blink=bl(t, 1)); bust(c, 640, 510 + 14 * n, 195, t, hands=((-1.0, 3.2), (1.75, 1.55)), bends=(1, 1), mood='calm', look=(.9, 0) if t < y + .5 else (0, -.9), blink=bl(t))

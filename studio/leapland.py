@@ -101,6 +101,7 @@ def engrave10(c, draw, a=1.0, paper='EADBB6', ink='3B2618', seed=2, contrast=1.0
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); w1 = np.sin(xx * .011 + yy * .004) * 6 + np.sin(xx * .027) * 2.2; p1 = .5 + .5 * np.sin(2 * np.pi * (yy + w1) / 8.0); w2 = np.sin(yy * .013) * 6; p2 = .5 + .5 * np.sin(2 * np.pi * (xx * .72 - yy * .69 + w2) / 9.0)
         n = cv2.GaussianBlur(np.random.default_rng(seed).normal(0, 1, (H // 2, W // 2)).astype(np.float32), (0, 0), 9); n = cv2.resize(n / n.std(), (W, H)); f = np.random.default_rng(seed + 1).normal(0, 1, (H, W)).astype(np.float32); f = cv2.GaussianBlur(f, (0, 0), 1.1); _ENG.update(p=p1, q=p2, n=n, f=f / f.std())
     d = np.clip((1 - L_) * contrast - lift, 0, 1); t1 = np.clip((d * 1.18 - _ENG['p']) * 4.2 + .5, 0, 1); t2 = np.clip(((d - .46) * 1.9 - _ENG['q']) * 4.2 + .5, 0, 1); k = np.maximum(t1 * (d > .035), t2); k = np.where(d > .90, 1, k); P = np.array(rgb(paper), np.float32)[::-1] * (1 + .028 * _ENG['n'][..., None] + .010 * _ENG['f'][..., None]); I = np.array(rgb(ink), np.float32)[::-1]; o = P * (1 - k[..., None]) + I * k[..., None]
+    if a >= 1: c.save(); c.identity_matrix(); c.set_source_rgb(*rgb(paper)); c.paint(); c.restore()
     out = surface()[0]; B_ = np.frombuffer(out.get_data(), np.uint8).reshape(H, out.get_stride() // 4, 4); B_[:, :W, :3] = (np.clip(o, 0, 1) * 255).astype(np.uint8); out.mark_dirty(); blit(c, out, 0, 0, a)
 def g10(v): return (v, v, v)
 def gfs(c, v, lw=5): c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, g10(v), lw, (.05, .05, .05))

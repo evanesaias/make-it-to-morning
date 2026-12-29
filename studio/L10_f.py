@@ -71,7 +71,7 @@ def morning10(c, t, month='FEBRUARY', nose=1330, light=None, ts=.80, people=(), 
 def y_faint(c, t, u, d):
     """In the sun nobody sees a light as small as that."""
     k = ease(clamp((u - .15) / 1.3)); bx, by = box10(33, 1, 760)
-    with light_('dawn10', 1.0), Look(c, lerp(900, 70 + bx - 40, k), lerp(560, 150 + by - 10, k), lerp(1.0, 3.0, k), box=(0, 0, W, 1110)):
+    with light_('dawn10', 1.0), Look(c, lerp(900, 70 + bx - 40, k), lerp(560, 150 + by - 10, k), lerp(1.02, 3.0, k), box=(0, 0, W, 1110)):
         def ex(c, q): p = .5 + .5 * math.sin(t * 9); glow(c, bx - .05 * q, by + .10 * q, q * .24, rgb('C8D6FF'), .35 + .45 * p); disc(c, bx - .05 * q, by + .10 * q, q * .040); fillc(c, (1, 1, 1), 1); disc(c, bx - .05 * q, by + .10 * q, q * .040); c.set_source_rgba(*rgb('8A9AE0'), .75); c.set_line_width(2.4); c.stroke()
         morning10(c, t, extra=ex, people=(('jim', 1090, 460, 1, dict(mood='happy', look=(.8, 0))), ('gus', 1240, 430, -1, dict(mood='happy', look=(-.8, 0))), ('cond', 1520, 450, -1, dict(hop=.6)), ('dad', 1700, 440, -1, dict(mood='calm'))))
 def y_w1(c, t, u, d):
@@ -124,8 +124,8 @@ def openland10(c, t, faces=True, ask=False):
     march10(c, t, lambda c: train10(c, 1420, 838, 1.0, t, 0, beam=0, cars=('coach', 'diner')), dx=-190, bakery=False)
 def y_sky(c, t, u, d):
     """A corner of the sky goes up."""
-    k = ease(clamp((t - T_LIFT + .15) / 1.15)); p1 = (lerp(W, 330, k), lerp(H, -230, k)); s = 420
-    def fr(c): alone10(c, t, 400, s, lambda c: hero(c, 400, 868, s, mood='shock' if k > .05 else 'happy', look=(1.0, -.1), halo=True, hands=((-.15, .19), (.20, .02)) if k > .3 else ((-.15, .19), (.15, .19)), facing=1), extra=[(1700, 860, 1900 * k + 10, .9, .97 * k)]); (screen(c, W, 900, 1700 * k, 'FFD27A', .62 * k) if k > .02 else None)
+    k = ease(clamp((t - T_LIFT + .15) / 1.15)); p1 = (lerp(W, 520, k), lerp(H, -190, k)); s = 420
+    def fr(c): alone10(c, t, 330, s, lambda c: hero(c, 330, 868, s, mood='shock' if k > .05 else 'happy', look=(1.0, -.1), halo=True, hands=((-.15, .19), (.20, .02)) if k > .3 else ((-.15, .19), (.15, .19)), facing=1), extra=[(1700, 860, 1900 * k + 10, .9, .97 * k)]); (screen(c, W, 900, 1700 * k, 'FFD27A', .62 * k) if k > .02 else None)
     def bk(c):
         with light_('dawn10', 1.0): march10(c, t, lambda c: train10(c, 1560, 838, .9, t, 0, beam=0, cars=('coach', 'diner')), dx=-330, bakery=False); v = out_back(clamp((k - .55) / .4), 1.2); b10(c, 'gus', 1700, lerp(1500, 530, v), 130, t, hands=((-1.4, .8), (1.0, 3.2)), bends=(-1, -1), mood='wet', look=(-1.0, .1), tilt=-.10); b10(c, 'jim', 1420, lerp(1600, 540, v), 122, t, hands=((-1.35, -.9), (1.0, 3.2)), bends=(-1, -1), mood='laugh', talk=.6, look=(-1.0, .1), tilt=-.08); b10(c, 'wren', 1555, lerp(1700, 800, v), 108, t, hands=((-1.3, -.7), (1.3, -.6)), bends=(-1, 1), mood='laugh', talk=.8, look=(-1.0, 0), pencil=0)
     peel10(c, fr, bk, (W, H), p1, paper='FFF0D0') if k > .003 else fr(c)
@@ -188,10 +188,10 @@ def m_pic(c, t, u, d):
     def sc(c):
         sverige10(c, T0, 60); swedes(c, T0, ((6, 420, 1010, 430), (3, 690, 1010, 430), (4, 860, 1010, 460), (1, 1390, 1010, 420), (0, 1590, 1010, 450)), 'happy', freeze=True, dance=.5)
         with light_('blue'): r = p10(c, 'man', 1130, 1010, 500, T0, hands=((-.20, .16), (.24, -.16)), feet=((-.12, 0), (.10, -.06)), mood='laugh', look=(0, 0)); hx, hy = r['sh'][0] - .20 * 500, r['sh'][1] + .16 * 500; rr(c, hx - 62, hy, 124, 92, 10); fs(c, '8A5A3C', 9); rr(c, hx - 24, hy - 18, 48, 20, 7); c.set_source_rgb(*inkk()); c.set_line_width(8); c.stroke()
-    with Look(c, lerp(960, 1120, k), lerp(590, 700, k), lerp(.71, 1.75, k)):
+    with Look(c, lerp(960, 1120, k), lerp(676, 700, k), lerp(.665, 1.75, k)):
         eng(c, sc)
         with light_('dawn10', 1.0):
-            c.save(); c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.rectangle(-1200, -900, 4400, 3000); c.rectangle(0, 0, W, H); c.clip(); c.set_fill_rule(cairo.FILL_RULE_WINDING); c.rectangle(-1200, -900, 4400, 3000); fl8(c, 'C9A97E'); [line(c, [(x, -900), (x, 2100)], 5, Q('AE8E66'), .6) for x in range(-1200, 3300, 150)]; c.restore(); [(rr(c, -q_, -q_, W + 2 * q_, H + 2 * q_, 10), c.set_source_rgb(*col), c.set_line_width(w), c.stroke()) for q_, col, w in ((34, inkk(), 86), (34, Q('B98A3E'), 60), (18, Q('F2C96A'), 12))]; rr(c, 700, H + 96, 520, 100, 10); fs(c, 'E9C46A', 10); text(c, 'SWEDEN, 1712', 960, H + 164, 62, Q('5A3A1E'))
+            c.save(); c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.rectangle(-1200, -900, 4400, 3000); c.rectangle(0, 0, W, H); c.clip(); c.set_fill_rule(cairo.FILL_RULE_WINDING); c.rectangle(-1200, -900, 4400, 3000); fl8(c, 'C9A97E'); [line(c, [(x, -900), (x, 2100)], 5, Q('AE8E66'), .6) for x in range(-1200, 3300, 150)]; c.restore(); [(rr(c, -q_, -q_, W + 2 * q_, H + 2 * q_, 10), c.set_source_rgb(*col), c.set_line_width(w), c.stroke()) for q_, col, w in ((34, inkk(), 86), (34, Q('B98A3E'), 60), (18, Q('F2C96A'), 12))]; rr(c, 680, H + 66, 560, 104, 10); fs(c, 'E9C46A', 10); text(c, 'SWEDEN, 1712', 960, H + 141, 68, Q('5A3A1E'))
     screen(c, 200, 100, 900, 'FFE08A', .18)
 def bitten(c, x, y, s, t, i=0): roll10(c, x, y, s, t, candle=0, steam=.8)
 def m_roll(c, t, u, d):
@@ -272,7 +272,7 @@ def m_four(c, t, u, d):
     with light_('car10', 1.0):
         c.rectangle(0, 0, W, H); fl8(c, '8A5A42'); [line(c, [(0, 150 * i), (W, 150 * i + 30)], 6, inkk(), .25) for i in range(8)]; glow(c, 960, 480, 900, rgb('FFE0A0'), .35); z = eas(u, d, 1.0, 1.08)
         with Look(c, 1130, 420, z):
-            ticket10(c, 960, 560, 1560, -.03); 
+            ticket10(c, 960, 560, 1560, -.03, small=False); 
             with At(c, 960, 560, 1.56, -.03):
                 c.rectangle(110, -270, 350, 90); fl8(c, 'E8503A'); text(c, '$4', 230, -196, 96, Q('FFD98A'), align='l'); w = tw('$4', 96); text(c, '00', 230 + w + 4, -196, 96, mix(Q('FFD98A'), Q('E8503A'), .35 * k), align='l'); x0, x1 = 226 + w, 236 + w + tw('00', 96); P = [(x0 - 6, -212), (x1 + 8, -258), (x0, -240), (x1 + 6, -228), (x0 + 8, -196), (x1 + 2, -204)]; (line(c, partial10(P, k), 10, Q('3A3F6A')) if k > .02 else None); tip = partial10(P, max(.001, k))[-1]; v = ramp(t, q + .5, q + .9); pencil10(c, tip[0] + 300 * v + 60 * (1 - ramp(t, q - .4, q)), tip[1] - 260 * v - 60 * (1 - ramp(t, q - .4, q)), 520, .5 + .02 * math.sin(t * 27))
 NODG, NODH = [A('m6', 8) + .12], [A('m6', 8) + 1.0]
@@ -292,7 +292,7 @@ def pageturn10(c, t, x, y, w, k, dark, light=0.0, sw=(0, 0), mitt=True, gone=0.0
     h = pageh10(w); P0 = (x + w, y + h); q = w / 7; P1 = (P0[0] - q * 1.25 * k, P0[1] - q * 1.05 * k)
     def fr(c):
         kitchen10(c, t); page10(c, x, y, w, t, 'FEBRUARY', '2027', first=1, n=28, xs=28, dark=dark); bx, by = box10(31, 1, w); X, Y = x + bx + sw[0] * q, y + by + .06 * q + sw[1] * q
-        if light > .02: glow(c, X, Y, q * .75, rgb('FFD27A'), .55 * light); glow(c, X, Y, q * .26, rgb('FFE9A8'), .9 * light); disc(c, X, Y, q * .030); fillc(c, (1, 1, .92), light)
+        if light > .02: glow(c, X, Y, q * .95, rgb('FFD27A'), .62 * light); glow(c, X, Y, q * .32, rgb('FFE9A8'), .95 * light); disc(c, X, Y, q * .040); fillc(c, (1, 1, .92), light)
     def bk(c): kitchen10(c, t); page10(c, x, y, w, t, 'MARCH', '2027', first=1, n=31, dark=dark)
     if k > .004: bk(c); c.save(); c.rectangle(-900, -600, 3900, y + 600); c.rectangle(-900, -600, x + 900, 2600); c.clip(); fr(c); c.restore(); peel10(c, fr, lambda c: None, P0, P1, page=((x - 30, y - 200), (x + w, y - 200), (x + w, y + h), (x - 30, y + h)), lines=False)
     else: fr(c)

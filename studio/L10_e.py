@@ -36,7 +36,7 @@ def x_shout(c, t, u, d):
             v = ramp(t, a, a + 1.0)
             if 0 < v < 1: group(c, 1 - ramp(v, .55, 1), lambda c: text(c, 'HEY!', 700 + 150 * i + 60 * v, 560 - 210 * out_cubic(v), 56 * out_back(min(1, v * 6)) + .1, PAPER, stroke=7))
         with light_('lamp10', .97):
-            glow(c, 960, 900, 700, SUN, .22); b10(c, 'jim', 1330, 720, 150, t, hands=((-.95, .62), (.95, .62)) if tk > .02 or u < .3 else ((-1.0, 3.2), (1.0, 3.2)), bends=(-1, 1), mood='calm', talk=tk, look=(-.4, -.9), tilt=-.12); bust(c, 560, 730, 150, t, hands=((-.95, .62), (.95, .62)) if tk > .02 or u < .3 else ((-1.0, 3.2), (1.0, 3.2)), bends=(-1, 1), mood='calm', talk=tk, look=(.5, -1.0), tilt=.12)
+            glow(c, 960, 900, 700, SUN, .22); b10(c, 'jim', 1330, 720, 150, t, hands=((-.95, .62), (.95, .62)) if tk > .02 or u < .3 else ((-1.0, 3.2), (1.0, 3.2)), bends=(-1, 1) if tk > .02 or u < .3 else (1, -1), mood='calm', talk=tk, look=(-.4, -.9), tilt=-.12); bust(c, 560, 730, 150, t, hands=((-.95, .62), (.95, .62)) if tk > .02 or u < .3 else ((-1.0, 3.2), (1.0, 3.2)), bends=(-1, 1) if tk > .02 or u < .3 else (1, -1), mood='calm', talk=tk, look=(.5, -1.0), tilt=.12)
 def x_light(c, t, u, d):
     """But there is a light."""
     q, g = A('n5a', 12) - .10, A('n5a', 14) - .05; k = ease(ramp(t, q - .45, q)); dark10(c, t, 960, 480, 1.0, '3A3050'); hx, hy = lerp(1.0, 1.75, k), lerp(3.2, .20, k)
@@ -173,7 +173,7 @@ def x_mile(c, t, u, d):
     cx = 960; outpage10(c, t, 33, cx, 520, 8400, .66, [(tx, .10, .042, 'FFD98A', 1), (X, .10 - up, lerp(.012, .017, k), MOONL, lerp(.55, 1, k))]); q = 1200
     if t < b + .1: kk = popt(t, A('n5e', 15) - .1) * (1 - ramp(t, b - .15, b + .05)); label10(c, '?', cx + .25 * q, 520 - .16 * q, 110, kk, SUN)
     if k > .03: y = 520 + .235 * q; x0, x1 = cx + X * q, cx + (tx - .03) * q; line(c, [(x0, y), (x1, y)], 9, PAPER, .9); [line(c, [(x, y - 20), (x, y + 20)], 9, PAPER, .9) for x in (x0, x1)]; label10(c, '1 MILE', (x0 + x1) / 2, y, 58, popt(t, A('n5e', 26) - .1), SUN)
-    if t > g - .1: kk = popt(t, g - .1); text(c, 'YES', cx + X * q, 520 - .13 * q - 40 * up * 8, 92 * kk, rgb('BFF5C8'), stroke=11)
+    if t > g - .1: kk = popt(t, g - .1); text(c, 'YES', cx + (X - .165) * q, 520 + .13 * q, 92 * kk, rgb('BFF5C8'), stroke=11)
 def outline10(c, x, y, s, t, a=1.0):
     """Whoever it is going to be: a dashed line with a lantern."""
     c.save(); c.set_line_width(s * .020); c.set_dash([s * .050, s * .034], t * 14); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgba(*rgb(MOONL), a); disc(c, x, y - s * .80, s * .175); c.stroke(); sv(c, f'M{x - s * .10} {y - s * .60} C{x - s * .16} {y - s * .45} {x - s * .14} {y - s * .30} {x - s * .12} {y - s * .02} L{x + s * .12} {y - s * .02} C{x + s * .14} {y - s * .30} {x + s * .16} {y - s * .45} {x + s * .10} {y - s * .60} Z'); c.stroke(); line_ = [(x + s * .13, y - s * .48), (x + s * .24, y - s * .34)]; c.move_to(*line_[0]); c.line_to(*line_[1]); c.stroke(); c.set_dash([]); c.restore(); text(c, '?', x, y - s * .73, s * .20, rgb(MOONL))
@@ -186,7 +186,7 @@ def x_isnt(c, t, u, d):
     label10(c, 'IN', 520, 250, 84, popt(t, q), INK, '7CE08A'); label10(c, 'NOT IN', 1430, 250, 84, popt(t, b), PAPER, 'E8354A')
 def x_job(c, t, u, d):
     k = ease(ramp(u, .75, 1.15)); dark10(c, t, 960, 480, 1.0, '3A3050')
-    with light_('lamp10', .97), Look(c, 960, 540, eas(u, d, 1.0, 1.06)): X, Y = 960 - 1.55 * 210, 480 + .75 * 210; backglow10(c, X, Y + 90, 150, t); b10(c, 'jim', 960, 480, 210, t, hands=((-1.55, .75), (lerp(1.0, 1.10, k), lerp(3.2, -.80, k))), bends=(-1, 1), mood='calm', talk=talk('j7', t), look=(-.2, 0), blink=bl(t, 1.2)); lanternhand10(c, (X, Y + 20), 150, t)
+    with light_('lamp10', .97), Look(c, 960, 540, eas(u, d, 1.0, 1.06)): X, Y = 960 - 1.55 * 210, 480 + .75 * 210; backglow10(c, X, Y + 90, 150, t); b10(c, 'jim', 960, 480, 210, t, hands=((-1.55, .75), (lerp(1.0, 1.02, k), lerp(3.2, -.46, k))), bends=(-1, 1), mood='calm', talk=talk('j7', t), look=(-.2, 0), blink=bl(t, 1.2)); lanternhand10(c, (X, Y + 20), 150, t)
 def x_rule(c, t, u, d):
     """Side to side."""
     a, b = S0('n5f') + .05, A('n5f', 8); e = ease(ramp(t, a, a + .15)) * (1 - ease(ramp(t, b, b + .3))); w = math.sin(2 * math.pi * (t - a) / .62) * e; dark10(c, t, 960, 480, 1.0, '3A3050')
@@ -314,7 +314,7 @@ def x_see(c, t, u, d):
 def x_man(c, t, u, d):
     """A platform, an old man, and a cinnamon roll."""
     q = A('n5j', 18) - .25; k = ease(ramp(t, q, q + 1.0)); nx = lerp(900, 1240, out_cubic(clamp(u / 1.7)))
-    with light_('dawn10'), Look(c, lerp(1100, 1258, k), lerp(600, 742, k), lerp(1.12, 2.05, k), box=(0, 0, 2000, 1160)):
+    with light_('dawn10'), Look(c, lerp(1100, 1258, k), lerp(600, 742, k), lerp(1.12, 2.05, k), box=(0, 0, W, 1160)):
         march10(c, t, lambda c: train10(c, nx, 838, .80, t, 6 * (1 - clamp(u / 1.7)), beam=0, cars=('coach', 'diner', 'sleep')), dx=-40); s = 520; r = p10(c, 'gus', 1250, 1010, s, t, facing=-1, hands=((.07, .165), (-.07, .165)), mood='worry' if t < q else 'soft', look=(-1.0, -.1) if t < q + .7 else (-.2, .8), blink=bl(t, .8)); roll10(c, 1250, r['sh'][1] + .180 * s, 104, t, candle=1, steam=0, ice=.8)
 def x_late(c, t, u, d):
     """You are late. You got big."""
