@@ -45,73 +45,73 @@
 | GG05 | Tue, Dec 29, 2:00 AM | The Shelf: you build a shelf and one screw is left over. You look for where it belongs, and every screw you put in pushes a bigger one out. The last hole is in the moon (told as the leaflet) | pulled by Evan, private, do not schedule: https://youtu.be/_zVzRb_Bncc |
 | GG06 | Tue, Dec 29, 7:00 PM | The Password: the bank wants a password with a capital, a number and a feeling. The security question is your favorite pet. The cat is standing right behind you | pulled by Evan, private, do not schedule: https://youtu.be/FBZVC386PME |
 | GG07 | Wed, Dec 30, 2:00 AM | You Too: the waiter says enjoy your meal, you say you too. So he sits down. Told as a bill that gets longer | pulled by Evan, private, do not schedule: https://youtu.be/UVTNKpaFR5I |
-| GG08 | Wed, Dec 30, 7:00 PM | His Name: a man at work has known your name for six years and you do not know his. It is too late to ask. You are the best man at his wedding, and there is a speech (GG03 and GG07 also run on politeness, and GG07 has a wedding cake: swap this one with a later seed, or tell it very differently) | todo |
+| GG08 | spare, no slot | His Name: a man at work has known your name for six years and you do not know his. It is too late to ask. You are the best man at his wedding, and there is a speech (GG03 and GG07 also run on politeness, and GG07 has a wedding cake: swap this one with a later seed, or tell it very differently) | todo |
 | GG09 | Mon, Jan 4, 2:00 AM | Unexpected Item: he wants one banana, leans on the self-checkout, and it scans him. Told over the store loudspeaker | scheduled for Jan 4, 2027, 2:00 AM Central, https://youtu.be/0SGr-J-nNdk (second version; the first, vOmTqQdooHU, stays private: never schedule it) |
-| GG10 | Tue, Jan 5, 2:00 AM | The Free Trial: you forget to cancel a free trial and a man named Dennis comes with it. Every month there is one more Dennis | building 2026-12-29 02:45 UTC |
+| GG10 | Tue, Jan 5, 2:00 AM | The Free Trial: he calls to cancel a free trial named Dennis, and the phone menu hears what it wants. "To cancel Greg, say what." "What?" | made, waits for YouTube's limit, see "Open uploads" |
 | GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | scheduled for Jan 4, 2027, 7:00 PM Central, https://youtu.be/TM9k9aNWsDQ (first version, holds the time until the second one is up, see "Open uploads") |
 | GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | scheduled for Jan 3, 2027, 2:00 AM Central, https://youtu.be/SUYu-7Sbzrg |
-| GG13 | Tue, Jan 5, 7:00 PM | (The Door was used for GG119.) The Yawn: he yawns once on a bus. It spreads: the bus, the town, the news, a volcano. Told as a disaster report by people who can hardly stay awake | building 2026-12-29 02:45 UTC |
-| GG14 | Sat, Jan 2, 7:00 PM | The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film | todo |
-| GG15 | Sun, Jan 3, 2:00 AM | The Ghost: the house is cheap because it is haunted. The ghost is fine. He just has opinions about your couch | todo |
-| GG16 | Sun, Jan 3, 7:00 PM | The Vacuum: you give the robot vacuum a name, so it feels it belongs. It measures every room, and on Tuesday there is an open house | todo |
-| GG17 | Mon, Jan 4, 2:00 AM | The Dentist: you tell the dentist you floss every day. She is so proud that she tells other dentists. There is a statue. There is a parade. There is one question from the press | todo |
-| GG18 | Mon, Jan 4, 7:00 PM | The Voice in the Car: you miss one left turn, and the navigation takes it personally | todo |
-| GG19 | Tue, Jan 5, 2:00 AM | The Goose: a goose stands in your parking spot. He has a permit. You check yours (GG04 has a swan as security: keep the goose very different) | todo |
-| GG20 | Tue, Jan 5, 7:00 PM | The Wi-Fi: the neighbor names his Wi-Fi after you. You answer. The whole argument is told in the list of networks, and it ends in a peace treaty nobody can connect to | todo |
-| GG21 | Wed, Jan 6, 2:00 AM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
-| GG22 | Wed, Jan 6, 7:00 PM | The Snowman: you build a snowman, and the home owners' club sends him a letter. He gets a lawyer. By March he is not well | todo |
+| GG13 | Tue, Jan 5, 7:00 PM | The Yawn: he yawns on a bus, and the breaking news cannot stay awake. It dares you not to yawn | made, waits for YouTube's limit, see "Open uploads" |
+| GG14 | Wed, Jan 6, 2:00 AM | The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film | todo |
+| GG15 | Wed, Jan 6, 7:00 PM | The Ghost: the house is cheap because it is haunted. The ghost is fine. He just has opinions about your couch | todo |
+| GG16 | Thu, Jan 7, 2:00 AM | The Vacuum: you give the robot vacuum a name, so it feels it belongs. It measures every room, and on Tuesday there is an open house | todo |
+| GG17 | Thu, Jan 7, 7:00 PM | The Dentist: you tell the dentist you floss every day. She is so proud that she tells other dentists. There is a statue. There is a parade. There is one question from the press | todo |
+| GG18 | Fri, Jan 8, 2:00 AM | The Voice in the Car: you miss one left turn, and the navigation takes it personally | todo |
+| GG19 | Fri, Jan 8, 7:00 PM | The Goose: a goose stands in your parking spot. He has a permit. You check yours (GG04 has a swan as security: keep the goose very different) | todo |
+| GG20 | Sat, Jan 9, 2:00 AM | The Wi-Fi: the neighbor names his Wi-Fi after you. You answer. The whole argument is told in the list of networks, and it ends in a peace treaty nobody can connect to | todo |
+| GG21 | Sat, Jan 9, 7:00 PM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
+| GG22 | Sun, Jan 10, 2:00 AM | The Snowman: you build a snowman, and the home owners' club sends him a letter. He gets a lawyer. By March he is not well | todo |
 | GG23 | Sun, Jan 3, 7:00 PM | The Haircut: he says he loves a terrible haircut, and by Friday the whole town has it | scheduled for Jan 3, 2027, 7:00 PM Central, https://youtu.be/wI6mE9sz57w |
-| GG24 | Thu, Jan 7, 7:00 PM | The Squeak: one stair squeaks. You fix it, and now all the others do, because it had been holding the note. Told as a concert | todo |
-| GG25 | Fri, Jan 8, 2:00 AM | The Parrot: you buy a parrot who says one sentence, in your ex-roommate's voice, about money you owe | todo |
-| GG26 | Fri, Jan 8, 7:00 PM | The Lost Sock: you go into the dryer after a sock. There is a whole town. They are doing well and have elected a left one | todo |
-| GG27 | Sat, Jan 9, 2:00 AM | The Meeting: this could have been an email. So you write the email. It is now a meeting about the email | todo |
-| GG28 | Sat, Jan 9, 7:00 PM | The Mole: one mole hill. You flood it. Unfortunately he always wanted a pool | todo |
-| GG29 | Sun, Jan 10, 2:00 AM | The Elevator: you press the close button because somebody is coming. He saw. He works on your floor. He is your new boss, and he says nothing, for nine years | todo |
-| GG30 | Sun, Jan 10, 7:00 PM | The Tomato: you plant one tomato. By July you are hiding zucchini in other people's cars at night. They lock their doors. Told as a smuggling film | todo |
-| GG31 | Mon, Jan 11, 2:00 AM | The Cough: you hold in one cough at a concert. The orchestra starts playing around it | todo |
-| GG32 | Mon, Jan 11, 7:00 PM | The Umbrella: you take the wrong umbrella home. You bring it back and get a better one. Eleven swaps later you own a boat, and it is raining | todo |
-| GG33 | Tue, Jan 12, 2:00 AM | The Horse: you say you could eat a horse. He was standing right there. Now there is a meeting with a mediator | todo |
-| GG34 | Tue, Jan 12, 7:00 PM | The Moth: there is one moth in the closet. He does not eat clothes, he makes them. Your robe wins a prize, and he wants his name on it | todo |
-| GG35 | Wed, Jan 13, 2:00 AM | The Pizza: you tell the delivery man to keep the change. It was a hundred. You are too embarrassed to ask, so you get a job there to be near it | todo |
-| GG36 | Wed, Jan 13, 7:00 PM | The Nap: a twenty-minute nap. You wake up and everybody is very nice to you. Nobody will say what year it is | todo |
-| GG37 | Thu, Jan 14, 2:00 AM | The Jar: you cannot open a jar. Neither can the neighbor, the gym, the army. An old lady taps it once. She is now president of something | todo |
-| GG38 | Thu, Jan 14, 7:00 PM | The Statue: you stand still so that a wasp loses interest. A tour group arrives. You have good reviews | todo |
-| GG39 | Fri, Jan 15, 2:00 AM | The Duck: you ask a rubber duck for advice, because it helps to say things out loud. He sends an invoice. He is right about everything | todo |
-| GG40 | Fri, Jan 15, 7:00 PM | The Return: you bring back a toaster without the receipt. They ask you to prove you are you. Told as a border crossing | todo |
-| GG41 | Sat, Jan 16, 2:00 AM | The Alarm Clock: you hit snooze. It hits back | todo |
-| GG42 | Sat, Jan 16, 7:00 PM | The Birthday: you say you do not want a party. They respect that. They respect it for eleven years, very loudly, next door | todo |
-| GG43 | Sun, Jan 17, 2:00 AM | The Magnet: your fridge magnet shows a beach. You write to complain that the real one is smaller. The beach writes back | todo |
-| GG44 | Sun, Jan 17, 7:00 PM | The Leaf: you blow one leaf onto the neighbor's side. He blows it back. By spring there are generals. The leaf wants to go home | todo |
-| GG45 | Mon, Jan 18, 2:00 AM | The Cloud: one small cloud is always over you. You try to be friends. Told as a weather report | todo |
-| GG46 | Mon, Jan 18, 7:00 PM | The Museum: you lean on something in a museum. It was the art. Now your elbow is the art | todo |
-| GG47 | Tue, Jan 19, 2:00 AM | The Chair: one chair in the meeting room sinks slowly. Nobody says anything. Told in one shot | todo |
-| GG48 | Tue, Jan 19, 7:00 PM | The Horoscope: it says: avoid a man in green. You are wearing the robe | todo |
-| GG49 | Wed, Jan 20, 2:00 AM | The Fish: you talk to the fish before a trip, so he does not feel alone. He does not want to be the one to say it, but he has plans too | todo |
-| GG50 | Wed, Jan 20, 7:00 PM | The Queue: you join a line without knowing what it is for. You are doing well in it. You are promoted to near the front | todo |
-| GG51 | Thu, Jan 21, 2:00 AM | The Thank-You Note: you get a thank-you note and send a thank-you note for it. The post office has to hire | todo |
-| GG52 | Thu, Jan 21, 7:00 PM | The Mirror: your reflection is half a second late. You report him. He is on time at work, so they keep him instead | todo |
-| GG53 | Fri, Jan 22, 2:00 AM | The Last Slice: nobody wants to take the last slice. It is still there. There is a rope around it and a guard, and he is hungry | todo |
-| GG54 | Fri, Jan 22, 7:00 PM | (write a new seed from what did best) | todo |
-| GG55 | Sat, Jan 23, 2:00 AM | (write a new seed from what did best) | todo |
-| GG56 | Sat, Jan 23, 7:00 PM | (write a new seed from what did best) | todo |
-| GG57 | Sun, Jan 24, 2:00 AM | (write a new seed from what did best) | todo |
-| GG58 | Sun, Jan 24, 7:00 PM | (write a new seed from what did best) | todo |
-| GG59 | Mon, Jan 25, 2:00 AM | (write a new seed from what did best) | todo |
-| GG60 | Mon, Jan 25, 7:00 PM | (write a new seed from what did best) | todo |
-| GG61 | Tue, Jan 26, 2:00 AM | (write a new seed from what did best) | todo |
-| GG62 | Tue, Jan 26, 7:00 PM | (write a new seed from what did best) | todo |
-| GG63 | Wed, Jan 27, 2:00 AM | (write a new seed from what did best) | todo |
-| GG64 | Wed, Jan 27, 7:00 PM | (write a new seed from what did best) | todo |
-| GG65 | Thu, Jan 28, 2:00 AM | (write a new seed from what did best) | todo |
-| GG66 | Thu, Jan 28, 7:00 PM | (write a new seed from what did best) | todo |
-| GG67 | Fri, Jan 29, 2:00 AM | (write a new seed from what did best) | todo |
-| GG68 | Fri, Jan 29, 7:00 PM | (write a new seed from what did best) | todo |
-| GG69 | Sat, Jan 30, 2:00 AM | (write a new seed from what did best) | todo |
-| GG70 | Sat, Jan 30, 7:00 PM | (write a new seed from what did best) | todo |
-| GG71 | Sun, Jan 31, 2:00 AM | (write a new seed from what did best) | todo |
-| GG72 | Sun, Jan 31, 7:00 PM | (write a new seed from what did best) | todo |
+| GG24 | Sun, Jan 10, 7:00 PM | The Squeak: one stair squeaks. You fix it, and now all the others do, because it had been holding the note. Told as a concert | todo |
+| GG25 | Mon, Jan 11, 2:00 AM | The Parrot: you buy a parrot who says one sentence, in your ex-roommate's voice, about money you owe | todo |
+| GG26 | Mon, Jan 11, 7:00 PM | The Lost Sock: you go into the dryer after a sock. There is a whole town. They are doing well and have elected a left one | todo |
+| GG27 | Tue, Jan 12, 2:00 AM | The Meeting: this could have been an email. So you write the email. It is now a meeting about the email | todo |
+| GG28 | Tue, Jan 12, 7:00 PM | The Mole: one mole hill. You flood it. Unfortunately he always wanted a pool | todo |
+| GG29 | Wed, Jan 13, 2:00 AM | The Elevator: you press the close button because somebody is coming. He saw. He works on your floor. He is your new boss, and he says nothing, for nine years | todo |
+| GG30 | Wed, Jan 13, 7:00 PM | The Tomato: you plant one tomato. By July you are hiding zucchini in other people's cars at night. They lock their doors. Told as a smuggling film | todo |
+| GG31 | Thu, Jan 14, 2:00 AM | The Cough: you hold in one cough at a concert. The orchestra starts playing around it | todo |
+| GG32 | Thu, Jan 14, 7:00 PM | The Umbrella: you take the wrong umbrella home. You bring it back and get a better one. Eleven swaps later you own a boat, and it is raining | todo |
+| GG33 | Fri, Jan 15, 2:00 AM | The Horse: you say you could eat a horse. He was standing right there. Now there is a meeting with a mediator | todo |
+| GG34 | Fri, Jan 15, 7:00 PM | The Moth: there is one moth in the closet. He does not eat clothes, he makes them. Your robe wins a prize, and he wants his name on it | todo |
+| GG35 | Sat, Jan 16, 2:00 AM | The Pizza: you tell the delivery man to keep the change. It was a hundred. You are too embarrassed to ask, so you get a job there to be near it | todo |
+| GG36 | Sat, Jan 16, 7:00 PM | The Nap: a twenty-minute nap. You wake up and everybody is very nice to you. Nobody will say what year it is | todo |
+| GG37 | Sun, Jan 17, 2:00 AM | The Jar: you cannot open a jar. Neither can the neighbor, the gym, the army. An old lady taps it once. She is now president of something | todo |
+| GG38 | Sun, Jan 17, 7:00 PM | The Statue: you stand still so that a wasp loses interest. A tour group arrives. You have good reviews | todo |
+| GG39 | Mon, Jan 18, 2:00 AM | The Duck: you ask a rubber duck for advice, because it helps to say things out loud. He sends an invoice. He is right about everything | todo |
+| GG40 | Mon, Jan 18, 7:00 PM | The Return: you bring back a toaster without the receipt. They ask you to prove you are you. Told as a border crossing | todo |
+| GG41 | Tue, Jan 19, 2:00 AM | The Alarm Clock: you hit snooze. It hits back | todo |
+| GG42 | Tue, Jan 19, 7:00 PM | The Birthday: you say you do not want a party. They respect that. They respect it for eleven years, very loudly, next door | todo |
+| GG43 | Wed, Jan 20, 2:00 AM | The Magnet: your fridge magnet shows a beach. You write to complain that the real one is smaller. The beach writes back | todo |
+| GG44 | Wed, Jan 20, 7:00 PM | The Leaf: you blow one leaf onto the neighbor's side. He blows it back. By spring there are generals. The leaf wants to go home | todo |
+| GG45 | Thu, Jan 21, 2:00 AM | The Cloud: one small cloud is always over you. You try to be friends. Told as a weather report | todo |
+| GG46 | Thu, Jan 21, 7:00 PM | The Museum: you lean on something in a museum. It was the art. Now your elbow is the art | todo |
+| GG47 | Fri, Jan 22, 2:00 AM | The Chair: one chair in the meeting room sinks slowly. Nobody says anything. Told in one shot | todo |
+| GG48 | Fri, Jan 22, 7:00 PM | The Horoscope: it says: avoid a man in green. You are wearing the robe | todo |
+| GG49 | Sat, Jan 23, 2:00 AM | The Fish: you talk to the fish before a trip, so he does not feel alone. He does not want to be the one to say it, but he has plans too | todo |
+| GG50 | Sat, Jan 23, 7:00 PM | The Queue: you join a line without knowing what it is for. You are doing well in it. You are promoted to near the front | todo |
+| GG51 | Sun, Jan 24, 2:00 AM | The Thank-You Note: you get a thank-you note and send a thank-you note for it. The post office has to hire | todo |
+| GG52 | Sun, Jan 24, 7:00 PM | The Mirror: your reflection is half a second late. You report him. He is on time at work, so they keep him instead | todo |
+| GG53 | Mon, Jan 25, 2:00 AM | The Last Slice: nobody wants to take the last slice. It is still there. There is a rope around it and a guard, and he is hungry | todo |
+| GG54 | Mon, Jan 25, 7:00 PM | (write a new seed from what did best) | todo |
+| GG55 | Tue, Jan 26, 2:00 AM | (write a new seed from what did best) | todo |
+| GG56 | Tue, Jan 26, 7:00 PM | (write a new seed from what did best) | todo |
+| GG57 | Wed, Jan 27, 2:00 AM | (write a new seed from what did best) | todo |
+| GG58 | Wed, Jan 27, 7:00 PM | (write a new seed from what did best) | todo |
+| GG59 | Thu, Jan 28, 2:00 AM | (write a new seed from what did best) | todo |
+| GG60 | Thu, Jan 28, 7:00 PM | (write a new seed from what did best) | todo |
+| GG61 | Fri, Jan 29, 2:00 AM | (write a new seed from what did best) | todo |
+| GG62 | Fri, Jan 29, 7:00 PM | (write a new seed from what did best) | todo |
+| GG63 | Sat, Jan 30, 2:00 AM | (write a new seed from what did best) | todo |
+| GG64 | Sat, Jan 30, 7:00 PM | (write a new seed from what did best) | todo |
+| GG65 | Sun, Jan 31, 2:00 AM | (write a new seed from what did best) | todo |
+| GG66 | Sun, Jan 31, 7:00 PM | (write a new seed from what did best) | todo |
+| GG67 | spare, no slot | (write a new seed from what did best) | todo |
+| GG68 | spare, no slot | (write a new seed from what did best) | todo |
+| GG69 | spare, no slot | (write a new seed from what did best) | todo |
+| GG70 | spare, no slot | (write a new seed from what did best) | todo |
+| GG71 | spare, no slot | (write a new seed from what did best) | todo |
+| GG72 | spare, no slot | (write a new seed from what did best) | todo |
 
-**Times from Dec 28 on: GG121 to GG128 and then GG118, GG119, GG120 have every slot through Sat, Jan 2, 7:00 PM. The rows GG08 to GG14 have lost their dates: give each open seed the next free slot from Tue, Jan 5, 2:00 AM on (Jan 3 is taken by GG12 and GG23, Jan 4 by GG09 and GG11). GG08 ends in a speech like GG12, so leave it for later. If Evan has said nothing about GG126 to GG128, their three times (Dec 31, 2:00 AM and 7:00 PM, Jan 1, 2:00 AM) stay empty, and look at `vidiq_social_post_list` and the rows below before setting a time.**
+**Times, tidied on Dec 29, 03:10 UTC:** GG121 to GG128 and then GG118, GG119, GG120 have every slot through Sat, Jan 2, 7:00 PM, GG12 and GG23 have Jan 3, GG09 and GG11 Jan 4, GG10 and GG13 Jan 5. The open rows now carry the free slots from Jan 6, 2:00 AM to Jan 31, 7:00 PM in order; the last ones are spare and go in when a video is not good enough. GG08 ends in a speech like GG12, so it is last. If Evan has said nothing about GG126 to GG128, their three times (Dec 31, 2:00 AM and 7:00 PM, Jan 1, 2:00 AM) stay empty, and look at `vidiq_social_post_list` and the rows below before setting a time.
 
 ## Chaos videos for the pulled times (do these first)
 | No. | Goes out (Central) | Seed | Status |
@@ -211,3 +211,4 @@
 
 ## Open uploads
 - **GG11, second version (43 s), a swap.** Dec 29, 02:00 UTC: YouTube's daily limit was reached, vidIQ tries again by itself (postId 3f0c58ed-667a-494a-871f-bdd86fe2942d, `vidiq_social_post_status`). Do not upload it again. When it has a video ID, in this order: (1) `vidiq_update_video` on the OLD one, TM9k9aNWsDQ, with private and no `publishAt`, which takes its time away; (2) the NEW one private with `publishAt` 2027-01-05T01:00:00Z; (3) put the new link into the GG11 row here, log.md and posts/GG11.md, and note that TM9k9aNWsDQ is never scheduled again. If the new one is still not up on Jan 4, 12:00 UTC, leave the old one as it is and cancel the waiting post, so that nothing goes out twice. Instagram already has the second version for the same time, nothing to do there.
+- **GG10 (postId 1a5459eb-db3c-4a33-a8a5-80b6e599cc38, uploadId 5771c85c-64a4-4a13-a3d9-fe396672e1ba) and GG13 (postId aa04acd9-9822-4203-b6ac-4f72f9927ee7, uploadId 71034ed1-3b43-4072-89ae-5d4ec239e86d).** Handed in on Dec 29, 03:05 UTC, they wait at vidIQ for YouTube's limit. Do not upload them again. When they have a video ID: `vidiq_update_video` private with `publishAt` 2027-01-05T08:00:00Z for GG10 and 2027-01-06T01:00:00Z for GG13, then put the links into the rows here, log.md and posts/. Instagram is scheduled for the same times already.

@@ -404,3 +404,58 @@ def goods(x0, x1, z, rows=4, seed=1, y0=.10, dy=.62, face=1):
             for i in range(n):
                 if x > x1 - .12: break
                 Q = T(x + bw / 2, y0 + dy * j + .025 + bh / 2, z + face * .04); put('cyl' if k == 1 else 'soft', Q @ (S(bw * .46, bh, bw * .46) if k == 1 else S(bw * .92, bh, .20)), c); put('box' if k != 1 else 'cyl', Q @ (T(0, .02, face * .101) @ S(bw * .6, bh * .4, .006) if k != 1 else S(bw * .47, bh * .4, bw * .47)), mix(c, WHITE, .65)); x += bw
+# ---------- GG10: Dennis (as many as you like) and the phone menu that never listens ----------
+DENNIS = dict(skin='EFBE94', hair='8A5A34', top='E0A52E', legs='5A4632', shoe='3A2A22', stache=True, mouth='smile', eye=1.05)
+def dennis(M, t=0.0, gold=False, tag=True, vest=True, **k):
+    """A mild man with a parting, a mustache, a mustard sweater and a red bow tie. gold: Dennis Premium, with a sleep mask."""
+    H_ = person(M, t, **{**DENNIS, **(dict(top='FFD23F', legs='F2B21E', shoe='FFE98A') if gold else {}), **k}); h = rgb('8A5A34'); put('soft', H_ @ T(.05, .235, .06) @ RZ(-.16) @ S(.36, .07, .28), h); put('soft', H_ @ T(-.12, .215, .06) @ RZ(.40) @ S(.16, .06, .26), h)
+    B = M @ T(0, k.get('hip', .80), 0) @ RX(k.get('lean', 0)); vest and bow(B @ T(0, .455, .150) @ S(1.25), RED if not gold else WHITE); tag and nametag(B @ T(0, -.80, 0), 'DENNIS', 1.08, -.095, .172)
+    if gold: put('soft', H_ @ T(0, .035, .200) @ S(.40, .12, .07), rgb('6A3AB0')); [K.pic('lash', lambda c: (c.set_source_rgb(*WHITE), c.set_line_width(16), c.set_line_cap(cairo.LINE_CAP_ROUND), c.arc(64, 30, 40, .25, math.pi - .25), c.stroke()), H_ @ T(s * .085, .035, .238) @ S(.11), 128, 128) for s in (1, -1)]
+    return H_
+def robedennis(M, t=0.0, **k):
+    """Dennis in Greg's robe, socks and slides."""
+    old = C.head_you
+    def h(Hd, brow=0, by=0, eye=1, look_=(0, 0), mouth='flat', *a, **q): folkhead(Hd, rgb(DENNIS['skin']), rgb(DENNIS['hair']), 'short', True, None, brow, by, eye, look_, mouth, t=t); c = rgb(DENNIS['hair']); put('soft', Hd @ T(.05, .235, .06) @ RZ(-.16) @ S(.36, .07, .28), c); put('soft', Hd @ T(-.12, .215, .06) @ RZ(.40) @ S(.16, .06, .26), c)
+    C.head_you = h
+    try: return you(M, t, **k)
+    finally: C.head_you = old
+def phoneface(c, mood='happy', lines=(), talk=0, col='7A4AE0', hold=0):
+    """The phone menu, 640 x 1100: two eyes, a mouth, two lines of text in the upper two thirds."""
+    c.set_source_rgb(*rgb(col)); c.paint(); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_source_rgb(1, 1, 1); c.rectangle(250, 34, 140, 26); c.fill()
+    for s in (-1, 1):
+        x = 320 + s * 120; c.set_source_rgb(1, 1, 1); c.set_line_width(34)
+        if mood == 'happy': c.arc(x, 270, 58, math.pi * 1.08, math.pi * 1.92); c.stroke()
+        elif mood == 'hold': [(c.arc(x + 46 * math.cos(a), 240 + 46 * math.sin(a), 6 + 12 * ((i + hold) % 8) / 8, 0, 7), c.fill()) for i, a in enumerate(np.arange(8) * math.pi / 4)]
+        else: c.arc(x, 240, 62, 0, 7); c.fill(); c.arc(x + 16, 250, 26, 0, 7); c.set_source_rgb(*INK); c.fill(); c.set_source_rgb(*rgb(col)); c.rectangle(x - 80, 160, 160, 66); c.fill()
+        c.arc(320 + s * 200, 352, 34, 0, 7); c.set_source_rgb(*rgb('FF8AC8')); c.fill()
+    c.set_source_rgb(1, 1, 1); c.set_line_width(24)
+    if talk > .3: c.move_to(220, 380); c.curve_to(240, 380 + 170 * talk, 400, 380 + 170 * talk, 420, 380); c.close_path(); c.set_source_rgb(*rgb('4A101C')); c.fill_preserve(); c.set_source_rgb(1, 1, 1); c.set_line_width(16); c.stroke()
+    elif mood == 'smug': c.move_to(230, 420); c.curve_to(300, 460, 390, 440, 430, 370); c.stroke()
+    else: c.move_to(220, 385); c.curve_to(260, 450, 380, 450, 420, 385); c.stroke()
+    for i, s in enumerate(lines): ctext(c, s, 320, 680 + 135 * i, min(140, 930 / max(4, len(s))), GOLD if i else WHITE)
+def bigphone(M, mood='happy', lines=(), talk=0, col='7A4AE0', hold=0, e=.8): q = (mood, tuple(lines), round(talk * 3) / 3, col, hold); put('soft', M @ S(.72, 1.22, .08), INK); K.pic(('bph',) + q, lambda c: phoneface(c, *q), M @ T(0, 0, .046) @ S(.66, 1.13, 1), 640, 1100, e)
+# ---------- GG13: a news studio, a bus, a volcano and a planet that yawn ----------
+CHUCK = dict(skin='E3A67A', hair='2A1E1A', top='2A3F7A', legs='27335C', tie='EE3B3B', style='short', wide=1.08); CAROL = dict(skin='C98A5E', hair='3A2418', top='D0408A', legs='4A3A6A', style='long'); PROF = dict(skin='F0B48A', hair='E4E6EE', top='F4F6FA', legs='6A7080', style='curl', stache=True, coat=True, tie='4F9BE8')
+def mic(M, col='D8362F'): put('cyl', M @ T(0, -.08, 0) @ S(.022, .20, .022), INK); put('soft', M @ T(0, .0, 0) @ S(.085, .075, .085), rgb(col)); put('ball', M @ T(0, .08, 0) @ S(.050, .058, .050), rgb('4A5062'))
+def thingface(M, eye=1.0, mouth='flat', skin='4F8FE8', brow='1D1B2A', w=.8, h=.85, yaw_=0, flat=True, look_=(0, 0), lift=0, tilt=0):
+    """A face for anything: a bus, a planet, a mountain."""
+    q = (tilt, lift, round(eye, 1), round(look_[0], 1), round(look_[1], 1), mouth, False, False, False); a, b = C.HAIR, C.SKIN; C.HAIR, C.SKIN = rgb(brow), rgb(skin); K.pic(('tf', skin, brow) + q, lambda c: face_you(c, *q), M @ S(w, h, 1 if flat else w), 512, 512, .25, face=not flat); C.HAIR, C.SKIN = a, b
+def volcano(M, t=0.0, eye=1.0, mouth='flat', hot=1.0, cap=False):
+    b = rgb('8A5A4A'); put('taper', M @ T(0, 1.0, 0) @ S(3.2, 2.0, 3.2), b); put('taper', M @ T(0, 2.3, 0) @ S(1.72, .9, 1.72), mix(b, INK, .12)); put('cyl20', M @ T(0, 2.76, 0) @ S(.50, .06, .50), mix(rgb('5A3A3A'), rgb('FF6A2A'), hot), hot)
+    [put('cyl', M @ along((x, 2.72, .46), (x * 1.6, y, 1.0), .07), mix(rgb('5A3A3A'), rgb('FF7A2A'), hot), hot * .9) for x, y in ((-.34, 1.7), (.10, 2.1), (.38, 1.8))]
+    if hot > .3: [put('ball', M @ T(.3 * math.sin(i * 5), 2.8 + 1.1 * ((t * 1.3 + i / 9) % 1), .2 * math.cos(i * 3)) @ S(.09 * (1 - ((t * 1.3 + i / 9) % 1)) + .02), rgb('FFB03A'), 1) for i in range(9)]
+    thingface(M @ T(0, 1.34, 1.50) @ RX(-.26), eye, mouth, '8A5A4A', '4A2A22', 2.1, 2.0)
+    if cap: nightcap(M @ T(0, 2.72, 0) @ S(2.6))
+def nightcap(M): r = rgb('D8362F'); put('cyl20', M @ T(0, .02, 0) @ S(.24, .07, .24), WHITE); put('cone20', M @ T(.04, .22, 0) @ RZ(-.22) @ S(.21, .40, .21), r); put('cone', M @ along((.10, .38, 0), (.30, .26, 0), .07), r); put('ball', M @ T(.32, .20, 0) @ S(.065), WHITE)
+def globe(M, t=0.0, eye=0.0, mouth='flat'):
+    put('ball2', M @ S(1.0), rgb('4F9BE8')); r = np.random.default_rng(11)
+    for a, b, q in ((.95, .55, .34), (-1.0, .42, .36), (-.9, -.55, .28), (1.05, -.35, .30), (0, 1.15, .32), (.25, -1.2, .30), (-.5, .95, .22), (.62, -.95, .22)): put('rock', M @ T(.90 * math.sin(a) * math.cos(b), .90 * math.sin(b), .90 * math.cos(a) * math.cos(b)) @ S(q, q * .9, q * .5), rgb('6BC84F'))
+    thingface(M @ S(1.02), eye, mouth, '4F9BE8', '27335C', 1.0, 1.0, flat=False); nightcap(M @ T(.12, .90, 0) @ RZ(-.12) @ S(2.0))
+def citybus(M, t=0.0, eye=1.0, yawn=0.0, sign_='5 DOWNTOWN', side=True):
+    """The front looks to +z: headlights, a windshield and a grille that can yawn. 2.3 wide, 2.9 high."""
+    c = rgb('F2B21E'); put('soft', M @ T(0, 1.55, -2.6) @ S(2.3, 2.6, 5.4), c); put('soft', M @ T(0, 2.98, -2.6) @ S(2.1, .24, 5.1), WHITE); put('box', M @ T(0, 2.62, .11) @ S(1.7, .32, .04), INK); K.pic(('bsg', sign_), lambda c: ctext(c, sign_, 400, 108, 100, rgb('FFB03A')), M @ T(0, 2.62, .135) @ S(1.66, .30, 1), 800, 145, 1.0)
+    put('box', M @ T(0, 1.98, .11) @ S(1.95, .84, .04), rgb('27405A')); put('box', M @ T(0, 1.98, .125) @ S(.05, .84, .03), c); [put('soft', M @ T(s * 1.30, 2.0, .16) @ S(.16, .42, .10), INK) for s in (1, -1)]
+    for s in (1, -1):
+        e = M @ T(s * .70, 1.18, .12); put('cyl20', e @ RX(math.pi / 2) @ S(.27, .10, .27), WHITE, .5); put('ball', e @ T(0, -.02, .06) @ S(.10, .10, .03), INK); (put('cyl20', e @ RX(math.pi / 2) @ S(.285, .20, .285), mix(c, INK, .14)), put('box', e @ T(0, -.02, .11) @ S(.40, .035, .01), INK)) if eye < .3 else eye < .95 and put('box', e @ T(0, .27 - .27 * (1 - eye), .075) @ S(.54, .54 * (1 - eye) + .02, .05), mix(c, INK, .14)); put('cyl20', M @ T(s * .95, .36, -.9) @ RZ(math.pi / 2) @ S(.40, .34, .40), INK)
+    h = .10 + .62 * yawn; put('soft', M @ T(0, .30, .10) @ S(2.34, .26, .14), rgb('6A7080')); put('soft', M @ T(0, .86, .115) @ S(.56 + .12 * yawn, h, .05), rgb('4A101C')); yawn > .3 and (put('soft', M @ T(0, .86 - h * .28, .14) @ S(.40, h * .30, .04), rgb('F0708A')), put('box', M @ T(0, .86 + h * .40, .145) @ S(.44, h * .14, .03), WHITE))
+    if side: [(put('box', M @ T(s * 1.155, 1.95, -1.0 - 1.0 * i) @ S(.02, .74, .82), rgb('8FD0F0'), .4)) for s in (1, -1) for i in range(4)]

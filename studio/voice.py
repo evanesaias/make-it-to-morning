@@ -50,8 +50,8 @@ def say(txt, who):
     [d.add_word(w, SAYS[w][1], True) for w in set(words) if w in SAYS and d.lookup_word(w) is None]; miss = [w for w in words if d.lookup_word(w) is None]; ok = False
     if not miss:
         d.set_align_text(' '.join(words)); d.start_utt(); d.process_raw(pcm.tobytes(), full_utt=True); d.end_utt()
-        segs = [(s.start_frame / 100, (s.end_frame + 1) / 100) for s in d.seg() if s.word[0] not in '<[(']
-        got = [re.sub(r'[^a-z\']', '', re.sub(r'\(\d+\)', '', s.word)) for s in d.seg() if s.word[0] not in '<[(']
+        segs = [(s.start_frame / 100, (s.end_frame + 1) / 100) for s in (d.seg() or ()) if s.word[0] not in '<[(']
+        got = [re.sub(r'[^a-z\']', '', re.sub(r'\(\d+\)', '', s.word)) for s in (d.seg() or ()) if s.word[0] not in '<[(']
         if 0 < len(words) - len(segs) <= 2 and segs and got == words[:len(got)]:  # last word swallowed by the tail: share what is left
             a0 = segs[-1][0]; rest = len(words) - len(segs) + 1; step = (len(a) / sr - a0) / rest
             segs = segs[:-1] + [(a0 + i * step, a0 + (i + 1) * step) for i in range(rest)]
