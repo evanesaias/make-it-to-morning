@@ -52,7 +52,7 @@ def b_door(c, t, u, d):
     q = A('n1d', 6) - .1
     if t < q:
         with light_('rain9', .72), Look(c, 640, 560, eas(u, d, 1.35, 1.45), box=(0, 0, W, H)):
-            porch9(c, t, 'rain9', chair=False, lit=1); o = ease((t - A('n1d', 4) + .1) / .3); (rr(c, 330, 330, 220, 480, 10), fs(c, 'FFD98A', 11), bust9(c, 440, 520, 66, 'birdie', t, look=(.7, 0), mood='calm', blink=bl(t))) if o > .3 else None
+            porch9(c, t, 'rain9', chair=False, lit=1); o = ease((t - A('n1d', 4) + .1) / .3); (rr(c, 330, 330, 220, 480, 10), fs(c, 'FFD98A', 11), birdie9(c, 440, 812, 352, t, look=(.7, 0), mood='calm', blink=bl(t))) if o > .3 else None
             kn = .5 + .5 * math.sin(t * 22) if t < A('n1d', 4) - .1 else 0; hero(c, 660, 812, 400, facing=-1, hands=((-.22 - .03 * kn, -.02), (.12, .16)), look=(-.8, 0), mood='calm'); screen(c, 440, 560, 420, 'FFC46A', .5 * max(.35, o))
         storm9(c, t, .5); vignette(c, .4); return
     v = t - q; ph = t * 7.5; bob = 9 * abs(math.sin(ph)); x = 520 + 190 * v
