@@ -202,7 +202,7 @@
 | No. | Goes out (Central) | Seed | Status |
 |---|---|---|---|
 | GL01 | Sun, Jan 3, 5:00 PM | The Lemonade Stand: a kid across the street sells lemonade for 50 cents. You sell it for 45. Eight minutes later there are lobbyists, a lemon shortage, and she has a tower. You carry her bag | pulled by Evan, private, do not schedule: https://youtu.be/rtF4Z3Aa-9M |
-| GL02 | Sun, Jan 10, 5:00 PM | House Rules: the home owners' club says your mailbox is one inch too tall. You run for president of the club to change one rule. You win. Now you must enforce the other 611, and the first letter goes to yourself | todo |
+| GL02 | Sun, Jan 3, 5:00 PM (moved up, the slot was empty) | House Rules: the home owners' club says your mailbox is one inch too tall. You run for president of the club to change one rule. You win. Now you must enforce the other 611, and the first letter goes to yourself | building 2026-12-29 22:45 UTC |
 | GL03 | Sun, Jan 17, 5:00 PM | The Heist: your dog-lawyer neighbor has your good spatula. You put together a crew. Everybody in the crew has a specialty, and none of them is this | todo |
 | GL04 | Sun, Jan 24, 5:00 PM | The Roommate: the ghost, the spider and a man named Dennis all answer the same ad for one room. You are the one who has to move out | todo |
 | GL05 | Sun, Jan 31, 5:00 PM | Employee of the Month: you walk into a store to use the bathroom. Somebody hands you an apron. You are too polite to say no. You are the regional manager by summer | todo |
