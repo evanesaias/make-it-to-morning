@@ -1,6 +1,7 @@
 # Bad Idea Greg: plan, Dec 27, 2026 to Jul 4, 2027
 
 ## Evan's decisions (newest first)
+- Dec 29, 2026, about his ten new scripts: he was offered a rework (his setup, his swearing, one stupid decision that gets worse, a turn at the end; the joke is how stubborn he is, never his weight) and told that the dick jokes break "nothing sexual" and could get a video age-restricted. His answer: "then bleep it out". So all ten are made that way, before the other seeds: GG126, GG127, GG128, then GG14 to GG20. The word "dick" may stay in these, always with a beep over the voice and as D*CK or [BEEP] in the caption, never in titles, descriptions, tags or thumbnails. Nobody is seen naked (a black bar, a towel). This is an exception for these scripts only.
 - Dec 28, 2026, 11:40 PM Central: "here some scripts for new videos scratch the others". Read as: GG126, GG127, GG128 are out. The ten new ones are at the end of `evan-scripts.md` and wait for his answer (rework them so that they have a turn? what about the five that are sexual?). Videos that are already made or scheduled, and the seeds, stay as they are until he says otherwise.
 - Dec 28, 2026, evening, after a look at why the Shorts stop at about 1,000 views, "lets implement those": every new Short opens on its craziest picture, is never over 45 seconds, and is something people send to a friend. The rules are in GUIDE.md, "Three rules for every Short". He then said yes to a shorter second version of GG09 and GG11, made the same evening. Everything else that is scheduled stays as it is.
 - Dec 28, 2026: he sent a Short he wants as the model for how a video is told: one friend tells it with a straight face, his voice jumps between fast and high and slow and deep on the punch lines, one stupid decision followed to the end. He wrote GG121 himself (`studio/script_gg121.py`), and ten more scripts are in `evan-scripts.md`. Of the first ten scripts the four with a drug dealer are out for good and the other six wait: do not build them before he says so. His next eight (Dec 28) go out before everything else: seven are GG122 to GG128, the eighth was sexual and is not made.
@@ -52,13 +53,13 @@
 | GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | scheduled for Jan 4, 2027, 7:00 PM Central, https://youtu.be/TM9k9aNWsDQ (first version, holds the time until the second one is up, see "Open uploads") |
 | GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | scheduled for Jan 3, 2027, 2:00 AM Central, https://youtu.be/SUYu-7Sbzrg |
 | GG13 | Tue, Jan 5, 7:00 PM | The Yawn: he yawns on a bus, and the breaking news cannot stay awake. It dares you not to yawn | made, waits for YouTube's limit, see "Open uploads" |
-| GG14 | Wed, Jan 6, 2:00 AM | The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film | todo |
-| GG15 | Wed, Jan 6, 7:00 PM | The Ghost: the house is cheap because it is haunted. The ghost is fine. He just has opinions about your couch | todo |
-| GG16 | Thu, Jan 7, 2:00 AM | The Vacuum: you give the robot vacuum a name, so it feels it belongs. It measures every room, and on Tuesday there is an open house | todo |
-| GG17 | Thu, Jan 7, 7:00 PM | The Dentist: you tell the dentist you floss every day. She is so proud that she tells other dentists. There is a statue. There is a parade. There is one question from the press | todo |
-| GG18 | Fri, Jan 8, 2:00 AM | The Voice in the Car: you miss one left turn, and the navigation takes it personally | todo |
-| GG19 | Fri, Jan 8, 7:00 PM | The Goose: a goose stands in your parking spot. He has a permit. You check yours (GG04 has a swan as security: keep the goose very different) | todo |
-| GG20 | Sat, Jan 9, 2:00 AM | The Wi-Fi: the neighbor names his Wi-Fi after you. You answer. The whole argument is told in the list of networks, and it ends in a peace treaty nobody can connect to | todo |
+| GG14 | Wed, Jan 6, 2:00 AM | The Bar. Evan's script 4, reworked: see "Evan's decisions" | todo |
+| GG15 | Wed, Jan 6, 7:00 PM | The Doctor. Evan's script 5, reworked: see "Evan's decisions" | todo |
+| GG16 | Thu, Jan 7, 2:00 AM | The Ride: the driver keeps looking in the mirror. Evan's script 6 (no brand name), reworked: see "Evan's decisions" | todo |
+| GG17 | Thu, Jan 7, 7:00 PM | Family Dinner. Evan's script 7, reworked: see "Evan's decisions" | todo |
+| GG18 | Fri, Jan 8, 2:00 AM | Performance Review. Evan's script 8, reworked: see "Evan's decisions" | todo |
+| GG19 | Fri, Jan 8, 7:00 PM | The Movies. Evan's script 9, reworked: see "Evan's decisions" | todo |
+| GG20 | Sat, Jan 9, 2:00 AM | The Date. Evan's script 10, reworked: see "Evan's decisions" | todo |
 | GG21 | Sat, Jan 9, 7:00 PM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
 | GG22 | Sun, Jan 10, 2:00 AM | The Snowman: you build a snowman, and the home owners' club sends him a letter. He gets a lawyer. By March he is not well | todo |
 | GG23 | Sun, Jan 3, 7:00 PM | The Haircut: he says he loves a terrible haircut, and by Friday the whole town has it | scheduled for Jan 3, 2027, 7:00 PM Central, https://youtu.be/wI6mE9sz57w |
@@ -114,6 +115,8 @@
 
 **Times, tidied on Dec 29, 03:10 UTC:** GG121 to GG128 and then GG118, GG119, GG120 have every slot through Sat, Jan 2, 7:00 PM, GG12 and GG23 have Jan 3, GG09 and GG11 Jan 4, GG10 and GG13 Jan 5. The open rows now carry the free slots from Jan 6, 2:00 AM to Jan 31, 7:00 PM in order; the last ones are spare and go in when a video is not good enough. GG08 ends in a speech like GG12, so it is last. If Evan has said nothing about GG126 to GG128, their three times (Dec 31, 2:00 AM and 7:00 PM, Jan 1, 2:00 AM) stay empty, and look at `vidiq_social_post_list` and the rows below before setting a time.
 
+**Seeds that lost their row to Evan's scripts (use them for the empty rows from GG54 on):** The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film // The Ghost: the house is cheap because it is haunted. The ghost is fine. He just has opinions about your couch // The Vacuum: you give the robot vacuum a name, so it feels it belongs. It measures every room, and on Tuesday there is an open house // The Dentist: you tell the dentist you floss every day. She is so proud that she tells other dentists. There is a statue. There is a parade. There is one question from the press // The Voice in the Car: you miss one left turn, and the navigation takes it personally // The Goose: a goose stands in your parking spot. He has a permit. You check yours (GG04 has a swan as security: keep the goose very different) // The Wi-Fi: the neighbor names his Wi-Fi after you. You answer. The whole argument is told in the list of networks, and it ends in a peace treaty nobody can connect to
+
 ## Chaos videos for the pulled times (do these first)
 | No. | Goes out (Central) | Seed | Status |
 |---|---|---|---|
@@ -126,9 +129,9 @@
 | GG123 | Tue, Dec 29, 7:00 PM | The Porta Potty: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 29, 2026, 7:00 PM Central, https://youtu.be/AfxYRMK3h_c |
 | GG124 | Wed, Dec 30, 2:00 AM | The Diaper: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 30, 2026, 2:00 AM Central, https://youtu.be/B8pWzmLlyv4 |
 | GG125 | Wed, Dec 30, 7:00 PM | Code Brown (hospital): he freezes and is taken for a statue. Evan's own script | scheduled for Dec 30, 2026, 7:00 PM Central, https://youtu.be/mmXPKsoWtEM |
-| GG126 | Thu, Dec 31, 2:00 AM | The Alley: he freezes and is taken for a statue. Evan's own script | scratched by Evan on Dec 28, 11:40 PM Central: do not build. The time is free for one of his new scripts once he has answered |
-| GG127 | Thu, Dec 31, 7:00 PM | Parents' Night: he freezes and is taken for a statue. Evan's own script | scratched by Evan on Dec 28, 11:40 PM Central: do not build. The time is free for one of his new scripts once he has answered |
-| GG128 | Fri, Jan 1, 2:00 AM | Seat Belt Sign (plane): he freezes and is taken for a statue. Evan's own script | scratched by Evan on Dec 28, 11:40 PM Central: do not build. The time is free for one of his new scripts once he has answered |
+| GG126 | Thu, Dec 31, 2:00 AM | The Buffet: three hours at the buffet, the manager wants him out, everybody who comes to throw him out sits down and eats. Evan's script 1, reworked | building 2026-12-29 06:37 UTC |
+| GG127 | Thu, Dec 31, 7:00 PM | The Gym: the naked man in the locker room, "like he owns the place". Evan's script 2, reworked, the word is bleeped | building 2026-12-29 06:37 UTC |
+| GG128 | Fri, Jan 1, 2:00 AM | The Plane: he will not give up the armrest. Evan's script 3, reworked | todo |
 | GL28 | Sun, Jan 3, 5:00 PM | One Minute!: he lives alone and somebody is in his bathroom, so he looks for another toilet with Gary, his bladder, under his arm | scheduled for Jan 3, 2027, 5:00 PM Central, https://youtu.be/YNca1kukfB4 |
 
 ## Shorts, Tuesday and Friday from Feb 2

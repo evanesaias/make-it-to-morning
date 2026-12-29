@@ -25,7 +25,7 @@
 Seven were made: script_gg122.py to script_gg128.py hold his words. Changed: the truck has no brand name, in the park he holds the diaper and not the baby, at the school he is a dad at parents' night. The eighth (a man masturbating in a cinema) is sexual and is not made.
 
 # Ten more, Dec 28, 2026, 11:40 PM Central ("here some scripts for new videos scratch the others")
-**Not to be built before Evan has answered:** he was asked whether they may be reworked to have a turn at the end, and what to do with the five "small dick" ones (2, 4, 6, 8, 10), which go against "nothing sexual". His words, not edited.
+**Evan has answered ("then bleep it out"): build them, reworked with a turn at the end, the word "dick" bleeped. See plan.md.** His words, not edited.
 
 1. Fat Motherfucker at the Buffet. You're a fat motherfucker at the buffet and the manager walks up and says "Sir, you've been here for three hours." You look at him, still chewing, and go "What the fuck do you want?" He says you need to leave. You say "Kiss my ass." He calls security. You stand up, grab one more plate, and say "I'll leave when I'm done, you dipshit." Security shows up. You look at them and go "Are you fucking kidding me?" They escort you out. You yell "Same shit, different day" on the way to your car.
 
