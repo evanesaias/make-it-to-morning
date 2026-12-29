@@ -22,13 +22,13 @@ q = s('s_lease'); x(scribble(.4), q + .15, .12); x(paper_ if 0 else crinkle(.5),
 q = s('s_furn'); [(x(whoosh(.18), q + .25 + .36 * i, .10), x(boom(.4, 60 + 8 * i), q + .47 + .36 * i, (.42, .16, .22, .10, .05)[i]), x((dishes(.4, 8), clank(240, .4), crunch(.2), clunk(260, .3), clunk(200, .1))[i], q + .47 + .36 * i, .10)) for i in range(5)]; c.cash(w('furn', '$'), .14); x(meow(560, .4), L['furn'].t1 + .06, .14)
 q = s('s_lord'); x(behind_door(crowd(1.1, 7)), q, .16); x(groan_ice(.1) * 0, q, 0); x(knock(240, .18), L['lord'].t1 + .02, .16)
 q = s('s_sub'); x(doorslam(.5), q - .04, .26); x(crickets(.7, 3), q + .1, .06); x(tuba(116, .30), L['sub'].t1 + .10, .34, .3); x(tuba(87.3, .45), L['sub'].t1 + .42, .34, .3)
-q = s('s_evict'); x(doorslam(.7), q, .40); x(whoosh(.5), q + .05, .28); x(slide_whistle(500, 1300, .4), q + .1, .06); x(scream(.42, 560, 860), L['evict'].t1 + .02, .24); q = s('s_owe'); x(boom(.6, 48), q, .40); x(crunch(.25), q + .02, .16); x(slapf if 0 else clap(), q + .60, .22); c.steps(q + .8, q + 2.3, .33, .10, 230); c.cash(w('owe', '$'), .09); x(sniff(2), L['owe'].t1 + .10, .14)
-q = s('s_condo'); [x(ding(1800 + 130 * ((i * 7) % 6)), q + .10 + .055 * i, .035, (-.4, .4)[i % 2]) for i in range(38)]; x(keyring(1.8, 3, 22), q + .1, .16); c.cash(w('condo', '$'))
+q = s('s_evict'); x(doorslam(.5), q - .30, .36); x(whoosh(.4), q + .45, .16); x(slide_whistle(500, 1300, .4), q + .3, .05); x(scream(.42, 560, 860), L['evict'].t1 + .12, .22); q = s('s_owe'); x(boom(.5, 48), q - .10, .34); x(slapf if 0 else clap(), q + .60, .22); c.steps(q + .8, q + 2.3, .33, .10, 230); c.cash(w('owe', '$'), .09); x(sniff(2), L['owe'].t1 + .10, .14)
+q = s('s_condo'); [x(ding(1800 + 130 * ((i * 7) % 6)), q + .45 + .050 * i, .035, (-.4, .4)[i % 2]) for i in range(38)]; x(keyring(1.5, 3, 22), q + .45, .14); c.cash(w('condo', '$'))
 q = s('s_cant'); c.bed(filt(white(e('s_cant') - q), 500), q, .05); x(slurp(.45), L['cant'].t1 + .02, .16); x(siren(1.2, 560, 900), q + .1, .015)
 q = s('s_moves'); [x(ding(1500), q + .28 + 1.26 * i, .05) for i in range(2)]; x(chomp(), L['moves'].t1 - .02, .10); q = s('s_six'); c.cash(w('six', '$'), .09); [x(clunk(600 + 60 * i, .1), q + 1.05 + .07 * i, .10) for i in range(5)]; x(shimmer((784, 988, 1175, 1568)), L['six'].t1 + .04, .06)
-q = s('s_list'); [(x(clunk(160, .3), t, .34), x(boom(.3, 70), t, .22)) for t in np.arange(q + .16, s('s_buy') - .1, math.pi / 9)]
-q = s('s_buy'); [x(orch_hit(174.6 * r, .5), q + .02, .07) for r in (1, 1.25, 1.5)]; c.cash(w('buy', '$'), .15); x(partyhorn(.5, 440), L['buy'].t1 + .04, .10)
+q = s('s_list'); [(x(clunk(160, .3), t, .34), x(boom(.3, 70), t, .22)) for t in np.arange(q + .50, s('s_buy') - .1, math.pi / 9)]
+q = s('s_buy'); [x(orch_hit(174.6 * r, .5), q - .10, .06) for r in (1, 1.25, 1.5)]; c.cash(w('buy', '$'), .15); x(partyhorn(.5, 440), L['buy'].t1 + .04, .10)
 q = s('s_rent'); c.bed(crowd(e('s_cover') - q, 9), q, .09); c.steps(q + .05, s('s_cover'), .13, .14, 200); x(squeaky(.1, 1500), q + .7, .06); x(liftding(1), q + .02, .10); q = s('s_cover'); [x(thump(110), q + .16 * i, .20) for i in range(1, 6)]; x(boing(200, .5), q + .70, .14)
 q = s('s_guests'); x(liftding(2), q - .02, .20); x(tape_stop(filt(tone(349, .4, (1, .5, .4)), 2000), .35), q - .02, .12); x(string(740, .9, .8), q + .36, .10); x(gulps(1), q + .72, .30); x(dishes(.1, 1) * 0, q, 0)
 q = s('s_last'); water(q, c.TOT, .055); brushing(q + .1, q + .75); [x(thump(58), q + .80 + .366 * i, .26) for i in range(7)]; x(ding(988), q + 1.97, .16); x(power_down(.6, 180), q + 2.10, .12); x(crowd(1.6, 8), q + 1.3, .05)
-c.done(most=14)
+c.done(most=17, list=16, evict=16, owe=15, condo=14)
