@@ -61,7 +61,7 @@
 | GG13 | Tue, Jan 5, 7:00 PM | The Yawn: he yawns on a bus, and the breaking news cannot stay awake. It dares you not to yawn | pulled by Evan on Dec 29 before it was on YouTube, do not upload or schedule |
 | GG14 | Wed, Jan 6, 2:00 AM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | made again without the bleep, waits for Evan's yes, see "Open uploads" |
 | GG15 | Wed, Jan 6, 7:00 PM | The Doctor. Evan's script 5, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
-| GG16 | Wed, Jan 6, 7:00 PM | The Vacay: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
+| GG16 | Wed, Jan 6, 7:00 PM | The Vacay: Evan's own script, word for word, last list in `evan-scripts.md` | building Dec 29, 10:45 UTC |
 | GG17 | Thu, Jan 7, 7:00 PM | Family Dinner. Evan's script 7, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG18 | Thu, Jan 7, 2:00 AM | The Apartment: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG19 | Fri, Jan 8, 7:00 PM | The Movies. Evan's script 9, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
@@ -138,7 +138,7 @@
 | GG125 | Mon, Jan 4, 2:00 AM | Code Brown (hospital): he freezes and is taken for a statue. Evan's own script | scheduled for Jan 4, 2027, 2:00 AM Central, https://youtu.be/mmXPKsoWtEM |
 | GG129 | Mon, Jan 4, 7:00 PM | The Shoes: Evan's own script, word for word, last list in `evan-scripts.md` | made, waits for YouTube's limit, see "Open uploads" |
 | GG130 | Tue, Jan 5, 2:00 AM | The Beard: Evan's own script, word for word, last list in `evan-scripts.md` | made, waits for YouTube's limit, see "Open uploads" |
-| GG131 | Tue, Jan 5, 7:00 PM | The Dog: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
+| GG131 | Tue, Jan 5, 7:00 PM | The Dog: Evan's own script, word for word, last list in `evan-scripts.md` | building Dec 29, 10:45 UTC |
 | GG140 | Tue, Dec 29, 7:00 PM | The Water Bottle: the whole plane thinks the worst, the cap is stuck. Evan's own script, uncensored | made, handed in with its time, waits for YouTube's limit, see "Open uploads" |
 | GG132 | Wed, Dec 30, 2:00 AM | The Milk: he is just grabbing milk, with two suitcases. Evan's own script, uncensored | made, handed in with its time, waits for YouTube's limit, see "Open uploads" |
 | GG136 | Wed, Dec 30, 7:00 PM | The Call Center: the customer trolls him. Evan's own script, uncensored | made, handed in with its time, waits for YouTube's limit, see "Open uploads" |
