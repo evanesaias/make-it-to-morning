@@ -57,7 +57,7 @@
 | GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/TM9k9aNWsDQ |
 | GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/SUYu-7Sbzrg |
 | GG13 | Tue, Jan 5, 7:00 PM | The Yawn: he yawns on a bus, and the breaking news cannot stay awake. It dares you not to yawn | pulled by Evan on Dec 29 before it was on YouTube, do not upload or schedule |
-| GG14 | Fri, Jan 1, 7:00 PM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | building 2026-12-29 07:21 UTC |
+| GG14 | Fri, Jan 1, 7:00 PM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | made, waits for YouTube's limit, see "Open uploads" |
 | GG15 | Wed, Jan 6, 7:00 PM | The Doctor. Evan's script 5, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG16 | Sat, Jan 2, 2:00 AM | The Vacay: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG17 | Thu, Jan 7, 7:00 PM | Family Dinner. Evan's script 7, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
@@ -220,4 +220,5 @@
 
 ## Open uploads
 - **GG129 (postId ffba840c-fd18-4b7a-b66a-34454c68c160, uploadId a0762e61-cb1c-47ac-9a0f-83e5ff198664) and GG130 (postId fc4c5923-f7ac-41d7-81ca-8bf1faa2bf84, uploadId 64f33690-cec7-4604-8bd7-3185de3b439b).** Handed in on Dec 29, 07:20 UTC. Do not upload them again. **When they have a video ID: `vidiq_update_video` private with `publishAt` 2026-12-31T08:00:00Z for GG129 and 2027-01-01T01:00:00Z for GG130**, then the links into the rows here, log.md and posts/. Instagram is scheduled for the same times.
+- **GG14, The Watch (postId b3b39c2a-06a7-41ea-874c-95bbdb0ac567, uploadId 72b0cdf4-236c-427c-8e9c-b7278ca6b8d2).** Handed in on Dec 29, 07:32 UTC, waits like the two above. When it has a video ID: private with `publishAt` 2027-01-02T01:00:00Z. Instagram is scheduled for the same time.
 - The waiting uploads of GG10, GG11 (second version) and GG13 were cancelled on Dec 29 because Evan pulled them; their posts are drafts now, leave them.
