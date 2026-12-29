@@ -15,6 +15,7 @@ assert all(b - a > .2 for a, b in zip(STARTS, STARTS[1:])), [(f.__name__, round(
 def hud10(c, t, a=1.0):
     """The date and the time on the left, the last row of February on the right."""
     hm, ap = fmt(minute10(t)); lab = date10(t); w1, w2, w3 = tw(lab, 40), tw(hm, 40), tw(ap, 24); wd = 32 + w1 + 24 + 26 + w2 + 7 + w3 + 30; rr(c, 44, 34, wd, 68, 34); c.set_source_rgba(*INK, .80); c.fill(); x = 44 + 32; text(c, lab, x, 82, 40, SUN, align='l'); x += w1 + 24; c.rectangle(x, 50, 4, 36); fillc(c, (1, 1, 1), .28); x += 26; text(c, hm, x, 82, 40, PAPER, align='l'); text(c, ap, x + w2 + 7, 82, 24, SUN, align='l')
+    if lab == 'MAR 1' and t < A('m1', 12): return
     day = {'FEB 28': 28, 'FEB 29': 29, 'FEB 30': 30, 'FEB 31': 31, 'FEB 32': 32, 'FEB 33': 33}.get(lab, 0); q = 58; wd = 7 * q + 22; x0 = W - 44 - wd; rr(c, x0, 34, wd, 68, 18); c.set_source_rgba(*INK, .80); c.fill()
     if not day: text(c, 'ON TIME', x0 + wd / 2, 83, 42, SUN); return
     for i in range(7):
