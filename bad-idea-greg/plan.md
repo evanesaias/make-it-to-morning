@@ -63,10 +63,10 @@
 | GG15 | Wed, Jan 6, 7:00 PM | The Doctor. Evan's script 5, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG16 | Wed, Jan 6, 7:00 PM | The Vacay: Evan's own script, word for word, last list in `evan-scripts.md` | made, handed in with its time, waits for YouTube's limit, see "Open uploads" |
 | GG17 | Thu, Jan 7, 7:00 PM | Family Dinner. Evan's script 7, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
-| GG18 | Thu, Jan 7, 2:00 AM | The Apartment: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
+| GG18 | Thu, Jan 7, 2:00 AM | The Apartment: Evan's own script, word for word, last list in `evan-scripts.md` | building Dec 29, 18:45 UTC |
 | GG19 | Fri, Jan 8, 7:00 PM | The Movies. Evan's script 9, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG20 | Sat, Jan 9, 2:00 AM | The Date. Evan's script 10, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
-| GG21 | Sat, Jan 9, 7:00 PM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
+| GG21 | Thu, Jan 7, 7:00 PM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | building Dec 29, 18:45 UTC |
 | GG22 | Sun, Jan 10, 2:00 AM | The Snowman: you build a snowman, and the home owners' club sends him a letter. He gets a lawyer. By March he is not well | todo |
 | GG23 | Sun, Jan 3, 7:00 PM | The Haircut: he says he loves a terrible haircut, and by Friday the whole town has it | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/wI6mE9sz57w |
 | GG24 | Sun, Jan 10, 7:00 PM | The Squeak: one stair squeaks. You fix it, and now all the others do, because it had been holding the note. Told as a concert | todo |
