@@ -228,7 +228,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 86 | Feb 23, 5:00 PM | Farmhouse, dust devils and a missing barn roof | todo |
 | 87 | Feb 26, 5:00 PM | Subway car stopped under the river | todo |
-| L10 | Feb 28, 3:00 PM | The night train that never arrives | todo |
+| L10 | Feb 28, 3:00 PM | The night train that never arrives | building 2026-12-29T13:26Z |
 
 ## Week 11: Mar 1 to Mar 7
 
