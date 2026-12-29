@@ -57,11 +57,11 @@
 | GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/TM9k9aNWsDQ |
 | GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/SUYu-7Sbzrg |
 | GG13 | Tue, Jan 5, 7:00 PM | The Yawn: he yawns on a bus, and the breaking news cannot stay awake. It dares you not to yawn | pulled by Evan on Dec 29 before it was on YouTube, do not upload or schedule |
-| GG14 | Wed, Jan 6, 2:00 AM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
+| GG14 | Fri, Jan 1, 7:00 PM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG15 | Wed, Jan 6, 7:00 PM | The Doctor. Evan's script 5, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
-| GG16 | Thu, Jan 7, 2:00 AM | The Vacay: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
+| GG16 | Sat, Jan 2, 2:00 AM | The Vacay: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG17 | Thu, Jan 7, 7:00 PM | Family Dinner. Evan's script 7, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
-| GG18 | Fri, Jan 8, 2:00 AM | The Apartment: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
+| GG18 | Sat, Jan 2, 7:00 PM | The Apartment: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG19 | Fri, Jan 8, 7:00 PM | The Movies. Evan's script 9, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG20 | Sat, Jan 9, 2:00 AM | The Date. Evan's script 10, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG21 | Sat, Jan 9, 7:00 PM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
@@ -117,6 +117,7 @@
 | GG71 | spare, no slot | (write a new seed from what did best) | todo |
 | GG72 | spare, no slot | (write a new seed from what did best) | todo |
 
+**Dec 29, 07:20 UTC, newer than the next lines:** GG131 has Jan 1, 2:00 AM, GG14 Jan 1, 7:00 PM, GG16 Jan 2, 2:00 AM, GG18 Jan 2, 7:00 PM. Every slot from Jan 3, 2:00 AM to Jan 5, 7:00 PM is free again, and so is the long video of Jan 3: fill them before the later rows, Evan's own scripts first.
 **Times, tidied on Dec 29, 03:10 UTC:** GG121 to GG128 and then GG118, GG119, GG120 have every slot through Sat, Jan 2, 7:00 PM, GG12 and GG23 have Jan 3, GG09 and GG11 Jan 4, GG10 and GG13 Jan 5. The open rows now carry the free slots from Jan 6, 2:00 AM to Jan 31, 7:00 PM in order; the last ones are spare and go in when a video is not good enough. GG08 ends in a speech like GG12, so it is last. If Evan has said nothing about GG126 to GG128, their three times (Dec 31, 2:00 AM and 7:00 PM, Jan 1, 2:00 AM) stay empty, and look at `vidiq_social_post_list` and the rows below before setting a time.
 
 **Seeds that lost their row to Evan's scripts (use them for the empty rows from GG54 on):** The Flamingo: a plastic flamingo stands in your yard. You put it back. In the morning there are two. Told as a nature film // The Ghost: the house is cheap because it is haunted. The ghost is fine. He just has opinions about your couch // The Vacuum: you give the robot vacuum a name, so it feels it belongs. It measures every room, and on Tuesday there is an open house // The Dentist: you tell the dentist you floss every day. She is so proud that she tells other dentists. There is a statue. There is a parade. There is one question from the press // The Voice in the Car: you miss one left turn, and the navigation takes it personally // The Goose: a goose stands in your parking spot. He has a permit. You check yours (GG04 has a swan as security: keep the goose very different) // The Wi-Fi: the neighbor names his Wi-Fi after you. You answer. The whole argument is told in the list of networks, and it ends in a peace treaty nobody can connect to
@@ -133,8 +134,8 @@
 | GG123 | Tue, Dec 29, 7:00 PM | The Porta Potty: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 29, 2026, 7:00 PM Central, https://youtu.be/AfxYRMK3h_c |
 | GG124 | Wed, Dec 30, 2:00 AM | The Diaper: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 30, 2026, 2:00 AM Central, https://youtu.be/B8pWzmLlyv4 |
 | GG125 | Wed, Dec 30, 7:00 PM | Code Brown (hospital): he freezes and is taken for a statue. Evan's own script | scheduled for Dec 30, 2026, 7:00 PM Central, https://youtu.be/mmXPKsoWtEM |
-| GG129 | Thu, Dec 31, 2:00 AM | The Shoes: Evan's own script, word for word, last list in `evan-scripts.md` | building, half done: voices, scenes and sound files are in studio (ggNNN, script_, audio_, gg_money.py); left: mix, draw (fin3d.sh), check, hand in. Evan stopped it on Dec 29 and was asked whether to go on |
-| GG130 | Thu, Dec 31, 7:00 PM | The Beard: Evan's own script, word for word, last list in `evan-scripts.md` | building, half done: voices, scenes and sound files are in studio (ggNNN, script_, audio_, gg_money.py); left: mix, draw (fin3d.sh), check, hand in. Evan stopped it on Dec 29 and was asked whether to go on |
+| GG129 | Thu, Dec 31, 2:00 AM | The Shoes: Evan's own script, word for word, last list in `evan-scripts.md` | made, waits for YouTube's limit, see "Open uploads" |
+| GG130 | Thu, Dec 31, 7:00 PM | The Beard: Evan's own script, word for word, last list in `evan-scripts.md` | made, waits for YouTube's limit, see "Open uploads" |
 | GG131 | Fri, Jan 1, 2:00 AM | The Dog: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GL28 | Sun, Jan 3, 5:00 PM | One Minute!: he lives alone and somebody is in his bathroom, so he looks for another toilet with Gary, his bladder, under his arm | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/YNca1kukfB4 |
 
@@ -218,4 +219,5 @@
 | GL27 | Sun, Jul 4, 5:00 PM | The Last Bad Idea: Greg decides to have no ideas for one whole day. Everything in the town that has ever gone wrong turns out to need him. The dog, the cat, the ghost, all the Dennises and the goose come to the door and ask. He has a good idea. It is terrible | todo |
 
 ## Open uploads
-- Nothing. The waiting uploads of GG10, GG11 (second version) and GG13 were cancelled on Dec 29 because Evan pulled them; their posts are drafts now, leave them.
+- **GG129 (postId ffba840c-fd18-4b7a-b66a-34454c68c160, uploadId a0762e61-cb1c-47ac-9a0f-83e5ff198664) and GG130 (postId fc4c5923-f7ac-41d7-81ca-8bf1faa2bf84, uploadId 64f33690-cec7-4604-8bd7-3185de3b439b).** Handed in on Dec 29, 07:20 UTC. Do not upload them again. **When they have a video ID: `vidiq_update_video` private with `publishAt` 2026-12-31T08:00:00Z for GG129 and 2027-01-01T01:00:00Z for GG130**, then the links into the rows here, log.md and posts/. Instagram is scheduled for the same times.
+- The waiting uploads of GG10, GG11 (second version) and GG13 were cancelled on Dec 29 because Evan pulled them; their posts are drafts now, leave them.
