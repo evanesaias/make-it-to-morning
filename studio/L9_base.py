@@ -86,8 +86,8 @@ def flash9(t, times):
     v = 0.0
     for a in times: u = t - a; v = max(v, (math.exp(-u / .05) if 0 <= u else 0), (.75 * math.exp(-(u - .13) / .12) if u >= .13 else 0))
     return v
-FLASHES = [.95, S0('h3') + .35, S0('title') + .05, S0('n1f') + .02, S0('n1h') + 1.62]
-RECUT = {}
+FLASHES = [.10, S0('h3') + .35, S0('title') + .05, S0('n1f') + .02, S0('n1h') + 1.62]
+RECUT = {'n2a': {8: 10}, 'n3e': {12: 10}, 'b5': {19: 17}, 'n4n': {15: 14}, 'n4o': {5: 3, 14: 13}, 'n4u': {10: 8}, 'n4v': {10: 8}, 'p0': {10: 9}, 'p5': {15: 12}, 'k7': {5: 4}, 'k2c': {5: 4}, 'k3': {5: 4}, 'k5c': {5: 4}, 'a2': {21: 20}, 'a7': {13: None}, 'n4l': {10: None}}
 CH = recut(CH, RECUT) if RECUT else CH
 if __name__ == '__main__' and len(sys.argv) < 2:
     for k, *_ in PLAN: o = L[k]; print(f"{k:6s} {o.t0:7.2f} {o.t1:7.2f}  " + ' '.join(f'{i}:{w[0]}' for i, w in enumerate(o.words)))

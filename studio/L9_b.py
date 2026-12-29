@@ -156,7 +156,7 @@ def c_todd(c, t, u, d):
     storm9(c, t, .34); vignette(c, .4)
 def c_tank(c, t, u, d):
     with light_('wet9', .66): cam = mixcam(((-330, -350, 120), (-150, -120, 14), 42), ((-300, -300, 92), (-160, -130, 14), 42), ease(u / d)); x = lerp(-60, -154, ease(u / d)); town9(c, cam, 21, 'wet9', t, extras=[(None, x, -196, 21, lambda c, sx, sy, k: (oval(c, sx, sy + 1.2 * k, 9 * k, 1.6 * k), fillc(c, (0, 0, 0), .3), tank9(c, sx, sy - 2.4 * k, 14 * k, t, .03 * math.sin(t * 2), lambda c: todd9(c, 0, .26, .80, t, hands=((-.20, .05), (.13, -.03)))), paddle9(c, sx - 5 * k, sy - 4 * k, 10 * k, .3 + .3 * math.sin(t * 3.4))))])
-    sx, sy, k = cam.pt(x, -196, 21); q = A('n2c', len(L['n2c'].words) - 2) - .05; label9(c, 'CATTLE TANK', sx + 250, sy - 190, 60, popt(t, q, .22), SUN); line(c, [(sx + 130, sy - 150), (sx + 40, sy - 70)], 8, PAPER, clamp((t - q) / .2)) if t > q else None
+    sx, sy, k = cam.pt(x, -196, 21); q = A('n2c', len(L['n2c'].words) - 2) - .05; label9(c, 'CATTLE TANK', sx - 270, sy - 200, 64, popt(t, q, .22), SUN); line(c, [(sx - 150, sy - 160), (sx - 50, sy - 74)], 8, PAPER, clamp((t - q) / .2)) if t > q else None
     storm9(c, t, .34); vignette(c, .4)
 STEP2 = S1('t1') + .30
 def c_ladies(c, t, u, d):

@@ -63,7 +63,7 @@ def f_rim(c, t, u, d):
         c.new_path(); c.move_to(-40, 1100); c.line_to(-40, 700); c.curve_to(60, 640, 110, 520, 190, yl + 2); c.curve_to(230, yl + 6, 250, 620, 330, fl); c.line_to(1760, fl); c.curve_to(1810, 800, 1830, 460, 1900, 330); c.line_to(1980, 300); c.line_to(1980, 1100); c.close_path(); fs(c, '6E5A4E', 12); c.save(); c.new_path(); c.move_to(-40, 700); c.curve_to(60, 640, 110, 520, 190, yl + 2); c.set_source_rgb(*Q('7A9A5A')); c.set_line_width(20); c.stroke(); c.restore()
         for i in range(10): v = (t * .9 + i / 10) % 1; xx = lerp(300, -30, v); yy = yl - 2 if xx > 190 else yl + (190 - xx) ** 1.25 * .52; disc(c, xx, yy - 6, 8 + 5 * (i % 3)); fillc(c, 'FFE4CC', .8)
         curve(c, f'M330 {yl - 4} C260 {yl - 6} 210 {yl - 6} 190 {yl - 4} C130 {yl + 40} 70 {yl + 130} -30 {yl + 190}', 22, 'FFC8A8', .85, k=1); line(c, [(300, yl), (1800, yl)], 6, rgb('FFE4CC'), .9)
-        k = popt(t, q1 + .2, .22); label9(c, 'THE LITTLE HOLE', 330, 330, 54, k, SUN); (line(c, [(250, 376), (206, yl - 30)], 15, INK), line(c, [(250, 376), (206, yl - 30)], 7, SUN)) if k > .4 else None
+        k = popt(t, q1 + .2, .22); label9(c, 'THE LITTLE HOLE', 420, 330, 54, k, SUN); (line(c, [(300, 376), (212, yl - 30)], 15, INK), line(c, [(300, 376), (212, yl - 30)], 7, SUN)) if k > .4 else None
         v = ease((t - q2) / .7)
         if v > .01: [line(c, [(200 + 44 * i, yl), (222 + 44 * i, yl)], 9, SUN) for i in range(int(36 * v))]; label9(c, 'THE PIER', 1640, 262, 60, popt(t, q2 + .3, .22), SUN)
     vignette(c, .32)

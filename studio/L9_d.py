@@ -117,7 +117,7 @@ def e_edge(c, t, u, d):
 # ---------------- the line ----------------
 def boat9(c, t, him=None, bird=None, mab=None, cam=(960, 560, 1.0), warm=.5, level=True, roar=0.0, hand=None):
     """The three of them side by side in the tank, from the front, with a lantern."""
-    with light_(T9, .80), Look(c, *cam, box=(-60, 0, W + 60, H)):
+    with light_(T9, .80), Look(c, *cam, box=(0, 0, W, H)):
         farview9(c, t, T9, eye=(-40, -100, 40), to=(120, 120, 28), level=lev9(t), church=False, hz=420); sea9(c, t, T9, 520, 6); convoy9(c, t, (260, 1700), 560, 330, 9); sea9(c, t + 2, T9, 640, 7)
         if roar > .01: screen(c, 40, 470, 420, 'DCE6FF', .35 * roar)
         bust9(c, 1560, 560, 92, 'mabel', t, vest=True, **{'look': (-.5, -.1), 'mood': 'calm', **(mab or {})}); bust(c, 640, 520, 150, t, **{'mood': 'calm', 'look': (.4, 0), **(him or {})}); bust9(c, 1130, 560, 138, 'birdie', t, vest=True, **{'mood': 'calm', 'look': (-.2, 0), **(bird or {})})
@@ -142,7 +142,7 @@ def e_mama(c, t, u, d):
         c.save(); street9(c, 0, first=1, n=3, x0=-300, clouds=False); c.restore(); flatcourt9(c, 130, 965, 165, ky=.24); m = PEOPLE9[21]
         S = 640; zed(c, 720, 930, S, m, t, 0.0, look=(.7, .5) if t < q + .4 else (.55, .9), mood='grim' if False else None, hands=((-.16, .24), (.31, -.03 + .05 * w)), talk=.5 * abs(math.sin(t * 8)) if t < A('b5', 12) + .3 else 0, seed=1); mabel9(c, 1180, 940, 360, t, kid=3, facing=-1, look=(-.8, -.6) if t < q + .3 else (-.5, .5), mood='calm')
         with At(c, 1180, 940 - 360 * .80, 1): sv(c, 'M44 -84 C70 -128 116 -104 92 -78 C126 -70 112 -26 78 -52 C58 -24 30 -48 50 -70 Z'); fs(c, '4FA8E0', 8)
-        if t > q: smalltoad9(c, lerp(1500, 965, ease(hp)), 960, 150, t, .9 * 4 * hp * (1 - hp) + .08 * abs(math.sin(t * 3)) * (hp >= 1))
+        if t > q: smalltoad9(c, lerp(1500, 965, ease(hp)), 884, 150, t, .9 * 4 * hp * (1 - hp) + .08 * abs(math.sin(t * 3)) * (hp >= 1))
         bubble9(c, 900, 200, 420, 120, 'ROAD.', 86, k=popt(t, A('b5', 9) - .1, .22, 1.8) * (1 - ease((t - A('b5', 14)) / .2)), tail=(-90, 80), rot=-.02)
     sepia9(c, .80); g = cairo.RadialGradient(960, 540, 420, 960, 540, 1150); g.add_color_stop_rgba(0, .94, .86, .70, 0); g.add_color_stop_rgba(1, .30, .20, .10, .85); c.set_source(g); c.paint(); fade_in(c, u, .22, (.94, .86, .70)); fade_out(c, u, d, .25, (.94, .86, .70))
 def e_finish(c, t, u, d):
@@ -225,7 +225,7 @@ def e_where(c, t, u, d):
     q = A('n4n', 5) - .1
     with light_(T9, .78): cam = mixcam(((-92, -86, 92), (170, 6, 30), 50), ((-74, -74, 82), (180, 6, 32), 50), ease(u / d)); town9(c, cam, lev9(t), T9, t, church=False, extras=[(0, 6 + 7 * (i % 5), -20 + 8 * (i // 5), TOPB, lambda c, x, y, k, i=i: folk9(c, x, y, 6.4 * k, i, t, T9)) for i in range(25)])
     a, b = cam.pt(30, 0, 46), cam.pt(470, 0, 43); screen(c, b[0], b[1], 330, 'FFE79A', .45 * popt(t, A('n4n', 4) - .1, .3)); label9(c, 'HERE', a[0] - 10, a[1] - 130, 62, popt(u, .2, .22), PAPER); label9(c, 'THERE', b[0], b[1] - 90, 62, popt(t, A('n4n', 4) - .1, .22), SUN)
-    if t > q: v = ease((t - q) / .6); P = [(lerp(a[0] + 40, b[0], i / 24), lerp(a[1] - 40, b[1], i / 24) - 190 * math.sin(math.pi * i / 24)) for i in range(int(25 * v))]; [(disc(c, x, y, 11), fill_stroke(c, SUN, 5, INK)) for x, y in P[1:]]; text(c, '?', (a[0] + b[0]) / 2 + 10, min(a[1], b[1]) - 170, 230 * popt(t, q + .4, .25, 2) + .01, EMBER, stroke=26)
+    if t > q: v = ease((t - q) / .6); P = [(lerp(a[0] + 40, b[0], i / 24), lerp(a[1] - 40, b[1], i / 24) - 190 * math.sin(math.pi * i / 24)) for i in range(int(25 * v))]; [(disc(c, x, y, 11), fill_stroke(c, SUN, 5, INK)) for x, y in P[1:]]; text(c, '?', (a[0] + b[0]) / 2 - 10, 400, 230 * popt(t, q + .4, .25, 2) + .01, EMBER, stroke=26)
     vignette(c, .45)
 def e_flow(c, t, u, d):
     """Everything on this water goes the same way."""
@@ -337,7 +337,7 @@ def roofrow9(c, t, camx, glow_=None, over=0.0, wl=RZ + 128, tod=T9, home=True):
         for j, (za, zb) in enumerate(isl9(col)):
             deck9(c, X - RW / 2, X + RW / 2, za, zb, tod); g = (glow_ or {}).get(col, 0); n = {0: '1', 1: '2', 2: ('4', '3')[j], 3: '5', 4: ('7', '6')[j], 5: '8'}[col]
             c.save(); c.translate(X - RW * .34, (za + zb) / 2 + 22); c.scale(1, .52); chsign(c, n, 0, 0, 130, mix(CHALK, SUN, g)); c.restore(); (screen(c, X - RW * .34, (za + zb) / 2, 190, 'FFC44A', .8 * g) if g > .02 else None)
-    if home and abs(6 * PIT - camx) < 2300: xs = 6 * PIT - 60; [(line(c, [(xs + 40 + 170 * i, RZ - 60), (xs + 40 + 170 * i, 1100)], 34, inkk()), line(c, [(xs + 40 + 170 * i, RZ - 60), (xs + 40 + 170 * i, 1100)], 19, Q('6E4A3A'))) for i in range(9)]; rr(c, xs, RZ - 110, 1700, 44, 6); fs(c, 'B98A5C', 9); [line(c, [(xs + 46 * i, RZ - 106), (xs + 46 * i, RZ - 70)], 4, inkk(), .4) for i in range(1, 34)]
+    if home and 6 * PIT - camx < 2300: xs = 6 * PIT - 60; [(line(c, [(xs + 40 + 170 * i, RZ - 60), (xs + 40 + 170 * i, 1100)], 34, inkk()), line(c, [(xs + 40 + 170 * i, RZ - 60), (xs + 40 + 170 * i, 1100)], 19, Q('6E4A3A'))) for i in range(25)]; rr(c, xs, RZ - 110, 4400, 44, 6); fs(c, 'B98A5C', 9); [line(c, [(xs + 46 * i, RZ - 106), (xs + 46 * i, RZ - 70)], 4, inkk(), .4) for i in range(1, 92)]
 def hopx9(b):
     """Where somebody is who lands on column n at beat n: (x, height 0..1, the column of the last landing)."""
     i = math.floor(b); f = clamp((b - i - .14) / .80); return lerp(i, i + 1, ease(f)) * PIT, 4 * f * (1 - f), i, f
@@ -361,8 +361,8 @@ def e_first(c, t, u, d):
     holes9(c, .84 - .10 * on, [(hx, hy, 900, .95, on)] if on > .02 else []); shine9(c, hx, hy, 760, on); vignette(c, .5)
 def e_cross(c, t, u, d):
     """Eight beats: he runs up, and hops over the whole town."""
-    b = (t - CROSS) / BEAT - 1.0; x, h, i, f = hopx9(max(-1.0, b)); x = x if b < 6.9 else 6 * PIT + 260 + 300 * (b - 6.9) * 0; two = (i if f < .5 else i + 1) in (2, 4); y = RZ + (24 if not two else 66) if i < 6 else RZ - 104; y = lerp(RZ + (66 if i in (2, 4) else 24), (RZ + (66 if i + 1 in (2, 4) else 24)) if i + 1 < 6 else RZ - 104, ease(f)) if i < 6 else RZ - 104; hh = h * 185; g = {k: math.exp(-max(0, b - k) / 1.6) if b >= k else 0 for k in range(6)}
-    runner9(c, t, x + 130, [(y, lambda c: hero(c, x, y - hh, 330, halo=True, feet=feet9(h, two and h < .4), hands=((-.24, -.06 - .16 * h), (.24, -.06 - .16 * h)), lean=.10 + .10 * h, mood='happy' if b > .5 else 'scared', look=(.8, .1)))], lit=[(x, y - hh - 250, 1.5)], glow_=g, z=lerp(1.02, .90, ease(u / d)), dark=.44, k_=.92); vignette(c, .45)
+    b = (t - CROSS) / BEAT - 1.0; x, h, i, f = hopx9(max(0.0, b)); x = x if b > 0 else -250 + 250 * ease(b + 1); st = b < 0; ph = b * 14; two = (i if f < .5 else i + 1) in (2, 4); y = RZ + (24 if not two else 66) if i < 6 else RZ - 104; y = lerp(RZ + (66 if i in (2, 4) else 24), (RZ + (66 if i + 1 in (2, 4) else 24)) if i + 1 < 6 else RZ - 104, ease(f)) if i < 6 else RZ - 104; hh = h * 185; g = {k: math.exp(-max(0, b - k) / 1.6) if b >= k else 0 for k in range(6)}
+    runner9(c, t, x + 130, [(y, lambda c: hero(c, x, y - hh, 330, halo=True, feet=feet9(h, two and h < .4) if not st else ((.15 * math.cos(ph), -.07 * max(0, math.sin(ph))), (-.15 * math.cos(ph), -.07 * max(0, -math.sin(ph)))), hands=((-.24, -.06 - .16 * h), (.24, -.06 - .16 * h)), lean=.10 + .10 * h, mood='happy' if b > 1.0 else 'scared', look=(.8, .1)))], lit=[(x, y - hh - 250, 1.5)], glow_=g, z=lerp(1.02, .90, ease(u / d)), dark=.44, k_=.92); vignette(c, .45)
 def chain9(c, t, b, n, draw, gap=1.0, first=0, light=True, mood=None):
     """People one behind the other, each one column behind. draw(c, j, x, y, h, two, f)."""
     figs = []
@@ -425,11 +425,11 @@ def e_solo(c, t, u, d):
     """Ten beats. She is ten."""
     b = (t - SOLO) / BEAT - 1.0
     if b < 1.96:      # her boots, from above
-        p = 4.2; x = hopx9(b); v = ease(x[3]); i = x[2]; cx = lerp(23 + 52 * i, 23 + 52 * (i + 1), v)
+        p = 4.2; x = hopx9(max(0.0, b)); v = ease(x[3]); i = x[2]; cx = lerp(23 + 52 * i, 23 + 52 * (i + 1), v) if b >= 0 else 17 + 6 * ease(b + 1); x = x if b >= 0 else (0, .5 * abs(math.sin(math.pi * 2 * b)), 0, 0)
         with light_(T9, .92):
             c.save(); c.translate(-(((cx + 40) * 9.2) % W), 0); asphalt9(c, tar=True); c.translate(W, 0); asphalt9(c, tar=True); c.restore()
             q = 9.2 * 52; sx = lambda f_: 960 + (f_ - cx - 14) * 9.2
-            for k in range(-1, 4): xl, xr = sx(52 * k), sx(52 * k + 46); g = clamp(1 - (b - k) / 2.5) if b >= k else 0; c.rectangle(xr, -20, 6 * 9.2, H + 40); fillc(c, OC[T9]['sea'][2]); [line(c, [(xr + 10, yy + 20 * math.sin(t * 2 + yy)), (xr + 46, yy + 20 * math.sin(t * 2 + yy))], 5, rgb(OC[T9]['crest']), .4) for yy in range(40, 1080, 120)]; [line(c, [(xx, -20), (xx, H + 20)], 20, Q('DCCFB8')) or line(c, [(xx + s_ * 11, -20), (xx + s_ * 11, H + 20)], 5, INK) for xx, s_ in ((xr, 1), (xl, -1))]; (dusty(c, lambda c: (cl(c, [(xl + 34, 260), (xr - 34, 260), (xr - 34, 830), (xl + 34, 830), (xl + 34, 260)], 13, mix(CHALK, SUN, g)), chsign(c, str(k + 1), (xl + xr) / 2 - 120, 660, 330, mix(CHALK, SUN, g))), 1, 4) if 0 <= k < 3 else None)
+            for k in range(0, 4): xl, xr = sx(52 * k), sx(52 * k + 46); g = clamp(1 - (b - k) / 2.5) if b >= k else 0; c.rectangle(xr, -20, 6 * 9.2, H + 40); fillc(c, OC[T9]['sea'][2]); [line(c, [(xr + 10, yy + 20 * math.sin(t * 2 + yy)), (xr + 46, yy + 20 * math.sin(t * 2 + yy))], 5, rgb(OC[T9]['crest']), .4) for yy in range(40, 1080, 120)]; [line(c, [(xx, -20), (xx, H + 20)], 20, Q('DCCFB8')) or line(c, [(xx + s_ * 11, -20), (xx + s_ * 11, H + 20)], 5, INK) for xx, s_ in ((xr, 1), (xl, -1))]; (dusty(c, lambda c: (cl(c, [(xl + 34, 260), (xr - 34, 260), (xr - 34, 830), (xl + 34, 830), (xl + 34, 260)], 13, mix(CHALK, SUN, g)), chsign(c, str(k + 1), (xl + xr) / 2 - 120, 660, 330, mix(CHALK, SUN, g))), 1, 4) if 0 <= k < 3 else None)
             two = False; shoes9(c, sx(cx) + 40, 560, 230, 1, 'D9434A', x[1]); (shoes9(c, sx(cx) - 130, 400, 190, -1, 'D9434A', .9 + .3 * x[1]))
         holes9(c, .45, [(1000, 540, 900, .9)]); vignette(c, .45); return
     x, h, i, f = hopx9(min(6.0, b)); n = (i if f < .5 else i + 1); two = n in (2, 4); ya = RZ + (66 if i in (2, 4) else 24) if i < 6 else RZ - 104; yb = RZ + (66 if (i + 1) in (2, 4) else 24) if i + 1 < 6 else RZ + 24; stop = b >= 5
@@ -518,12 +518,14 @@ def e_back(c, t, u, d):
     vignette(c, .4)
 def e_run(c, t, u, d):
     """One, one, two, one, two, one, through the water."""
-    b = beat9(t) - 9.0; x, h, i, f = hopx9(max(-1.0, min(5.0, b))); n = i if f < .5 else i + 1; two = n in (2, 4)
-    if b >= 5: x = 5 * PIT + 170 * ease((b - 5) / 2.0); h = 0; ya = yb = RZ + 24; f = 0; two = False
+    b = beat9(t) - 9.0; x, h, i, f = hopx9(max(0.0, min(5.0, b))); n = i if f < .5 else i + 1; two = n in (2, 4)
+    if b >= 5: x = 5 * PIT + 285 * ease((b - 5) / 1.95); h = 0; ya = yb = RZ + 24; f = 0; two = False
     else: ya = RZ + (66 if i in (2, 4) else 24); yb = RZ + (66 if (i + 1) in (2, 4) else 24)
-    y = lerp(ya, yb, ease(f)); hh = 180 * h; ph = b * 11; run_ = b >= 5
+    y = lerp(ya, yb, ease(f)); hh = 180 * h; ph = b * 11; run_ = b >= 5 or b < 0; x = x if b >= 0 else -260 + 260 * ease(b + 1)
     def sp(c):
-        k0 = max(0, i if b < 5 else 5); v = (b - k0) * BEAT if b < 5 else 9; R = random.Random(k0); yl = RZ + (66 if k0 in (2, 4) else 24)
+        k0 = max(0, i if b < 5 else 5)
+        if b < 0: return
+        v = (b - k0) * BEAT if b < 5 else 9; R = random.Random(k0); yl = RZ + (66 if k0 in (2, 4) else 24)
         if v < .42: [(disc(c, k0 * PIT + a_ * (40 + 520 * v) * (.4 + .6 * R.random()), yl + 26 - (620 * v - 1450 * v * v) * (.4 + .6 * R.random()), R.uniform(3, 9)), fillc(c, 'E6F0FF', .85)) for a_ in [R.uniform(-1, 1) for _ in range(30)]]; oval(c, k0 * PIT, yl + 24, 60 + 420 * v, 9 + 46 * v); c.set_source_rgba(1, .95, .9, .7 * (1 - v / .42)); c.set_line_width(5); c.stroke()
         if run_: [(disc(c, x - 30 - 46 * R.random() * j_, yl + 20 - 60 * abs(math.sin(ph + j_)) * R.random(), R.uniform(3, 8)), fillc(c, 'E6F0FF', .8)) for j_ in range(1, 9)]
     tod = 'pre9'; runner9(c, t, x + 150 + 160 * ease((b - 4.4) / 2.0), [(y, lambda c: hero(c, x, y - hh, 330, halo=True, feet=feet9(h, two and h < .4) if not run_ else ((.16 * math.cos(ph), -.08 * max(0, math.sin(ph))), (-.16 * math.cos(ph), -.08 * max(0, -math.sin(ph)))), hands=((-.24, -.06 - .16 * h), (.24, -.06 - .16 * h)) if not run_ else ((.16 * math.cos(ph), .02), (-.16 * math.cos(ph), .02)), lean=.14 + .12 * run_, mood='cross', look=(.8, .1)))], lit=[(x, y - hh - 250)], dark=.16, glow_={k: math.exp(-max(0, b - k) / 1.0) if b >= k else 0 for k in range(6)}, over=1.0, tod=tod, k_=.84, extra=sp, z=.98); vignette(c, .4)

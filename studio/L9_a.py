@@ -124,7 +124,7 @@ def a_toad(c, t, u, d):
         c.save(); c.translate(0, -200); vgrad(c, [(0, OC['day9']['sky'][0]), (1, OC['day9']['sky'][0])], 0, 220, W, 220); c.restore(); street9(c, t, first=0, n=3, x0=-330); P = sagline((60, 120), (1860, 120), 60, 26); line(c, P, 5, INK); [(poly(c, [(a[0], a[1]), (b[0], b[1]), ((a[0] + b[0]) / 2, a[1] + 54)]), fs(c, ('F2C14E', '78B454', '4A78B8')[i % 3], 5)) for i, (a, b) in enumerate(zip(P, P[1:]))]
         toad9(c, 960, 850, 760, 0, t); hero(c, 400, 930, 380, hands=((-.15, .19), (.15, .19)) if t < r else ((-.22, .02), (.22, .02)), look=(.8, -.9) if t < r else (.7, -.1), mood='calm' if t < r else 'smug', blink=bl(t)); zed(c, 1500, 930, 380, PEOPLE9[5], t, 0.0, look=(-.7, -.2), hands=((-.24, .02), (.24, .02)) if t >= r else None, face=-1); mabel9(c, 1290, 940, 270, t, kid=1, look=(-.7, -.8), facing=-1, mood='laugh')
 def a_porch(c, t, u, d):
-    with light_('gold9'): cam = mixcam(((250, -300, 26), (470, 0, 30), 50), ((420, -250, 34), (500, 0, 32), 50), ease(u / d)); town9(c, cam, 0, 'gold9', t, trees=True, extras=[(None, 600 - 9 * i, -4, PIERZ, lambda c, x, y, k, i=i: folk9(c, x, y, 6 * k, i + 3, t)) for i in range(5)])
+    with light_('gold9'): cam = mixcam(((250, -300, 26), (470, 0, 30), 50), ((420, -250, 34), (500, 0, 32), 50), ease(u / d)); town9(c, cam, 0, 'gold9', t, trees=False, extras=[(None, 600 - 9 * i, -4, PIERZ, lambda c, x, y, k, i=i: folk9(c, x, y, 6 * k, i + 3, t)) for i in range(5)])
     c.save(); cornfield9(c, 1090, t, 'gold9', 7, 330, step=64); c.restore()
 def a_porch2(c, t, u, d):
     with light_('gold9'), Look(c, eas(u, d, 860, 1010), 540, 1.08, box=(-80, 0, 2000, H)):
