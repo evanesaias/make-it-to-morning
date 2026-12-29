@@ -4,7 +4,8 @@
 # In plain sight from the first picture: the ticket is written by hand, and every S on it is the wrong way round. Gus writes like that (the sky, n4g). Nobody counted wrong (a2, a3, m4 to m6).
 # The rule has two halves (n3h): you stay until you have stopped the next train (that sets Jim free, n5f), or until somebody calls you back (that brings him home, n6d).
 N, H, J, W, C, G, D = 'narrator', 'hush', 'jim', 'wren', 'conductor', 'gus', 'dad'
-CAST = {'narrator': ('am_michael', 1.10, 1.0), 'hush': ('am_michael', 0.97, 1.0), 'jim': ('am_liam', 1.0, 1.0), 'wren': ('af_nova', 1.0, 1.20), 'conductor': ('af_kore', 1.04, 1.0), 'gus': ('am_santa', 0.92, 1.0), 'dad': ('am_echo', 0.92, 1.0)}
+CAST = {'narrator': ('am_michael', 1.10, 1.0), 'hush': ('am_michael', 0.97, 1.0), 'jim': ('am_puck+am_eric', 1.0, 1.0), 'wren': ('af_heart', 0.95, 1.25), 'conductor': ('af_aoede', 1.03, 1.0), 'gus': ('bm_lewis+am_santa', 0.88, 1.0), 'dad': ('am_echo', 0.90, 1.0)}
+SAYS = {"wren's": ('ɹˈɛnz', 'R EH N Z'), "birthday's": ('bˈɜːθdeɪz', 'B ER TH D EY Z'), "calendar's": ('kˈæləndɚz', 'K AE L AH N D ER Z'), "mile's": ('mˈaɪlz', 'M AY L Z'), "hand's": ('hˈændz', 'HH AE N D Z')}
 LINES = [
  ('h1',    N, "Your train leaves on February {28th.|twenty eighth.} [.15] It gets in on February {29th.|twenty ninth.}"),
  ('h2',    N, "It's {2027.|twenty twenty seven.} [.4] There is no February {29th.|twenty ninth.}"),
@@ -17,7 +18,7 @@ LINES = [
  ('a2',    N, "The night train only goes there once every four years. It leaves on the {28th,|twenty eighth,} and it gets in on the {29th.|twenty ninth.} [.3] And this year, somebody counted wrong."),
  ('a2b',   N, "It's been the same train since {1948.|nineteen forty eight.} [.25] It's hardly been used."),
  ('a3',    N, "The ticket was four dollars. [.4] You didn't ask why."),
- ('c1',    C, "Everybody in?"),
+ ('c1',    C, "Is everybody in?"),
  ('a4',    N, "There's a man who's got a meeting at nine. There's a dad, who's asleep before the doors close. [.35] And that's his daughter. That's Wren. She was born on the {29th.|twenty ninth.} So she's six, and she's had one birthday."),
  ('a5',    N, "She's the only one on this train who read the ticket."),
 
@@ -44,7 +45,7 @@ LINES = [
  ('n3e',   N, "The conductor looks at you. You're the one with the lantern. [.3] So you get off. Because the crew says so."),
  ('n3f',   N, "He's maybe {twenty-four.|twenty four.} His uniform looks like an old photograph. [.4] And he looks at that train like he knows it."),
  ('j1',    J, "You came back."),
- ('n3g',   N, "You've never seen him before in your life. [.7] You say: yeah. [.35] We came back."),
+ ('n3g',   N, "You've never seen him before in your life. [.7] You say: {yeah.|yeah,} [.35] We came back."),
  ('n3h',   N, "His name's Jim. He's the flagman. When a train stops where it shouldn't, somebody's got to walk back a mile, alone, with a light, so the next one doesn't hit it. And you stay there, till you've stopped the next train, or till somebody calls you back. [.3] That's a real rule. It's still the law."),
  ('j2',    J, "There was a donkey on the track. So I went back with the light. [.4] Four long ones on the whistle, and I can come in. [.5] I haven't heard it yet."),
  ('n3i',   N, "You ask him how long he's been out here."),
@@ -54,18 +55,18 @@ LINES = [
 
  ('n4a',   N, "February {32nd.|thirty second.} They turn the engine off, to save fuel. And it gets cold."),
  ('n4b',   N, "So everybody goes in one car. Blankets over everything, even your head, and you sit close together. One person's about as warm as an old light bulb. [.3] There are thirty of you."),
- ('n4c',   N, "Jim won't come in. He's working. [.35] So Wren's saved him a piece of cake."),
+ ('n4c',   N, "Jim won't come in. He's working. [.35] So Wren's got a piece of cake for him."),
  ('w2',    W, "How old are you?"),
- ('j4',    J, "Six. [.35] My birthday's the {29th.|twenty ninth.}"),
+ ('j4',    J, "I'm six. [.35] My birthday's the {29th.|twenty ninth.}"),
  ('w3',    W, "You're tall for six."),
  ('n4d',   N, "The conductor looks up, and she says: well, at least there's a moon. [.5] You look at it for a while. [.9] That's not the moon. [.5] You'd know."),
  ('n4e',   N, "It's a hole. [.4] Every calendar's got one. It's for the nail. [.3] There's a lamp on, back there. You can hear a clock. You can hear somebody making coffee."),
  ('n4f',   N, "March isn't far away at all. It's right behind the paper. [.35] Somebody just has to turn the page."),
  ('n4g',   N, "And then, all the way across the sky, somebody starts to write."),
  ('j5',    J, "That's Gus! That's my little brother. [.2] He's eight. He always gets his S the wrong way around."),
- ('j6',    J, "Look at it shake. [.4] Is he cold?"),
+ ('j6',    J, "His hand's shaking. [.5] Is he cold?"),
  ('n4h',   H, "That's not how you write when you're cold. [.8] That's how you write when you're {eighty-three.|eighty three.}"),
- ('n4i',   N, "You say: [.5] yeah. [.4] Probably."),
+ ('n4i',   N, "You say: [.5] {yeah.|yeah,} [.4] Probably."),
 
  ('n5a',   N, "February {33rd.|thirty third.} You can't shout at a pencil. [.3] But you've got a light, and Gus knows the signals. His brother taught him. Side to side is no. Up and down is yes. [.4] It's like your head."),
  ('n5b',   N, "So Jim holds up his lantern. [.3] Up. [.3] And down. [2.0] And then, it rains. [.6] One drop."),
@@ -79,7 +80,7 @@ LINES = [
  ('n5g',   N, "So you walk. A mile's a long way, in the dark. [1.2] And then you turn around, and it's still up there. [.4] Is everybody in?"),
  ('n5h',   H, "It's not true. [1.4] You nod."),
  ('n5i',   N, "And somebody picks up February, by the corner."),
- ('c3',    C, "Folks. [.5] We're moving."),
+ ('c3',    C, "Folks. [.5] We are moving."),
  ('n5j',   N, "And you can see it, all the way from back here. There's a platform. There's an old man. [.4] He's still got the cinnamon roll."),
  ('g1',    G, "You're late."),
  ('j10',   J, "You got big."),
@@ -90,7 +91,7 @@ LINES = [
  ('n6c',   H, "You try not to think about {1952.|nineteen fifty two.}"),
  ('n6d',   N, "Four long ones. [.6] You can come in now."),
  ('n6e',   N, "Jim's waited {seventy-five|seventy five} years to hear that whistle. [.5] He's the one pulling the cord."),
- ('n6f',   N, "And a corner of the sky goes up. [.35] Because Wren counted. [.3] And there was one missing."),
+ ('n6f',   N, "And then, a corner of the sky goes up. [.35] Because Wren counted. [.3] And there was one missing."),
  ('g2',    G, "Is everybody in?"),
  ('n6g',   N, "You nod. [1.0] And now, it's true."),
 
@@ -98,7 +99,7 @@ LINES = [
  ('d1',    D, "Are we there yet?"),
  ('m2',    N, "There's an old picture on the wall, from Sweden. [.8] He looks happy."),
  ('m3',    N, "And the cinnamon rolls are worth the trip. [.3] There's a new one every Sunday. You've got some empty boxes. Subscribe."),
- ('m4',    N, "And then, you look at your ticket again. [.6] Somebody wrote it by hand. [.6] And the S is the wrong way around."),
+ ('m4',    N, "And then, you look at your ticket again. [.6] It's written by hand. [.6] And the S is the wrong way around."),
  ('m5',    N, "Gus has run this station for sixty years. He's never counted wrong in his life. [.4] But if you want to get to a day that isn't there, you need a train that's one year early. [.4] And somebody who's good at nights. [.3] That's why it was four dollars."),
  ('m6',    H, "He wasn't counting wrong. [.7] He was counting on you."),
  ('m7',    N, "So the next time you turn the page, look in the empty boxes first. [.6] And if there's a light in one of them... [.7] don't turn it yet."),
