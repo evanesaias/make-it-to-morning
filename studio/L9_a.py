@@ -66,7 +66,7 @@ def o_chalk(c, t, u, d):
     s = clamp(u / 2.0)
     with light_('day9'):
         asphalt9(c); dusty(c, lambda c: (c.translate(960, 560), c.scale(330, 330), ccow(c, t if s >= 1 else 0, s, .055))); hx, hy = chalkpos9(s); k = clamp((1.12 - s) * 9) if s >= 1 else 1; hx += (1 - k) * 700
-        with At(c, 960 + 330 * hx, 560 + 330 * hy, 1, -.5): line(c, [(0, 0), (54, 0)], 30, INK); line(c, [(4, 0), (54, 0)], 18, CHALK); line(c, [(96, 40), (700, 420)], 150, INK); line(c, [(96, 40), (700, 420)], 120, rgb('F6C93A')); disc(c, 78, 18, 58); fs(c, SKM, 13); [(rr(c, 20, -34 + 26 * i, 62, 30, 14), fs(c, SKM, 9)) for i in range(3)]
+        with At(c, 960 + 330 * hx, 560 + 330 * hy, 1, .22): line(c, [(0, 0), (54, 0)], 30, INK); line(c, [(4, 0), (54, 0)], 18, CHALK); line(c, [(96, 40), (2100, 1300)], 150, INK); line(c, [(96, 40), (2100, 1300)], 120, rgb('F6C93A')); disc(c, 78, 18, 58); fs(c, SKM, 13); [(rr(c, 20, -34 + 26 * i, 62, 30, 14), fs(c, SKM, 9)) for i in range(3)]
         vignette(c, .22)
 def chalkpos9(s):
     """Where the chalk is while the cow is being drawn."""
@@ -179,7 +179,7 @@ def a_wrong(c, t, u, d, who='birdie', kid=0, line_='b1', cry='m1', word='TOAD!',
     q = S0(cry)
     with light_(tod), Look(c, *((880, 470, 1.62) if t < q else (1010, 500, 1.38)), box=(0, 0, W, H)):
         on = t < q; porch9(c, t, tod, who=who, mood='sing' if on else 'gasp', talk=talk(line_, t) if on else 0, look=(0, 0) if on else (.9, 0), blink=0, rock=.05 * math.sin(t * 2) if on else .0, hands=((-.24, -.50), (.20, -.62)) if on else None)
-        if not on: k = out_back((t - q) / .22, 1.8); c.save(); c.rectangle(-50, -200, 2100, 1006); c.clip(); bust9(c, 1270, 780 - 230 * k, 96, kid if kid else 'mabel', t, hands=((-1.5, .5 - .3 * math.sin(t * 14)), (1.0, 1.5)), talk=talk(cry, t), mood='laugh' if t > S1(cry) else 'calm', look=(-.8, -.1)); c.restore(); rr(c, 1120, 640, 276, 20, 6); fs(c, 'FFFDF6', 8); [(rr(c, x, 656, 16, 152, 4), fs(c, 'FFFDF6', 7)) for x in (1150, 1200, 1250, 1300, 1350)]; bubble9(c, 1250, 260, tw(word, 84) + 90, 130, word, 84, PAPER, k=popt(t, A(cry, 2), .2, 2), tail=(40, 70), rot=.04)
+        if not on: k = out_back((t - q) / .22, 1.8); c.save(); c.rectangle(-50, -200, 2100, 1006); c.clip(); bust9(c, 1270, 780 - 230 * k, 96, kid if kid else 'mabel', t, hands=((-1.75, .95 - .28 * math.sin(t * 14)), (1.15, 2.7)), talk=talk(cry, t), mood='laugh' if t > S1(cry) else 'calm', look=(-.8, -.1)); c.restore(); rr(c, 1120, 640, 276, 20, 6); fs(c, 'FFFDF6', 8); [(rr(c, x, 656, 16, 152, 4), fs(c, 'FFFDF6', 7)) for x in (1150, 1200, 1250, 1300, 1350)]; bubble9(c, 1250, 260, tw(word, 84) + 90, 130, word, 84, PAPER, k=popt(t, A(cry, 2), .2, 2), tail=(40, 70), rot=.04)
 def a_you(c, t, u, d):
     q = A('a7', 7) - .12      # the next day
     if t < q:

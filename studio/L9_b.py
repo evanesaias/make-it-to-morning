@@ -30,9 +30,9 @@ def b_phone(c, t, u, d):
     b = .5 + .5 * math.sin(t * 22); sh = 9 * math.sin(t * 60) * (1 if (t * 2.2) % 1 < .6 else .2)
     with light_('rain9'): farview9(c, t, 'rain9', eye=(-330, -150, 14), to=(100, -100, 16), level=2.4, lit=.3, dim=.35)
     def scr(c):
-        c.set_source_rgb(*mix(rgb('B01E2A'), rgb('F2483A'), b)); c.paint(); poly(c, [(0, -.68), (.26, -.24), (-.26, -.24)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, SUN, .045, INK); text(c, '!', 0, -.29, .34, INK); text(c, 'FLASH FLOOD', 0, .00, .135, PAPER); text(c, 'GET TO', 0, .26, .19, SUN); text(c, 'HIGH GROUND', 0, .44, .135, PAPER); text(c, 'NOW', 0, .74, .30, SUN)
+        c.set_source_rgb(*mix(rgb('B01E2A'), rgb('F2483A'), b)); c.paint(); poly(c, [(0, -.68), (.26, -.24), (-.26, -.24)]); c.set_line_join(cairo.LINE_JOIN_ROUND); fill_stroke(c, SUN, .045, INK); text(c, '!', 0, -.29, .34, INK); text(c, 'FLASH FLOOD', 0, .00, .135, PAPER); text(c, 'GET TO', 0, .26, .19, SUN); text(c, 'HIGH GROUND', 0, .43, .128, PAPER); text(c, 'NOW', 0, .72, .30, SUN)
     screen(c, 960, 470, 900, 'FF4A3A', .30 + .25 * b); phone9(c, 960 + sh, 500, 430, .03 * math.sin(t * 40), t, scr)
-    with light_('rain9', .8): line(c, [(1100, 1160), (1190 + sh, 800)], 210, inkk()); line(c, [(1100, 1160), (1190 + sh, 800)], 165, Q(TEAL)); disc(c, 1196 + sh, 740, 104); fs(c, EMBER, 20); line(c, [(1150 + sh, 690), (1120 + sh, 600)], 74, inkk()); line(c, [(1150 + sh, 690), (1120 + sh, 600)], 46, Q(EMBER))
+    with light_('rain9', .8): line(c, [(1330, 1200), (1300 + sh, 860)], 210, inkk()); line(c, [(1330, 1200), (1300 + sh, 860)], 165, Q(TEAL)); disc(c, 1276 + sh, 800, 108); fs(c, EMBER, 20); [(line(c, [(1230 + sh, 740 + dy), (1176 + sh, 716 + dy)], 72, inkk()), line(c, [(1230 + sh, 740 + dy), (1176 + sh, 716 + dy)], 44, Q(EMBER))) for dy in (0, 62)]
     storm9(c, t, .4); vignette(c, .4)
 def b_road(c, t, u, d):
     """He drives to the end of the street, and there is no street."""
@@ -130,7 +130,7 @@ def b_toad(c, t, u, d):
     trio9(c, t, 'rain9', 13.8, him=dict(mood='smug' if t > q else 'calm', look=(.8, 0), hands=((-.15, .19), (.17, -.16 + .03 * w)) if t > q - .1 else None, talk=.5 * abs(math.sin(t * 9)) if A('n1j', 13) < t < r - .2 else 0), bird=dict(mood='sing' if sing else 'calm', talk=abs(math.sin(t * 7)) * .8 if sing else talk('b3', t), look=(-.7, 0) if sing else (-.9, 0), rock=.05 * math.sin(t * 2), blink=bl(t)), cow=dict(look=(.6, 0) if sing else (-.5, 0), lid=.7 if sing else .46), cam=(eas(u, d, 900, 880), 500, eas(u, d, 1.16, 1.24)), k_=.70, hx=560, lamp=lambda c: lamp9(c, 400, RY9 - 60, 92, t))
     k = popt(t, A('n1j', 13) - .05, .25, 1.6)
     if k > .02:
-        with At(c, 560, 220, k): sv(c, 'M-190 0 C-210 -110 -90 -150 0 -130 C100 -160 220 -100 190 0 C220 100 90 150 0 126 C-90 150 -210 100 -190 0 Z'); fill_stroke(c, PAPER, 11, INK); disc(c, -50, 170, 22); fill_stroke(c, PAPER, 9, INK); disc(c, -74, 216, 12); fill_stroke(c, PAPER, 8, INK); toad9(c, 0, 108, 214, .04 * math.sin(t * 4), t, base=False, wave=.2 * math.sin(t * 6))
+        with At(c, 712, 190, .84 * k): sv(c, 'M-190 0 C-210 -110 -90 -150 0 -130 C100 -160 220 -100 190 0 C220 100 90 150 0 126 C-90 150 -210 100 -190 0 Z'); fill_stroke(c, PAPER, 11, INK); disc(c, -120, 160, 22); fill_stroke(c, PAPER, 9, INK); disc(c, -150, 200, 12); fill_stroke(c, PAPER, 8, INK); toad9(c, 0, 108, 214, .04 * math.sin(t * 4), t, base=False, wave=.2 * math.sin(t * 6))
     storm9(c, t, .42); vignette(c, .42); fade_out(c, u, d, .3)
 
 # ---------------- night two ----------------
@@ -206,6 +206,11 @@ TROUTIN = A('n2h', 9) - .1
 def c_ball(c, t, u, d):
     x = lambda q: 2100 - 330 * q; v = t - TROUTIN
     ballroom9(c, t, (lambda c: trout9(c, x(v), 470 + 30 * math.sin(t * 1.3), 330, t, face=-1, look=-1)) if v > 0 else None, camx=eas(u, d, -40, 60)); vignette(c, .4)
+def c_dance(c, t, u, d):
+    """Closer: the piano up there, the chairs, and somebody on his way."""
+    v = t - TROUTIN; q = A('n2h', 9) - .3; k = ease((t - q) / .9)
+    with Look(c, lerp(1230, 960, k), lerp(330, 520, k), lerp(1.62, 1.06, k), box=(0, 0, W, H)): ballroom9(c, t, (lambda c: trout9(c, 2100 - 330 * v, 470 + 30 * math.sin(t * 1.3), 330, t, face=-1, look=-1)) if v > 0 else None, camx=60)
+    vignette(c, .4)
 def c_trout(c, t, u, d):
     v = t - TROUTIN
     with Look(c, eas(u, d, 1010, 880), 480, eas(u, d, 1.25, 1.42), box=(0, 0, W, H)): ballroom9(c, t, lambda c: trout9(c, 2100 - 330 * (v if v < 2.6 else 2.6 + (v - 2.6) * .42), 470 + 30 * math.sin(t * 1.3), 380, t, face=-1, look=-1), camx=60)
@@ -228,4 +233,4 @@ def c_quiet(c, t, u, d):
 NOHUD |= {'card1', 'card2', 'b_tub'}
 FACTS = [(A('n1c', 3), A('n1c', 8) + .3, 'National Weather Service'), (A('n1c', len(L['n1c'].words) - 4), S1('n1c') + .3, 'Ready.gov'), (A('n1e', 12), A('n1e', 23), 'Ready.gov'), (A('n1i', 14), S1('n1i') + .3, 'Ready.gov'), (A('n2e', 1), A('n2e', 9), 'CDC'), (A('n1a', 11), S1('n1a') + .2, 'U.S. Geological Survey')]
 SHOTS_B = [(CS[1], card1), (A('n1a', 7) - .10, b_slide), (S0('n1b') - .10, b_tub), (S0('n1c') - .10, b_phone), (A('n1c', 9) - .10, b_road), (S0('n1d') - .10, b_door), (S0('n1e') - .10, b_up), (A('n1e', len(L['n1e'].words) - 7) - .08, b_climb), (S0('n1f') - .10, b_somebody), (S0('n1g') - .10, b_questions), (S0('b2') + .10, b_one), (S0('n1h') - .10, b_laugh), (S0('n1i') - .10, b_call), (S0('n1j') - .10, b_toad),
-           (CS[2], card2), (S0('n2b') - .10, c_todd), (S0('n2c') - .10, c_tank), (S0('t1') - .12, c_ladies), (S0('n2d') - .10, c_jackets), (S0('n2e') - .10, c_water), (S0('n2f') - .10, c_hall), (A('n2f', 12) - .10, c_window), (S0('n2g') - .10, c_ball), (S0('n2i') - .12, c_trout), (S0('m2') - .22, c_faces), (S0('n2j') - .10, c_quiet)]
+           (CS[2], card2), (S0('n2b') - .10, c_todd), (S0('n2c') - .10, c_tank), (S0('t1') - .12, c_ladies), (S0('n2d') - .10, c_jackets), (S0('n2e') - .10, c_water), (S0('n2f') - .10, c_hall), (A('n2f', 12) - .10, c_window), (S0('n2g') - .10, c_ball), (A('n2h', 4) - .15, c_dance), (S0('n2i') - .12, c_trout), (S0('m2') - .22, c_faces), (S0('n2j') - .10, c_quiet)]

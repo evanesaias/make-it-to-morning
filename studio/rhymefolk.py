@@ -40,7 +40,7 @@ def mouth9(c, mood, talk, look, y, lw, w=.24, gap=False, teeth=True):
         c.new_path(); c.arc(lx, my - .12, w * .85, math.pi * .18, math.pi * .82); c.set_source_rgb(*ink); c.set_line_width(lw * .8); c.stroke()
         if gap: rr(c, lx - .05, my + .045, .10, .085, .02); fill_stroke(c, Q('FFFDF4'), lw * .45, ink)
 BROW = {'shock': (-.10, .07), 'gasp': (-.10, .07), 'worry': (-.03, .09), 'sad': (-.02, .10), 'cross': (.05, -.09), 'grim': (.04, -.03), 'smug': (-.04, -.05), 'strict': (.03, -.06)}
-def brows9(c, dx, y, w, mood, look, lw, col): d, a = BROW.get(mood, (0, 0)); [line(c, [(s * dx - s * w + look[0] * .12, y + d + a * 1), (s * dx + s * w + look[0] * .12, y + d - a)], lw, col) for s in (-1, 1)]
+def brows9(c, dx, y, w, mood, look, lw, col): d, a = BROW.get(mood, (0, 0)); [line(c, [(s * dx - s * w + look[0] * .12, y + d - a), (s * dx + s * w + look[0] * .12, y + d + a)], lw, col) for s in (-1, 1)]      # a > 0: the inner ends go up (worried)
 
 # ---------------- the cow ----------------
 def cowhead9(c, x, y, r, t=0.0, chew=1.0, look=(0, 0), lid=.46, blink=0.0, grass=True, tilt=0.0, mood='calm', ears=0.0, moo=0.0):

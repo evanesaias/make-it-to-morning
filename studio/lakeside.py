@@ -85,7 +85,7 @@ def _church():
     P += [(b, 'F7F3EA', 't') for b in _box(tx0, ty0, tx1, ty1, 0, 54)]; ap = (x, y - 38, 86); C = [(tx0 - 1.5, ty0 - 1.5, 54), (tx1 + 1.5, ty0 - 1.5, 54), (tx1 + 1.5, ty1 + 1.5, 54), (tx0 - 1.5, ty1 + 1.5, 54)]; P += [((C[i], C[(i + 1) % 4], ap), '4C6A86', 's') for i in range(4)]
     return dict(kind='church', at=(x, y - 20), top=35.5, P=P, seed=950)
 CHURCH_ = _church()
-def roofs9(level, church=True): return sum(o['top'] > level + .3 for o in OBJ9) + (1 if church else 0)
+def roofs9(level, church=True): return sum(o['top'] > level + (.03 if o['kind'] == 'brick' else .3) for o in OBJ9) + (1 if church else 0)
 assert (roofs9(5), roofs9(21), roofs9(31), roofs9(34, False)) == (212, 61, 9, 8), (roofs9(5), roofs9(21), roofs9(31), roofs9(34, False))
 _tr = random.Random(41); TREES9 = [(_tr.uniform(-800, 300), _tr.choice((-1, 1)) * _tr.choice((_tr.uniform(98, 130), _tr.uniform(240, 275), _tr.uniform(390, 425), _tr.uniform(540, 700))), _tr.uniform(17, 27), _tr.uniform(7, 12), _tr.random()) for _ in range(120)]
 
