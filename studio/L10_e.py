@@ -253,7 +253,7 @@ def x_true(c, t, u, d):
     """The biggest lie he ever told with his head."""
     n = nod10(t); q = A('n5h', 2); dark10(c, t, 960, 480 + 60 * n, 1.0, '2A3468'); cl = ramp(t, NODS[0] - .15, NODS[0] + .15) * (1 - ramp(t, NODS[0] + .70, NODS[0] + .95))
     with Look(c, 960, 540, eas(u, d, 1.0, 1.10)):
-        farsky(c, t, WRITE2, x=960, y=70, size=120, a=.0 if True else 1); moonl10(c, 960, 490 + 92 * n, 235, 1.0); bust(c, 960, 490 + 92 * n, 235, t, hands=((-1.0, 3.2), (1.0, 3.2)), mood='calm' if t < q + .6 else 'sad', look=(.5, -1.0) if t < q - .1 else (-.7, .4) if t < q + 1.1 else (.4, -.9), blink=1.0 if cl > .5 else bl(t, 2.2) if t < q else 0, tilt=0)
+        farsky(c, t, WRITE2, x=960, y=70, size=120, a=.0 if True else 1); moonl10(c, 960, 490 + 92 * n, 235, 1.0); bust(c, 960, 490 + 92 * n, 235, t, hands=((-1.0, 3.2), (1.0, 3.2)), mood='sad', look=(.5, -1.0) if t < q - .1 else (-.7, .4) if t < q + 1.1 else (.4, -.9), blink=1.0 if cl > .5 else bl(t, 2.2) if t < q else 0, tilt=0)
 def x_nodfar(c, t, u, d):
     """On the other side: the one little light goes down, and up."""
     n = nod10(t); m = NODS[1] + .55

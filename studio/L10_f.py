@@ -38,7 +38,7 @@ def y_next(c, t, u, d):
     E = 6200; k = ease(clamp((u - .10) / 1.35)); cx = lerp(1000, E - 330, k)
     def th(c): moonl10(c, 900, 868 - .75 * 330, 330 * .185); sit10(c, 900, 838, 330, t, mood='calm', look=(1.0, 0))
     v = 4 * k * (1 - k)
-    with Look(c, cx, 590, 1.05): voidset10(c, t, th, [(900, 700, 560, .95, .95), (cx + 100, 800, 760, .95, .50 + .42 * k)], E, .955, tod='cold10')
+    with Look(c, cx, 590, 1.05): voidset10(c, t, th, [(900, 700, 560, .95, .95), (cx + 100, 830, 900, .9, .86 + .08 * k)], E, .955, tod='cold10')
     if v > .1: [line(c, [(R_.uniform(-200, W), y), (R_.uniform(200, W + 300), y)], 5, rgb('8A92C4'), .22 * v) for R_ in [random.Random(int(t * 30))] for y in [R_.uniform(500, 1000) for _ in range(9)]]
     if k > .9:
         for i in range(6): w = (u * .5 + i * .37) % 1.0; (c.save(), c.translate(960 + 420 + 24 * i, 850 + 560 * w), c.rotate(u * 2 + i), c.rectangle(-9, -7, 18, 14), fillc(c, 'E9DFC9', .6 * (1 - w)), c.restore())
