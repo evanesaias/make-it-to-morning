@@ -95,7 +95,7 @@ def f_lake(c, t, u, d):
 def boat_(c, x, y, s, t, inside=None, n='1'):
     """A rescue boat from the next town."""
     with At(c, x, y + 6 * math.sin(t * 1.9 + x), s, .02 * math.sin(t * 1.6 + x)):
-        (inside(c) if inside else None); sv(c, 'M-.62 -.06 C-.40 -.02 .40 -.02 .70 -.14 C.66 .06 .56 .18 .44 .22 L-.50 .22 C-.58 .16 -.62 .06 -.62 -.06 Z'); fs(c, 'FF7A2E', .020); sv(c, 'M-.61 .02 C-.40 .06 .40 .06 .66 -.02 L.62 .08 C.40 .13 -.40 .13 -.59 .10 Z'); fl8(c, 'FFF6E0'); text(c, 'RESCUE ' + n, -.05, .098, .085, INK); rr(c, -.72, -.14, .13, .26, .03); fs(c, '3A4468', .018)
+        (inside(c) if inside else None); sv(c, 'M-.62 -.06 C-.40 -.02 .40 -.02 .70 -.14 C.66 .06 .56 .18 .44 .22 L-.50 .22 C-.58 .16 -.62 .06 -.62 -.06 Z'); fs(c, 'FF7A2E', .020); sv(c, 'M-.61 .02 C-.40 .06 .40 .06 .66 -.02 L.62 .08 C.40 .13 -.40 .13 -.59 .10 Z'); fl8(c, 'FFF6E0'); (text(c, 'RESCUE ' + n, -.05, .098, .085, INK) if n else None); rr(c, -.72, -.14, .13, .26, .03); fs(c, '3A4468', .018)
 def f_boats(c, t, u, d):
     """This is what it is for."""
     q = A('p4', 7) - .1; tod = 'sun9'; k = ease((t - S0('p4') - .2) / 2.0)
@@ -103,7 +103,7 @@ def f_boats(c, t, u, d):
         sky3(c, tod, 520, t, ((160, 330, 560, 90, 2, 8), (1100, 280, 640, 100, 5, 6))); c.new_path(); c.move_to(-20, 524); [c.line_to(X_, 476 - 34 * math.sin(X_ / 210 + 1) - 22 * math.sin(X_ / 90)) for X_ in range(-20, 1960, 30)]; c.line_to(1960, 524); c.close_path(); fillc(c, mix(rgb(OC[tod]['hill'][1]), rgb(OC[tod]['sky'][3]), .35)); longpier9(c, t, tod, 860, 2100, 500, 690); [boat_(c, bx - 40 * u, 600, 190, t, lambda c: [folk9(c, -.3 + .2 * j, .0, .5, j * 3 + int(bx) % 7, t, tod) for j in range(4)], '3') for bx in (420,)]
         crowdline9(c, t, [1010 + 104 * i for i in range(9)], 500, 290, 9, tod, mood='happy'); hero(c, 930, 502, 300, mood='happy', look=(-.3, .8), hands=((-.24, .02), (.15, .19)))
         x1, x2 = lerp(-500, 470, k), lerp(-1300, 1360, ease((t - S0('p4') + .2) / 3.2)); boat_(c, x1, 770, 720, t, lambda c: (rocker9(c, -.10, .10, .50, t, .05 * math.sin(t * 2), mood='laugh', look=(.6, -.3), hands=((-.24, -.50), (.24, -.92 + .04 * math.sin(t * 8)))), folk9(c, .30, .10, .56, 12, t, tod, vest=True, mood='happy')), '1'); sea9(c, t + 2, tod, 850, 8)
-        boat_(c, x2, 925, 700, t, lambda c: cow9(c, -.02, .14, .60, t, vests=4, look=(.1, 0)), '2'); sea9(c, t + 4, tod, 1010, 8)
+        boat_(c, x2, 925, 700, t, lambda c: cow9(c, -.02, .14, .60, t, vests=4, look=(.1, 0)), None); sea9(c, t + 4, tod, 1010, 8)      # her boat has no name: it would sit behind the caption
     vignette(c, .25)
 def f_lean(c, t, u, d):
     """He looks where nobody has looked."""
@@ -223,7 +223,7 @@ def g_porch(c, t, u, d):
 def spoon9(c, x, y, s, t, base=True):
     """A giant spoon in a honeycomb. Ten feet of it."""
     with At(c, x, y, s):
-        rr(c, -.42, -.02, .84, .20, .02); fs(c, 'B9A89A', .020); rr(c, -.48, .14, .96, .08, .02); fs(c, 'A29286', .020); rr(c, -.24, .015, .48, .105, .02); fs(c, 'F2C14E', .014); text(c, 'LAKESIDE', 0, .092, .078, INK)
+        rr(c, -.42, -.02, .84, .20, .02); fs(c, 'B9A89A', .020); rr(c, -.48, .14, .96, .08, .02); fs(c, 'A29286', .020)
         with At(c, .10, -.30, 1, .40): line(c, [(0, .10), (0, -.52)], .115, inkk()); line(c, [(0, .10), (0, -.52)], .078, Q('D3DCE8')); line(c, [(-.014, .06), (-.014, -.48)], .016, (1, 1, 1), .7); oval(c, 0, -.66, .150, .215); fs(c, 'D3DCE8', .022); oval(c, 0, -.655, .102, .158); fs(c, 'A9B4C6', .012); oval(c, -.045, -.70, .028, .070, .2); fillc(c, (1, 1, 1), .75)
         R_ = .155; H_ = [(0, -.20), (.268, -.20), (-.268, -.20), (.134, -.43), (-.134, -.43)]
         for i, (hx, hy) in enumerate(H_): poly(c, [(hx + R_ * math.cos(math.pi / 6 + j * math.pi / 3), hy + R_ * math.sin(math.pi / 6 + j * math.pi / 3)) for j in range(6)]); fs(c, 'F2A62E', .022); poly(c, [(hx + R_ * .68 * math.cos(math.pi / 6 + j * math.pi / 3), hy + R_ * .68 * math.sin(math.pi / 6 + j * math.pi / 3)) for j in range(6)]); fs(c, ('FFC83A', 'E88A1E', 'FFC83A', 'E88A1E', 'FFC83A')[i], .012)
@@ -263,7 +263,7 @@ def g_cow(c, t, u, d):
     """Somebody is already up there."""
     mo = math.sin(math.pi * clamp((t - MOO2) / .95)); q = MOO2 - .3; z = eas(u, d, 1.0, 1.12)
     with light_(FT, .86), Look(c, 960, 520, z, box=(0, 0, W, H)):
-        sky3(c, FT, 760, t, ((100, 420, 620, 110, 2, 7), (980, 330, 800, 120, 5, 6))); moonbase9(c, 300, 250, 80, t); [flat_house9(c, x, 800, s, i, FT) for x, s, i in ((170, 260, 2), (1790, 280, 5), (430, 190, 7), (1560, 190, 4))]; c.rectangle(-40, 790, W + 80, 400); fillc(c, OC[FT]['floor']); gable9(c, t, FT, ay=520, k=.56); rr(c, 890, 860, 140, 200, 10); fs(c, '4C6A86', 11); [(rr(c, x, 800, 150, 130, 8), fs(c, 'FFD98A', 10), line(c, [(x + 75, 804), (x + 75, 926)], 7, inkk())) for x in (590, 1180)]; cow9(c, 960, 522, 360, t, look=(0, .15), blink=bl(t, 1), moo=mo, chew=1 - mo)
+        sky3(c, FT, 760, t, ((100, 420, 620, 110, 2, 7), (980, 330, 800, 120, 5, 6))); moonbase9(c, 300, 250, 80, t); [flat_house9(c, x, 800, s, i, FT) for x, s, i in ((170, 260, 2), (1790, 280, 5), (430, 190, 7), (1560, 190, 4))]; c.rectangle(-40, 790, W + 80, 400); fillc(c, OC[FT]['floor']); gable9(c, t, FT, ay=520, k=.56); rr(c, 890, 860, 140, 200, 10); fs(c, '4C6A86', 11); [(rr(c, x, 800, 150, 130, 8), fs(c, 'FFD98A', 10), line(c, [(x + 75, 804), (x + 75, 926)], 7, inkk())) for x in (590, 1180)]; cow9(c, 960, 522, 360, t, look=(0, .15), blink=bl(t, 1), moo=mo, chew=1 - mo, legs=ridgelegs9(360, 2, .56))
         moo9(c, 1500, 236, popt(t, MOO2, .2, 2), .08)
     storm9(c, t, .42); vignette(c, .42); (c.set_source_rgb(.02, .02, .05), c.paint()) if t > TOTAL - .10 else None
 

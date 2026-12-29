@@ -136,21 +136,21 @@ def b_toad(c, t, u, d):
 # ---------------- night two ----------------
 def card2(c, t, u, d): card9(c, 2, t, u, d, 'wet9', A('n2a', 4) - .2)
 HATS9 = lambda t: 'fire' if t < A('n2b', 11) - .1 else 'mayor' if t < A('n2b', 14) - .1 else 'barber' if t < A('n2b', 16) + .1 else ('fire', 'mayor', 'barber')[int((t - A('n2b', 16)) * 3.2) % 3]
-def tankride9(c, t, x, y, s, tilt=0.0, him=True, bird=True, cow=True, todd=True, vests=False, hat='fire', toddk=None, cowk=None, birdk=None, himk=None, paddle=True):
+def tankride9(c, t, x, y, s, tilt=0.0, him=True, bird=True, cow=True, todd=True, vests=False, hat='fire', toddk=None, cowk=None, birdk=None, himk=None, paddle=True, label=True):
     """Everybody in the cattle tank."""
     def inside(c):
         if cow: cow9(c, .13, .30, .52, t, vests=4 if vests else 0, **(cowk or {}))
         if bird: birdie9(c, -.13, .26, .34, t, vest=vests, **(birdk or {}))
         if todd: a = .30 * math.sin(t * 3.4); todd9(c, -.33, .24, .54, t, hat=hat, hands=((-.18, .06 + .05 * a), (.10, -.02 + .05 * a)), lean=.08 * a, vest=vests, **(toddk or {}))
         if him: hero(c, .38, .24, .40, **{'pack': not vests, **(himk or {})}); (rr(c, .325, .02, .11, .12, .02), fs(c, 'FF7A2E', .010), c.rectangle(.327, .06, .106, .016), fl8(c, 'FFF3B8')) if vests else None
-    tank9(c, x, y, s, t, tilt, inside, label=True)
+    tank9(c, x, y, s, t, tilt, inside, label=label)
     if todd and paddle: a = .30 * math.sin(t * 3.4); paddle9(c, x - .50 * s, y + .0 * s, s * .62, .30 + a)
 def c_todd(c, t, u, d):
     k = ease(u / 1.4); hat = HATS9(t); q = A('n2b', 9)
     with light_('wet9', .74):
         farview9(c, t, 'wet9', eye=(-250, -230, 28), to=(40, 40, 22), level=21, lit=0, hz=470)
         with Look(c, eas(u, d, 960, 930), 560, eas(u, d, 1.05, 1.28), box=(0, 0, W, H)):
-            y = 760 + 9 * math.sin(t * 1.7); a = .30 * math.sin(t * 3.4); x = lerp(1500, 940, k); sea9(c, t, 'wet9', 700, 7); tank9(c, x, y, 640, t, .02 * math.sin(t * 1.3), lambda c: todd9(c, 0, .26, .80, t, hat=hat, hands=((-.20, .05 + .05 * a), (.13, -.03 + .05 * a)) if t < q else ((-.17, .12), (.15, -.20)), look=(-.3, 0), mood='happy' if t > q else 'calm'), label=True); paddle9(c, x - 210, y - 20, 420, .30 + a) if t < q else None; sea9(c, t + 3, 'wet9', 930, 9)
+            y = 760 + 9 * math.sin(t * 1.7); a = .30 * math.sin(t * 3.4); x = lerp(1500, 940, k); sea9(c, t, 'wet9', 700, 7); tank9(c, x, y, 640, t, .02 * math.sin(t * 1.3), lambda c: todd9(c, 0, .26, .80, t, hat=hat, hands=((-.20, .05 + .05 * a), (.13, -.03 + .05 * a)) if t < q else ((-.17, .12), (.15, -.20)), look=(-.3, 0), mood='happy' if t > q else 'calm'), label=.025); paddle9(c, x - 210, y - 20, 420, .30 + a) if t < q else None; sea9(c, t + 3, 'wet9', 930, 9)
             v = min([t - A('n2b', i) + .1 for i in (11, 14) if t >= A('n2b', i) - .1] or [9]); [(line(c, [(x + 190 * math.cos(b), y - 520 + 150 * math.sin(b)), (x + 240 * math.cos(b), y - 520 + 200 * math.sin(b))], 10, SUN, 1 - v / .3)) for b in [i * math.pi / 5 for i in range(10)]] if v < .3 else None
             for i, (w_, s_) in enumerate(((5, 'FIRE DEPARTMENT'), (11, 'MAYOR'), (14, 'BARBER'))): kk = popt(t, A('n2b', 3 if i == 0 else w_), .22) ; label9(c, s_, 1400, 330 + 104 * i, 52, kk, SUN if (hat == ('fire', 'mayor', 'barber')[i]) else PAPER)
     storm9(c, t, .34); vignette(c, .4)
@@ -175,7 +175,7 @@ def c_ladies(c, t, u, d):
 def c_jackets(c, t, u, d):
     q = A('n2d', 5) - .1; z = 1.0 if t < q else 1.18
     with light_('wet9', .76), Look(c, 960 if t < q else 1010, 560, z + .02 * u, box=(0, 0, W, H)):
-        farview9(c, t, 'wet9', eye=(-160, -160, 28), to=(60, 40, 22), level=21.3, hz=430); sea9(c, t, 'wet9', 640, 7); y = 690 + 10 * math.sin(t * 1.6); tankride9(c, t, 960, y, 1120, .012 * math.sin(t * 1.2), vests=True, cowk=dict(look=(-.2, .1), blink=bl(t)), birdk=dict(mood='happy' if False else 'calm', look=(.4, 0)), himk=dict(mood='happy', look=(-.6, 0))); sea9(c, t + 3, 'wet9', 990, 9)
+        farview9(c, t, 'wet9', eye=(-160, -160, 28), to=(60, 40, 22), level=21.3, hz=430); sea9(c, t, 'wet9', 640, 7); y = 690 + 10 * math.sin(t * 1.6); tankride9(c, t, 960, y, 1120, .012 * math.sin(t * 1.2), vests=True, label=.02, cowk=dict(look=(-.2, .1), blink=bl(t)), birdk=dict(mood='happy' if False else 'calm', look=(.4, 0)), himk=dict(mood='happy', look=(-.6, 0))); sea9(c, t + 3, 'wet9', 990, 9)
         [label9(c, str(i + 1), 960 + 1120 * (.13 + .52 * vx), y - 1120 * .115, 58, popt(t, q + .35 + .16 * i, .18), INK, SUN) for i, vx in enumerate((-.44, -.12, .18, .32))]
     storm9(c, t, .34); vignette(c, .4)
 def c_water(c, t, u, d):

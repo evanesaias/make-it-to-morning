@@ -85,7 +85,7 @@ def e_cheer(c, t, u, d):
 def e_follow(c, t, u, d):
     k = popt(t, S0('t4') - .02, .2, 1.8)
     with light_(T9, .82), Look(c, 960, 560, eas(u, d, 1.0, 1.06), box=(0, 0, W, H)):
-        farview9(c, t, T9, eye=(20, -80, 40), to=(-200, 60, 26), level=lev9(t), church=False, hz=470); sea9(c, t, T9, 660, 7); y = 830 + 9 * math.sin(t * 1.8); tank9(c, 1160, y, 900, t, .02 * math.sin(t * 1.5), lambda c: (cow9(c, .20, .34, .56, t, face=-1, look=(-.6, 0)), birdie9(c, .34, .24, .34, t, vest=True, mood='worry', look=(-.6, 0)), mabel9(c, -.36, .24, .30, t, vest=True, mood='laugh', look=(-.7, 0)), todd9(c, -.14, .22, .80, t, hat='fire', facing=-1, lean=-.12, mood='happy', talk=talk('t4', t), look=(-.8, -.1), hands=((-.26, -.10), (.16, .12)))), label=True); sea9(c, t + 3, T9, 1000, 9)
+        farview9(c, t, T9, eye=(20, -80, 40), to=(-200, 60, 26), level=lev9(t), church=False, hz=470); sea9(c, t, T9, 660, 7); y = 830 + 9 * math.sin(t * 1.8); tank9(c, 1160, y, 900, t, .02 * math.sin(t * 1.5), lambda c: (cow9(c, .20, .34, .56, t, face=-1, look=(-.6, 0)), birdie9(c, .34, .24, .34, t, vest=True, mood='worry', look=(-.6, 0)), mabel9(c, -.36, .24, .30, t, vest=True, mood='laugh', look=(-.7, 0)), todd9(c, -.14, .22, .80, t, hat='fire', facing=-1, lean=-.12, mood='happy', talk=talk('t4', t), look=(-.8, -.1), hands=((-.26, -.10), (.16, .12))))); sea9(c, t + 3, T9, 1000, 9)
         bubble9(c, 520, 300, 700, 132, 'FOLLOW THAT TOAD!', 66, k=k, tail=(330, 70), rot=-.03)
     vignette(c, .4)
 def convoy9(c, t, xs, y, s, first=0):

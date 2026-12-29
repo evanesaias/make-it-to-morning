@@ -47,6 +47,9 @@ def porch9(c, t, tod='day9', chair=True, night_=False, rock=None, lit=0.0, who='
     return a
 def flat_house9(c, x, y, s, i, tod):
     poly(c, [(x - s * .42, y), (x - s * .42, y - s * .42), (x, y - s * .74), (x + s * .42, y - s * .42), (x + s * .42, y)]); fs(c, WALLS[i % 10], s * .03); line(c, [(x - s * .50, y - s * .37), (x, y - s * .76), (x + s * .50, y - s * .37)], s * .11, inkk()); line(c, [(x - s * .50, y - s * .37), (x, y - s * .76), (x + s * .50, y - s * .37)], s * .065, Q(ROOFS[i % 8])); rr(c, x - s * .10, y - s * .26, s * .20, s * .26, 4); fs(c, '6A4A3A', s * .025)
+def ridgelegs9(s, dy, k):
+    """How far each leg of cow9 (s high, her y is dy under the tip of the gable) must go up (or, below 0, down) so that every hoof stands on a roof this steep."""
+    return tuple((dy + 10 + 39 * math.hypot(1, k) - k * s * abs(x)) / (.30 * s - k * s * b) for x, b in ((-.38, .18), (-.50, .18), (.20, .12), (.32, .12)))
 def gable9(c, t, tod, wy=850, ax=960, ay=430, k=.62):
     """His house from the front: one gable, no window up there, and water up to the roof."""
     ink = inkk(); w = 620; yb = ay + w * k; poly(c, [(ax - w, 1100), (ax - w, yb), (ax, ay), (ax + w, yb), (ax + w, 1100)]); fs(c, 'F0D27E', 13); c.save(); poly(c, [(ax - w, 1100), (ax - w, yb), (ax, ay), (ax + w, yb), (ax + w, 1100)]); c.clip(); [line(c, [(ax - w, ay + 46 * i), (ax + w, ay + 46 * i)], 4, ink, .22) for i in range(1, 16)]; c.restore()
@@ -81,7 +84,7 @@ def o_match(c, t, u, d):
     if a > 0:
         c.push_group(); z = eas(u, d, 1.0, 1.07)
         with light_('rain9', .60 + .35 * fl), Look(c, 960, 500, z, box=(0, 0, W, H)):
-            farview9(c, t, 'rain9', eye=(-190, -96, 24), to=(-260, 300, 20), level=14.5, lit=.12); wash(c, (.7, .85, 1), .25 * fl); gable9(c, t, 'rain9'); cow9(c, 960, 432, 330, t, look=(0, .2), blink=bl(t, 1)); sea9(c, t, 'rain9', 838)
+            farview9(c, t, 'rain9', eye=(-190, -96, 24), to=(-260, 300, 20), level=14.5, lit=.12); wash(c, (.7, .85, 1), .25 * fl); gable9(c, t, 'rain9'); cow9(c, 960, 432, 330, t, look=(0, .2), blink=bl(t, 1), legs=ridgelegs9(330, 2, .62)); sea9(c, t, 'rain9', 838)
         storm9(c, t, .55, flash=.6 * fl); g = c.pop_group(); c.set_source(g); c.paint_with_alpha(a)
     vignette(c, .4)
 def o_four(c, t, u, d):
@@ -122,7 +125,7 @@ def a_toad(c, t, u, d):
     q, r = A('a3', 4) - .1, A('a3', 6) - .1; z = 1.0 if t < q else 1.5 if t < r else 1.06; y = 540 if t < q else 505 if t < r else 560
     with light_('day9'), Look(c, 960, y, z + .03 * u, box=(0, -200, W, H)):
         c.save(); c.translate(0, -200); vgrad(c, [(0, OC['day9']['sky'][0]), (1, OC['day9']['sky'][0])], 0, 220, W, 220); c.restore(); street9(c, t, first=0, n=3, x0=-330); P = sagline((60, 120), (1860, 120), 60, 26); line(c, P, 5, INK); [(poly(c, [(a[0], a[1]), (b[0], b[1]), ((a[0] + b[0]) / 2, a[1] + 54)]), fs(c, ('F2C14E', '78B454', '4A78B8')[i % 3], 5)) for i, (a, b) in enumerate(zip(P, P[1:]))]
-        toad9(c, 960, 850, 760, 0, t); hero(c, 400, 930, 380, hands=((-.15, .19), (.15, .19)) if t < r else ((-.22, .02), (.22, .02)), look=(.8, -.9) if t < r else (.7, -.1), mood='calm' if t < r else 'smug', blink=bl(t)); zed(c, 1500, 930, 380, PEOPLE9[5], t, 0.0, look=(-.7, -.2), hands=((-.24, .02), (.24, .02)) if t >= r else None, face=-1); mabel9(c, 1290, 940, 270, t, kid=1, look=(-.7, -.8), facing=-1, mood='laugh')
+        toad9(c, 960, 850, 760, 0, t, plate=None); hero(c, 400, 930, 380, hands=((-.15, .19), (.15, .19)) if t < r else ((-.22, .02), (.22, .02)), look=(.8, -.9) if t < r else (.7, -.1), mood='calm' if t < r else 'smug', blink=bl(t)); zed(c, 1500, 930, 380, PEOPLE9[5], t, 0.0, look=(-.7, -.2), hands=((-.24, .02), (.24, .02)) if t >= r else None, face=-1); mabel9(c, 1290, 940, 270, t, kid=1, look=(-.7, -.8), facing=-1, mood='laugh')
 def a_porch(c, t, u, d):
     with light_('gold9'): cam = mixcam(((250, -300, 26), (470, 0, 30), 50), ((420, -250, 34), (500, 0, 32), 50), ease(u / d)); town9(c, cam, 0, 'gold9', t, trees=False, extras=[(None, 600 - 9 * i, -4, PIERZ, lambda c, x, y, k, i=i: folk9(c, x, y, 6 * k, i + 3, t)) for i in range(5)])
     c.save(); cornfield9(c, 1090, t, 'gold9', 7, 330, step=64); c.restore()

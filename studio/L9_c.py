@@ -81,7 +81,7 @@ def d_load(c, t, u, d):
         hero(c, 1190, y0 + 120, 330, lean=.35, look=(.5, .7), mood='happy', hands=((.16, .22), (.24, .18))); sea9(c, t, 'star9', 830, 8); y = 850 + 8 * math.sin(t * 1.7)
         def front(c):      # the little ones
             for i, (x, kid, a) in enumerate(((-.30, 1, 0), (-.10, 3, .12), (.12, 4, .24), (.32, 2, .5))): kk = popt(t, q - .35 + a, .3, 1.6); (mabel9(c, x, .27 - .30 * (1 - min(1, kk)) * (i == 3), .40, t, kid=kid, vest=True, mood='laugh', look=(math.sin(t * 2 + i), -.2), hands=((-.2, -.18 - .05 * math.sin(t * 8 + i)), (.2, -.18)) if i % 2 else None) if kk > .05 else None)
-        tank9(c, 1330, y, 700, t, .012 * math.sin(t * 1.4), front, label=True); tank9(c, 470, y + 36, 640, t, .012 * math.sin(t * 1.2 + 1), lambda c: (todd9(c, -.24, .24, .60, t, hat='mayor', mood='happy'), birdie9(c, .06, .26, .42, t, vest=True, mood='calm', look=(.4, -.3)), folk9(c, .32, .30, .62, 33, t, 'star9', vest=True)))
+        tank9(c, 1330, y, 700, t, .012 * math.sin(t * 1.4), front); tank9(c, 470, y + 36, 640, t, .012 * math.sin(t * 1.2 + 1), lambda c: (todd9(c, -.24, .24, .60, t, hat='mayor', mood='happy'), birdie9(c, .06, .26, .42, t, vest=True, mood='calm', look=(.4, -.3)), folk9(c, .32, .30, .62, 33, t, 'star9', vest=True)))
         sea9(c, t + 3, 'star9', 1006, 9)
     vignette(c, .4)
 def d_bell(c, t, u, d):
@@ -176,7 +176,7 @@ def d_elsewhere(c, t, u, d):
     q = A('n3i', 13) - .1; y0 = 560
     with light_('star9', .76), Look(c, eas(u, d, 1010, 940), 560, eas(u, d, 1.16, 1.06), box=(0, 0, W, H)):
         nightroof9(c, t, hz=330, z=y0, church=False); crowdline9(c, t, (120, 240, 360, 480, 1530, 1650, 1780), y0 - 4, 260, 20, 'star9', mood=lambda i: 'shock' if i % 2 else 'sorry'); birdie9(c, 690, y0 + 110, 290, t, look=(.3, .1), mood='worry'); cow9(c, 1200, y0 + 100, 330, t, look=(-.3, .4), chew=0 if t < q else 1); hero(c, 900, y0 + 126, 350, mood='shock', look=(.3, .6), hands=((-.05, .02), (.05, .02)))
-        sea9(c, t, 'star9', 830, 8); y = 850 + 8 * math.sin(t * 1.7); tank9(c, 1330, y, 700, t, .012 * math.sin(t * 1.4), lambda c: [mabel9(c, x, .27, .40, t, kid=k, vest=True, mood='wide', look=(-.9, -.2)) for x, k in ((-.30, 1), (-.10, 3), (.12, 4), (.32, 2))], label=True); sea9(c, t + 3, 'star9', 1006, 9)
+        sea9(c, t, 'star9', 830, 8); y = 850 + 8 * math.sin(t * 1.7); tank9(c, 1330, y, 700, t, .012 * math.sin(t * 1.4), lambda c: [mabel9(c, x, .27, .40, t, kid=k, vest=True, mood='wide', look=(-.9, -.2)) for x, k in ((-.30, 1), (-.10, 3), (.12, 4), (.32, 2))]); sea9(c, t + 3, 'star9', 1006, 9)
         k = popt(t, q, .24, 1.7)
         if k > .02: label9(c, 'SOMEWHERE ELSE', 900, 196, 76, k, SUN); b = 7 * math.sin(t * 6); [line(c, P, w_, q_) for w_, q_ in ((34, INK), (16, SUN)) for P in ([(900, 268), (900, 310 + b)], [(862, 278 + b), (900, 316 + b), (938, 278 + b)])]
     vignette(c, .42)

@@ -225,7 +225,7 @@ def toad9(c, x, y, s, rot=0.0, t=0.0, base=True, wave=0.0, plate='LAKESIDE', spo
     """Ten feet of fiberglass in overalls, one hand up. s: his height; (x, y): under his feet. wave: how far the hand has swung (he does not do it himself, the water does)."""
     G, D, L_ = '78B454', '5A9244', 'CFE39A'; lw = .022
     with At(c, x, y, s, rot):
-        if base: rr(c, -.40, -.02, .80, .20, .02); fs(c, 'B9A89A', lw); rr(c, -.46, .14, .92, .08, .02); fs(c, 'A29286', lw); rr(c, -.24, .015, .48, .105, .02); fs(c, 'F2C14E', lw * .7); text(c, plate, 0, .092, .078, INK)
+        if base: rr(c, -.40, -.02, .80, .20, .02); fs(c, 'B9A89A', lw); rr(c, -.46, .14, .92, .08, .02); fs(c, 'A29286', lw); (rr(c, -.24, .015, .48, .105, .02), fs(c, 'F2C14E', lw * .7), text(c, plate, 0, .092, .078, INK)) if plate else None
         for k in (-1, 1): sv(c, f'M{k * .06} -.20 C{k * .16} -.26 {k * .32} -.20 {k * .30} -.08 L{k * .10} -.06 Z'); fs(c, '4A78B8', lw); [(oval(c, k * (.16 + .07 * i), -.022 - .012 * (i % 2), .052, .030), fs(c, G, lw * .8)) for i in range(4)]
         with At(c, -.27, -.46, 1, .5): line(c, [(0, 0), (-.02, .20)], .125, inkk()); line(c, [(0, 0), (-.02, .20)], .090, Q(G)); [(disc(c, -.02 + .035 * (i - 1), .235 + .012 * (i == 1), .030), fs(c, G, lw * .8)) for i in range(3)]
         B = 'M-.24 -.50 C-.34 -.36 -.34 -.14 -.18 -.10 C-.06 -.07 .06 -.07 .18 -.10 C.34 -.14 .34 -.36 .24 -.50 Z'; sv(c, B); fs(c, L_, lw); c.save(); sv(c, B); c.clip(); c.rectangle(-.4, -.33, .8, .4); fl8(c, '4A78B8'); c.restore(); sv(c, B); c.set_source_rgb(*inkk()); c.set_line_width(lw); c.stroke(); rr(c, -.145, -.44, .29, .17, .02); fs(c, '4A78B8', lw * .9); rr(c, -.07, -.40, .14, .10, .015); fs(c, '3E68A4', lw * .6)

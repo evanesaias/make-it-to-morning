@@ -130,7 +130,7 @@ def tank9(c, x, y, s, t=0.0, tilt=0.0, inside=None, back=False, label=False, wy=
         sv(c, 'M-.50 -.02 C-.48 .08 .48 .08 .50 -.02 L.47 .28 C.44 .36 -.44 .36 -.47 .28 Z'); g = cairo.LinearGradient(-.5, 0, .5, 0); [g.add_color_stop_rgb(p, *Q(q)) for p, q in ((0, '8794A8'), (.25, 'D3DCE8'), (.5, 'A9B4C6'), (.75, 'C6D0DE'), (1, '76839A'))]; c.set_source(g); c.fill_preserve(); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_source_rgb(*inkk()); c.set_line_width(.016); c.stroke()
         for y_ in (.09, .17, .25): curve(c, f'M{-.485 + .03 * (y_ - .02):.3f} {y_ - .02:.3f} C-.3 {y_ + .06:.3f} .3 {y_ + .06:.3f} {.485 - .03 * (y_ - .02):.3f} {y_ - .02:.3f}', .012, '6A778E')
         curve(c, 'M-.50 -.02 C-.48 .08 .48 .08 .50 -.02', .020, 'EEF3FA')
-        if label: rr(c, -.17, .10, .34, .13, .02); fs(c, 'FFF6E0', .010); text(c, 'MOO', 0, .195, .095, INK)
+        if label: q = .10 if label is True else label; h = .13 if label is True else .105; w = 1.31 * h; rr(c, -w, q, 2 * w, h, .02); fs(c, 'FFF6E0', .010); text(c, 'MOO', 0, q + .73 * h, .73 * h, INK)      # label: True, or how far under the rim the sign hangs
 def paddle9(c, x, y, s, rot=0.0):
     """A shovel."""
     with At(c, x, y, s, rot): line(c, [(0, -.62), (0, .30)], .055, inkk()); line(c, [(0, -.62), (0, .30)], .030, Q('B98A5C')); rr(c, -.075, -.68, .15, .07, .03); fs(c, 'B98A5C', .018); sv(c, 'M-.11 .28 L.11 .28 L.10 .56 C.06 .64 -.06 .64 -.10 .56 Z'); fs(c, 'A9B4C6', .020)
