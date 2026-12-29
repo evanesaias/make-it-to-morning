@@ -1,6 +1,7 @@
 # Bad Idea Greg: plan, Dec 27, 2026 to Jul 4, 2027
 
 ## Evan's decisions (newest first)
+- Dec 29, 2026: his six new scripts (The Watch, The Shoes, The Beard, The Apartment, The Dog, The Vacay) are the ones to build now, word for word: GG129, GG130, GG131, GG14, GG16, GG18. GG15, GG17, GG19 and GG20 stay on hold and empty unless he sends more; a run that finds nothing else of his takes a seed for them.
 - Dec 29, 2026, about the six scripts: "these are horrible". None of them is built, and GG129 to GG131 and GG14 to GG20 are on hold. He is writing new ones with Grok and will send them. Until then runs take the open seeds from GG21 on.
 - Dec 29, 2026: he sent three videos by other creators: "I want videos like these not word for word but simular give me scripts". So: told to "you", deadpan, one idiot, every fix worse than the last. Six scripts are at the end of `evan-scripts.md` and wait for his yes. The rework of GG131 and GG14 to GG20 follows this style too, once he has said yes.
 - Dec 29, 2026, about his ten new scripts: he was offered a rework (his setup, his swearing, one stupid decision that gets worse, a turn at the end; the joke is how stubborn he is, never his weight) and told that the dick jokes break "nothing sexual" and could get a video age-restricted. His answer: "then bleep it out". So all ten are made that way, before the other seeds: GG129, GG130, GG131 (new numbers, the scratched GG126 to GG128 keep theirs), then GG14 to GG20. The word "dick" may stay in these, always with a beep over the voice and as D*CK or [BEEP] in the caption, never in titles, descriptions, tags or thumbnails. Nobody is seen naked (a black bar, a towel). This is an exception for these scripts only.
@@ -55,11 +56,11 @@
 | GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | scheduled for Jan 4, 2027, 7:00 PM Central, https://youtu.be/TM9k9aNWsDQ (first version, holds the time until the second one is up, see "Open uploads") |
 | GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | scheduled for Jan 3, 2027, 2:00 AM Central, https://youtu.be/SUYu-7Sbzrg |
 | GG13 | Tue, Jan 5, 7:00 PM | The Yawn: he yawns on a bus, and the breaking news cannot stay awake. It dares you not to yawn | made, waits for YouTube's limit, see "Open uploads" |
-| GG14 | Wed, Jan 6, 2:00 AM | The Bar. Evan's script 4, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
+| GG14 | Wed, Jan 6, 2:00 AM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG15 | Wed, Jan 6, 7:00 PM | The Doctor. Evan's script 5, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
-| GG16 | Thu, Jan 7, 2:00 AM | The Ride: the driver keeps looking in the mirror. Evan's script 6 (no brand name), reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
+| GG16 | Thu, Jan 7, 2:00 AM | The Vacay: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG17 | Thu, Jan 7, 7:00 PM | Family Dinner. Evan's script 7, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
-| GG18 | Fri, Jan 8, 2:00 AM | Performance Review. Evan's script 8, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
+| GG18 | Fri, Jan 8, 2:00 AM | The Apartment: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG19 | Fri, Jan 8, 7:00 PM | The Movies. Evan's script 9, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG20 | Sat, Jan 9, 2:00 AM | The Date. Evan's script 10, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG21 | Sat, Jan 9, 7:00 PM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
@@ -131,9 +132,9 @@
 | GG123 | Tue, Dec 29, 7:00 PM | The Porta Potty: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 29, 2026, 7:00 PM Central, https://youtu.be/AfxYRMK3h_c |
 | GG124 | Wed, Dec 30, 2:00 AM | The Diaper: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 30, 2026, 2:00 AM Central, https://youtu.be/B8pWzmLlyv4 |
 | GG125 | Wed, Dec 30, 7:00 PM | Code Brown (hospital): he freezes and is taken for a statue. Evan's own script | scheduled for Dec 30, 2026, 7:00 PM Central, https://youtu.be/mmXPKsoWtEM |
-| GG129 | Thu, Dec 31, 2:00 AM | The Buffet: three hours at the buffet, the manager wants him out, everybody who comes to throw him out sits down and eats. Evan's script 1, reworked | on hold: Evan is getting new scripts, do not build |
-| GG130 | Thu, Dec 31, 7:00 PM | The Gym: the naked man in the locker room, "like he owns the place". Evan's script 2, reworked, the word is bleeped | on hold: Evan is getting new scripts, do not build |
-| GG131 | Fri, Jan 1, 2:00 AM | The Plane: he will not give up the armrest. Evan's script 3, reworked | on hold: Evan is getting new scripts, do not build |
+| GG129 | Thu, Dec 31, 2:00 AM | The Shoes: Evan's own script, word for word, last list in `evan-scripts.md` | building 2026-12-29 06:52 UTC |
+| GG130 | Thu, Dec 31, 7:00 PM | The Beard: Evan's own script, word for word, last list in `evan-scripts.md` | building 2026-12-29 06:52 UTC |
+| GG131 | Fri, Jan 1, 2:00 AM | The Dog: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GL28 | Sun, Jan 3, 5:00 PM | One Minute!: he lives alone and somebody is in his bathroom, so he looks for another toilet with Gary, his bladder, under his arm | scheduled for Jan 3, 2027, 5:00 PM Central, https://youtu.be/YNca1kukfB4 |
 
 ## Shorts, Tuesday and Friday from Feb 2
