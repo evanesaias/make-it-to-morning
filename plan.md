@@ -138,8 +138,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 41 | Jan 12, 5:00 PM | Whiteout on a summit (a cabin that does not get any bigger) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 42 | Jan 13, 12:00 AM (TikTok and Instagram 5:00 AM) | Bee swarm on the trail (he is in the car, the bees are on it, and they vote) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 43 | Jan 13, 5:00 PM | Locked out on a roof in January (forty-one pigeons, and the man who feeds them) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 44 | Jan 14, 12:00 AM (TikTok 5:00 AM) | Small boat in thick fog | todo |
-| 45 | Jan 14, 5:00 PM | Flash flood in a slot canyon | todo |
+| 44 | Jan 14, 12:00 AM (TikTok 5:00 AM) | Small boat in thick fog | building 2026-12-29 09:21 UTC |
+| 45 | Jan 14, 5:00 PM | Flash flood in a slot canyon | building 2026-12-29 09:21 UTC |
 
 ## Week 4: Jan 15 to Jan 21
 
