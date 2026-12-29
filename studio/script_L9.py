@@ -5,9 +5,9 @@
 # The end does it again: a hundred years later the new line about him ("the moon that was walking you home") has become a spoon in a honeycomb, and Mabel, now 108, is the one who always gets it wrong.
 N, H, B, M, T = 'narrator', 'hush', 'birdie', 'mabel', 'todd'
 CAST = {'narrator': ('am_michael', 1.10, 1.0), 'hush': ('am_michael', 0.97, 1.0), 'birdie': ('af_sarah+bf_emma', 0.96, 1.0), 'mabel': ('af_jessica+af_sky', 0.92, 1.17), 'mabelsoft': ('af_jessica', 0.93, 1.15), 'todd': ('am_fenrir+am_puck', 1.02, 0.97), 'newkid': ('af_bella+am_puck', 0.95, 1.22)}
-SAYS = {"rhyme's": ('ɹˈaɪmz', 'R AY M Z'), "birdie's": ('bˈɜːɹdiz', 'B ER D IY Z'), "rain's": ('ɹˈeɪnz', 'R EY N Z'), "mabel's": ('mˈeɪbəlz', 'M EY B AH L Z'), "hop's": ('hˈɑːps', 'HH AA P S'), "bathtub's": ('bˈæθtʌbz', 'B AE TH T AH B Z'), "lakeside's": ('lˈeɪksaɪdz', 'L EY K S AY D Z')}
+SAYS = {'rhyyme': ('ɹˈaɪːm', 'R AY M'), "rhyme's": ('ɹˈaɪmz', 'R AY M Z'), "birdie's": ('bˈɜːɹdiz', 'B ER D IY Z'), "rain's": ('ɹˈeɪnz', 'R EY N Z'), "mabel's": ('mˈeɪbəlz', 'M EY B AH L Z'), "hop's": ('hˈɑːps', 'HH AA P S'), "bathtub's": ('bˈæθtʌbz', 'B AE TH T AH B Z'), "lakeside's": ('lˈeɪksaɪdz', 'L EY K S AY D Z')}
 LINES = [
- ('h1',    N, "Every kid in this town knows that rhyme. [.25] And nobody knows what it means."),
+ ('h1',    N, "Every kid in this town knows that {rhyme.|rhyyme.} [.25] And nobody knows what it means."),
  ('h2',    N, "It starts with a cow, on top of a house. [.35] That's just silly."),
  ('h3',    N, "Tonight, the water's up to your roof. [.35] And there's a cow on top of your house."),
  ('h4',    N, "The rhyme's got four more lines."),
