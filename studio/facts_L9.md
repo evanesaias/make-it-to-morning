@@ -1,0 +1,28 @@
+# Facts for Long 9 "One for the Cow" (a counting rhyme comes true while a valley fills up with water), all pages opened Dec 29, 2026 (UTC)
+
+What the pages say is written here in my own words, not as quotes, unless there are quotation marks.
+
+| What the film says or shows | Source, and what it says |
+|---|---|
+| "Get to high ground, now." So you go | National Weather Service, Pittsburgh: https://www.weather.gov/pbz/floods (for a flash flood warning, move to higher ground at once, there may be only seconds). National Weather Service, one page on flood safety: https://www.weather.gov/media/owlie/FloodSafety-OnePager-11-29-2018.pdf (get to higher ground; follow evacuation orders; best: leave before the flooding starts) |
+| The road goes into black water, you can't tell how deep it is, so you turn around | Ready.gov: https://www.ready.gov/floods ("Turn Around, Don't Drown!"; one foot of moving water can sweep a car away). National Weather Service, Pittsburgh, see above (one never knows how deep it is or whether the road under it is gone) |
+| You go up, but not in the attic: no window, and if the water comes up behind you, you can't get out. So you climb out on the roof | Ready.gov, see above (highest level if trapped in a building; not into a closed attic, one can get trapped by the rising water; on the roof only if necessary, and signal for help there). In the film he takes the roof only when the water is on the stairs |
+| Stay up there, and make some light | Ready.gov, see above (once on the roof, signal for help) |
+| He knocks at the door of his neighbor who is 101 | FEMA/Ready.gov, guide for older adults: https://www.ready.gov/sites/default/files/2023-09/ready-gov_disaster-preparedness-guide-for-older-adults.pdf (found by search on Dec 29; the page of Ready.gov about evacuation did not open that day) |
+| Hands inside: gasoline, broken glass, and everybody's toilet | CDC: https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html (floodwater can hold downed power lines, human waste, hazardous waste, glass and metal, animals; stay out of it) |
+| Nobody swims in a flood | CDC, see above (a drowning risk for everybody, however well they swim). Ready.gov, see above (do not walk, swim or drive through it; six inches of moving water can knock you down) |
+| Half a hill slides into the river where it leaves the valley, and the valley fills up like a bathtub | U.S. Geological Survey, "The formation and failure of natural dams": https://pubs.usgs.gov/publication/70013832 (landslides dam rivers, most often after a lot of rain; the lake behind them floods the valley upstream; most of these dams fail when the water runs over them, half of 73 within ten days) |
+| Every bathtub has a little hole under the rim, and so does this valley: the water cannot get higher than that | U.S. Geological Survey, Devils Lake, North Dakota: https://www.usgs.gov/centers/dakota-water-science-center/science/devils-lake-basin-overview (a lake without a river out of it; at a certain height it spills over the lowest place of its rim, that has happened at least twice in 4,000 years; between 1993 and 2009 it rose about 28 feet) |
+| The rain stops, the river doesn't | National Weather Service, Arkansas-Red Basin River Forecast Center: https://www.weather.gov/abrfc/fcstmethods (its example: six hours of rain, and the river is highest at hour 30; water from upstream comes later) |
+| A cow on a roof; cows can swim | Washington State University Extension: https://vetextension.wsu.edu/?p=3847 (grazing animals swim well, except when they meet fences and swift currents). That one gets up on a roof is only in the story, although it has happened in real floods |
+| The church is made of wood, and wood floats | National Weather Service, the flood of 1935 at Indianola, Nebraska: https://www.weather.gov/gld/1935flood-indianola (a house was moved off its foundations; its family had climbed from an upstairs window onto the porch roof) |
+| A lake that comes back after a long time, and nobody remembers | NASA Earth Observatory, "Return of Tulare Lake": https://science.nasa.gov/earth/earth-observatory/return-of-tulare-lake-151174/ (once the largest freshwater lake west of the Mississippi, dry since about 1920, farms on its bed; the water came back in 1969, 1983, 1997 and 2023) |
+| A story for children that is really a warning | U.S. Geological Survey, stories of the first people of the Pacific Northwest about great waves: https://www.usgs.gov/centers/pacific-coastal-and-marine-science-center/native-american-legends-tsunamis-pacific (one of them says that the elders tell the young to run for high ground) |
+| Marks and signs of how high the water once came | FEMA, High Water Mark Initiative: https://toolkit.climate.gov/tool/high-water-mark-initiative |
+| (only in the description) Go home when the authorities say it is safe | Ready.gov and the National Weather Service one-pager, see above ("all-clear") |
+
+Counted, not written down: `roofs9()` in lakeside.py counts the roofs that stand higher than the water (212, 61, 9, 8), and the number in the corner of the film comes from there.
+
+Made up: Lakeside, the rhyme, the toad, the porch, Birdie, Mabel, Todd, everybody else, and the cow.
+What they do in the film and nobody should do in a real flood, and the description says so: hopping from roof to roof, riding through floodwater in a cattle tank. The real rule is: leave early; if it is too late, highest place, signal, and wait.
+Left out: what 911 can do in such a night, how long a rescue takes, drinking water, going back into a house afterward. No real flood is named in the film.
