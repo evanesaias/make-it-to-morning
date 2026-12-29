@@ -133,8 +133,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 39 | Jan 11, 5:00 PM | Volcano ash falling at night | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 40 | Jan 12, 12:00 AM (TikTok and Instagram 5:00 AM) | Bison in the campground (from the bison's side: a guided tour; came from Night 38, "Heat wave with the power out" is free again) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 41 | Jan 12, 5:00 PM | Whiteout on a summit (a cabin that does not get any bigger) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 42 | Jan 13, 12:00 AM (TikTok 5:00 AM) | Bee swarm on the trail | todo |
-| 43 | Jan 13, 5:00 PM | Locked out on a roof in January | todo |
+| 42 | Jan 13, 12:00 AM (TikTok and Instagram 5:00 AM) | Bee swarm on the trail | building Dec 29, 01:22 UTC |
+| 43 | Jan 13, 5:00 PM | Locked out on a roof in January | building Dec 29, 01:22 UTC |
 | 44 | Jan 14, 12:00 AM (TikTok 5:00 AM) | Small boat in thick fog | todo |
 | 45 | Jan 14, 5:00 PM | Flash flood in a slot canyon | todo |
 
