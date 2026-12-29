@@ -33,11 +33,11 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
 ## Open uploads (first thing in every run after Dec 29, 2026, 19:30 UTC, 11:30 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), they have their times and tags, read back at 19:37 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 29, 19:29 UTC, one every two minutes, in the order they came in (Night 38, Night 39, L8, Night 40, Night 41, Night 42, Night 43, L9, Night 44, Night 45, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), they have their times and tags, read back at 19:37 UTC. All of those below wait at vidIQ (status `submitted`). They go up by themselves after Dec 29, 19:29 UTC, one every two minutes, in the order they came in (Night 38, Night 39, L8, Night 40, Night 41, Night 42, Night 43, L9, Night 44, Night 45, L10, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (This is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
-   Ten wait now, so Dec 29 is full. Whatever is handed in from here on goes up a day later, on Dec 30 after about 19:50 UTC (never cancel it because of that).
+   Ten were waiting before L10, so Dec 29 is full. L10 (handed in Dec 29, 16:19 UTC) and whatever is handed in from here on goes up a day later, on Dec 30 after about 19:50 UTC (never cancel it because of that; vidIQ may show an earlier `waitingUntil` and then wait again).
 4. If one still waits, leave it. If one says `failed` with `limitReached`: send that destination again with all its settings and `allowDeferral` true (see "Posting" in log.md). Never a new draft.
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
@@ -52,6 +52,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | Night 45 | 2027-01-15T01:00:00Z | a19ad033-e55b-48d3-88ee-cc4f96eb7701 | 1ad87ec7-c8f2-4c33-9716-bee034d06541 |
 | L8 | 2027-02-14T23:00:00Z | 03094615-7a36-446c-8e9d-554364dcafb6 | 12292a80-5ef6-4cc1-a017-fec26e5ccacf |
 | L9 | 2027-02-21T23:00:00Z | e03a4497-d60d-4987-8ea5-83c139559b4e | bdf8a6df-364a-4b6b-a751-6758f62a4530 |
+| L10 | 2027-02-28T23:00:00Z | 6a4db7d4-a671-4ff0-aaa5-5ac8cf6d704a | ae1d49ed-2e74-4eee-8b28-e0c74d67d284 |
 
 **The line is open again (Dec 26, 19:10 UTC).** L1, L2, Extra 1 and Nights 16 to 22 are up, with their times and tags, read back. So a finished video is handed in right away again, YouTube and TikTok together (YouTube with `allowDeferral` true), and gets a row here. Nothing is kept back as a draft any more. Only if a video is due in less than two days: count how many are waiting, because number eleven goes up a day later. Ten a day are enough for everything (about 130 uploads until January 17).
 
@@ -228,7 +229,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 86 | Feb 23, 5:00 PM | Farmhouse, dust devils and a missing barn roof | todo |
 | 87 | Feb 26, 5:00 PM | Subway car stopped under the river | todo |
-| L10 | Feb 28, 3:00 PM | The night train that never arrives | building 2026-12-29T13:26Z |
+| L10 | Feb 28, 3:00 PM | The night train to Morning gets in on February 29, and it is 2027, so it rolls into the empty boxes at the end of the calendar page ("The 29th"; was "The night train that never arrives") | YouTube waits in vidIQ (see "Open uploads") |
 
 ## Week 11: Mar 1 to Mar 7
 

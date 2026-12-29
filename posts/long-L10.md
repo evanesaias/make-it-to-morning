@@ -1,7 +1,7 @@
 # Long 10: The 29th (a night train that gets in on a day this year does not have)
 
 - Goes out: Sunday, Feb 28, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
-- Status: YouTube waits in vidIQ (see "Open uploads" in plan.md)
+- Status: waits at vidIQ for YouTube since Dec 29, 16:19 UTC (see "Open uploads" in plan.md). postId 6a4db7d4-a671-4ff0-aaa5-5ac8cf6d704a, publicationId (YouTube) ae1d49ed-2e74-4eee-8b28-e0c74d67d284
 - Length: 9:33 (573.9 seconds), 1920x1080, 30 fps, 90.2 MB
 - vidIQ uploadId (video): 55a6eb3c-ed98-4ae6-8445-07e71e7de253
 - vidIQ imageId (thumbnail): 04edf563-7a35-4ac3-b967-4f63b990ab5c
