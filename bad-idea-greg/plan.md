@@ -1,6 +1,7 @@
 # Bad Idea Greg: plan, Dec 27, 2026 to Jul 4, 2027
 
 ## Evan's decisions (newest first)
+- Dec 29, 2026, 07:10 UTC: "just scrap the other sheduled ones and replace it with the new videos". Asked which, he picked: all but the statue ones. So GG09, GG10, GG11, GG12, GG13, GG23, GG118, GG119, GG120 and the long GL28 are private without a time on YouTube and off Instagram: **never schedule them again.** GG122 to GG125 stay. The free times go to his own scripts first (GG129, GG130, GG131, then The Watch, The Vacay, The Apartment), from Dec 31, 2:00 AM Central on without a gap. For all later videos: his kind of story, told to "you" in the voice that jumps from high to deep.
 - Dec 29, 2026: his six new scripts (The Watch, The Shoes, The Beard, The Apartment, The Dog, The Vacay) are the ones to build now, word for word: GG129, GG130, GG131, GG14, GG16, GG18. GG15, GG17, GG19 and GG20 stay on hold and empty unless he sends more; a run that finds nothing else of his takes a seed for them.
 - Dec 29, 2026, about the six scripts: "these are horrible". None of them is built, and GG129 to GG131 and GG14 to GG20 are on hold. He is writing new ones with Grok and will send them. Until then runs take the open seeds from GG21 on.
 - Dec 29, 2026: he sent three videos by other creators: "I want videos like these not word for word but simular give me scripts". So: told to "you", deadpan, one idiot, every fix worse than the last. Six scripts are at the end of `evan-scripts.md` and wait for his yes. The rework of GG131 and GG14 to GG20 follows this style too, once he has said yes.
@@ -51,11 +52,11 @@
 | GG06 | Tue, Dec 29, 7:00 PM | The Password: the bank wants a password with a capital, a number and a feeling. The security question is your favorite pet. The cat is standing right behind you | pulled by Evan, private, do not schedule: https://youtu.be/FBZVC386PME |
 | GG07 | Wed, Dec 30, 2:00 AM | You Too: the waiter says enjoy your meal, you say you too. So he sits down. Told as a bill that gets longer | pulled by Evan, private, do not schedule: https://youtu.be/UVTNKpaFR5I |
 | GG08 | spare, no slot | His Name: a man at work has known your name for six years and you do not know his. It is too late to ask. You are the best man at his wedding, and there is a speech (GG03 and GG07 also run on politeness, and GG07 has a wedding cake: swap this one with a later seed, or tell it very differently) | todo |
-| GG09 | Mon, Jan 4, 2:00 AM | Unexpected Item: he wants one banana, leans on the self-checkout, and it scans him. Told over the store loudspeaker | scheduled for Jan 4, 2027, 2:00 AM Central, https://youtu.be/0SGr-J-nNdk (second version; the first, vOmTqQdooHU, stays private: never schedule it) |
-| GG10 | Tue, Jan 5, 2:00 AM | The Free Trial: he calls to cancel a free trial named Dennis, and the phone menu hears what it wants. "To cancel Greg, say what." "What?" | made, waits for YouTube's limit, see "Open uploads" |
-| GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | scheduled for Jan 4, 2027, 7:00 PM Central, https://youtu.be/TM9k9aNWsDQ (first version, holds the time until the second one is up, see "Open uploads") |
-| GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | scheduled for Jan 3, 2027, 2:00 AM Central, https://youtu.be/SUYu-7Sbzrg |
-| GG13 | Tue, Jan 5, 7:00 PM | The Yawn: he yawns on a bus, and the breaking news cannot stay awake. It dares you not to yawn | made, waits for YouTube's limit, see "Open uploads" |
+| GG09 | Mon, Jan 4, 2:00 AM | Unexpected Item: he wants one banana, leans on the self-checkout, and it scans him. Told over the store loudspeaker | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/0SGr-J-nNdk |
+| GG10 | Tue, Jan 5, 2:00 AM | The Free Trial: he calls to cancel a free trial named Dennis, and the phone menu hears what it wants. "To cancel Greg, say what." "What?" | pulled by Evan on Dec 29 before it was on YouTube, do not upload or schedule |
+| GG11 | Mon, Jan 4, 7:00 PM | The Spider: there is a man in his apartment, and his wife wants him dead. The spider tells it | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/TM9k9aNWsDQ |
+| GG12 | Sun, Jan 3, 2:00 AM | The Sick Day: he calls in sick, says "two weeks" to the wrong question, and walks into his own funeral in the break room | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/SUYu-7Sbzrg |
+| GG13 | Tue, Jan 5, 7:00 PM | The Yawn: he yawns on a bus, and the breaking news cannot stay awake. It dares you not to yawn | pulled by Evan on Dec 29 before it was on YouTube, do not upload or schedule |
 | GG14 | Wed, Jan 6, 2:00 AM | The Watch: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
 | GG15 | Wed, Jan 6, 7:00 PM | The Doctor. Evan's script 5, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG16 | Thu, Jan 7, 2:00 AM | The Vacay: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
@@ -65,7 +66,7 @@
 | GG20 | Sat, Jan 9, 2:00 AM | The Date. Evan's script 10, reworked: see "Evan's decisions" | on hold: Evan is getting new scripts, do not build |
 | GG21 | Sat, Jan 9, 7:00 PM | The Lunch: somebody at work eats your lunch. You put a camera in the fridge. It is a much better cook than you | todo |
 | GG22 | Sun, Jan 10, 2:00 AM | The Snowman: you build a snowman, and the home owners' club sends him a letter. He gets a lawyer. By March he is not well | todo |
-| GG23 | Sun, Jan 3, 7:00 PM | The Haircut: he says he loves a terrible haircut, and by Friday the whole town has it | scheduled for Jan 3, 2027, 7:00 PM Central, https://youtu.be/wI6mE9sz57w |
+| GG23 | Sun, Jan 3, 7:00 PM | The Haircut: he says he loves a terrible haircut, and by Friday the whole town has it | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/wI6mE9sz57w |
 | GG24 | Sun, Jan 10, 7:00 PM | The Squeak: one stair squeaks. You fix it, and now all the others do, because it had been holding the note. Told as a concert | todo |
 | GG25 | Mon, Jan 11, 2:00 AM | The Parrot: you buy a parrot who says one sentence, in your ex-roommate's voice, about money you owe | todo |
 | GG26 | Mon, Jan 11, 7:00 PM | The Lost Sock: you go into the dryer after a sock. There is a whole town. They are doing well and have elected a left one | todo |
@@ -124,9 +125,9 @@
 | No. | Goes out (Central) | Seed | Status |
 |---|---|---|---|
 | GG117 | Mon, Dec 28, 2:00 AM | You Too, as chaos: the soup claps, the manager is a horse, he blames the lamp | scheduled for Dec 28, 2026, 2:00 AM Central, https://youtu.be/NEFR5PqYhrw |
-| GG118 | Fri, Jan 1, 7:00 PM | The Password, as chaos: the bank screams at him, and the whole kitchen has an opinion | scheduled for Jan 1, 2027, 7:00 PM Central (moved, Evan wants his own first), https://youtu.be/hWe-wBRdP_4 |
-| GG119 | Sat, Jan 2, 2:00 AM | The Door, as chaos (the seed of GG13): two sports commentators scream about a man who holds a door for a woman 200 yards away. It is an automatic door | scheduled for Jan 2, 2027, 2:00 AM Central (moved), https://youtu.be/jCgxOdO85lY |
-| GG120 | Sat, Jan 2, 7:00 PM | Forty Floors: a fart in a packed elevator, a detective, a confession. The crime was something else | scheduled for Jan 2, 2027, 7:00 PM Central (moved), https://youtu.be/2xgphF_-FOo |
+| GG118 | Fri, Jan 1, 7:00 PM | The Password, as chaos: the bank screams at him, and the whole kitchen has an opinion | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/hWe-wBRdP_4 |
+| GG119 | Sat, Jan 2, 2:00 AM | The Door, as chaos (the seed of GG13): two sports commentators scream about a man who holds a door for a woman 200 yards away. It is an automatic door | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/jCgxOdO85lY |
+| GG120 | Sat, Jan 2, 7:00 PM | Forty Floors: a fart in a packed elevator, a detective, a confession. The crime was something else | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/2xgphF_-FOo |
 | GG121 | Mon, Dec 28, 7:00 PM | One Second: he leans on a wall in a wax museum and is taken for a figure | scheduled for Dec 28, 2026, 7:00 PM Central, https://youtu.be/uADKId5Rek8 |
 | GG122 | Tue, Dec 29, 2:00 AM | The Moving Truck: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 29, 2026, 2:00 AM Central, https://youtu.be/lj8JI6TXRF4 |
 | GG123 | Tue, Dec 29, 7:00 PM | The Porta Potty: he freezes and is taken for a statue. Evan's own script | scheduled for Dec 29, 2026, 7:00 PM Central, https://youtu.be/AfxYRMK3h_c |
@@ -135,7 +136,7 @@
 | GG129 | Thu, Dec 31, 2:00 AM | The Shoes: Evan's own script, word for word, last list in `evan-scripts.md` | building, half done: voices, scenes and sound files are in studio (ggNNN, script_, audio_, gg_money.py); left: mix, draw (fin3d.sh), check, hand in. Evan stopped it on Dec 29 and was asked whether to go on |
 | GG130 | Thu, Dec 31, 7:00 PM | The Beard: Evan's own script, word for word, last list in `evan-scripts.md` | building, half done: voices, scenes and sound files are in studio (ggNNN, script_, audio_, gg_money.py); left: mix, draw (fin3d.sh), check, hand in. Evan stopped it on Dec 29 and was asked whether to go on |
 | GG131 | Fri, Jan 1, 2:00 AM | The Dog: Evan's own script, word for word, last list in `evan-scripts.md` | todo |
-| GL28 | Sun, Jan 3, 5:00 PM | One Minute!: he lives alone and somebody is in his bathroom, so he looks for another toilet with Gary, his bladder, under his arm | scheduled for Jan 3, 2027, 5:00 PM Central, https://youtu.be/YNca1kukfB4 |
+| GL28 | Sun, Jan 3, 5:00 PM | One Minute!: he lives alone and somebody is in his bathroom, so he looks for another toilet with Gary, his bladder, under his arm | pulled by Evan on Dec 29, private, do not schedule: https://youtu.be/YNca1kukfB4 |
 
 ## Shorts, Tuesday and Friday from Feb 2
 | No. | Goes out (Central) | Seed | Status |
@@ -217,5 +218,4 @@
 | GL27 | Sun, Jul 4, 5:00 PM | The Last Bad Idea: Greg decides to have no ideas for one whole day. Everything in the town that has ever gone wrong turns out to need him. The dog, the cat, the ghost, all the Dennises and the goose come to the door and ask. He has a good idea. It is terrible | todo |
 
 ## Open uploads
-- **GG11, second version (43 s), a swap.** Dec 29, 02:00 UTC: YouTube's daily limit was reached, vidIQ tries again by itself (postId 3f0c58ed-667a-494a-871f-bdd86fe2942d, `vidiq_social_post_status`). Do not upload it again. When it has a video ID, in this order: (1) `vidiq_update_video` on the OLD one, TM9k9aNWsDQ, with private and no `publishAt`, which takes its time away; (2) the NEW one private with `publishAt` 2027-01-05T01:00:00Z; (3) put the new link into the GG11 row here, log.md and posts/GG11.md, and note that TM9k9aNWsDQ is never scheduled again. If the new one is still not up on Jan 4, 12:00 UTC, leave the old one as it is and cancel the waiting post, so that nothing goes out twice. Instagram already has the second version for the same time, nothing to do there.
-- **GG10 (postId 1a5459eb-db3c-4a33-a8a5-80b6e599cc38, uploadId 5771c85c-64a4-4a13-a3d9-fe396672e1ba) and GG13 (postId aa04acd9-9822-4203-b6ac-4f72f9927ee7, uploadId 71034ed1-3b43-4072-89ae-5d4ec239e86d).** Handed in on Dec 29, 03:05 UTC, they wait at vidIQ for YouTube's limit. Do not upload them again. When they have a video ID: `vidiq_update_video` private with `publishAt` 2027-01-05T08:00:00Z for GG10 and 2027-01-06T01:00:00Z for GG13, then put the links into the rows here, log.md and posts/. Instagram is scheduled for the same times already.
+- Nothing. The waiting uploads of GG10, GG11 (second version) and GG13 were cancelled on Dec 29 because Evan pulled them; their posts are drafts now, leave them.
