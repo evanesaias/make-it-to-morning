@@ -8,7 +8,7 @@ def coffee(M, h): put('cyl', M @ T(h[0], h[1] + .03, h[2] + .10) @ S(.055, .12, 
 def pointing(k=1.0): return ((.30 + .25 * k, .80 + .42 * k, .10 + .25 * k), (-.30, .80, .06))
 # ---- 1. one inch ----
 @cut('o1', .0)
-def s_measure(t, u, d): mine(t, saw_=False); k = ease(ramp(u, .2, 1.2)); barb(G(.50, 3.9, .95), t, clip=False, lean=.34, hands=((.16, 1.0 * k + .15, .62), (-.15, .75, .30)), look_=(.6, .5)); tape(MBX @ T(-.05, 0, .34), 46, max(.05, k), tag=False); return shot((1.35 - .1 * u, 1.25, 6.5 - .25 * u), (1.0, 1.10, 3.9), 36, t, DAWN, hh=.3)
+def s_measure(t, u, d): mine(t, saw_=False); k = ease(ramp(u, -.25, .85)); barb(G(.50, 3.9, .95), t, clip=False, lean=.34, hands=((.16, 1.0 * k + .15, .62), (-.15, .75, .30)), look_=(.6, .5)); tape(MBX @ T(-.05, 0, .34), 46, max(.05, k), tag=False); return shot((1.35 - .1 * u, 1.25, 6.5 - .25 * u), (1.0, 1.10, 3.9), 36, t, DAWN, hh=.3)
 @cut('o1', 'and')
 def s_awoman(t, u, d): mine(t, saw_=False); barb(G(.72, 4.0, .75), t, clip=False, lean=.42, hands=((.12, 1.42, .52), (-.05, .25, .50)), look_=(.6, .3)); tape(MBX @ T(-.17, 0, .30), 46, tag=False); h = (-.10, 1.12, .34); you(G(-1.0, 2.0, .55), t, hands=((.27, .82, .06), h), mouth='flat', eye=.62 if u < 1.0 else 1.1, brow=.1 if u < 1.0 else .5, look_=(.6, 0)); coffee(G(-1.0, 2.0, .55), h); return shot((-.1, 1.6, 7.3 - .15 * u), (.1, 1.05, 3.0), 36, t, DAWN, hh=.3)
 @cut('b1')

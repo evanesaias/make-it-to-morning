@@ -5,7 +5,7 @@
 # (c) won, and (a) is in it as the quiet moment. The first line comes back as the beginning of the end.
 N, D, B, R, G, P, M, O, KV = 'narrator', 'deep', 'barb', 'binder', 'greg', 'phil', 'mailman', 'doug', 'kevin'
 _s = {'shit': ('ʃˈɪt', 'SH IH T'), 'goddamn': ('ɡˌɑːddˈæm', 'G AA D AE M'), 'fucking': ('fˈʌkɪŋ', 'F AH K IH NG'), 'fuck': ('fˈʌk', 'F AH K'), 'asshole': ('ˈæshoʊl', 'AE S HH OW L'), 'motherfucker': ('mˈʌðɚfˌʌkɚ', 'M AH DH ER F AH K ER')}
-SAYS = {**_s, 'barb': ('bˈɑːɹb', 'B AA R B'), "marge's": ('mˈɑːɹdʒɪz', 'M AA R JH IH Z'), "mower's": ('mˈoʊɚz', 'M OW ER Z'), "saw's": ('sˈɔːz', 'S AO Z'), 'p.s.': ('pˌiːˈɛs', 'P IY EH S'), 'ps': ('pˌiːˈɛs', 'P IY EH S'), 'hoa': ('ˌeɪtʃˌoʊˈeɪ', 'EY CH OW EY')}
+SAYS = {**_s, 'second': ('sˈɛkənd', 'S EH K AH N D'), 'barb': ('bˈɑːɹb', 'B AA R B'), "marge's": ('mˈɑːɹdʒɪz', 'M AA R JH IH Z'), "mower's": ('mˈoʊɚz', 'M OW ER Z'), "saw's": ('sˈɔːz', 'S AO Z'), 'p.s.': ('pˌiːˈɛs', 'P IY EH S'), 'ps': ('pˌiːˈɛs', 'P IY EH S'), 'hoa': ('ˌeɪtʃˌoʊˈeɪ', 'EY CH OW EY')}
 CAST = {N: ('am_puck', 1.12, 1.0), D: ('am_puck', 1.06, .83), G: ('am_puck', 1.10, 1.07), B: ('af_bella', .94, .93), R: ('bm_lewis', 1.0, 1.0), P: ('am_eric', 1.04, 1.05), M: ('am_fenrir', .98, .96), O: ('am_onyx', .92, .90), KV: ('am_michael', 1.08, 1.0)}
 LINES = [
  # ---- 1. one inch ----
@@ -90,7 +90,7 @@ LINES = [
  ('q5', N, "And they're still in there. They're in the back, in tiny little letters. One for every rule."),
  ('q6', N, "Rule eighty eight. Grass, three inches. And the footnote says, [.4] Greg. [.2] He lost a car in it."),
  ('q7', N, "Rule one forty. No farm animals. [.3] Greg. [.2] The ostriches."),
- ('q8', N, "Rule nine. A trampoline is not a driveway. [.2] Greg. Rule two hundred and six. Do not fill the pool with soup. [.2] Greg."),
+ ('q8', N, "Rule nine. A trampoline is not a driveway. [.2] Greg. [1.35] Rule two hundred and six. Do not fill the pool with soup. [.2] Greg."),
  ('q9', N, "You turn the page. It's Greg. You turn the page. Greg. Greg. Greg and Kevin. Greg. [.6] It's all you. There are six hundred and eleven rules on this street, and every single one of them, is something you did."),
  ('q10', N, "And Barb wasn't mean. Barb was tired. Every time you had an idea, for twenty two years, that woman got up at six in the morning, and she wrote it down, so that there'd still be a street. [.5] And she never told you."),
  ('q11', N, "And then you get to the last one. Rule six twelve. Mailboxes, forty five inches. [.4] It's brand new. She wrote it the night before she came. And the footnote says,"),
@@ -113,7 +113,7 @@ LINES = [
  ('kv2', KV, "Anybody with half a brain could run this better!"),
  ('e4', N, "And you don't say a word. You just, very slowly, [.6] smile."),
  ('v3', G, "Is that a nomination?"),
- ('d2', O, "Second."),
+ ('d2', O, "{Second.|second!}"),
 ]
 if __name__ == '__main__':
     import re; print(sum(len(re.sub(r'\[[\d.]+\]', '', re.sub(r'\{([^|]*)\|[^}]*\}', r'\1', q[2])).split()) for q in LINES), 'words', sum('*' in q[2] for q in LINES), 'lines with a star')
