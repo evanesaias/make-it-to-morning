@@ -74,8 +74,8 @@ Evan's order (Dec 24, 2026): 2 Shorts and 1 long video every week for 6 months (
 
 | No. | Goes out (Central) | Story | Status |
 |---|---|---|---|
-| DS13 | Feb 5, 2027, 7:00 PM | Dagen H, Sweden, 1967: a whole country changes sides of the road overnight | todo |
-| DS14 | Feb 9, 2027, 7:00 PM | The Battle of Los Angeles, 1942: guns fire all night at nothing | todo |
+| DS13 | Feb 5, 2027, 7:00 PM | Dagen H, Sweden, 1967: a whole country changes sides of the road overnight | building Dec 29, 2026, 07:42 UTC |
+| DS14 | Feb 9, 2027, 7:00 PM | The Battle of Los Angeles, 1942: guns fire all night at nothing | building Dec 29, 2026, 07:42 UTC |
 | DL07 | Feb 6, 2027, 7:00 PM | The year without a summer, 1816 | todo |
 
 ## Week 8: Feb 12, 2027 to Feb 16, 2027
