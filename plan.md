@@ -231,7 +231,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 88 | Mar 2, 5:00 PM | A hiking hut with one bunk too many | todo |
 | 89 | Mar 5, 5:00 PM | Greenhouse in a hailstorm | todo |
-| L11 | Mar 7, 3:00 PM | Lost in a cave system: 5 nights by sound | todo |
+| L11 | Mar 7, 3:00 PM | Lost in a cave system: 5 nights by sound | building 2026-12-30 04:26 UTC |
 
 ## Week 12: Mar 8 to Mar 14
 
