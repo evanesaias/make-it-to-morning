@@ -7,7 +7,7 @@ from follow import night_tag, follow_button
 
 NIGHT = 49
 PLAN = [('hook', .10, .24), ('bus', .12, .18), ('lamps', .14, .34), ('nose', .14, .24), ('knock', .14, .82), ('one', .62, .22), ('scarf', .14, .40), ('two', .46, .36), ('head', .12, .34), ('three', .74, .36), ('mitts', .12, .52), ('light', .20, .46), ('home', .18, .36), ('morn', .20, .24), ('end', .18, 2.10)]
-L, TOTAL = timeline('ep49', PLAN); TOTAL = round(TOTAL * 30) / 30; CH = caption_chunks(L); CH = [ch for ch in recut(CH, {'head': {4: 2}}) if not (ch['key'] == 'lamps' and ch['words'][0][1] > L['lamps'].at(7) - .05)]
+L, TOTAL = timeline('ep49', PLAN); TOTAL = round(TOTAL * 30) / 30; CH = caption_chunks(L); CH = [ch for ch in recut(CH, {'head': {4: 2}, 'light': {20: None}}) if not (ch['key'] == 'lamps' and ch['words'][0][1] > L['lamps'].at(7) - .05)]
 hook, bus, lamps, nose, knock, one, scarf, two, head_, three, mitts, light, home, morn, end = [L[k] for k, _, _ in PLAN]
 SAY['soft'] = SAY['narrator']; SAY['bear'] = rgb('FFA8CC'); SAY['drums'] = rgb('C9F06A'); SAY['ladder'] = rgb('9CC8FF')
 M0, M1 = 1291, 1932      # 9:31 PM to 8:12 AM: North Dakota in January
@@ -22,10 +22,11 @@ def pop(u, a, d=.20, k=1.8): return max(0.0, out_back(ramp(u, a, a + d), k)) if 
 def push(c, u, d, z0, z1, x=540, y=800, sx=540, sy=800, rot=0): return view(c, lerp(z0, z1, ease(u / max(.01, d))), x, y, sx, sy, rot)
 def st49(v, X, Z): x, y = v.P(X, 0, Z); return x, y, v.k(Z)
 # ---------------- twelve and ten ----------------
+C0, C1 = .22, .092      # when he counts the lights
 def s_first49(c, t, u, d):
     """The first picture, and the last one. He has not started yet."""
     v = Street49(z=lerp(-1.0, 1.6, ease(u / d))); street49(c, t, v); drift49(c, t, 860, 1240, .35, 14, 3, 1000)
-    q0 = on(hook, 4); K_ = [clamp((u - q0 - .045 * i) / .16) for i in range(12)]
+    K_ = [clamp((u - C0 - C1 * i) / .16) for i in range(12)]
     x, y, k = st49(v, 0, 12.5); back49(c, x, y, 1.9 * k * 1.32, t, sway=0, tilt=.02 * math.sin(t * 21)); puffs49(c, x + 74, y - 2.0 * k, 34, t, 4, 34, .45)
     for n, m, Z in LAMPS:
         kk = out_back(K_[n - 1], 2.0) if K_[n - 1] > 0 else 0
@@ -110,7 +111,7 @@ def dash49(c, P, k, col, w=17, t=0.0):
 def s_next49(c, t, u, d):
     """Eight minutes, or ten steps."""
     q1, q2 = on(knock, 4) + .06, on(knock, 10) - .02; g0 = on(knock, 6) - .04; cam = lerp(560, 330, ease(ramp(u, .1, .5))); go = ease(ramp(u, g0 + .25, d)); Y = map49(c, t, cam=cam, porch={4: 0}); y0 = Y(4) + 60; k1 = ramp(u, .12, q1)
-    if u < g0 + .1: dash49(c, [(540, y0 - 70), (540, y0 - 380), (540, y0 - 760)], k1, rgb('9CE4FF'), t=t); cross_(c, 540, y0 - 420, 88, u - q1)
+    if u < g0 + .1: dash49(c, [(540, y0 - 70), (540, y0 - 380), (540, y0 - 760)], k1, rgb('9CE4FF'), t=t); cross_(c, 540, y0 - 370, 88, u - q1)
     if u > g0: dash49(c, [(560, y0 - 20), (660, y0 - 10), (770, y0 - 40)], ramp(u, g0, g0 + .3), SUN, t=t); tick_(c, 905, y0 - 210, 84, u - q2)
     top49(c, lerp(540, 712, go), y0 - 34 * go, 150, t, 1.0 if go > 0 and go < 1 else 0, 0, 1.40 * ease(ramp(u, g0, g0 + .22)))
 def s_years49(c, t, u, d):
