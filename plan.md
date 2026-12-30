@@ -2,6 +2,13 @@
 
 Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, made in advance. (Since Dec 25 he does not approve each week any more, see the next section.) Every Short also goes on TikTok: everyone can watch, comments on, AI label on, music terms accepted. YouTube: public at its time, not made for kids, Entertainment, realistic-AI answer No.
 
+## Posting times since Dec 30, 2026 (Evan's decision; it replaces every older time and every "2 a day" in this file, in GUIDE.md and in log.md)
+- **Shorts: 7:00 PM America/Chicago, at most one per calendar day, the same time on YouTube, TikTok and Instagram.** In UTC that is 01:00 of the next day, and 00:00 of the next day from March 14 on (summer time). One a day through January 31, 2027, then two a week, on the days in the tables below (Tuesday and Friday), through July 2.
+- Long videos stay as they are: one each Sunday, 3:00 PM Pacific, YouTube only.
+- A new Short takes the next free slot after the last queued one. So the column "Goes out" is out of date for Shorts: what counts is the queue at vidIQ, and for nights that are not made yet only the weekday (Tuesday, Friday).
+- Before scheduling any Short: `vidiq_social_post_list` for all three accounts. If any future day still has two Shorts of this channel on the same platform, the queue is still being respaced: schedule no Shorts in this run, leave them `ready`, a later run does it.
+- Counted on Dec 30, if the queue keeps the order of the numbers (Night 15 on Dec 30, Night 47 on Jan 31, Night 7 on Feb 1, Nights 48 and 49 on Feb 2 and 5): Night 50 goes out on Feb 9, Night 51 on Feb 12, and the last slot, July 2, belongs to about Night 91. Nights 92 to 123 have no slot any more. So everything from Night 48 on goes out AFTER L6 (Jan 31), see "Which part a night belongs to" in story.md, and the promise in the description is "New nights every Tuesday and Friday, and a big one every Sunday."
+
 ## Evan's decisions of Dec 25, 2026 (they replace the older rules about approval in this file)
 - Evan, Dec 25, 2026 (in the Crooked Getaway chat): January 17, 2027 is a hard deadline, because his Claude plan runs out then. After that no run can build, upload or set a time. So a video only counts as done when it is on YouTube with its time set (and on TikTok, where that applies), not when it is waiting somewhere. Quality rules stay as they are.
 - "When you get the videos done just start scheduling them on all accounts", and yes to: schedule weeks 1 and 2 now, and from now on schedule every new video as soon as it is done, without showing him each week first. (Said in the chat of the daily Shorts run.)
@@ -147,8 +154,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 47 | Jan 15, 5:00 PM | Mudslide after the rain stops (a picture that will not hang straight) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 48 | Jan 16, 12:00 AM (TikTok and Instagram 5:00 AM) | A bat in your bedroom, and who bit whom (came from Night 51; "Life raft, first night" is gone, because L3 is a life raft) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 49 | Jan 16, 5:00 PM | Frostbite on the walk home: twelve streetlights, three doors, and the last two are broken (a real ending) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 50 | Jan 17, 12:00 AM (TikTok 5:00 AM) | Black ice on a bridge | todo |
-| 51 | Jan 17, 5:00 PM | Heat wave with the power out (the bat went to Night 48; also free: small boat in thick fog, tsunami siren at a beach motel) | todo |
+| 50 | next free slot after Night 49 | Lost on the highest mountain in Colorado at night, and a number he does not know keeps calling (a true story, October 2021). Swapped on Dec 30 for "Black ice on a bridge": 50 is a true-story night, and the bridge went to Night 51 | building Dec 30, 17:27 UTC |
+| 51 | next free slot after Night 50 | Black ice on a bridge, and somebody is sweeping in front of his car (came from Night 50. "Heat wave with the power out" is free again: it belongs into June, see log.md; also free: small boat in thick fog, tsunami siren at a beach motel) | building Dec 30, 17:27 UTC |
 | 52 | Jan 18, 12:00 AM (TikTok 5:00 AM) | Your friend stops shivering | todo |
 | 53 | Jan 18, 5:00 PM | Upside down in a tree well | todo |
 | 54 | Jan 19, 12:00 AM (TikTok 5:00 AM) | Night swim among jellyfish | todo |
