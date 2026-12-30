@@ -1,16 +1,16 @@
 # Long 12: Far Enough (seven nights on a desert island with a lighthouse, and every morning there is mail)
 
 - Goes out: Sunday, Mar 14, 2027, 3:00 PM Pacific (22:00 UTC, summer time starts that day), YouTube only
-- Status: @@STATUS@@
-- Length: 9:52 (592.2 seconds), 1920x1080, 30 fps, @@MB@@ MB
-- vidIQ uploadId (video): @@UPLOAD@@
-- vidIQ imageId (thumbnail): @@IMAGE@@
-- Video: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/@@COMMIT@@/long-L12.mp4 (branch outbox-w12, long-L12.mp4)
-- Thumbnail: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/@@COMMIT@@/long-L12.jpg (1280x720, @@KB@@ kB, the words on it: TURN OFF THE LIGHT)
+- Status: scheduled on Dec 30, 2026, read back. https://youtu.be/ZgYazdd73vs (video ID ZgYazdd73vs). postId ea5d44b8-0b64-4a64-87b3-3c84feb52abb, publicationId (YouTube) 068a93be-6597-402a-9f90-347231427f68
+- Length: 9:52 (592.2 seconds), 1920x1080, 30 fps, 90.2 MB
+- vidIQ uploadId (video): bcbab007-31ef-4d01-b153-e0d044cabdd9
+- vidIQ imageId (thumbnail): bc9b2272-8337-42c0-aa72-ea65acc1a1a7
+- Video: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/46ccb8bc7e98acc4d04b42b7e42b6f04b00eeae5/long-L12.mp4 (branch outbox-w12, long-L12.mp4)
+- Thumbnail: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/46ccb8bc7e98acc4d04b42b7e42b6f04b00eeae5/long-L12.jpg (1280x720, 175 kB, the words on it: TURN OFF THE LIGHT)
 
 ## YouTube
 
-**Title** (@@SCORE@@ 55 characters. A question, because L11 was two statements and L10 a number that does not fit. It does not say that the answers are his own words)
+**Title** (vidIQ score 94, scored once. 55 characters. A question, because L11 was two statements and L10 a number that does not fit. It does not say that the answers are his own words)
 
 You're Alone on a Desert Island. So Who's Writing Back?
 

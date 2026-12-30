@@ -45,7 +45,7 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 
 ## Open uploads (nothing is waiting at vidIQ any more; Nights 46 to 49 only need a time)
 YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), on Dec 29 ten more between 19:29 and 19:48 UTC (Nights 38 to 45, L8, L9). All twenty have their times and tags, read back on Dec 29 at 19:50 UTC. How it goes with later ones: they wait at vidIQ (status `submitted`) and go up by themselves as soon as the limit allows it, one every two minutes, in the order they came in, as private, and nobody can see them until they get a time. Then:
-**Dec 30, 2026, 20:00 UTC: L10, Nights 46 to 49 and L11 went up between 19:44 and 19:55 UTC.** L10 and L11 have their times and tags. Nights 46 to 49 are private and have NO time on purpose: the old times below are two a day, and the queue is still being respaced. Whoever finishes the respacing gives them their new 01:00 UTC slots with `vidiq_update_video` (video IDs in the table; tags are already right, read back). Four more uploads are free on Dec 30, and ten again from Dec 31, 19:44 UTC on.
+**Dec 30, 2026, 20:00 UTC: L10, Nights 46 to 49 and L11 went up between 19:44 and 19:55 UTC.** L10 and L11 have their times and tags. Nights 46 to 49 are private and have NO time on purpose: the old times below are two a day, and the queue is still being respaced. Whoever finishes the respacing gives them their new 01:00 UTC slots with `vidiq_update_video` (video IDs in the table; tags are already right, read back). L12 went up at 21:07 UTC and has its time and tags, read back. Three more uploads are free on Dec 30, and ten again from Dec 31, 19:44 UTC on.
 
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus its time as `publishAt` (Shorts: the next free 01:00 UTC slot by the rule at the top, never one of the old times) (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
@@ -251,7 +251,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 90 | Mar 9, 5:00 PM | Night bus at the last stop | todo |
 | 91 | Mar 12, 5:00 PM | Ice storm at a radio tower | todo |
-| L12 | Mar 14, 3:00 PM | Desert island with a lighthouse: 7 nights | building Dec 30, 18:06 UTC |
+| L12 | Mar 14, 3:00 PM | Seven nights on a desert island with a lighthouse: every morning a bottle brings an answer made of his own words ("Far Enough") | scheduled |
 
 ## Week 13: Mar 15 to Mar 21
 
