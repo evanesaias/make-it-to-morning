@@ -60,10 +60,10 @@ class Painter:
         R = random.Random(seed * 7 + 1); col = col or [(0, RK[2]), (.35, FLOW[2]), (1, FLOW[0])]; n = 5; Lp, Rp = [], []
         for i in range(n + 1): u = i / n; ww = w * .5 * (1 - u) ** .72 * (1 + .10 * R.uniform(-1, 1) * (0 < i < n)); xx = x + bend * u * u; Lp.append((xx - ww, y + h * u)); Rp.append((xx + ww, y + h * u))
         def path(c):
-            c.new_path(); c.move_to(x - w * .72, y - 14); c.curve_to(x - w * .52, y, *Lp[0], Lp[1][0], Lp[1][1])
+            c.new_path(); c.move_to(x - w * .56, y - 14); c.curve_to(x - w * .54, y, *Lp[0], Lp[1][0], Lp[1][1])
             for a, b in zip(Lp[1:], Lp[2:]): m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); c.curve_to(*a, *m, *b)
             for a, b in zip(Rp[::-1], Rp[::-1][1:-1]): m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); c.curve_to(*a, *m, *b)
-            c.curve_to(*Rp[0], x + w * .52, y, x + w * .72, y - 14); c.close_path()
+            c.curve_to(*Rp[0], x + w * .54, y, x + w * .56, y - 14); c.close_path()
         s.shape(path, col, z, ('x', x - w * .5, x + w * .5, min(1, w / 2 / HB)), lw, rough)
         for i in range(2 if w > 40 else 1): u = R.uniform(.12, .5); q = R.uniform(-.24, .24) * w; s.mark([(x + q, y + h * u * .3), (x + q * .7 + bend * .3, y + h * (u + .22))], max(2, w * .035), RK[3], .45)
         return (x + bend, y + h)

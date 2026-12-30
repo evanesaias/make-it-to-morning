@@ -91,7 +91,7 @@ def boom11(c, s, x, y, size, u, col=SUN, rot=-.08, hold=.9, stroke=None):
 def title11(c, u, y=330, size=1.0):
     g = cairo.LinearGradient(0, y - 80, 0, y + 140); [g.add_color_stop_rgb(q, *rgb(col)) for q, col in ((0, 'FFE79A'), (.45, 'FFC23D'), (1, 'FF6438'))]
     with Cam(c, max(.02, popk(u, .26, 1.5)) * size, 960, y, rot=-.02 * (1 - ease(u / .3))): text(c, 'CAN YOU MAKE IT TO', 960, y - 80, 118, PAPER, stroke=17, track=2); text(c, 'MORNING?', 960, y + 125, 220, source=g, stroke=24, track=2)
-RECUT = {}
+RECUT = {'h2': {5: 6}, 'a3': {32: 30}, 'b2': {8: 7}, 'b5': {11: 10}, 'c5': {23: 24}, 'c6': {8: 9}, 'd2': {13: None}, 'd6': {23: None}, 'l29': {8: 7, 16: 15}, 'l30': {5: 4}}
 CH = recut(CH, RECUT) if RECUT else CH
 if __name__ == '__main__' and len(sys.argv) < 2:
     for k, *_ in PLAN: o = L[k]; print(f"{k:6s} {o.t0:7.2f} {o.t1:7.2f}  " + ' '.join(f'{i}:{w[0]}' for i, w in enumerate(o.words)))
