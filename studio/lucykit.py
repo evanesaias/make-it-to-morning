@@ -157,7 +157,7 @@ def face11(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, 
         elif mood in ('sad', 'worry'): c.new_path(); c.arc(lx, my + .18, .17, math.pi * 1.2, math.pi * 1.8); c.set_source_rgb(*white); c.set_line_width(.07); c.stroke()
         elif mood in ('shock', 'wide'): oval(c, lx, my + .04, .09, .12); fillc(c, white)
         elif mood in ('smug', 'tired'): c.new_path(); c.move_to(lx - .17, my + .02); c.curve_to(lx, my + .10, lx + .15, my + .05, lx + .24, my - .08); c.set_source_rgb(*white); c.set_line_width(.07); c.stroke()
-        elif mood == 'grin': c.new_path(); c.move_to(lx - .30, my - .10); c.curve_to(lx - .22, my + .14, lx + .22, my + .14, lx + .30, my - .10); c.close_path(); fillc(c, white); [line(c, [(lx - .20 + .10 * i, my - .10), (lx - .17 + .085 * i, my + .07)], .022, (.03, .03, .10)) for i in range(5)]
+        elif mood == 'grin': c.new_path(); c.move_to(lx - .30, my - .10); c.curve_to(lx - .22, my + .14, lx + .22, my + .14, lx + .30, my - .10); c.close_path(); c.set_source_rgb(*INK); c.set_line_width(.09); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke_preserve(); fillc(c, white); [line(c, [(lx - .20 + .10 * i, my - .10), (lx - .17 + .085 * i, my + .07)], .022, (.03, .03, .10)) for i in range(5)]
         else: c.new_path(); c.arc(lx, my - .12, .18, math.pi * .2, math.pi * .8); c.set_source_rgb(*white); c.set_line_width(.07); c.stroke()
         if sweat > .02: q = (t * .7) % 1; sv(c, f'M-.74 {-.10 + .5 * q} C-.62 {.06 + .5 * q} -.66 {.16 + .5 * q} -.74 {.16 + .5 * q} C-.82 {.16 + .5 * q} -.86 {.06 + .5 * q} -.74 {-.10 + .5 * q} Z'); fillc(c, (.62, .80, 1.0), sweat * (1 - q))
     g = c.pop_group(); c.set_source(g); c.paint_with_alpha(min(1, a))

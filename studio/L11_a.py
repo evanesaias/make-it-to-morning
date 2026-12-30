@@ -85,7 +85,7 @@ def a_gas(c, t, u, d):
     if t > A('a3', 13) - .2: rr(c, 1021, 568, 26, 76, 9); fill_stroke(c, rgb('2A2348'), 7)
     p = t * 13; hero(c, x, 935, 370, feet=((.17 * math.cos(p), -.07 * max(0, math.sin(p))), (-.17 * math.cos(p), -.07 * max(0, -math.sin(p)))) if run else None, hands=((-.20, .06 + .05 * math.sin(p)), (.24, -.02 + .06 * math.sin(p))) if run else ((-.24, -.16 + .05 * math.sin(t * 17)), (.30, -.12 + .05 * math.cos(t * 15))), lean=.16 if run else 0, mood='shock', look=(.7, 0), talk=.5 + .5 * math.sin(t * 15) if t > q else 0); k = popt(t, A('a3', 14) - .1)
     if k > .02: bubble11(c, 700, 230, 620, 210, (925, 500), k); text(c, '911', 560, 272, 130, EMBER) if k > .5 else None; text(c, "IT'S A", 800, 216, 62, INK) if k > .5 else None; text(c, 'CAVE!', 800, 286, 70, INK) if k > .5 else None
-    fact_tag(c, t, A('a3', 14) + .1, A('a3', 15), 'MIT, Environment and Safety', y=905)
+    fact_tag(c, t, A('a3', 14) + .1, A('a3', 15), 'MIT, Environment and Safety', y=876)
 def bubble11(c, x, y, w, h, tail, k=1.0, col=PAPER):
     if k < .02: return
     with At(c, x, y, k): a = math.atan2(tail[1] - y, tail[0] - x); T_ = [(26 * math.cos(a + 1.57), 26 * math.sin(a + 1.57)), (tail[0] - x, tail[1] - y), (26 * math.cos(a - 1.57), 26 * math.sin(a - 1.57))]; poly(c, T_); c.set_source_rgb(*INK); c.fill_preserve(); c.set_line_width(20); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke(); rr(c, -w / 2, -h / 2, w, h, min(w, h) * .32); fill_stroke(c, col, 10); poly(c, T_); fillc(c, col)
@@ -261,12 +261,12 @@ def picto11(c, i, x, y, s, t, k):
 def a_up(c, t, u, d):
     k = ease((t - A('a15', 4) + .1) / 1.1); w = ease((t - A('a15', 9)) / .9); xy = lambda dx: (lerp(1700 + dx, 1935 + dx, w), lerp(872, 762, w)); map11(c, t, (1560, 700, 1.05), lerp(.10, .47, k), 'storm', rain=.8, him=(*xy(0), 66, 1.0 if 0 < w < 1 else 0), her=(*xy(66), 66, 1.0 if 0 < w < 1 else 0))
     for i, (a, s) in enumerate(((9, 'UP'), (13, 'WARM'), (17, 'WAIT'))): k = popt(t, A('a15', a) - .08, .2, 2.0); picto11(c, i, 420, 300 + 230 * i, 92, t, k); (text(c, s, 550, 326 + 230 * i, 84, PAPER, stroke=13, align='l') if k > .4 else None)
-    fact_tag(c, t, A('a15', 9), S0('a15') + 99, 'National Speleological Society', x=1130, y=905) if t < A('a15', 18) - .2 else None
+    fact_tag(c, t, A('a15', 9), S0('a15') + 99, 'National Speleological Society', x=1130, y=876) if t < A('a15', 18) - .2 else None
 def a_rulesl(c, t, u, d): ledgepair11(c, t, (860, 650, 1.32), her=dict(mood='calm', look=(.2, 0), blink=0), him=dict(mood='tired' if u < 1.6 else 'calm', look=(.95, 0), blink=bl(t, .9), tilt=.06), blanket=True)
 def a_mexico(c, t, u, d):
     c.save(); z = lerp(1.0, 1.05, u / d); c.translate(960, 640); c.scale(z, z); c.translate(-960, -640); students11(c, t, 0.0); c.restore()
     if t > A('a16', 8) - .1: label11(c, 'MEXICO, 1999', 960, 236, 66, popt(t, A('a16', 8) - .1), SUN, INK)
-    label11(c, '35 STUDENTS', 960, 350, 66, popt(t, A('a16', 9) - .05, .2, 2.0), PAPER, INK); fact_tag(c, t, A('a16', 10) + .3, S0('a16') + 99, 'National Speleological Society', y=925)
+    label11(c, '35 STUDENTS', 960, 350, 66, popt(t, A('a16', 9) - .05, .2, 2.0), PAPER, INK); fact_tag(c, t, A('a16', 10) + .3, S0('a16') + 99, 'National Speleological Society', y=872)
 def a_days(c, t, u, d):
     """The same thirty-five, nearer, and the days go by."""
     q = A('a16', 21) - .1; dy = clamp((t - q) / (A('a16', 25) + .30 - q)) * 5; c.save(); c.translate(960, 640); c.scale(1.42, 1.42); c.translate(-lerp(700, 760, u / d), -694); students11(c, t, dy); c.restore(); w = (dy * .5) % 1 if 0 < dy < 5 else 0; c.set_source_rgba(.05, .04, .16, .34 * math.sin(math.pi * w) ** 2 if 0 < dy < 5 else 0); c.paint()
