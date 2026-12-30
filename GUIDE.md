@@ -35,7 +35,7 @@ People watch and do not subscribe (19 from about 20,000 views). So every new vid
 3. **Asking once.**
    - Long videos: one short line in his own world, right after the best moment and before the end, never in the first two minutes, never two lines. Example: "If he's not back by Sunday, somebody should notice. Subscribe." Another line every time, made from that story. `subscribe_card(c, u, d)` stands in the lower left while it is said.
    - Shorts: no spoken line. `follow_button(c, u)` in the last second only, and gone when the loop starts again. It says FOLLOW HIM, because the same file goes to YouTube, TikTok and Instagram.
-4. **The promise, and it has to be true.** One line in the description after the hook: "A new night every day, and a big one every Sunday." through Night 79 (January 31, 2027). From Night 80 on there are only two Shorts a week: "New nights every Tuesday and Friday, and a big one every Sunday." If the calendar changes, change the line.
+4. **The promise, and it has to be true.** One line in the description after the hook: "A new night every day, and a big one every Sunday." for everything that goes out through January 31, 2027 (about up to Night 47, see the top of plan.md). Everything after that date goes out twice a week: "New nights every Tuesday and Friday, and a big one every Sunday." If the calendar changes, change the line.
 Finished videos (up to Night 31 and L5) stay as they are. In the daily check compare subscribers per 1,000 views before and after Night 32 and write it in log.md.
 
 ## Story rules
