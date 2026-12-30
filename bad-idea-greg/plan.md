@@ -86,13 +86,13 @@
 | GG38 | Sun, Jan 17, 7:00 PM | The Statue: you stand still so that a wasp loses interest. A tour group arrives. You have good reviews | todo |
 | GG39 | Mon, Jan 18, 2:00 AM | The Duck: you ask a rubber duck for advice, because it helps to say things out loud. He sends an invoice. He is right about everything | todo |
 | GG40 | Mon, Jan 18, 7:00 PM | The Return: you bring back a toaster without the receipt. They ask you to prove you are you. Told as a border crossing | todo |
-| GG41 | Tue, Jan 19, 2:00 AM | The Alarm Clock: you hit snooze. It hits back | todo |
+| GG41 | Sat, Jan 9, 2:00 AM (moved up) | The Alarm Clock: he hits snooze, and it hits back. A ref counts him out, and he finds out that getting knocked out is free sleep | building Dec 30, 06:55 UTC |
 | GG42 | Tue, Jan 19, 7:00 PM | The Birthday: you say you do not want a party. They respect that. They respect it for eleven years, very loudly, next door | todo |
 | GG43 | Wed, Jan 20, 2:00 AM | The Magnet: your fridge magnet shows a beach. You write to complain that the real one is smaller. The beach writes back | todo |
 | GG44 | Wed, Jan 20, 7:00 PM | The Leaf: you blow one leaf onto the neighbor's side. He blows it back. By spring there are generals. The leaf wants to go home | todo |
 | GG45 | Thu, Jan 21, 2:00 AM | The Cloud: one small cloud is always over you. You try to be friends. Told as a weather report | todo |
 | GG46 | Thu, Jan 21, 7:00 PM | The Museum: you lean on something in a museum. It was the art. Now your elbow is the art | todo |
-| GG47 | Fri, Jan 22, 2:00 AM | The Chair: one chair in the meeting room sinks slowly. Nobody says anything. Told in one shot | todo |
+| GG47 | Sat, Jan 9, 7:00 PM (moved up) | The Chair: his chair sinks in a meeting and he is too proud to say so. Everybody is sinking | building Dec 30, 06:55 UTC |
 | GG48 | Fri, Jan 22, 7:00 PM | The Horoscope: it says: avoid a man in green. You are wearing the robe | todo |
 | GG49 | Sat, Jan 23, 2:00 AM | The Fish: you talk to the fish before a trip, so he does not feel alone. He does not want to be the one to say it, but he has plans too | todo |
 | GG50 | Sat, Jan 23, 7:00 PM | The Queue: you join a line without knowing what it is for. You are doing well in it. You are promoted to near the front | todo |
