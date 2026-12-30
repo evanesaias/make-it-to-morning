@@ -142,8 +142,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 |---|---|---|---|
 | 46 | Jan 15, 12:00 AM (TikTok and Instagram 5:00 AM) | Wildfire crossing the only road out (told by a tortoise with a hole of fifteen feet) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 47 | Jan 15, 5:00 PM | Mudslide after the rain stops (a picture that will not hang straight) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 48 | Jan 16, 12:00 AM (TikTok 5:00 AM) | Life raft, first night | todo |
-| 49 | Jan 16, 5:00 PM | Frostbite on the walk home | todo |
+| 48 | Jan 16, 12:00 AM (TikTok and Instagram 5:00 AM) | Life raft, first night | building 2026-12-30 01:22 UTC |
+| 49 | Jan 16, 5:00 PM | Frostbite on the walk home | building 2026-12-30 01:22 UTC |
 | 50 | Jan 17, 12:00 AM (TikTok 5:00 AM) | Black ice on a bridge | todo |
 | 51 | Jan 17, 5:00 PM | A bat in your bedroom | todo |
 | 52 | Jan 18, 12:00 AM (TikTok 5:00 AM) | Your friend stops shivering | todo |
