@@ -33,7 +33,7 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
 ## Open uploads (first thing in every run after Dec 30, 2026, 19:50 UTC, 11:50 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), on Dec 29 ten more between 19:29 and 19:48 UTC (Nights 38 to 45, L8, L9). All twenty have their times and tags, read back on Dec 29 at 19:50 UTC. The ones below wait at vidIQ (status `submitted`). They go up by themselves after Dec 30, about 19:50 UTC, one every two minutes, in the order they came in (L10, Night 46, Night 47, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), on Dec 29 ten more between 19:29 and 19:48 UTC (Nights 38 to 45, L8, L9). All twenty have their times and tags, read back on Dec 29 at 19:50 UTC. The ones below wait at vidIQ (status `submitted`). They go up by themselves after Dec 30, about 19:50 UTC, one every two minutes, in the order they came in (L10, Night 46, Night 47, Night 48, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
 2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (This is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
@@ -45,6 +45,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | L10 | 2027-02-28T23:00:00Z | 6a4db7d4-a671-4ff0-aaa5-5ac8cf6d704a | ae1d49ed-2e74-4eee-8b28-e0c74d67d284 |
 | Night 46 | 2027-01-15T08:00:00Z | 19dad300-5247-414b-9228-6dd867cae746 | 86ce1882-7d92-4c35-a105-0dbd3f811f58 |
 | Night 47 | 2027-01-16T01:00:00Z | 7cd077bb-8fc0-4003-8026-1935c42d3c28 | 0f5c5a81-1218-4b25-bdc6-f18a5a383404 |
+| Night 48 | 2027-01-16T08:00:00Z | 566bde6a-23a8-44ae-9370-c0e90cf9e1f5 | bfa7accd-c641-4b6c-836d-60096101c15d |
 
 **The line is open again (Dec 26, 19:10 UTC).** L1, L2, Extra 1 and Nights 16 to 22 are up, with their times and tags, read back. So a finished video is handed in right away again, YouTube and TikTok together (YouTube with `allowDeferral` true), and gets a row here. Nothing is kept back as a draft any more. Only if a video is due in less than two days: count how many are waiting, because number eleven goes up a day later. Ten a day are enough for everything (about 130 uploads until January 17).
 
@@ -142,10 +143,10 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 |---|---|---|---|
 | 46 | Jan 15, 12:00 AM (TikTok and Instagram 5:00 AM) | Wildfire crossing the only road out (told by a tortoise with a hole of fifteen feet) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 47 | Jan 15, 5:00 PM | Mudslide after the rain stops (a picture that will not hang straight) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 48 | Jan 16, 12:00 AM (TikTok and Instagram 5:00 AM) | Life raft, first night | building 2026-12-30 01:22 UTC |
+| 48 | Jan 16, 12:00 AM (TikTok and Instagram 5:00 AM) | A bat in your bedroom, and who bit whom (came from Night 51; "Life raft, first night" is gone, because L3 is a life raft) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
 | 49 | Jan 16, 5:00 PM | Frostbite on the walk home | building 2026-12-30 01:22 UTC |
 | 50 | Jan 17, 12:00 AM (TikTok 5:00 AM) | Black ice on a bridge | todo |
-| 51 | Jan 17, 5:00 PM | A bat in your bedroom | todo |
+| 51 | Jan 17, 5:00 PM | Heat wave with the power out (the bat went to Night 48; also free: small boat in thick fog, tsunami siren at a beach motel) | todo |
 | 52 | Jan 18, 12:00 AM (TikTok 5:00 AM) | Your friend stops shivering | todo |
 | 53 | Jan 18, 5:00 PM | Upside down in a tree well | todo |
 | 54 | Jan 19, 12:00 AM (TikTok 5:00 AM) | Night swim among jellyfish | todo |
