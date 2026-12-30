@@ -7,6 +7,7 @@ from sound_more import knocks, laughter, neonhum, big_yawn, mumble, foghorn, cla
 from sound_put import woodsplit
 from sound_walk import doorcreak49
 import L12 as E
+from L12_c import STRIP12 as E12_STRIP
 from L12_base import S0, S1, A, Z, CS, TOTAL, wd, CARD, T_CRUNCH, T_DOWN, KN12, T_ON, T_WING, T_O, T_LEAF, BOLTS, SWEEPS, SWD, T_PRINT, T_GO, T_STAR1, T_STARS, T_WAVE, T_HAT, T_HELLO, RINGS, T_FINE, T_WIPE, T_37, RUB7, T_CAN
 TOT = E.TOTAL; n = int(TOT * SR)
 class PeakMix(LongMix):
@@ -171,7 +172,7 @@ a, b = st('e_tide'); [X.add(tick(900), a + .15 + .125 * i, .012, .4 * math.sin(i
 a, b = st('e_wash'); seg(st('e_tide')[0], b - .5, -32.5, 0, .28, ('pizz', 'upr'), True, r=.4); q = A('e9', 23) - .24; X.add(plip(700), q, .12, -.2); X.add(thumb12s(.6, 5), q + .02, .05, -.2); tag_(A('e9', 23) - .06, 360, .07, .2)
 a, b = st('e_guy'); q = A('e10', 3); seg(a, A('e10', 15) - .5, -31.0, 0, .27, ANSW, True, r=.8); X.add(en(pour(4.2), .5, 1.2), q + .1, .06, -.3); [M.add(p9(np.sin(2 * np.pi * np.cumsum(hz(m) * np.linspace(1, .88, int(.6 * SR))) / SR) * decay(.6, .22)), q + .6 + .6 * i, .035, -.3) for i, m in enumerate((74, 71, 69, 66))]; q = A('e10', 15) - .06; low(q, .15, 38, 2.2); kal_((62,), q + .05, .10)
 a, b = st('e_once')
-for j in range(4): q = A('e11', 5 + j) - .12 - .10 * j; X.add(whoosh(.18), q, .06, .5 * (-1) ** j); pen_(A('e11', 9) - .05 + .07 * j, .28, .05, -.3 + .2 * j, j + 1)
+for j in range(4): q = E12_STRIP[j]; X.add(whoosh(.18), q, .06, .5 * (-1) ** j); pen_(A('e11', 9) - .05 + .07 * j, .28, .05, -.3 + .2 * j, j + 1)
 def fine2(t, g=.10): kal_((74, 69), t, g, .16, .35)      # "I'm fine": two friendly notes
 fine2(A('e11', 9) - .03, .08); q = A('e11', 9) + .25; tag_(q, 520, .07, .5); a, b = st('e_never'); [X.add(pop(420 - 40 * j), A('e11', 13) - .2 + .16 * j, .05, -.3 + .2 * j) for j in range(4)]; q = A('e11', 16) - .1; low(q, .16, 36, 1.4)
 a, b = st('e_need'); q = A('e12', 3) - .15; X.add(thumb12s(.8, 7), q, .09); drone((38, 45, 53), a, b + .3, .045, 1.0, 1.0); [bot(m, A('e12', 9 + i) - .06, (.45, .8, 1.5)[i], .13, .1, .55, i) for i, m in enumerate((57, 60, 62))]      # I need help

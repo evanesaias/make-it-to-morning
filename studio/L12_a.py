@@ -1,7 +1,7 @@
 """Long 12, shots of the cold open, night one and night two."""
 from L12_set import *
 from pagekit import _hand, hw
-FACTS = []; NOHUD = {'o_title'}
+FACTS = []; NOHUD = {'o_title', 'o_throw', 'o_back'}      # these two show what has already happened, and in the second one the sun shines
 # ================ the cold open ================
 def o_isle(c, t, u, d):
     k = ease(u / d); sky12(c, 'night12', 600, t, 4, 2); w = Sea12('night12', 600); s = lerp(.36, .50, k); w.draw(c, t, ins=((3, lambda c: isle12(c, 960, 690 + 10 * k, s, t, 'night12', 1, th12(t, 3.2), 0, him=lambda c: him12(c, -330, -26, 74, t, mood='sad'))),)); vignette(c, .45); fade_in(c, u, .12)
@@ -25,8 +25,8 @@ def o_back(c, t, u, d):
     k = out_cubic(u / .7)
     def front(c, e): x = lerp(760, 960, k); bottle12(c, x, 800, 330, 1.45 + .25 * (1 - k) + .03 * math.sin(t * 3)); [(disc(c, x - 150 + 60 * i, 880 + 10 * math.sin(i * 2 + t * 3), 12 + 5 * (i % 3)), fillc(c, (1, 1, 1), .8)) for i in range(6)]
     sea_side(c, t, 'morn12', (960, 600, 1.12), front=front, y0=760, palm=False, seed=4); k2 = popt(t, A('h2', 12) - .15, .3); bust(c, 1490, 1130 - 560 * min(1.05, k2), 205, t, mood='shock', look=(-.9, .7), pack=False, hands=((-1.7, 1.9), (1.0, 3.2)))
-def o_knows(c, t, u, d):
-    k = u / d; seg, ws = layout12('w2'); desk12(c, 'night'); page12(c, 'w2', 960 - 330 * (z := lerp(1.55, 1.75, k)) * .4 + 120, 540 - 60, z, -.03, rub=1.0, dark=.30, strip=(lerp(300, 1500, ease(k)), 420, 1.0) if False else None); vignette(c, .6)
+def o_knows(c, t, u, d):      # all four pieces above the caption, and they light up in the order in which one reads them
+    k = u / d; W_ = kept12('w2'); T = dict(zip(W_, (.20, .55, .95, 1.10, 1.50))); desk12(c, 'night'); page12(c, 'w2', 789, 424, lerp(1.28, 1.36, k), -.03, rub=1.0, dark=.26, hot=lambda i: ease((u - T[i]) / .12) * (1 - .55 * ease((u - T[i] - .5) / .5)) if i in T else 0.0); vignette(c, .6)
 def o_tonight(c, t, u, d):
     watch12(c, t, (900, 640, lerp(1.25, 1.38, u / d)), letters=('w4',), amb=.46, front=None, actors=lambda c: None, back=lambda c: him12(c, 900, 905, 520, t, mood='scared', look=(0, .7), glow_=1.0, hands=((-.18, .12), (.18, .12)))); vignette(c, .6)
 def o_please(c, t, u, d):
@@ -134,7 +134,7 @@ def a_ship(c, t, u, d):
     j = abs(math.sin(u * 7.2)) if t > A('a7', 4) - .1 else 0; w = [0]
     sea_side(c, t, 'night12', (960, 540, 1.02), beam=1, th=th12(t, 4.4), mid=None, far=lambda c: None, front=lambda c, e: (ship12(c, lerp(1180, 1080, u / d), 520, 360, t, -1), him12(c, 560, 1015 - 90 * j, 520, t, mood='shock' if u < 1.0 else 'laugh', talk=.6 + .4 * math.sin(t * 20), look=(.8, -.2), hands=((-.24, -.26 + .06 * math.sin(t * 17)), (.26, -.28 + .06 * math.cos(t * 16))) if t > A('a7', 4) - .1 else ((-.16, .16), (.28, .02))), boom12(c, 'HEY!', 860, 420, 130, t - A('a7', 7), PAPER, -.08, .8)))
 def a_under(c, t, u, d):
-    k = ease(clamp((u - .5) / (d - .7))); shore12(c, t, 'night12', (lerp(1120, 1200, k), lerp(560, 20, k), lerp(1.12, .92, k)), on=1, th=th12(t, 2.4), win=1, a=.62, front=lambda c: him12(c, 900, 960, 400, t, mood='shock', look=(.5, .4), hands=((-.26, -.24 + .05 * math.sin(t * 15)), (.26, -.24 + .05 * math.cos(t * 15)))))
+    k = ease(clamp((u - .5) / (d - .7))); shore12(c, t, 'night12', (lerp(900, 1200, k), lerp(560, 20, k), lerp(1.12, .92, k)), on=1, th=th12(t, 2.4), win=1, a=.62, front=lambda c: him12(c, 430, 960, 400, t, mood='shock', look=(.5, .4), hands=((-.26, -.24 + .05 * math.sin(t * 15)), (.26, -.24 + .05 * math.cos(t * 15)))))
 def bridge12(c, t, wheel=0.0, mood='calm', look=(0, 0), lx=960, th=None, blink=0.0, hold=False, on=1.0):
     """The bridge of the freighter: the captain behind the wheel, the light far away in the window."""
     sky12(c, 'night12', 470, t, 3, 5); Sea12('night12', 470, amp=.5, bottom=800).draw(c, t); far12(c, lx, 472, 1.0, t, on, th, 'night12', .8)

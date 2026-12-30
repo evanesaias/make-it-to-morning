@@ -45,7 +45,7 @@ def pages12(c, t, kind='gray', z=.515, hot=0.0, dark=0.0, prints=None, **k):
         if q > .02: px, py, ps, pa = PRINTS[key]; a, b = onpage12(x, y, z, rot, px, py); glow(c, a, b, 150, SUN_L, .7 * min(1, q)); print12(c, a, b, ps * z * (1 + .5 * min(1, q)), pa); disc(c, a, b, 74 * q); c.set_source_rgb(*rgb('E8404A')); c.set_line_width(12); c.stroke()
 def f_look(c, t, u, d):
     q = ease((t - A('f4', 7) + .55) / .45)
-    with Cam(c, lerp(1.0, 1.08, u / d), 960, 540): pages12(c, t, prints=lambda i: popt(t, A('f4', 8) - .12 + .20 * i, .22, 1.8))
+    with At(c, 0, -96 * q, 1.0), Cam(c, lerp(1.0, 1.05, u / d), 960, 540): pages12(c, t, prints=lambda i: popt(t, A('f4', 8) - .12 + .20 * i, .22, 1.8))      # when he is gone the sheets move up: the lower thumbprints must not sit under the caption
     y = 1420 - 480 * popt(t, S0('f4') + .05, .35) + 520 * q; bust(c, 960 + 60 * math.sin(u * 1.6), y, 215, t, face=False, pack=False, tilt=.10 * math.sin(u * 1.6), hands=((-1.0, 3.0), (1.0, 3.0)))
 def f_close(c, t, u, d):      # so close that one sees what kind of smear it is
     k = ease(u / d); z = lerp(1.9, 2.5, k); seg = layout12('w3')[0][0]; cx, cy = lerp(620, 700, k), seg[5] - 20; desk12(c, 'gray'); page12(c, 'w3', 960 - (cx - PW / 2) * z, 480 - (cy - PH / 2) * z, z, .02, rub=1.0)

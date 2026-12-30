@@ -139,10 +139,11 @@ def rowstrip12(c, key, row, x, y, w, h, z=1.0, dx=0.0, rot=0.0, marks=None, **k)
 ROWF = {'w1': (1, 4, 5), 'w2': (3, 26, 27), 'w3': (1, 8, 9), 'w4': (2, 25, 26)}      # the row with "I'm fine!" and the numbers of its two words
 def finewords12(key):
     ws = layout12(key)[1]; i = next(j for j in range(len(ws) - 1) if ws[j][3] == "I'm" and ws[j + 1][3] == 'fine!'); r = next(s[0] for s in layout12(key)[0] if abs(s[5] - ws[i][2]) < 2); return r, i, i + 1
+STRIP12 = [A('e11', q) - .10 for q in (1, 2, 4, 5)]      # the four strips come while he says it; an empty table for two seconds was too long
 def e_once(c, t, u, d, came=False):
     desk12(c, 'night'); label12(c, 'CAME BACK' if came else 'SENT', 960, 190, 84, 1, PAPER, rgb('E8404A') if came else rgb('3F6FC0'))
     for j, key in enumerate(('w1', 'w2', 'w3', 'w4')):
-        k = 1 if came else popt(t, A('e11', 5 + j) - .12 - .10 * j, .22, 1.2)
+        k = 1 if came else popt(t, STRIP12[j], .22, 1.2)
         if k < .02: continue
         r, a, b = finewords12(key); ws = layout12(key)[1]; x0, x1, yy = ws[a][0], ws[b][1], ws[a][2]; y = 330 + 152 * j; dx = max(14, min(x0 - 560, PW - 1290 - 14))
         def marks(c, key=key, x0=x0, x1=x1, yy=yy, j=j):
