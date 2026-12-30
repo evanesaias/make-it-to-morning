@@ -38,7 +38,7 @@ def s_thirty(c, t, u, d):
     k = ease(ramp(u, on(hook, 7), on(hook, 7) + .45)); S = Slot45(t, 'day', zc=.30, camh=lerp(37, 38.5, u / d), hy=lerp(470, 440, ease(u / d))); z0 = 1.42; A = {z: v for z, v in trees45(c, S, z0=2).items()}; A[z0] = [lambda: him45(c, S, z0, -.4, look=(0, -1), mood='shock')]; A[.79] = [lambda: bridge45(c, S, .80, seed=1)]
     S.draw(c, A, under=[lambda: S.stream(c, .55, k=.72)]); gx, gy = S.P(cx45(z0) + 2.2, 0, z0); tx, ty = S.P(cx45(.80) + 2.6, 28.4, .80); X = gx + 60; ty += 14
     if k > .02: line(c, [(X, ty), (X, lerp(ty, gy, k))], 19, INK); line(c, [(X, ty), (X, lerp(ty, gy, k))], 9, PAPER); [(line(c, [(X - 26, y), (X + 26, y)], 19, INK), line(c, [(X - 26, y), (X + 26, y)], 9, PAPER)) for y, q in ((ty, 0), (gy, .95)) if k > q]
-    pill(c, '30 FEET', X - 4, (ty + gy) / 2 + 40, 58, out_back(ramp(u, on(hook, 8) - .04, on(hook, 8) + .16), 1.7), INK, SUN_L)
+    pill(c, '30 FEET', X + 112, (ty + gy) / 2 + 6, 58, out_back(ramp(u, on(hook, 8) - .04, on(hook, 8) + .16), 1.7), INK, SUN_L)
 def floor45(c, t, tod='day', y=760, seed=3):
     """The sandy floor from near, and the foot of the wall behind it."""
     P = P45(tod); stone45(c, tod, seed, 0, -260); c.rectangle(-300, y, W + 600, H); lgrad(c, 0, y, 0, y + 900, ((0, mix(rgb(P['sand2']), rgb(P['deep']), .25)), (.12, rgb(P['sand'])), (1, rgb(P['sand2'])))); c.fill(); line(c, [(x, y + 6 * math.sin(x * .02)) for x in range(-300, 1400, 30)], 11, rgb(P['deep']), .8); [line(c, [(x, y + 70 + 88 * j + 9 * math.sin(x * .013 + j * 1.3)) for x in range(-300, 1400, 30)], 7, rgb(P['line']), .30) for j in range(12)]
@@ -127,7 +127,7 @@ def s_feet(c, t, u, d):
         else: heropack(c, 560, 962, 360, t, mood='calm' if u < e else 'happy', look=(.8, .9), hands=((-.15, .19), (.13, .15)))
         X = 860
         if k > .02: [(line(c, [(X, wl - 6), (X, lerp(wl - 6, 964, k))], w_, col), [line(c, [(X - 34, y), (X + 34, y)], w_, col) for y, m in ((wl - 6, 0), (964, .95)) if k > m]) for w_, col in ((24, INK), (11, PAPER))]
-        pill(c, 'A FEW FEET', X - 20, 1096, 50, out_back(ramp(u, q + .12, q + .34), 1.7), INK, SUN_L); tick_(c, 860, 800, 84, u - e)
+        p = up.words[11][2] - START['s_feet']; pill(c, 'A FEW FEET', X - 20, 1096, 50, out_back(ramp(u, p - .02, p + .20), 1.7), INK, SUN_L); tick_(c, 860, 800, 84, u - e)
 def front45(c, S, zf, hw):
     """The first of it: foam, trees and a noise."""
     k = S.m(zf); x, y = S.P(cx45(zf), 0, zf); h = hw * k; w = 12 * k; t = S.t; R = random.Random(4); top = lambda q: y - h * (.90 + .10 * math.sin(q * 17 + t * 13) + .06 * math.sin(q * 41 - t * 21))
@@ -213,28 +213,28 @@ def s_snap(c, t, u, d):
     soundword(c, 'CRACK', 540, 620, 170, PAPER, u, .9, 0, -30, -.06)
 def s_groan(c, t, u, d):
     """The whole wall comes with it."""
-    q = on(groan, 3) - .06; k = ease(ramp(u, q, q + .7)); sh = (5 + 12 * math.exp(-u * 2)) * math.sin(t * 47)
+    q = groan.words[3][2] - START['s_groan'] + .10; k = ease(ramp(u, q, q + .7)); sh = (2 + 15 * math.exp(-max(0, u - q) * 1.6) * (u > q)) * math.sin(t * 47)
     with cam(c, lerp(1.0, 1.06, ease(u / d)), 540, 960, dx=sh * .7, dy=sh, rot=.010 * math.sin(t * 9)):
-        seat45(c, t, 'night', 1236, u, dict(mood='shock', look=(1, .2) if u > q else (.2, -1), hands=((-.18, -.05), (.18, -.02))), dict(look=(0, .6), scared=1, ears=1), .78); crumbs(c, (u * 1.1) % 1.0, 60, 1040, 380, 26, 1500, 3 + int(u * 1.1), 'A8A0E4', (4, 13))
+        seat45(c, t, 'night', 1236, u, dict(mood='shock' if u > q or u < .35 else 'calm', look=(1, .2) if u > q else (.2, -1) if u < .35 else (1, .3), hands=((-.18, -.05), (.18, -.02)) if u > q else ((-.12, .16), (.14, .16)), blink=1 if q - .16 < u < q - .08 else 0), dict(look=(0, .6) if u > q else (-1, -.2), scared=1.0 * (u > q), ears=1), .78); crumbs(c, u - q, 60, 1040, 380, 34, 1500, 3, 'A8A0E4', (4, 13)); crumbs(c, u - q - .55, 60, 1040, 380, 26, 1500, 5, 'A8A0E4', (4, 13))
         for i, ch in enumerate('OOOOOOH'):
             v = ramp(u, q + .07 * i, q + .30 + .07 * i)
             if v > .02: c.save(); c.translate(168 + 124 * i, 560 + 30 * math.sin(t * 6 + i * .9)); c.rotate(.10 * math.sin(t * 5 + i)); text(c, ch, 0, 0, 156 * out_back(v, 1.3) + 1, rgb('B4ACF4'), stroke=18); c.restore()
 def s_notwater(c, t, u, d):
     """Something breathes out."""
     q = on(groan, 7) + .05; k = ease(ramp(u, .10, q)); p = u - q; wl = 1236; X = 905
-    with cam(c, lerp(1.0, 1.08, ease(u / d)), 640, 1000, dy=8 * math.exp(-max(0, p) * 6) * math.sin(p * 50) if p > 0 else 0):
+    with cam(c, lerp(1.18, 1.28, ease(u / d)), 1000, 1500, dy=8 * math.exp(-max(0, p) * 6) * math.sin(p * 50) if p > 0 else 0):
         seat45(c, t, 'night', wl, u, dict(mood='scared' if p < 0 else 'shock', look=(1, .9), hands=((-.14, .10), (.15, .10)), lean=.10), dict(look=(-1, .9), scared=1, ears=1), .78)
         if p < 0: c.save(); c.rectangle(X - 300, 0, 700, wl + 96); c.clip(); oval(c, X, wl + 90, 250 * k, 220 * k * (1 + .04 * math.sin(t * 20))); fs45(c, mix(rgb(P45('night')['flood'][0]), (1, 1, 1), .16), 12, mink(.7)); oval(c, X - 80, wl - 40 * k, 60 * k, 26 * k, -.6); fillc(c, (1, 1, 1), .5); c.restore()
         else: [(oval(c, X + 330 * math.cos(a) * min(1, p * 4), wl + 60 + 330 * math.sin(a) * min(1, p * 4) * .8 + 700 * p * p, 20, 14), fs45(c, 'C8BCE8', 6)) for a in [-math.pi * i / 12 for i in range(1, 12)] if p < .5]; [(c.new_path(), c.arc(X + 60 * math.sin(i * 1.9 + t), wl - 40 - (560 + 60 * i) * ramp(p, 0, .9), 70 + 70 * ramp(p, 0, .9) + 8 * (i % 3), 0, 7), fillc(c, 'E4DCF8', .34 * (1 - ramp(p, .35, .95)))) for i in range(8)]
 # ---------------- somebody with a light ----------------
 def leaner45(c, x, y, m, s, t, w=1.0, hand=None, sway=0.0):
     """Somebody who leans over the edge, seen from down here: a hood, a shoulder, an arm and a lamp, dark against the sky. (x, y): the edge where he kneels; m: on which side he is (-1 left); hand: where his other hand is."""
-    K, G = (.03, .04, .10), rgb('FFF3C9'); b = 5 * math.sin(t * 2.3) + sway; A, B_ = lips45(-500, H + 500, w); L_ = (x - m * s * 1.35, y - s * .95 + b); glow(c, *L_, s * 5.0, SUN, .42); glow(c, *L_, s * 2.2, SUN_L, .70)
+    K, G = (.03, .04, .10), rgb('FFF3C9'); b = 5 * math.sin(t * 2.3) + sway; A, B_ = lips45(-500, H + 500, w); L_ = (x - m * s * 1.35, y - s * .95 + b); a_, b_ = slit45(L_[1]); vis = clamp(1 - max(0, a_ - b_ * w - L_[0], L_[0] - a_ - b_ * w) / 80); (glow(c, *L_, s * 5.0, SUN, .42 * vis), glow(c, *L_, s * 2.2, SUN_L, .70 * vis)) if vis > .02 else None
     c.save(); poly(c, A + B_[::-1]); c.clip(); sh = lambda: (c.save(), c.translate(x + m * s * .42, y + s * .10), c.rotate(m * .10), c.scale(s * 1.0, s * 1.55), c.new_path(), c.arc(0, 0, 1, 0, 7), c.restore()); hd = lambda: path(c, ('M', x + m * s * .30, y - s * .62 + b), ('C', x - m * s * .30, y - s * .80 + b, x - m * s * .92, y - s * .42 + b, x - m * s * .90, y + s * .04 + b), ('C', x - m * s * .90, y + s * .46 + b, x - m * s * .30, y + s * .66 + b, x + m * s * .30, y + s * .50 + b), 'Z'); arm = [(x + m * s * .1, y - s * .75), (x - m * s * .75, y - s * 1.32), (L_[0], L_[1] - s * .46)]
     for w_, col in ((s * .40, G), (s * .27, K)): line(c, arm, w_, col)
     if hand: [line(c, [(x + m * s * .1, y + s * .7), ((x + hand[0]) / 2 + m * s * .1, (y + hand[1]) / 2 + s * .5), hand], w_, col) for w_, col in ((s * .38, G), (s * .25, K))]
     for f in (sh, hd): f(); c.set_source_rgb(*K); c.fill_preserve(); c.set_source_rgba(*G, .9); c.set_line_width(s * .07); c.stroke()
-    c.restore(); f = .92 + .08 * noise(t * 1.7); q = s * .30; x_, y_ = L_; line(c, [(x_, y_ - q * 1.5), (x_, y_ - q * 1.0)], q * .22, K); rr(c, x_ - q * .72, y_ - q * 1.05, q * 1.44, q * 2.1, q * .30); c.set_source_rgba(1, .95, .72, f); c.fill_preserve(); c.set_source_rgb(*K); c.set_line_width(q * .26); c.stroke(); c.new_path(); c.arc(x_, y_ + q * .1, q * .45, 0, 7); c.set_source_rgb(1, 1, .96); c.fill()
+    f = .92 + .08 * noise(t * 1.7); q = s * .30; x_, y_ = L_; line(c, [(x_, y_ - q * 1.5), (x_, y_ - q * 1.0)], q * .22, K); rr(c, x_ - q * .72, y_ - q * 1.05, q * 1.44, q * 2.1, q * .30); c.set_source_rgba(1, .95, .72, f); c.fill_preserve(); c.set_source_rgb(*K); c.set_line_width(q * .26); c.stroke(); c.new_path(); c.arc(x_, y_ + q * .1, q * .45, 0, 7); c.set_source_rgb(1, 1, .96); c.fill(); c.restore()
 def hole45(n): return None if n == 3 else {}
 def s_warm(c, t, u, d):
     """Something warm goes by, up there."""
