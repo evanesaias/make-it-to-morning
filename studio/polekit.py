@@ -32,9 +32,9 @@ class At:
     def __init__(s, c, x=0, y=0, k=1.0, rot=0.0, fx=1, ky=None): s.c, s.a = c, (x, y, k, rot, fx, k if ky is None else ky)
     def __enter__(s): x, y, k, r, fx, ky = s.a; s.c.save(); s.c.translate(x, y); s.c.rotate(r); s.c.scale(k * fx, ky); return s.c
     def __exit__(s, *a): s.c.restore()
-@functools.lru_cache(None)
+@functools.lru_cache(20000)      # a path that moves is a new text in every frame
 def _svg(d):
-    import re; out = []; toks = re.findall(r'[MLCQZ]|-?\d*\.?\d+', d); i = 0; cmd = None
+    import re; out = []; toks = re.findall(r'[MLCQZ]|-?\d*\.?\d+(?:e[-+]?\d+)?', d); i = 0; cmd = None
     while i < len(toks):
         if toks[i] in 'MLCQZ': cmd = toks[i]; i += 1
         if cmd == 'Z': out.append(('Z',)); continue

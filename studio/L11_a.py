@@ -27,7 +27,7 @@ def o_dont(c, t, u, d):
         lit11(c, (1160, 40, 2100, 1300), lambda c: lb11(c, 1500, 520, 170, t, mood='calm', look=(-.3, 0), tilt=.03 * math.sin(t * 1.1)), .80, None, 0, DARKB, (.42, .50, .92), .10 + .26 * k, 5)
         duo11(c, t, xh=840, xl=9000, y=480, r=205, him=dict(mood='wide' if t < q else 'worry', look=(lk, 0), blink=blink, hands=((-1.0, 3.2), (.16, .72)), bends=(1, -1), sweat=1), dark=.70, rim=(.42, .50, .92), ra=.30)
 def o_cave(c, t, u, d):
-    k = ease(u / (d * .92)); map11(c, t, (lerp(2230, 1300, k), lerp(520, 690, k), lerp(2.3, .80, k)), lev=.92, glowing=True, him=(2262, 556, 66), her=(2330, 556, 66), hph=0); q = popt(t, A('h2', 7) - .05)
+    k = ease(u / (d * .92)); map11(c, t, (lerp(2175, 1300, k), lerp(530, 690, k), lerp(2.3, .80, k)), lev=.95, glowing=True, him=(2262, 556, 66), her=(2330, 556, 66), hph=0); q = popt(t, A('h2', 7) - .05)
     if q > .02:
         with At(c, 520, 250, q): text(c, '4 NIGHTS', 0, 0, 116, SUN, stroke=16)
         for i in range(4): w = ease((t - A('h2', 7) - .10 * i) / .12); line(c, [(395 + 60 * i, 300), (395 + 60 * i - 8, 300 + 84 * w)], 13, PAPER) if w > .02 else None

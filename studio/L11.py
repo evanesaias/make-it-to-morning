@@ -18,7 +18,7 @@ def draw(c, t):
     if nm not in NOHUD: hud11(c, t)
     for a, b, src in FACTS: fact_tag(c, t, a, b, src, y=880)
     if t > S0('m6') - 1 and 'm6' in L: e = len(L['m6'].words) - 1; subscribe_card(c, t - A('m6', e) + .15, S1('m6') + .85 - A('m6', e) + .15)
-    draw_caption(c, CH, t, hide=('title',))
+    draw_caption(c, CH, t, hide=('title', 'd17'))
 CHAPTERS = [(0, "She doesn't know"), (CS[1], 'Night 1: Knock'), (CS[2], 'Night 2: Breath'), (CS[3], 'Night 3: Tk'), (CS[4], 'Night 4: Nothing'), (CS[5], 'Night 5: Shhh'), (CS[6], 'Morning')]
 if __name__ == '__main__':
     durs = [b - a for a, b in zip(STARTS, STARTS[1:])]; print(f'length {TOTAL:.1f} s ({int(TOTAL // 60)}:{int(TOTAL % 60):02d}), {len(SHOTS)} shots, average {sum(durs) / len(durs):.1f} s, longest {max(durs):.1f} s'); m = sys.argv[1] if len(sys.argv) > 1 else 'info'

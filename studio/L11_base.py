@@ -44,7 +44,7 @@ PHK = [(0, 0.0), (CS[1] - .002, 0.0), (CS[1], 1.0), (S0('b5'), .97), (S0('l10'),
 def keyed(K):
     xs, ys = [k[0] for k in K], [k[1] for k in K]; return lambda t: float(np.interp(t, xs, ys))
 ph11 = keyed(PHK)                                                    # how much of his head shines
-LVK = [(0, .90), (CS[1] - .002, .90), (CS[1], .0), (S0('a6') + 4.6, .0), (T_ROAR, .10), (S1('a7') - 2.8, .44), (S0('l2'), .47), (CS[2], .47), (CS[3] - .002, .47), (CS[3], .52), (CS[4] - .002, .70), (CS[4], .74), (T_HUM, .78), (S0('d5'), .90), (T_HSTOP, .97), (CS[5] - .002, .97), (CS[5], .70), (S1('e1'), .06), (TOTAL, .05)]
+LVK = [(0, .90), (CS[1] - .002, .90), (CS[1], .0), (S0('a6') + 4.6, .0), (T_ROAR, .10), (S1('a7') - 2.8, .44), (S0('l2'), .47), (CS[2], .47), (CS[3] - .002, .47), (CS[3], .52), (CS[4] - .002, .70), (CS[4], .74), (T_HUM, .84), (S0('d5'), .955), (T_HSTOP, .97), (CS[5] - .002, .97), (CS[5], .70), (S1('e1'), .06), (TOTAL, .05)]
 lev11 = keyed(LVK)                                                   # the water in the cave: 0 a little stream, .45 the way out is under water, .97 at their boots
 def hum11(t):
     """The note of the cave in half steps above its first one, None when it is not there. It climbs like in a bottle under a tap: slowly first, then faster."""
