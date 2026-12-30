@@ -80,8 +80,8 @@
 | GG32 | Thu, Jan 14, 7:00 PM | The Umbrella: you take the wrong umbrella home. You bring it back and get a better one. Eleven swaps later you own a boat, and it is raining | todo |
 | GG33 | Fri, Jan 15, 2:00 AM | The Horse: you say you could eat a horse. He was standing right there. Now there is a meeting with a mediator | todo |
 | GG34 | Fri, Jan 15, 7:00 PM | The Moth: there is one moth in the closet. He does not eat clothes, he makes them. Your robe wins a prize, and he wants his name on it | todo |
-| GG35 | Sat, Jan 16, 2:00 AM | The Pizza: you tell the delivery man to keep the change. It was a hundred. You are too embarrassed to ask, so you get a job there to be near it | todo |
-| GG36 | Sat, Jan 16, 7:00 PM | The Nap: a twenty-minute nap. You wake up and everybody is very nice to you. Nobody will say what year it is | todo |
+| GG35 | Fri, Jan 8, 2:00 AM (moved up) | The Pizza: he says keep the change, and it was a hundred. He is too embarrassed to ask, follows the pizza guy home and arm wrestles the baby for it | building Dec 30, 02:55 UTC |
+| GG36 | Fri, Jan 8, 7:00 PM (moved up) | The Nap: he wakes up from a twenty-minute nap with a beard down to his knees, in a future with plastic fruit and arrows on the floor. It is a furniture store | building Dec 30, 02:55 UTC |
 | GG37 | Sun, Jan 17, 2:00 AM | The Jar: you cannot open a jar. Neither can the neighbor, the gym, the army. An old lady taps it once. She is now president of something | todo |
 | GG38 | Sun, Jan 17, 7:00 PM | The Statue: you stand still so that a wasp loses interest. A tour group arrives. You have good reviews | todo |
 | GG39 | Mon, Jan 18, 2:00 AM | The Duck: you ask a rubber duck for advice, because it helps to say things out loud. He sends an invoice. He is right about everything | todo |
