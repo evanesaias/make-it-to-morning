@@ -247,7 +247,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 90 | Mar 9, 5:00 PM | Night bus at the last stop | todo |
 | 91 | Mar 12, 5:00 PM | Ice storm at a radio tower | todo |
-| L12 | Mar 14, 3:00 PM | Desert island with a lighthouse: 7 nights | todo |
+| L12 | Mar 14, 3:00 PM | Desert island with a lighthouse: 7 nights | building Dec 30, 18:06 UTC |
 
 ## Week 13: Mar 15 to Mar 21
 
