@@ -39,6 +39,7 @@ CLICKS = [Z('c2', 8) + .22, Z('c2', 8) + .56, S1('l38') + .22, S1('l38') + 1.55,
 TKSOFT = [A('c2', 2) + .30, Z('c2', 5) + .04, A('c2', 8) - .05]      # and some more, quietly, while he talks about it
 T_FILL, T_FULL = S1('e7') + .35, S1('e7') + 2.75                     # the moon looks into his head
 T_FADE = (S1('e8') + .30, S1('e9') + .40)                            # and it only lasts a minute
+CHIRPS = [(CS[6] + .30, 0), (CS[6] + .62, 0), (S0('m1') + .62, 1), (S0('m1') + .92, 1), (S0('m1') + 1.62, 2), (A('m1', 4) + .10, 3), (A('m1', 5) + .40, 0), (A('m1', 7) + .10, 4), (A('m1', 8) + .15, 1), (S1('m1') + .10, 2), (S1('m1') + .45, 3), (S1('m1') + .85, 0), (S1('m1') + 1.15, 4)]      # which bird sings when
 T_GOLD = S1('m2') + .10                                              # the sun is on his head
 PHK = [(0, 0.0), (CS[1] - .002, 0.0), (CS[1], 1.0), (S0('b5'), .97), (S0('l10'), .52), (CS[3] - .002, .45), (CS[3], .30), (S0('l17'), .17), (S0('c6'), .13), (T_DARK - .9, .10), (T_DARK - .02, .035), (T_DARK, 0.0), (T_FILL, 0.0), (T_FULL, 1.0), (T_FADE[0], 1.0), (T_FADE[1], .02), (T_FADE[1] + .01, 0.0), (CS[6] - .002, 0.0), (CS[6], 1.0), (TOTAL, 1.0)]
 def keyed(K):

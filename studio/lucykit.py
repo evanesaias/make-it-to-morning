@@ -146,7 +146,7 @@ def face11(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, 
         for s in (-1, 1):
             px, py = s * .36 + lx, .06 + ly
             if blink > .6: line(c, [(px - .14, py + .03), (px + .14, py + .03)], .075, white)
-            elif mood in ('happy', 'laugh'): c.new_path(); c.arc(px, py + .08, .15, math.pi * 1.1, math.pi * 1.9); c.set_source_rgb(*white); c.set_line_width(.085); c.stroke()
+            elif mood in ('happy', 'laugh'): c.new_path(); c.arc(px, py + .08, .15, math.pi * 1.1, math.pi * 1.9); c.set_source_rgb(*(INK if s < 0 and lit > .42 else white)); c.set_line_width(.085); c.stroke()
             else:
                 rx, ry = ((.225, .265) if wide else (.175, .215)); rx, ry = rx * big, ry * big; oval(c, px, py, rx, ry); fillc(c, white); q = .100 if wide else .108; oval(c, px + lx * .75, py + ly * .9, q * big, q * 1.2 * big); fillc(c, (.03, .03, .10)); disc(c, px + lx * .75 + .035, py + ly * .9 - .045, .030); fillc(c, white)
                 if mood in ('tired', 'smug'): sun_ = s < 0 and lit > .36; c.save(); oval(c, px, py, rx * 1.04, ry * 1.04); c.clip(); c.rectangle(px - .3, py - .32, .6, .30); c.set_source_rgb(*(MOON if sun_ else (.075, .08, .19))); c.fill(); c.restore(); line(c, [(px - .19, py - .03), (px + .19, py - .03)], .06, INK if sun_ else white)
