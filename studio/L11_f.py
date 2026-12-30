@@ -45,7 +45,7 @@ def camp11(c, t, who=(0, 1, 2, 3), earlx=None):
     if earlx: sleeper11(c, earlx, 1106, 350, 1, t, earl=True)
 def m_guy(c, t, u, d): k = ease(u / d); outm11(c, t, (lerp(880, 900, k), 868, lerp(1.62, 1.72, k)), lambda c: (sleeper11(c, 760, 1108, 400, 1, t, earl=True), rr(c, 560, 1040, 76, 76, 10), fill_stroke(c, rgb('FFF6E9'), 8), text(c, 'GAS', 598, 1090, 34, rgb('3FA66E')), lantern(c, 930, 1106, 62, .5)))
 def m_team(c, t, u, d):
-    k = ease(u / d); q = A('m2', 12) - .1; outm11(c, t, (lerp(400, 860, k), 890, 1.52), lambda c: camp11(c, t, earlx=1270)); v = t - A('m2', 14) + .1
+    k = ease(u / d); q = A('m2', 12) - .1; outm11(c, t, (lerp(642, 900, k), 890, 1.52), lambda c: camp11(c, t, earlx=1270)); v = t - A('m2', 14) + .1
     if v > 0:      # five nights, one mark each
         kp = popt(v + 1, 1, .2, 1.6); c.save(); c.translate(960, 124); c.scale(kp * .84, kp * .84); c.translate(-1589, -250); rr(c, 1399, 158, 380, 184, 40); fill_stroke(c, INK, 0); rr(c, 1399, 158, 380, 184, 40); c.set_source_rgb(*PAPER); c.set_line_width(8); c.stroke()
         for i in range(5): w = ease((v - .13 * i) / .12); (line(c, [(1500 + 62 * i, 190), (1500 + 62 * i - 8, 190 + 120 * w)], 24, INK), line(c, [(1500 + 62 * i, 190), (1500 + 62 * i - 8, 190 + 120 * w)], 12, PAPER)) if w > .02 and i < 4 else ((line(c, [(1462, 292), (lerp(1462, 1716, w), lerp(292, 208, w))], 24, INK), line(c, [(1462, 292), (lerp(1462, 1716, w), lerp(292, 208, w))], 12, SUN)) if w > .02 else None)

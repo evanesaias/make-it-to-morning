@@ -25,6 +25,7 @@ CH = caption_chunks(L)
 # ---------------- what pictures and sound share ----------------
 KN = .30                                                            # from one knock to the next
 def three(t): return [t, t + KN, t + 2 * KN]
+T_IN, T_OUT = Z('b3', 19) + .02, Z('b3', 23) + .02                    # how it sounds when the cave breathes in, and out
 KNOCKS = three(CS[1] + .32) + three(S1('a1') + .22) + three(S1('a1') + 1.10)[:1] * 0 + three(Z('l29', 2) + .42) + three(TOTAL * 0 + S1('m9') + .55)
 TICKS = [S1('a7') + .95, S1('a7') + 1.42, S1('a7') + 1.89] + [S1('l23') + .30, S1('l23') + .78] + [S1('m9') + 1.95, S1('m9') + 2.35]
 BONKS = [S1('a9') + .02, S1('l15') + .16, S1('l47') + .14]          # he hits his head
@@ -35,7 +36,7 @@ T_LANT = Z('b4', 5) + .20                                            # the lante
 T_DARK = S1('c6') + .03                                              # his head goes out
 T_STOPWH, T_LOWWH = Z('b9', 4) + .04, Z('b9', 9) + .08              # the whistle stops; it comes back, low
 T_HUM, T_HSTOP = Z('d3', 7) + .10, S0('d17') - .10                   # the cave starts to hum; it stops, and nobody notices at first
-CLICKS = [Z('c2', 8) + .22, Z('c2', 8) + .56, S1('l38') + .22, S1('l38') + 1.55, S1('l38') + 2.75, A('e3', 0) - .16, A('e3', 5) - .16, S1('e3') + .82, S1('e3') + 1.16, Z('e5', 11) + .34, Z('e5', 11) + .70, S1('e9') + .62, S1('e9') + 1.00, S1('m9') + 3.05, S1('m9') + 3.40]      # her tongue
+CLICKS = [Z('c2', 8) + .22, Z('c2', 8) + .56, S1('l38') + .22, S1('l38') + 1.12, S1('l38') + 2.02, A('e3', 0) - .16, A('e3', 5) - .16, S1('e3') + .82, S1('e3') + 1.16, Z('e5', 11) + .34, Z('e5', 11) + .70, S1('e9') + .62, S1('e9') + 1.00, S1('m9') + 3.05, S1('m9') + 3.40]      # her tongue
 TKSOFT = [A('c2', 2) + .30, Z('c2', 5) + .04, A('c2', 8) - .05]      # and some more, quietly, while he talks about it
 T_FILL, T_FULL = S1('e7') + .35, S1('e7') + 2.75                     # the moon looks into his head
 T_FADE = (S1('e8') + .30, S1('e9') + .40)                            # and it only lasts a minute
@@ -92,7 +93,7 @@ def boom11(c, s, x, y, size, u, col=SUN, rot=-.08, hold=.9, stroke=None):
 def title11(c, u, y=330, size=1.0):
     g = cairo.LinearGradient(0, y - 80, 0, y + 140); [g.add_color_stop_rgb(q, *rgb(col)) for q, col in ((0, 'FFE79A'), (.45, 'FFC23D'), (1, 'FF6438'))]
     with Cam(c, max(.02, popk(u, .26, 1.5)) * size, 960, y, rot=-.02 * (1 - ease(u / .3))): text(c, 'CAN YOU MAKE IT TO', 960, y - 80, 118, PAPER, stroke=17, track=2); text(c, 'MORNING?', 960, y + 125, 220, source=g, stroke=24, track=2)
-RECUT = {'h2': {5: 6}, 'a3': {32: 30}, 'b2': {8: 7}, 'b5': {11: 10}, 'c5': {23: 24}, 'c6': {8: 9}, 'd2': {13: None}, 'd6': {23: None}, 'l29': {8: 7, 16: 15}, 'l30': {5: 4}}
+RECUT = {'h2': {5: 6}, 'a3': {32: 30}, 'b2': {8: 7}, 'b5': {11: 10}, 'c5': {23: 24}, 'c6': {8: 9}, 'd2': {13: None}, 'd6': {23: None}, 'l29': {8: 7, 16: 15}, 'l30': {5: 4}, 'e7': {18: 19}, 'm6': {5: 4}}
 CH = recut(CH, RECUT) if RECUT else CH
 if __name__ == '__main__' and len(sys.argv) < 2:
     for k, *_ in PLAN: o = L[k]; print(f"{k:6s} {o.t0:7.2f} {o.t1:7.2f}  " + ' '.join(f'{i}:{w[0]}' for i, w in enumerate(o.words)))

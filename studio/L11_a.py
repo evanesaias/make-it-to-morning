@@ -25,14 +25,14 @@ def o_dont(c, t, u, d):
     dusk11(c, t); q = A('h1', 3) - .06; k = ease((t - q) / .55); lk = .95 * ease((t - q) / .10); blink = 1.0 if u < .16 or .30 < u < .38 else bl(t, 1.0)
     with Look(c, lerp(840, 1010, k), 500, lerp(1.34, 1.10, k), box=(-400, -200, 2400, 1300)):
         lit11(c, (1160, 40, 2100, 1300), lambda c: lb11(c, 1500, 520, 170, t, mood='calm', look=(-.3, 0), tilt=.03 * math.sin(t * 1.1)), .80, None, 0, DARKB, (.42, .50, .92), .10 + .26 * k, 5)
-        duo11(c, t, xh=840, xl=9000, y=480, r=205, him=dict(mood='wide' if t < q else 'worry', look=(lk, 0), blink=blink, hands=((-1.0, 3.2), (.16, .72)), bends=(1, -1), sweat=1), dark=.70, rim=(.42, .50, .92), ra=.30)
+        duo11(c, t, xh=840, xl=9000, y=480, r=205, him=dict(mood='wide' if t < q else 'worry', look=(lk, 0), blink=blink, hands=((-1.0, 3.2), (.0, .84)), bends=(1, -1), sweat=1), dark=.70, rim=(.42, .50, .92), ra=.30)
 def o_cave(c, t, u, d):
     k = ease(u / (d * .92)); map11(c, t, (lerp(2175, 1300, k), lerp(530, 690, k), lerp(2.3, .80, k)), lev=.95, glowing=True, him=(2262, 556, 66), her=(2330, 556, 66), hph=0); q = popt(t, A('h2', 7) - .05)
     if q > .02:
         with At(c, 520, 250, q): text(c, '4 NIGHTS', 0, 0, 116, SUN, stroke=16)
         for i in range(4): w = ease((t - A('h2', 7) - .10 * i) / .12); line(c, [(395 + 60 * i, 300), (395 + 60 * i - 8, 300 + 84 * w)], 13, PAPER) if w > .02 else None
 def o_three(c, t, u, d):
-    c.set_source_rgb(*DARKB); c.paint(); q0, q1 = A('h2', 11) - .15, A('h2', 13); off = [q1 + .05, q1 + .42, A('h2', 16) + .1]; on = [popt(t, q0 + .13 * i, .22) for i in range(3)]; f = [on[i] * (1 - ease((t - off[i]) / (.08 if i < 2 else .75))) for i in range(3)]
+    c.set_source_rgb(*DARKB); c.paint(); q0, q1 = A('h2', 9) + .10, A('h2', 13); off = [q1 + .05, q1 + .42, A('h2', 16) + .1]; on = [popt(t, q0 + .13 * i, .22) for i in range(3)]; f = [on[i] * (1 - ease((t - off[i]) / (.08 if i < 2 else .75))) for i in range(3)]
     for i, x in enumerate((440, 960, 1480)):
         if f[i] > .01: glow(c, x, 470, 520, (SUN_L, SUN, rgb('C9D6FF'))[i], .62 * f[i])
         if on[i] < .03: continue
@@ -58,7 +58,7 @@ def o_title(c, t, u, d):
 # ================ night one: it knocks ================
 def n1_card(c, t, u, d): card11(c, u, t, 1)
 def a_walk(c, t, u, d):
-    k = u / d; out11(c, t, 'eve', (lerp(900, 1180, ease(k)), 720, lerp(1.0, .92, k)), front=lambda c: (backlan(c, lerp(300, 830, k) + 48, 1000, 52, t), hwalk11(c, lerp(300, 830, k), 1115, 330, t, 1.0, 1.0, 1, lantern_=1.0, mood='happy', look=(.4, 0))))
+    k = u / d; out11(c, t, 'eve', (lerp(966, 1180, ease(k)), 720, lerp(1.0, .92, k)), front=lambda c: (backlan(c, lerp(300, 830, k) + 48, 1000, 52, t), hwalk11(c, lerp(300, 830, k), 1115, 330, t, 1.0, 1.0, 1, lantern_=1.0, mood='happy', look=(.4, 0))))
 def backlan(c, x, y, s, t): glow(c, x, y, s * 5.5, SUN, .42 * flick(t))
 def a_hole(c, t, u, d):
     kn = three(S1('a1') + .22); hear_ = t > kn[0]; out11(c, t, 'eve', (lerp(1440, 1520, u / d), 800, lerp(1.28, 1.42, u / d)), knocks=kn, front=lambda c: (backlan(c, 1330, 960, 52, t), him11(c, 1270, 1070, 340, 1.0, t, 1, 1.0, mood='shock' if hear_ else 'calm', look=(.9, 0), hands=((-.16, .19), (.17, .14)))))
@@ -193,11 +193,11 @@ def a_tick(c, t, u, d):
 def a_rescue(c, t, u, d):
     cam = (1020, 620, 1.12); show11(c, 'ledge', cam, [lan11(560, 700, t, .34, .95, 640)], amb=(.075, .065, .15)); k = clamp(u / 1.6)
     with In11(c, cam): lit11(c, (1180, 330, 1760, 900), lambda c: lwalk11(c, lerp(1530, 1440, k), 840, 400, t, .8, -1, talk=talk('l2', t), mood='happy'), .52, None, 0, (.05, .04, .11), (1, .80, .5), .35, 5); backlan(c, 530, 720, 50, t); him11(c, 470, 838, 340, 1.0, t, 1, 1.0, mood='shock', look=(1.0, 0), hands=((-.15, .16), (.20, .02)))
-    q = popt(t, A('l2', 0) - .04, .16, 2.2); X, Y = at11(cam, 1420, 330); (bubble11(c, X - 20, Y - 50, 470, 150, (X, Y + 90), q), text(c, 'RESCUE!', X - 20, Y - 18, 100, EMBER)) if q > .3 else None
+    q = popt(t, A('l2', 0) - .04, .16, 2.2); X, Y = at11(cam, 1420, 330); (bubble11(c, X - 20, Y - 50, 470, 150, (X, Y + 90), q), text(c, 'RESCUE!', X - 20, Y - 18, 100 * min(1, q), EMBER)) if q > .05 else None
 def a_dont(c, t, u, d):
-    c.set_source_rgb(*rgb('5A3444')); c.paint(); glow(c, 760, 560, 1100, SUN, .5); sp = t > A('a8', 8) - .05; hb11(c, 760, 500, 215, t, 1, .6, mood='laugh' if sp else 'calm', talk=(.4 + .6 * abs(math.sin(t * 13))) if sp and t < S1('a8') else 0, look=(.8, 0), hands=((-1.55, .35), (2.1, .65)), bends=(1, -1)); k = popt(t, A('a8', 8) - .05, .16, 2.0); (bubble11(c, 1470, 330, 560, 230, (1080, 520), k), text(c, "DON'T MOVE!", 1470, 320, 84, INK), text(c, "I'M COMING!", 1470, 410, 84, EMBER) if t > A('a8', 10) - .05 else None) if k > .3 else None
+    c.set_source_rgb(*rgb('5A3444')); c.paint(); glow(c, 760, 560, 1100, SUN, .5); sp = t > A('a8', 8) - .05; hb11(c, 760, 500, 215, t, 1, .6, mood='laugh' if sp else 'calm', talk=(.4 + .6 * abs(math.sin(t * 13))) if sp and t < S1('a8') else 0, look=(.8, 0), hands=((-1.55, .35), (2.1, .65)), bends=(1, -1)); k = popt(t, A('a8', 8) - .05, .16, 2.0); (bubble11(c, 1470, 330, 560, 230, (1080, 520), k), text(c, "DON'T MOVE!", 1470, 320, 84 * min(1, k), INK), text(c, "I'M COMING!", 1470, 410, 84, EMBER) if t > A('a8', 10) - .05 else None) if k > .05 else None
 def a_you(c, t, u, d):
-    c.set_source_rgb(*rgb('3E2440')); c.paint(); glow(c, 500, 700, 1000, SUN, .22); lit11(c, (500, 0, 1900, 1080), lambda c: lb11(c, 1160, 480, 205, t, mood='laugh' if talk('l3', t) else 'calm', talk=talk('l3', t), look=(-.8, 0), hands=((-2.1, .65), (1.55, .35))), .16, None, 0, (.05, .04, .11), SUN, .25, 5); k = popt(t, S0('l3'), .16, 2.0); (bubble11(c, 430, 330, 680, 230, (850, 520), k), text(c, "YOU DON'T MOVE!", 430, 316, 70, INK), text(c, "I'M COMING TO YOU!", 430, 402, 60, rgb('D94C86')) if t > A('l3', 4) - .05 else None) if k > .3 else None
+    c.set_source_rgb(*rgb('3E2440')); c.paint(); glow(c, 500, 700, 1000, SUN, .22); lit11(c, (500, 0, 1900, 1080), lambda c: lb11(c, 1160, 480, 205, t, mood='laugh' if talk('l3', t) else 'calm', talk=talk('l3', t), look=(-.8, 0), hands=((-2.1, .65), (1.55, .35))), .16, None, 0, (.05, .04, .11), SUN, .25, 5); k = popt(t, S0('l3'), .16, 2.0); (bubble11(c, 430, 330, 680, 230, (850, 520), k), text(c, "YOU DON'T MOVE!", 430, 316, 70 * min(1, k), INK), text(c, "I'M COMING TO YOU!", 430, 402, 60, rgb('D94C86')) if t > A('l3', 4) - .05 else None) if k > .05 else None
 def a_no(c, t, u, d):
     q = BONKS[0]; k = clamp((t - S0('a9') + .08) / (q - S0('a9') + .08)); hit = t >= q; x = lerp(560, 872, k); v = t - q; cam = (lerp(830, 930, ease(k)) + (14 * math.exp(-v * 7) * math.sin(v * 70) if hit else 0), 640, 1.22 + (.10 * math.exp(-v * 5) if hit else 0)); show11(c, 'knock', cam, [lan11(x + 60, 850, t, .34, 1.1, 620)], amb=WARMA)
     with In11(c, cam):

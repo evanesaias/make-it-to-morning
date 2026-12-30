@@ -29,7 +29,7 @@ def e_shut(c, t, u, d):
     c.set_source_rgb(*DARKB); c.paint(); q = A('l38', 2) + .05; k = 1 - ease((t - q - .5) / .7); eyes11(c, 960, 500, 215, t, mood='tired' if S0('l38') + .3 < t < q else 'calm', look=(0, 0), blink=1.0 if t > q else 0, a=k) if k > .01 else None
 # ================ her clicks draw it ================
 def e_tk(c, t, u, d):
-    K = CLICKS[2:5]; k = ease((t - K[0] + .1) / (K[2] - K[0] + .9)); cam = (lerp(1430, 1500, k), lerp(985, 750, k), lerp(1.35, .725, k)); x, y = 1490, 1040; show11(c, 'hall', cam, (), [pulse11(x + 30, y, a, PINK, (.9, 1.2, 1.7)[i], reach=(700, 1300, 2600)[i], z=.32) for i, a in enumerate(K)], t, amb=(.016, .013, .040), lines=1.5)
+    K = CLICKS[2:5]; k = ease((t - K[0] + .1) / (K[2] - K[0] + .9)); cam = (lerp(1430, 1500, k), lerp(985, 750, k), lerp(1.35, .725, k)); x, y = 1490, 1040; show11(c, 'hall', cam, (), [pulse11(x + 30, y, a, PINK, (.9, 1.2, 1.7)[i], reach=(700, 1300, 3000)[i], z=.32, v=(1500, 1500, 2300)[i]) for i, a in enumerate(K)], t, amb=(.016, .013, .040), lines=1.5)
     lpair11(c, t, cam, 1478, 1200, 215, 1372, 1200, 205, dict(mood='calm', talk=.6 if since(t, K) < .12 else 0, look=(.5, 0)), dict(mood='calm' if t < K[1] else 'shock' if t < K[2] else 'happy', blink=1.0)); X, Y = at11(cam, 1526, 1042); [tk11(c, X, Y, t - a, 1, 1.0 * cam[2] / .9) for a in K]
 def back11(c, x, y, u, way=-1, s=1.0, word=True, col=(.86, .92, 1.0)):
     """What comes back of a click: thinner, and from the other side."""
