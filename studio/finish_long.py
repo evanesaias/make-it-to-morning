@@ -2,7 +2,8 @@
 python3 finish_long.py L1 "Long 1 - Snowed In"              everything -> out/<name>.mp4
 python3 finish_long.py L1 "Long 1 - Snowed In" sound swap   only the sound changed: new sound under the finished picture, one minute
 python3 finish_long.py L1 "Long 1 - Snowed In" 243.5 301    draw again only the parts that hold these seconds, then press
-python3 finish_long.py L1 "Long 1 - Snowed In" draw         only draw (add `press` to only press)"""
+python3 finish_long.py L1 "Long 1 - Snowed In" draw         only draw (add `press` to only press)
+python3 finish_long.py L1 "Long 1 - Snowed In" sound nopress   only mix the sound, while the parts are still being drawn"""
 import importlib, json, os, subprocess, sys, time
 ep, name, rest = sys.argv[1], sys.argv[2], sys.argv[3:]; sys.argv = ['x']; os.chdir(os.path.dirname(os.path.abspath(__file__)))
 MB, AUDIO_K, PART = 89.0, 160, 45       # aim of the file size, kbit/s of sound, about how many seconds one part holds
@@ -38,4 +39,4 @@ if __name__ == '__main__':
     elif secs: draw(sorted({i for i, (a, b) in enumerate(P) for q in secs if a <= q < b}))
     if not rest or 'sound' in words: sound()
     if 'swap' in words: swap()
-    elif 'draw' not in words or 'press' in words: press()
+    elif ('draw' not in words or 'press' in words) and 'nopress' not in words: press()

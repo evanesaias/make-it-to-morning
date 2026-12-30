@@ -282,9 +282,9 @@ def students11(c, t, day=0.0, out=0.0):
     lv = lerp(790, 960, ease(day / 5)) + 7 * math.sin(t * 2); P = [(x, lv + 9 * math.sin(x / 60 + t * 3)) for x in range(-20, W + 40, 24)]; c.new_path(); c.move_to(-20, H + 20); [c.line_to(*q) for q in P]; c.line_to(W + 20, H + 20); c.close_path(); fillc(c, '2F6FA8', .92); line(c, P, 8, (.8, .93, 1))
     N_ = 35
     for i in range(N_): row = i % 2; x0 = 120 + (i / N_) * 1420 + 14 * (i % 3); q = ease(clamp(out * 1.9 - i / N_ * .8)); x = lerp(x0, 1830 + 8 * (i % 7), q); y = 632 - 34 * row - 10 * math.sin(x / 260); mini11(c, 'kid', x, y - (abs(math.sin(t * 9 + i)) * 7 if q > 0 and q < 1 else 0), 112, t + i, walk=1.0 if 0 < q < 1 else 0, face=1, col=COLS[i % 8], lampon=(i % 4 == 0), arms=(.9 if out > .5 and i % 3 == 0 else 0)) if q < .985 else None
-def weeks11(c, t, wk):
-    """Ten weeks: people of all ages, some blind and some not, click at a board and listen."""
-    vgrad(c, [(0, '3E2A5E'), (1, '6A4A8E')], 0, H); c.rectangle(0, 800, W, 300); fill_stroke(c, rgb('8A6AA8'), 9)
+def weeks11(c, t, wk, board=1.0):
+    """Ten weeks: people of all ages, some blind and some not, click at a board and listen. board: how much one sees of the row of weeks."""
+    vgrad(c, [(0, '3E2A5E'), (1, '6A4A8E')], 0, H); c.rectangle(-30, 800, W + 60, 320); fill_stroke(c, rgb('8A6AA8'), 9)
     F_ = [('F2C7A2', 'E8D9A8', 'E8485A', 1, 0), ('8A5A42', '2A2030', '4AA86A', 0, 1), ('E8B48C', 'C8C4CC', '4A9AD8', 1, 0), ('C98A62', '3A2A2E', 'F2C14E', 0, 1), ('F6D8C0', '8A5A3A', 'E8743E', 1, 0)]
     for i, (sk, hr, co, shades, fold) in enumerate(F_):
         x = 250 + 355 * i; u = (t * 1.25 + i * .37) % 1.25; bx = x + 128; rr(c, bx, 360 + 14 * math.sin(i), 26, 300, 10); fill_stroke(c, rgb('FFE9C6'), 9)
@@ -295,8 +295,10 @@ def weeks11(c, t, wk):
             if shades: line(c, [(-.95, -.02), (.95, -.02)], .09, INK); [(rr(c, s * .40 - .30, -.18, .60, .40, .16), fill_stroke(c, rgb('2A2348'), .09)) for s in (-1, 1)]
             else: line(c, [(-1.0, .02), (1.0, .02)], .42, INK); line(c, [(-1.0, .02), (1.0, .02)], .30, rgb('F6F2EA'))
         if shades: line(c, [(x - 96, 640), (x - 150, 830)], 18, INK); line(c, [(x - 96, 640), (x - 139, 790)], 9, rgb('F7F9FF')); line(c, [(x - 142, 800), (x - 150, 828)], 9, rgb('F0384A'))
+    if board < .02: return
+    c.push_group()
     for i in range(10): on = i < wk; x = 960 + (i - 4.5) * 92; k = popt(wk - i + 1, 1, .5, 1.8) if on else 1; rr(c, x - 38 * k, 200 - 38 * k, 76 * k, 76 * k, 14); fill_stroke(c, SUN if on else rgb('4A356E'), 7); text(c, str(i + 1), x, 217, 46, INK if on else rgb('8A76AE'))
-    text(c, 'WEEK', 960, 130, 58, PAPER, stroke=9)
+    text(c, 'WEEK', 960, 130, 58, PAPER, stroke=9); g = c.pop_group(); c.set_source(g); c.paint_with_alpha(min(1, board))
 # ---------------- two people in the dark ----------------
 def dusk11(c, t, amb=0.0): c.set_source_rgb(*DARKB); c.paint()
 def duo11(c, t, xh=690, xl=1240, y=470, r=170, him={}, her={}, dark=.62, rim=None, ra=.0, ph=0.0, order=0, col=DARKB):

@@ -41,7 +41,7 @@ def e_hole(c, t, u, d):
     a = CLICKS[6]; cam = (lerp(2090, 2130, u / d), 580, 1.16); show11(c, 'echo', cam, (), [pulse11(1800, 690, a, PINK, 1.5, reach=2600, z=.30, v=1150)], t, amb=(.018, .015, .045), lines=1.6); lpair11(c, t, cam, 1720, 952, 400, 1500, 952, 385, dict(mood='calm', talk=.6 if 0 < t - a < .12 else 0, look=(.7, 0)), dict(mood='calm', blink=1.0, look=(.6, 0)), order=0); X, Y = at11(cam, 1820, 650); tk11(c, X, Y, t - a, 1, 1.2); X2, Y2 = at11(cam, 2290, 600); back11(c, X2, Y2, t - a - 1.15, -1, 1.1); label11(c, 'HOLE', X2, Y2 - 330, 72, popt(t, A('e3', 6) - .1), INK, PAPER, .03, rim=False)
 def e_magic(c, t, u, d):
     q = A('e3', 21) - .15; wk = 0 if t < q else clamp((t - q) / (A('e3', 26) + .1 - q)) * 10; k = ease((t - q) / .6); z = lerp(lerp(1.42, 1.34, u / 3.5), 1.0, k)
-    with Look(c, 960, lerp(600, 540, k), z): weeks11(c, t, wk)
+    with Look(c, 960, lerp(600, 540, k), z): weeks11(c, t, wk, clamp((k - .45) / .4))
     label11(c, 'BLIND', 500, 220, 74, popt(t, A('e3', 18) - .08) * (1 - k), INK, PAPER, -.04, rim=False); label11(c, 'OR NOT', 1380, 220, 74, popt(t, A('e3', 19) - .05) * (1 - k), INK, PAPER, .04, rim=False); fact_tag(c, t, A('e3', 23), S0('e3') + 99, 'PLOS ONE, 2021', y=925)
 def e_twenty(c, t, u, d):
     c.set_source_rgb(*DARKB); c.paint(); q = A('e3', 30) - .1; dhim11(c, t, 700, 510, 205, .50, 0, .40, mood='calm' if t < q else 'wide', look=(0, 0), blink=1.0 if t < q else 0, sweat=1 if t > q else 0); k = popt(t, A('e3', 28), .22, 1.7)
