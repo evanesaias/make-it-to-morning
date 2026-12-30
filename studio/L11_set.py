@@ -255,7 +255,7 @@ def home11(c, t, u, on=1.0, walk=True):
             if lit > .02: glow(c, x + wx, 800 - h + wy, 420, SUN, .75 * lit); line(c, [(x + wx, 800 - h + wy - 34), (x + wx, 800 - h + wy + 40)], 7, INK); poly(c, [(x + wx - 30, 800 - h + wy + 44), (x + wx + 30, 800 - h + wy + 44), (x + wx + 170, 1000), (x + wx - 90, 1000)]); fillc(c, SUN_L, .16 * lit)
         rr(c, x - 92, 800 - 130, 66, 134, 6); fill_stroke(c, mix(rgb('8A4A4A'), INK, .5 if not me else .15), 9)
     c.rectangle(-10, 806, W + 20, 300); fill_stroke(c, rgb('1C2550'), 9); [line(c, [(x, 930), (x + 130, 930)], 9, rgb('6A7AB8'), .5) for x in range(20, W, 290)]
-    if walk: x = lerp(300, 760, clamp(u / 3.4)); hwalk11(c, x, 1010, 330, t, 1.0, .85, 1, mood='tired' if u < 1.6 else 'happy', look=(.5, -.2))
+    if walk: x = lerp(300, 760, clamp(u / 3.4)); hwalk11(c, x, 942, 330, t, 1.0, .85, 1, mood='tired' if u < 1.6 else 'happy', look=(.5, -.2))
 def moonfact11(c, t, u, dark=0.0):
     """The sun gives it, the moon gives it back. dark: a stone lid between them."""
     c.set_source_rgb(*rgb('0B0F30')); c.paint(); R = random.Random(9); [(disc(c, R.uniform(0, W), R.uniform(0, H), R.uniform(1, 3)), fillc(c, (1, 1, 1), R.uniform(.2, .8))) for _ in range(150)]
@@ -263,7 +263,7 @@ def moonfact11(c, t, u, dark=0.0):
     for i in range(7):      # light on its way to him, and back
         q = ((t * .55 + i / 7) % 1); x = lerp(420, 1130, q); y = lerp(420 + (i - 3) * 34, 400 + (i - 3) * 22, q)
         if dark < .5 or x < 780: line(c, [(x, y), (x + 70, y)], 13, SUN_L, math.sin(math.pi * q) * (1 if dark < .5 else ease((790 - x) / 60)))
-        if dark < .02: q2 = ((t * .55 + i / 7 + .4) % 1); line(c, [(lerp(1170, 1010, q2), lerp(610 + i * 10, 900, q2)), (lerp(1170, 1010, q2) - 14, lerp(610 + i * 10, 900, q2) + 52)], 12, rgb('DDE6FF'), math.sin(math.pi * q2))
+        if dark < .02: q2 = ((t * .55 + i * .39 + .4) % 1); an = lerp(.62, 2.52, i / 6); ra = lerp(240, 520, q2); line(c, [(1180 + math.cos(an) * ra, 470 + math.sin(an) * ra), (1180 + math.cos(an) * (ra + 66), 470 + math.sin(an) * (ra + 66))], 12, rgb('DDE6FF'), math.sin(math.pi * q2))
     if dark > .02: k = out_back(dark, 1.2); rr(c, 800, lerp(-900, 60, k), 90, 900, 30); fill_stroke(c, rgb('8E6A62'), 14); [line(c, [(816, lerp(-900, 60, k) + 90 + 120 * i), (874, lerp(-900, 60, k) + 110 + 120 * i)], 9, INK, .4) for i in range(7)]
 def bottle11(c, t, x, y, s, fill, a=1.0, col=(.66, .80, 1.0), stream=True, inside=None):
     """A bottle under a tap, drawn as light. fill 0..1. (x, y): the middle of its bottom."""

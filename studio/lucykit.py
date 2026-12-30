@@ -120,6 +120,9 @@ def lsit11(c, x, y, s, t=0.0, hands=None, stick=None, rope=True, glove=True, **f
         if h: arm10(c, (x + k * s * .215, top + r * .56), h, r * .86, k * (-1 if h[1] > hy + r * .8 else -1), SUIT, GLOVE if glove else SKL, .42)
     return dict(head=(x, hy), r=r)
 # ---------------- him: a moon that gets less and less ----------------
+FACEPH = .80      # with more light than this the dark part does not reach his face
+FULLMOOD = dict(worry='sad', wide='shock', grin='happy')      # what rig.head calls the moods that only face11 knows
+def _fm(f): return {**f, 'mood': FULLMOOD.get(f.get('mood', 'calm'), f.get('mood', 'calm'))}
 def phase11(c, x, y, r, ph, tilt=0.0, dark=(.075, .080, .19), a=.93, soft_=True):
     """The dark part of his head, drawn over it. ph: 1 full moon, .5 half, 0 new moon. The light stays on his left."""
     if ph > .995: return
@@ -129,12 +132,12 @@ def phase11(c, x, y, r, ph, tilt=0.0, dark=(.075, .080, .19), a=.93, soft_=True)
 def moonhead11(c, x, y, r, ph=1.0, glow_=1.0, tilt=0.0, **face):
     """His head at this phase. The face stays readable in the dark part: eyes and mouth are drawn again over it."""
     if glow_ > .01 and ph > .01: glow(c, x, y, r * (2.2 + 2.0 * ph), rgb('C9D6FF'), .42 * ph ** .6 * glow_, .3)
-    face.setdefault('halo', False); head(c, x, y, r, tilt=tilt, **face)
-    if ph < .995: phase11(c, x, y, r, ph, tilt); face11(c, x, y, r, tilt=tilt, a=1.0, **{k: v for k, v in face.items() if k != 'halo'}); capdark11(c, x, y, r, tilt, 1 - ph)
+    face.setdefault('halo', False); head(c, x, y, r, tilt=tilt, **_fm(face))
+    if ph < .995: phase11(c, x, y, r, ph, tilt); (face11(c, x, y, r, tilt=tilt, a=1.0, lit=ph, **{k: v for k, v in face.items() if k != 'halo'}) if ph < FACEPH else None); capdark11(c, x, y, r, tilt, 1 - ph)
 def capdark11(c, x, y, r, tilt, k):
     if k < .02: return
     with At(c, x, y, r, tilt): c.push_group(); cap(c, 1.0, .115); c.set_operator(cairo.OPERATOR_ATOP); c.set_source_rgba(.05, .045, .13, .72 * k); c.paint(); g = c.pop_group(); c.set_source(g); c.paint()
-def face11(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, a=1.0, big=1.0, sweat=0.0, white=(.97, .98, 1.0), t=0.0, **_):
+def face11(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, a=1.0, big=1.0, sweat=0.0, white=(.97, .98, 1.0), t=0.0, lit=0.0, **_):
     """Only his eyes and his mouth, light on dark, the way one sees somebody in the dark."""
     if a < .01: return
     c.push_group()
@@ -146,7 +149,7 @@ def face11(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, 
             elif mood in ('happy', 'laugh'): c.new_path(); c.arc(px, py + .08, .15, math.pi * 1.1, math.pi * 1.9); c.set_source_rgb(*white); c.set_line_width(.085); c.stroke()
             else:
                 rx, ry = ((.225, .265) if wide else (.175, .215)); rx, ry = rx * big, ry * big; oval(c, px, py, rx, ry); fillc(c, white); q = .100 if wide else .108; oval(c, px + lx * .75, py + ly * .9, q * big, q * 1.2 * big); fillc(c, (.03, .03, .10)); disc(c, px + lx * .75 + .035, py + ly * .9 - .045, .030); fillc(c, white)
-                if mood in ('tired', 'smug'): c.save(); c.rectangle(px - .3, py - .32, .6, .30); c.set_source_rgb(.075, .08, .19); c.fill(); c.restore(); line(c, [(px - .19, py - .03), (px + .19, py - .03)], .06, white)
+                if mood in ('tired', 'smug'): sun_ = s < 0 and lit > .36; c.save(); oval(c, px, py, rx * 1.04, ry * 1.04); c.clip(); c.rectangle(px - .3, py - .32, .6, .30); c.set_source_rgb(*(MOON if sun_ else (.075, .08, .19))); c.fill(); c.restore(); line(c, [(px - .19, py - .03), (px + .19, py - .03)], .06, INK if sun_ else white)
             if mood in ('scared', 'sad', 'worry', 'shock', 'wide'): line(c, [(px - s * .16, py - .44 * big), (px + s * .15, py - .32 * big)], .06, white, .85)
         my = .50 + ly
         if talk > .08: oval(c, lx, my, .14, .05 + .12 * min(1, talk)); fillc(c, white)
@@ -161,8 +164,8 @@ def face11(c, x, y, r, mood='calm', look=(0, 0), tilt=0.0, blink=0.0, talk=0.0, 
 def him11(c, x, y, s, ph=1.0, t=0.0, facing=1, lantern_=None, glow_=1.0, **k):
     """Our hero from head to toe, his head at phase ph. lantern_: brightness of the lantern in his front hand, None: no lantern."""
     face = {q: k.pop(q) for q in list(k) if q in ('mood', 'look', 'tilt', 'blink', 'talk')}; hands = k.get('hands')
-    r = hero(c, x, y, s, facing=facing, halo=False, **k, **face); hd, q = r['head'], r['r']
-    if ph < .995: phase11(c, hd[0], hd[1], q, ph); face11(c, hd[0], hd[1], q, **face); capdark11(c, hd[0], hd[1], q, face.get('tilt', 0), 1 - ph)
+    r = hero(c, x, y, s, facing=facing, halo=False, **k, **_fm(face)); hd, q = r['head'], r['r']
+    if ph < .995: phase11(c, hd[0], hd[1], q, ph); (face11(c, hd[0], hd[1], q, lit=ph, **face) if ph < FACEPH else None); capdark11(c, hd[0], hd[1], q, face.get('tilt', 0), 1 - ph)
     if glow_ > .01 and ph > .01: glow(c, hd[0], hd[1], q * (1.6 + 1.9 * ph), rgb('C9D6FF'), .30 * ph ** .6 * glow_)
     if lantern_ is not None: h = (hands or ((-.15, .19), (.15, .19)))[1]; lantern(c, r['shoulder'][0] + h[0] * s, r['shoulder'][1] + h[1] * s + s * .075, s * .15, lantern_)
     return r
@@ -170,17 +173,17 @@ def hwalk11(c, x, y, s, t, ph=1.0, v=1.0, face=1, arms=None, **k):
     p = t * 7.0 * v; return him11(c, x, y, s, ph, t, facing=face, feet=((.13 * math.cos(p) * face, -.05 * max(0, math.sin(p))), (-.13 * math.cos(p) * face, -.05 * max(0, -math.sin(p)))), hands=arms or ((-.13 * face, .18 + .02 * math.sin(p)), (.16 * face, .13 - .02 * math.sin(p))), **k)
 def hsit11(c, x, y, s, t=0.0, ph=1.0, hug=1.0, glow_=1.0, cross=False, **face):
     """He sits."""
-    r = sit(c, x, y, s, t, hug=hug, cross=cross, **face); hd, q = r['head'], r['r']; f = {k: v for k, v in face.items() if k in ('mood', 'look', 'tilt', 'blink', 'talk')}
-    if ph < .995: phase11(c, hd[0], hd[1], q, ph, f.get('tilt', 0)); face11(c, hd[0], hd[1], q, **f); capdark11(c, hd[0], hd[1], q, f.get('tilt', 0), 1 - ph)
+    r = sit(c, x, y, s, t, hug=hug, cross=cross, **_fm(face)); hd, q = r['head'], r['r']; f = {k: v for k, v in face.items() if k in ('mood', 'look', 'tilt', 'blink', 'talk')}
+    if ph < .995: phase11(c, hd[0], hd[1], q, ph, f.get('tilt', 0)); (face11(c, hd[0], hd[1], q, lit=ph, **f) if ph < FACEPH else None); capdark11(c, hd[0], hd[1], q, f.get('tilt', 0), 1 - ph)
     if glow_ > .01 and ph > .01: glow(c, hd[0], hd[1], q * (1.6 + 1.9 * ph), rgb('C9D6FF'), .30 * ph ** .6 * glow_)
     return r
 def hb11(c, x, y, r, t=0.0, ph=1.0, glow_=1.0, hands=None, bends=(1, -1), front=(True, True), pack=True, shiver=0.0, **face):
     """From the waist up."""
     if glow_ > .01 and ph > .01: glow(c, x, y, r * (1.8 + 1.8 * ph), rgb('C9D6FF'), .40 * ph ** .6 * glow_, .25)
     back_ = [h if h and not front[i] else None for i, h in enumerate(hands or ((-1.0, 3.2), (1.0, 3.2)))]; fr = [h if h and front[i] else None for i, h in enumerate(hands or ((-1.0, 3.2), (1.0, 3.2)))]
-    f = {k: v for k, v in face.items() if k in ('mood', 'look', 'tilt', 'blink', 'talk', 'spark')}; bust(c, x, y, r, t, hands=hands, bends=bends, front=front, pack=pack, shiver=shiver, halo=False, **f)
+    f = {k: v for k, v in face.items() if k in ('mood', 'look', 'tilt', 'blink', 'talk', 'spark')}; bust(c, x, y, r, t, hands=hands, bends=bends, front=front, pack=pack, shiver=shiver, halo=False, **_fm(f))
     if ph < .995:
-        sx = shiver * r * .022 * math.sin(t * 58); sy = shiver * r * .012 * math.sin(t * 47 + 1); phase11(c, x + sx, y + sy, r, ph, f.get('tilt', 0)); face11(c, x + sx, y + sy, r, sweat=face.get('sweat', 0), t=t, **{k: v for k, v in f.items() if k != 'spark'}); capdark11(c, x + sx, y + sy, r, f.get('tilt', 0), 1 - ph); a = ((x - r * .82, y + r * 1.75), (x + r * .82, y + r * 1.75))
+        sx = shiver * r * .022 * math.sin(t * 58); sy = shiver * r * .012 * math.sin(t * 47 + 1); phase11(c, x + sx, y + sy, r, ph, f.get('tilt', 0)); (face11(c, x + sx, y + sy, r, sweat=face.get('sweat', 0), t=t, lit=ph, **{k: v for k, v in f.items() if k != 'spark'}) if ph < FACEPH else None); capdark11(c, x + sx, y + sy, r, f.get('tilt', 0), 1 - ph); a = ((x - r * .82, y + r * 1.75), (x + r * .82, y + r * 1.75))
         for i in (0, 1):
             if fr[i] and fr[i][1] < 1.3: sleeve(c, a[i], (x + fr[i][0] * r, y + fr[i][1] * r), r, bends[i])
 def helmet_him11(c, x, y, r, tilt=0.0, col='FFC23D', lamp=0.0, dots='ow'):

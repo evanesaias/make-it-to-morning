@@ -14,7 +14,7 @@ def ground(p, P, cols, z, up=1.0, lw=7, amp=12, seed=1, rough=.25, step=46):
     y = min(q[1] for q in P); Q_ = P + [(p.w + 80, p.h + 80), (-80, p.h + 80)]; return p.rock(Q_, [(j / (len(cols) - 1), q) for j, q in enumerate(cols)], z, ('up', y - 30, p.h, up), lw, amp, seed, rough, step=step)
 def roof(p, P, cols, z, k=1.0, lw=7, amp=12, seed=1, rough=.3):
     y = max(q[1] for q in P); Q_ = [(-80, -80), (p.w + 80, -80)] + P[::-1]; return p.rock(Q_, [(j / (len(cols) - 1), q) for j, q in enumerate(cols)], z, ('down', -80, y + 30, k), lw, amp, seed, rough)
-def back(p, cols): p.rock([(-60, -60), (p.w + 60, -60), (p.w + 60, p.h + 60), (-60, p.h + 60)], [(j / (len(cols) - 1), q) for j, q in enumerate(cols)], 1.0, None, 0, 0, 1, .4)
+def back(p, cols): p.shape(lambda c: (c.new_path(), c.rectangle(-60, -60, p.w + 120, p.h + 120)), [(j / (len(cols) - 1), q) for j, q in enumerate(cols)], 1.0, None, 0, .4)
 def cracks(p, L_, col='4A2C40', w=5, gl=.7): [p.mark(q, w, col, .75, gl) for q in L_]
 def boulder(p, x, y, w, h, z, cols=('E9B98E', 'B87A66'), seed=1, lw=6):
     """A round stone that lies on the ground at (x, y)."""

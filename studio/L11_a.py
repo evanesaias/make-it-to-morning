@@ -175,7 +175,7 @@ def a_door(c, t, u, d):
     k = ease(u / 2.6); y = lerp(800, 560, k); cam = (1210, 600, 1.02); show11(c, 'door', cam, [lan11(1840, 600, t, .30, 1.05, 760)], amb=(.13, .11, .24)); q = A('a7', 18) - .1; yb = 742 - 44 * k; sx, sy = 1800, yb - 320 * .56
     with In11(c, cam): backlan(c, sx + 84, sy - 6, 50, t); r = him11(c, sx, yb, 320, 1.0, t, -1, None, mood='scared' if t > q else 'shock', look=(-.8, .3), hands=((.26, -.02), (-.26, -.02)), feet=((-.08, 0), (.08, 0))); sh = r['shoulder']; torch11(c, sh[0] - .26 * 320 - 16, sh[1] - .02 * 320, 44, 1, math.pi - .1); lantern(c, sh[0] + .26 * 320, sh[1] - .02 * 320 + 24, 60, 1)
     water11(c, cam, y, t, -100, 2400, ('4A7AA8', '1C3866'), .84, 9, foam=.35 * (1 - k), bottom=1200, v=1.3)
-    k2 = popt(t, q); label11(c, 'WAY OUT', 560, 250, 74, k2, INK, PAPER, -.03, rim=False); cross11(c, 560, 250, 88, popt(t, A('a7', 22), .16, 2.2))
+    k2 = popt(t, q); label11(c, 'WAY OUT', 560, 250, 74, k2, INK, PAPER, -.03, rim=False); cross11(c, 560, 250, 88, popt(t, A('a7', 20), .16, 2.2))
 def a_flash(c, t, u, d):
     q = t - T_FLASH; f = 0 if q > .55 else (1 if q < .3 else (1 if int(q * 26) % 2 else .25)); vgrad(c, [(0, '1E4A7A'), (.5, '102E58'), (1, '081634')], 0, H); y = lerp(-140, 760, clamp((q + .15) / 1.6) ** .8); x = 960 + 60 * math.sin(q * 3); a = q * 2.2 + .6
     for i in range(5): c.save(); c.translate(200 + 380 * i + 30 * math.sin(t + i), -20); c.rotate(.12); g = cairo.LinearGradient(0, 0, 0, 760); g.add_color_stop_rgba(0, .7, .9, 1, .10); g.add_color_stop_rgba(1, .7, .9, 1, 0); c.set_source(g); c.rectangle(-50, 0, 100, 760); c.fill(); c.restore()
