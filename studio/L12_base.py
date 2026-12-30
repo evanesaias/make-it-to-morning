@@ -120,7 +120,7 @@ def bubble12(c, x, y, w, h, tail, k=1.0, col=PAPER):
     with At(c, x, y, k): a = math.atan2(tail[1] - y, tail[0] - x); T_ = [(26 * math.cos(a + 1.57), 26 * math.sin(a + 1.57)), (tail[0] - x, tail[1] - y), (26 * math.cos(a - 1.57), 26 * math.sin(a - 1.57))]; poly(c, T_); c.set_source_rgb(*INK); c.fill_preserve(); c.set_line_width(20); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke(); rr(c, -w / 2, -h / 2, w, h, min(w, h) * .32); fill_stroke(c, col, 10); poly(c, T_); fillc(c, col)
 def walkk(t, v=1.0, face=1): p = t * 7.0 * v; return dict(feet=((.13 * math.cos(p) * face, -.05 * max(0, math.sin(p))), (-.13 * math.cos(p) * face, -.05 * max(0, -math.sin(p)))), hands=((-.13 * face, .18 + .02 * math.sin(p)), (.16 * face, .13 - .02 * math.sin(p))), facing=face)
 def runk(t, v=1.0, face=1): p = t * 12.5 * v; return dict(feet=((.20 * math.cos(p) * face, -.09 * max(0, math.sin(p))), (-.20 * math.cos(p) * face, -.09 * max(0, -math.sin(p)))), hands=((-.20 * face, .06 + .06 * math.sin(p)), (.22 * face, .02 - .06 * math.sin(p))), facing=face, lean=.16 * face)
-RECUT = {}
+RECUT = {'a7': {13: 12}, 'b5': {12: 10}, 'c4': {11: 10}, 'd4': {12: 10}, 'e6': {22: 21}, 'k2': {12: 10}, 'k4': {5: 7}, 'k6': {5: 4}, 'k12': {10: 11}, 'k13': {9: 8}, 'm4': {8: 10}, 'a2': {11: None}, 'b3': {4: None, 9: None}, 'd1': {7: None}, 'w3': {26: None}}      # every caption has to make sense alone
 CH = recut(CH, RECUT) if RECUT else CH
 if __name__ == '__main__' and len(sys.argv) < 2:
     for k, *_ in PLAN: o = L[k]; print(f"{k:6s} {o.t0:7.2f} {o.t1:7.2f}  " + ' '.join(f'{i}:{w[0]}' for i, w in enumerate(o.words)))

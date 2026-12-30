@@ -177,7 +177,7 @@ def b_lemon(c, t, u, d):
 def b_page(c, t, u, d): k = ease(u / d); letter12(c, 'w1', 'sand', lerp(1.02, 1.10, k), 960, 510, .02 - .02 * k, rub=1.0)
 def b_ans(c, t, u, d): k = u / d; letter12(c, 'w1', 'sand', lerp(1.10, 1.16, k), 960, lerp(510, 500, k), 0, rub=1.0, hot=hot12('g1', kept12('w1'), t))
 def b_doodle(c, t, u, d):
-    k1, k2 = popt(t, S0('b3') - .02, .3), popt(t, A('b3', 5) - .12, .3); inkpaper12(c, 1); inkisle12(c, 1080, 830, 640, t, beam=.5 + .5 * math.sin(t * 5) if k2 > .5 else 0, tower=k2 > .3); neigh12(c, 610, 1000 + 500 * (1 - min(1, k1)), 720, t, 'wave', 'happy')
+    k1, k2 = popt(t, S0('b3') - .02, .3), popt(t, A('b3', 5) - .12, .3); inkpaper12(c, 1); inkisle12(c, 1200, 830, 620, t, beam=.5 + .5 * math.sin(t * 5) if k2 > .5 else 0, tower=k2 > .3); neigh12(c, 400, 1000 + 500 * (1 - min(1, k1)), 720, t, 'wave', 'happy')
 def b_hand(c, t, u, d):
     inkpaper12(c, 2); q = t > A('b3', 15) - .1
     for i, (w, x) in enumerate((('YOURS', 520), ('HIS', 1400))):

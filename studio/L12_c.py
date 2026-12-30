@@ -123,9 +123,9 @@ def e_wash(c, t, u, d):
     if r > .01: x0 = lerp(260, 60, k) + .20 * lerp(1150, 1980, k); y = lerp(480, 330, k) + 70; curve(c, f'M{x0} {y} C{x0 + 300 * r} {y - 26} {x0 + 600 * r} {y - 22} {x0 + 900 * r} {y - 34}', 20, EMBER)
     vignette(c, .35)
 def e_guy(c, t, u, d):
-    m = 1.6 * clamp((t - A('e10', 3) - .05) / (d - (A('e10', 3) - S0('e10')) - .15)); inkpaper12(c, 1); inkisle12(c, 1200, 830, 600, t, beam=.5 + .5 * math.sin(t * 5)); neigh12(c, 610, 1000, 760, t, 'wave' if m < .5 else 'calm', 'happy' if m < .4 else 'calm', melt=m); label12(c, 'NEIGHBOR', 610, 170, 70, 1 - ease((m - .02) / .2), PAPER, rgb('3F6FC0')) if m < .25 else None
+    m = 1.6 * clamp((t - A('e10', 3) - .05) / (d - (A('e10', 3) - S0('e10')) - .15)); inkpaper12(c, 1); inkisle12(c, 1240, 830, 600, t, beam=.5 + .5 * math.sin(t * 5)); neigh12(c, 430, 1000, 760, t, 'wave' if m < .5 else 'calm', 'happy' if m < .4 else 'calm', melt=m); label12(c, 'NEIGHBOR', 860, 250, 70, 1 - ease((m - .02) / .2), PAPER, rgb('3F6FC0')) if m < .25 else None
 def e_you(c, t, u, d):
-    k = popt(t, A('e10', 15) - .12, .3); inkpaper12(c, 1); inkisle12(c, 1330, 830, 420, t, beam=.4, house=False) if False else None; neigh12(c, 620, 1000, 780, t, 'calm', 'calm', melt=1.6, look=.7)
+    k = popt(t, A('e10', 15) - .12, .3); inkpaper12(c, 1); inkisle12(c, 1330, 830, 420, t, beam=.4, house=False) if False else None; neigh12(c, 560, 1000, 770, t, 'calm', 'calm', melt=1.6, look=.7)
     if k > .02:
         with light12('night12', k=.96): him12(c, 1300, 1000 + 900 * (1 - min(1, k)), 760, t, mood='shock' if t < A('e10', 16) + .5 else 'sad', look=(-.8, 0), hands=((-.16, .19), (.16, .19)), facing=-1)
 def rowstrip12(c, key, row, x, y, w, h, z=1.0, dx=0.0, rot=0.0, marks=None, **k):
