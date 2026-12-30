@@ -122,7 +122,9 @@ def s_told(t, u, d): meet(t, None, dor=dict(mouth='smile', eye=.9), kev=dict(mou
 @cut('d1')
 def s_brought(t, u, d): garage(t); q = back(ramp(u, 0, .25)); doris(T(0, 0, -.7), t, mouth=talk('d1', t, 'grin'), eye=1.0, brow=.3, by=6, hands=((.36, .98 + .16 * q, .44), (-.36, .98 + .16 * q, .44))); lasagna(T(0, .84 + .14 * q, -.20) @ S(.85)); return shot((0, 1.45, 1.5 - .1 * u), (0, 1.18, -.6), 40, t, GAR, hh=.2)
 @cut('c7')
-def s_phi(t, u, d): rays('A06AE0', 'C8A8F0', t); label(T(-1.0, 1.55, .4) @ RZ(.05), 'PHIL', 'MASTER OF DISGUISE'); K.pic('who', lambda c: (c.set_source_rgb(*WHITE), c.set_line_width(12), c.set_dash([30, 20]), c.arc(256, 150, 95, 0, 7), c.stroke(), c.move_to(120, 640), c.curve_to(110, 175, 402, 175, 392, 640), c.stroke(), ctext(c, '?', 256, 520, 190, WHITE)), T(.80, 1.30, 0) @ S(1.35, 1.7, 1), 512, 650, 1.0); return shot((0, 1.4, punch(u, 3.8, 3.1)), (-.05, 1.25, 0), 38, t, RAY, hh=.1)
+def s_phi(t, u, d):
+    if t > A('c7', 'said') - .22: garage(t); q = lambda k: dict(yaw=.75 * math.sin(t * 2.6 + k), look_=(.5 * math.sin(t * 2.6 + k), 0), eye=1.05, mouth='flat', brow=.4); you(T(-.55, 0, -.6), t, **q(0)); kevin(T(.45, 0, -.7), t, wet=0, **q(2)); todd(T(1.35, 0, -1.0), t, **q(4)); doris(T(-1.4, 0, -.5), t, **q(1)); return shot((0, 1.4, 3.2), (0, 1.25, -.4), 42, t, GAR, hh=.2)
+    rays('A06AE0', 'C8A8F0', t); label(T(-1.0, 1.55, .4) @ RZ(.05), 'PHIL', 'MASTER OF DISGUISE'); K.pic('who', lambda c: (c.set_source_rgb(*WHITE), c.set_line_width(12), c.set_dash([30, 20]), c.arc(256, 150, 95, 0, 7), c.stroke(), c.move_to(120, 640), c.curve_to(110, 175, 402, 175, 392, 640), c.stroke(), ctext(c, '?', 256, 520, 190, WHITE)), T(.80, 1.30, 0) @ S(1.35, 1.7, 1), 512, 650, 1.0); return shot((0, 1.4, punch(u, 3.8, 3.1)), (-.05, 1.25, 0), 38, t, RAY, hh=.1)
 @cut('c7', 'and', 2, -.05)
 def s_eight(t, u, d): garage(t, 0); put('soft', T(.3, 1.85, -2.5) @ S(1.3, 1.3, .02), rgb('8A93A8')); clockf(T(.3, 1.95, -2.48) @ S(.62), 8.0); return shot((.3, 1.9, 0 - .2 * u), (.3, 1.93, -2.5), 34, t, GAR, hh=.1)
 @cut('c7', 'so', 2)
