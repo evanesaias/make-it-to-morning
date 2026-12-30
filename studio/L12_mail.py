@@ -12,7 +12,7 @@ LETTERS = {
         "one little problem: I'm out of [[water]]. I've looked",
         "under the stairs. I've looked [[under the]] crabs.",
         "But I'm fine!",
-        "How's your [[house]]?"),
+        "And how's your [[house]]?"),
  'w3': ("Dear neighbor! You were right about the water!",
         "Now I'm fine! I've got everything [[I need]]. If",
         "you ever want any [[help]], just say so!",
