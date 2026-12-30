@@ -10,7 +10,7 @@ from sound_more import cave, in_cave, cavedrip, heartbeat, snoring, chirps, bubb
 lerp = lambda a, b, u: a + (b - a) * u
 def two11(y): y = np.asarray(y, np.float64); return y if y.ndim == 2 else np.stack([y, y], 1)
 def whispered(x, voiced=.10, sr=SR):
-    """The same words, breathed. voiced: how much of the voice is left in it (the recognizer understood every line with .10)."""
+    """The same words, breathed. voiced: how much of the voice is left in it (the recognizer understood every line with .10, under drums .70). The breath is new every time."""
     import pyworld as pw
     q = sr // 24000 if sr >= 48000 else 1; y = resample_poly(np.asarray(x, np.float64), 1, q) if q > 1 else np.asarray(x, np.float64); s = sr // q; f0, t = pw.harvest(y, s, f0_floor=70, f0_ceil=400); sp = pw.cheaptrick(y, f0, t, s); w = pw.synthesize(np.zeros_like(f0), sp, np.ones_like(sp), s, 5.0); w = np.pad(w, (0, max(0, len(y) - len(w))))[:len(y)]
     if q > 1: w = resample_poly(w, q, 1); w = np.pad(w, (0, max(0, len(x) - len(w))))[:len(x)]

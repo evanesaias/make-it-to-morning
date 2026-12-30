@@ -43,6 +43,7 @@ YouTube takes 10 uploads in 24 hours from a channel that is not verified by phon
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
 |---|---|---|---|
 | L10 | 2027-02-28T23:00:00Z | 6a4db7d4-a671-4ff0-aaa5-5ac8cf6d704a | ae1d49ed-2e74-4eee-8b28-e0c74d67d284 |
+| L11 | 2027-03-07T23:00:00Z | d5e7eec8-747f-42df-9c61-a41798fec982 | c64b1d0a-b1bd-48fa-ace2-19f193608590 |
 | Night 46 | 2027-01-15T08:00:00Z | 19dad300-5247-414b-9228-6dd867cae746 | 86ce1882-7d92-4c35-a105-0dbd3f811f58 |
 | Night 47 | 2027-01-16T01:00:00Z | 7cd077bb-8fc0-4003-8026-1935c42d3c28 | 0f5c5a81-1218-4b25-bdc6-f18a5a383404 |
 | Night 48 | 2027-01-16T08:00:00Z | 566bde6a-23a8-44ae-9370-c0e90cf9e1f5 | bfa7accd-c641-4b6c-836d-60096101c15d |
@@ -231,7 +232,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 88 | Mar 2, 5:00 PM | A hiking hut with one bunk too many | todo |
 | 89 | Mar 5, 5:00 PM | Greenhouse in a hailstorm | todo |
-| L11 | Mar 7, 3:00 PM | Lost in a cave system: 5 nights by sound | building 2026-12-30 04:26 UTC |
+| L11 | Mar 7, 3:00 PM | Five nights in a flooded cave, told by sound: his lights go out one by one, and he does not tell her ("How's Your Head") | YouTube waits in vidIQ (see "Open uploads") |
 
 ## Week 12: Mar 8 to Mar 14
 

@@ -1,7 +1,7 @@
 # Long 11: How's Your Head (five nights in a flooded cave, and three lights that go out one by one)
 
 - Goes out: Sunday, Mar 7, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
-- Status: STATUS_LINE
+- Status: waits at vidIQ for YouTube since Dec 30, 07:05 UTC (see "Open uploads" in plan.md). postId d5e7eec8-747f-42df-9c61-a41798fec982, publicationId (YouTube) c64b1d0a-b1bd-48fa-ace2-19f193608590
 - Length: 9:20 (560.9 seconds), 1920x1080, 30 fps, 90.0 MB
 - vidIQ uploadId (video): 164131ef-96f0-4a7b-b111-bfa6f0433f32
 - vidIQ imageId (thumbnail): fd4e09e4-2445-402c-a4b6-4b61ed84d25c
