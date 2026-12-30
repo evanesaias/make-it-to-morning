@@ -24,7 +24,7 @@ def voices():
     for o in E.L.values():
         x, sr = sf.read(o.wav); x = resample_poly(x, SR, sr); act = np.abs(x) > .02; r0 = np.sqrt((x[act] ** 2).mean()); x = x / r0 * .15; w = o.who
         if w in ('narrator', 'hush'): x = x + .35 * filt(x, 3200, 'high') - .15 * filt(x, 160)
-        if w == 'whisper': x = whispered(x, .40 if o.key == 'title' else .10); x = x / np.sqrt((x[act] ** 2).mean()) * .15      # the question of the channel with more voice: under the drums it was "some warning"
+        if w == 'whisper': x = whispered(x, .70 if o.key == 'title' else .10); x = x / np.sqrt((x[act] ** 2).mean()) * .15      # the question of the channel with more voice: under the drums it was "some warning"
         room = {'narrator': (.5, .09, 4500, .05), 'whisper': (.45, .07, 6500, .045), 'hush': (.7, .13, 4200, .08)}.get(w) or (OPEN_ if o.t0 > CS[6] and o.key not in ('l47', 'l48') else OPEN_ if o.key == 'l18' else DARK_ if (o.t0 < CS[1] or CS[4] <= o.t0 < CS[5] or o.key in ('l47', 'l48')) else CAVE_); g = {'narrator': 1.0, 'whisper': .90, 'hush': 1.05, 'lucy': 1.0}[w]
         if o.key == 'l41': g = 1.12
         x = x * g; pk = np.tanh(x * 1.7) / 1.7 * 1.08; V.add(reverb(pk, *room), o.t0)
@@ -219,6 +219,10 @@ for i, a in enumerate(TICKS[3 + 2:]): tap_(a, .30, .85 - .45 * i, .75, i)
 for i, a in enumerate(CLICKS[13:15]): tk_(a, .36, .45, 1.5, .8, i + 1)
 steps((TICKS[-2] + .20, TICKS[-1] + .20, CLICKS[13] - .2), .06, .6, .8); wh(S1('m9') + .4, S0('l48') - .3, True, .022, .8, .5, 17); X.add(cavedrip(900, wet=1.0, seed=11), CLICKS[14] + .55, .06, -.5); bonk(BONKS[2], 2, .56)
 q = S0('m10') - .10; X.add(reverse_swell(np.asarray(strings((62, 66, 69, 74), 1.0, 3))[:, 0], .6, .3), q - .6, .08); X.add(cymbals(2.2, 7, .4), q, .09); BF = .30; X.add(boom(2.0, 46), q, .26); seg(S1('m10') + .02, S1('m10') + .02 + 4.95 * BF, -20.5, 0, BF, BIG, True, r=.10); har((50, 57, 62, 66, 69, 74, 78), q, .16, .02); z = S1('m10') + .02 + 3 * BF; vl((38, 50, 57, 62, 66, 69, 74), z, TOT - z - .1, .13, .05, .7); [X.add(woodblock(f), z + BF * i, .12, .3) for i, f in enumerate((660, 880))]
+def dip(a, b, g, r=.05):
+    """Music and effects quieter from a to b."""
+    i, j = int((a - r) * SR), int((b + r) * SR); e = np.interp(np.arange(i, j) / SR, [a - r, a, b, b + r], [1, g, g, 1])[:, None].astype(np.float32); [m.b.__setitem__(slice(i, j), m.b[i:j] * e) for m in (M, X)]
+dip(S0('title') - .02, S1('title') - .02, .68)
 if __name__ == '__main__':
     import sys
     k = int(.10 * SR); r_ = np.linspace(1, 0, k)[:, None].astype(np.float32); [m.b.__setitem__(slice(n - k, n), m.b[n - k:n] * r_) for m in (M, X, B)]

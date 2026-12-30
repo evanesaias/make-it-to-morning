@@ -2,15 +2,15 @@
 
 - Goes out: Sunday, Mar 7, 2027, 3:00 PM Pacific (23:00 UTC), YouTube only
 - Status: STATUS_LINE
-- Length: 9:20 (560.9 seconds), 1920x1080, 30 fps, SIZE_MB MB
-- vidIQ uploadId (video): UPLOAD_ID
-- vidIQ imageId (thumbnail): IMAGE_ID
-- Video: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/SHA/long-L11.mp4 (branch outbox-w11, long-L11.mp4)
-- Thumbnail: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/SHA/long-L11.jpg (1280x720, 190 kB, the words on it: SHE DOESN'T KNOW)
+- Length: 9:20 (560.9 seconds), 1920x1080, 30 fps, 90.0 MB
+- vidIQ uploadId (video): 164131ef-96f0-4a7b-b111-bfa6f0433f32
+- vidIQ imageId (thumbnail): fd4e09e4-2445-402c-a4b6-4b61ed84d25c
+- Video: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/8b1a360b4a805c5cee37c14a026990aef6c6adb7/long-L11.mp4 (branch outbox-w11, long-L11.mp4)
+- Thumbnail: https://raw.githubusercontent.com/evanesaias/make-it-to-morning/8b1a360b4a805c5cee37c14a026990aef6c6adb7/long-L11.jpg (1280x720, 190 kB, the words on it: SHE DOESN'T KNOW)
 
 ## YouTube
 
-**Title** (not scored: vidIQ had 1,073 credits left, and under 1,200 that is skipped. 65 characters. Something odd that happens, because L10 was a number that does not fit. It does not give away what she doesn't know, and that he is the one who is wrong)
+**Title** (not scored: vidIQ had 947 credits left, and under 1,200 that is skipped. 65 characters. Something odd that happens, because L10 was a number that does not fit. It does not give away what she doesn't know, and that he is the one who is wrong)
 
 Your Last Light Went Out in the Cave. You Still Haven't Told Her.
 
@@ -46,7 +46,7 @@ Knocking Cave, Lucy and the guy from the gas station are made up. The rest is re
 - The moon doesn't make light. It only gives back what it gets from the sun.
 - A bottle sounds higher and higher while you fill it, because there's less and less room for the air in it.
 - It's cold in there. Mammoth Cave in Kentucky is about 54 degrees all year.
-- Blind or not, people can learn to find a wall by clicking with their tongue. In a study from 2021 it took ten weeks. Not twenty minutes.
+- Blind or not, people can learn to find their way by clicking with their tongue. In a study from 2021, that took ten weeks. Not twenty minutes.
 
 Sources (opened Dec 30, 2026)
 National Park Service, Yosemite, three signals: https://www.nps.gov/yose/planyourvisit/wilderness_safety.htm
@@ -77,7 +77,7 @@ cave, caving, cave rescue, trapped in a cave, lost in a cave, flooded cave, spel
 
 **When posting:** do not spend credits on the thumbnail before the channel is verified by phone (https://www.youtube.com/verify); after that, vidiq_update_video_thumbnail with the imageId above.
 
-**For the end screen (YouTube Studio, by hand if wanted):** ENDSCREEN
+**For the end screen (YouTube Studio, by hand if wanted):** from 9:15 on; before that the picture is black on purpose for five seconds (one is supposed to listen), so put nothing there. From 9:17 he and Lucy stand in yellow rays, he with her helmet on: the upper left corner and the right edge are free.
 
 **Ideas for a pinned comment a day later (only if Evan wants one):** "There are dots under every night card. They're braille. Put the five nights together, and they say something." (she / cant / see / you / either.) Or: "Watch it again, and look at her stick on Monday." Both are true.
 
