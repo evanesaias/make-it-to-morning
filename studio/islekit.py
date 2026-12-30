@@ -123,6 +123,7 @@ def crab12(c, x, y, s, t=0.0, i=0, face=1, look=(.4, 0), walk=0.0, blink=0.0, ho
             if blink > .6: line(c, [(px - .07, py), (px + .07, py)], lw * .8, inkk())
             else: disc(c, px + look[0] * .034, py + look[1] * .034, .044); fillc(c, inkk())
             if mood == 'sad': line(c, [(px - k * .09, py - .15), (px + k * .07, py - .11)], lw * .7, inkk())
+            elif mood == 'cross': line(c, [(px - k * .10, py - .055), (px + k * .09, py - .150)], lw * 1.1, inkk())
         if hide < .5:
             for k, (qx, qy) in enumerate(((.62, -.12), (.52, -.10))): yy = qy - .42 * claw * (k == 0); line(c, [(.40, -.18), (qx - .02, yy)], .10, inkk()); line(c, [(.40, -.18), (qx - .02, yy)], .045, Q(col)); oval(c, qx + .07, yy - .02, .12, .085, -.3 - .9 * claw * (k == 0)); fs(c, col, lw); line(c, [(qx + .06, yy - .03), (qx + .19, yy - .06 - .08 * claw)], lw * .7, inkk())
 def crabs12(c, t, P, **k):
@@ -189,7 +190,7 @@ def ship12(c, x, y, s, t=0.0, face=1, lit=1.0, col='2E3B66', lw=.012):
 def dinghy12(c, x, y, s, t=0.0, rot=0.0, who=None, broken=0.0, oars=1.0, lw=.022, col='4FB6C4', phase=0.0, face=1):
     """His rowboat. who(c) draws somebody in it, in units of its length, sitting on (0, -.10)."""
     with At(c, x, y, s, rot, face):
-        if who: who(c)
+        if who: c.save(); c.rectangle(-3, -4, 6, 4.0); c.clip(); who(c); c.restore()      # nothing hangs out below the hull
         sv(c, 'M-.50 -.17 C-.30 -.12 .28 -.12 .52 -.21 C.48 -.04 .40 .07 .24 .09 L-.32 .09 C-.44 .06 -.49 -.05 -.50 -.17 Z'); fs(c, col, lw); line(c, [(-.49, -.155), (-.30, -.118), (0, -.108), (.28, -.128), (.51, -.195)], lw * 2.4, inkk()); line(c, [(-.49, -.155), (-.30, -.118), (0, -.108), (.28, -.128), (.51, -.195)], lw * 1.2, Q('F6E2B8')); curve(c, 'M-.46 -.06 C-.20 -.01 .20 -.02 .47 -.09', lw * .6, '161832', .5)
         if broken > .05: poly(c, [(-.10, .10), (-.04, -.02), (.02, .03), (.08, -.04), (.13, .02), (.17, .10)]); fillc(c, Q('1A2148')); poly(c, [(-.10, .10), (-.04, -.02), (.02, .03), (.08, -.04), (.13, .02), (.17, .10)], False); c.set_source_rgb(*inkk()); c.set_line_width(lw * .8); c.stroke()
         if oars: a = .5 * math.sin(phase); line(c, [(-.02, -.20), (-.20 + .10 * a, .16 + .05 * math.cos(phase))], lw * 2.0, inkk()); line(c, [(-.02, -.20), (-.20 + .10 * a, .16 + .05 * math.cos(phase))], lw * .9, Q('E0B57A')); oval(c, -.215 + .11 * a, .19 + .05 * math.cos(phase), .030, .070, .4); fs(c, 'E0B57A', lw * .8)

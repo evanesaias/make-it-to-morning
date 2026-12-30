@@ -141,6 +141,7 @@ def cutaway12(c, t, rain=1.0, fill=.7, cam=(960, 540, 1.0), who=None, flow=1.0, 
     """The house cut open. fill: how full the stone tank is."""
     with light12('gray12' if rain > .3 else 'morn12', k=.96):
         with Look(c, *cam, box=(-100, -60, 2020, 1140)):
+            c.rectangle(-200, -300, 2320, 304); fillc(c, '6C86A6' if rain > .3 else '5CC3F0')
             vgrad(c, [(0, '6C86A6' if rain > .3 else '5CC3F0'), (1, 'B9CCD6' if rain > .3 else 'DFF5F2')], 0, 640); c.rectangle(-200, 620, 2320, 600); g = cairo.LinearGradient(0, 620, 0, 1140); g.add_color_stop_rgb(0, *rgb('F2CB92')); g.add_color_stop_rgb(1, *rgb('B98A62')); c.set_source(g); c.fill(); R = random.Random(3); [(disc(c, R.uniform(-100, 2020), R.uniform(660, 1130), R.uniform(3, 12)), fillc(c, rgb('8A5C3A'), .30)) for _ in range(90)]; line(c, [(-200, 620), (520, 620)], 9, INK); line(c, [(1400, 620), (2120, 620)], 9, INK)
             # tank
             rr(c, 560, 690, 800, 330, 20); fs(c, '8E98B4', 11); rr(c, 600, 724, 720, 262, 10); fillc(c, '2A3558'); c.save(); rr(c, 600, 724, 720, 262, 10); c.clip(); yy = 986 - 250 * fill; P = [(600 + 24 * i, yy + 6 * math.sin(i * .7 + t * 3)) for i in range(31)]; poly(c, [(600, 1000)] + P + [(1320, 1000)]); g = cairo.LinearGradient(0, yy, 0, 986); g.add_color_stop_rgb(0, *rgb('7FE0EE')); g.add_color_stop_rgb(1, *rgb('2B8FC0')); c.set_source(g); c.fill(); line(c, P, 6, (1, 1, 1), .8); c.restore(); rr(c, 600, 724, 720, 262, 10); c.set_source_rgb(*INK); c.set_line_width(9); c.stroke(); [line(c, [(600 + 90 * i + 45 * (j % 2), 1003 + 0 * j), (600 + 90 * i + 45 * (j % 2), 1018)], 4, INK, .4) for i in range(8) for j in (0,)]
@@ -156,7 +157,7 @@ def cutaway12(c, t, rain=1.0, fill=.7, cam=(960, 540, 1.0), who=None, flow=1.0, 
                 for i in range(int(16 * flow)):      # drops that run along the way
                     v = (t * .42 + i / 16) % 1; Q_ = [(1080, 118), (1290, 128), (1450, 336), (1440, 346), (1440, 760), (1330, 760), (1296, 800), (1290, 850)]; d = [0]; [d.append(d[-1] + math.hypot(b[0] - a[0], b[1] - a[1])) for a, b in zip(Q_, Q_[1:])]; q = v * d[-1]; k = max(j for j in range(len(d) - 1) if d[j] <= q); f = (q - d[k]) / (d[k + 1] - d[k]); x, y = lerp(Q_[k][0], Q_[k + 1][0], f), lerp(Q_[k][1], Q_[k + 1][1], f); disc(c, x, y, 13); fill_stroke(c, rgb('5AC8F0'), 5)
             if lab > .02:
-                for w, x, y, d, q in (('ROOF', 300, 160, (520, 260), 0), ('PIPE', 1650, 470, (1470, 500), .25), ('TANK', 330, 850, (560, 850), .5)):
+                for w, x, y, d, q in (('ROOF', 262, 330, (508, 292), 0), ('PIPE', 1650, 470, (1470, 500), .25), ('TANK', 1600, 880, (1366, 880), .5)):
                     k = popk(lab - q, .25)
                     if k > .02: line(c, [(x + (90 if d[0] > x else -90) * k, y), d], 7, INK, min(1, k)); label12(c, w, x, y, 56, k)
 def label12(c, s, x, y, size=52, k=1.0, col=PAPER, bg=INK, rot=0.0, pad=30, rim=True):
@@ -174,7 +175,7 @@ def _mapbase(c):
     sv(c, 'M-40 -40 L150 -40 C240 80 120 180 190 300 C270 420 150 520 210 640 C280 760 160 860 230 1120 L-40 1120 Z'); fs(c, 'F2DDA8', 8); [curve(c, f'M{a} {b} C{a + 30} {b - 26} {a + 60} {b - 26} {a + 90} {b}', 5, 'B99A5E', .7) for a, b in ((20, 160), (40, 420), (10, 720), (50, 930))]; c.save(); c.translate(70, 420); c.rotate(-1.35); text(c, 'COAST', 0, 0, 60, rgb('8A6A3A'), track=10); c.restore()
     R2 = random.Random(9); [text(c, str(R2.randint(4, 48)), R2.uniform(330, 1860), R2.uniform(60, 1040), 26, rgb('4E9A9E')) for _ in range(46)]
     c.save(); c.translate(1660, 860); [(poly(c, [(0, 0), (math.cos(a - .28) * 42, math.sin(a - .28) * 42), (math.cos(a) * (130 if i % 2 == 0 else 78), math.sin(a) * (130 if i % 2 == 0 else 78)), (math.cos(a + .28) * 42, math.sin(a + .28) * 42)]), fs(c, ('E8503E' if i == 0 else 'FFF6E0') if i % 2 == 0 else 'F2DDA8', 5)) for i in range(8) for a in (-math.pi / 2 + i * math.pi / 4,)]; text(c, 'N', 0, -146, 52, INK); c.restore()
-    line(c, [(NQ12[0] - 460, 770), (NQ12[0] - 0, 770)], 7, INK); [line(c, [(q, 754), (q, 786)], 7, INK) for q in (NQ12[0] - 460, NQ12[0])]
+    line(c, [(NQ12[0] - 460, 690), (NQ12[0] - 0, 690)], 7, INK); [line(c, [(q, 674), (q, 706)], 7, INK) for q in (NQ12[0] - 460, NQ12[0])]
 def tidepath12(n=60, k=1.0):
     """The way of the tide: from Far Enough past Not Quite and back again."""
     P = [(FE12[0] + 60, FE12[1] - 30), (FE12[0] + 200, FE12[1] - 190), (NQ12[0] - 60, NQ12[1] - 190), (NQ12[0] + 130, NQ12[1] - 20), (NQ12[0] + 40, NQ12[1] + 180), (FE12[0] + 260, FE12[1] + 210), (FE12[0] + 60, FE12[1] + 70)]
@@ -188,7 +189,7 @@ def map12(c, t, cam=None, at=None, frame=False, you=0.0, nq=1.0, tide=0.0, boat=
         with light12('morn12', k=1.0 if not frame else max(.6, AMB[0])):
             oval(c, x, y, 92, 58); fill_stroke(c, rgb('FFE7AE'), 8); [palm12(c, x - 46 + 26 * i, y + 8, 54, .2, i + 2, t, face=(-1, 1)[i % 2], nuts=False) for i in range(2)]; tower12(c, x + 30, y + 10, 120, t, 0, beam=False, num=None, lw=.03)
             qx, qy = NQ12; sv(c, f'M{qx - 46} {qy + 24} L{qx - 28} {qy - 16} L{qx - 4} {qy - 34} L{qx + 20} {qy - 10} L{qx + 44} {qy + 24} Z'); fill_stroke(c, mix(rgb('8E94AE'), SUN, nqhot), 8)
-        if names > .02: text(c, 'FAR ENOUGH', x - 4, y + 118, 58, INK); text(c, 'NOT QUITE', qx, qy + 84, 48, INK); text(c, '5 MILES', NQ12[0] - 230, 830, 40, INK)
+        if names > .02: text(c, 'FAR ENOUGH', x - 4, y + 118, 58, INK); text(c, 'NOT QUITE', qx, qy + 84, 48, INK); text(c, '5 MILES', NQ12[0] - 230, 752, 44, INK)
         if tide > .01:
             P = upto12(tidepath12(), tide); c.set_dash([24, 22], -t * 40); line(c, P, 13, rgb(tidecol)); c.set_dash([])
             if len(P) > 2: (x0, y0), (x1, y1) = P[-2], P[-1]; a = math.atan2(y1 - y0, x1 - x0); poly(c, [(x1 + 34 * math.cos(a), y1 + 34 * math.sin(a)), (x1 + 26 * math.cos(a + 2.3), y1 + 26 * math.sin(a + 2.3)), (x1 + 26 * math.cos(a - 2.3), y1 + 26 * math.sin(a - 2.3))]); fillc(c, tidecol)

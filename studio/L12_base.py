@@ -34,7 +34,7 @@ T_ON = wd('a4', 'turns') + .06                                        # the ligh
 T_WING = wd('c6', 'wiggles') - .10                                    # the plane wiggles its wings
 T_O = wd('d1', 'O', end=True) + .16                                   # the wave takes the O
 T_LEAF = (wd('d3', 'two'), wd('d3', 'leaves', end=True))              # two more leaves
-SWEEPS = [S1('e4') + .30, S1('e5') + .22, wd('e6', 'light') + .05, S0('e7') - .28, wd('e7', 'please') - .42, S0('e8') + .55, wd('e8', 'yours') + .42, wd('e8', "they're") + .25]      # the light runs over the table; the middle of the pass is .55 s later
+SWEEPS = [S1('e4') + .30, S1('e5') + .22, wd('e6', 'light') + .05, S0('e7') - .28, wd('e7', 'please') - .42, S0('e8') + .55, wd('e8', 'yours') + .42, wd('e8', "they're") + .25, wd('e4', 'light') + .05]      # the light runs over the table; the middle of the pass is .55 s later
 SWD = 1.10                                                            # how long one pass takes
 def sweep12(t):
     """(where the stripe is on the table 0..1, how strong), or None."""
@@ -44,7 +44,7 @@ def sweep12(t):
 T_PRINT = wd('f1', 'thumbprint') - .10
 T_GO = S1('k6') + .62                                                  # clack: the light is off
 T_STAR1 = wd('k8', 'one') - .05                                       # the first star
-T_STARS = S1('k8') - .55                                              # and all the others
+T_STARS = wd('k8', 'all') - .42                                              # and all the others
 T_WAVE = wd('k9', 'waving') - .15                                     # one of them waves
 T_HAT = wd('k10', 'hat', end=True) + .12                              # his hat is off
 T_HELLO = wd('k10', 'hello') - .05
@@ -55,6 +55,8 @@ T_BACKON = S0('m5') + 9e9                                             # (not use
 T_37 = wd('m6', 'thirty', 1) - .12
 RUB7 = (S1('m7') + .20, S1('m7') + 3.35)                              # she rubs: first two rows, then the row with the question
 T_CAN = S1('m7') + 3.35                                               # and at last one word
+BOLTS = [A('d4', 5) - .05, A('d4', 11), A('d4', 19) + .25, S0('w4') + 3.3, A('w4', 20) - .05, A('d5', 6) + .10, S1('d5') - .55]      # lightning on night four
+def flash12(t): return max([math.exp(-(t - b) * 9) + (.7 * math.exp(-(t - b - .17) * 9) if t > b + .17 else 0) for b in BOLTS if 0 <= t - b < 1.2] or [0.0])
 def lit12(t): return t < T_GO or t > S0('m4') - .3                    # does the lighthouse shine (at night)?
 def keyed(K):
     xs, ys = [k[0] for k in K], [k[1] for k in K]; return lambda t: float(np.interp(t, xs, ys))
@@ -67,7 +69,11 @@ def rubwin(key, n=None, a=None, b=None):
     return f
 def inkby(key, line_, lead=.03):
     """His pen writes word i while the voice says it. Returns ink(t) -> fn(word), and the point where the pen is."""
-    ws = layout12(key)[1]; o = L[line_]; n = len(ws); T = [(w[1], w[2]) for w in o.words]; assert len(T) == n, (key, len(T), n, [w[3] for w in ws], [w[0] for w in o.words])
+    ws = layout12(key)[1]; o = L[line_]; n = len(ws); S = [(w[1], w[2]) for w in o.words]; T = []; j = -1
+    for i, w in enumerate(ws):      # a comma or a dot that stands in the next piece belongs to the word before it
+        if w[5]: a, b = S[j]; m = lerp(a, b, .85); T[-1] = (a, m); T.append((m, b))
+        else: j += 1; T.append(S[j] if j < len(S) else (0, 0))
+    assert j + 1 == len(S), (key, len(T), n, [w[3] for w in ws], [w[0] for w in o.words])
     def f(t):
         def ink(i): a, b = T[i]; b = max(b, a + .10); return clamp((t - a + lead) / (b - a))
         j = max([i for i in range(n) if t >= T[i][0] - lead] or [0]); return ink, wordat12(key, j, ink(j))
@@ -79,9 +85,9 @@ HM = [(0, hm12(20, 50)), (S0('title'), hm12(20, 55)), (CS[1] - .002, hm12(20, 56
       (CS[2], hm12(7, 5)), (S0('b4'), hm12(7, 12)), (S0('b5'), hm12(13, 30)), (S0('w2'), hm12(20, 10)), (CS[3] - .002, hm12(20, 50)),
       (CS[3], hm12(7, 10)), (S0('c3'), hm12(7, 14)), (S0('c5'), hm12(8, 40)), (S0('c6'), hm12(13, 0)), (S0('w3'), hm12(20, 5)), (CS[4] - .002, hm12(20, 45)),
       (CS[4], hm12(3, 30)), (T_O, hm12(3, 40)), (T_O + .9, hm12(6, 55)), (S0('d3'), hm12(7, 5)), (S0('d3b'), hm12(7, 40)), (S0('d4'), hm12(12, 0)), (S0('w4'), hm12(22, 10)), (CS[5] - .002, hm12(22, 50)),
-      (CS[5], hm12(7, 30)), (S0('e3'), hm12(8, 10)), (S0('e4') - .002, hm12(8, 20)), (S0('e4'), hm12(21, 0)), (S0('e9'), hm12(21, 25)), (CS[6] - .002, hm12(22, 30)),
+      (CS[5], hm12(7, 30)), (S0('e3') - .13, hm12(8, 5)), (S0('e3') - .12, hm12(19, 40)), (S0('e4') - .002, hm12(19, 55)), (S0('e4'), hm12(21, 0)), (S0('e9'), hm12(21, 25)), (CS[6] - .002, hm12(22, 30)),
       (CS[6], hm12(7, 20)), (S0('f7') - .4, hm12(7, 40)), (S0('f7'), hm12(20, 30)), (S0('f9'), hm12(4, 0, 1)), (CS[7] - .002, hm12(4, 20, 1)),
-      (CS[7], hm12(7, 15)), (S0('k4'), hm12(7, 40)), (S0('k5'), hm12(19, 30)), (S0('k6'), hm12(20, 45)), (T_GO, hm12(20, 47)), (S0('k8') - .3, hm12(21, 16)), (S0('k11'), hm12(21, 30)), (CS[8] - .002, hm12(23, 40)),
+      (CS[7], hm12(7, 15)), (S0('k4'), hm12(7, 40)), (S0('k5') - .13, hm12(7, 55)), (S0('k5') - .12, hm12(19, 30)), (S0('k6'), hm12(20, 45)), (T_GO, hm12(20, 47)), (S0('k8') - .3, hm12(21, 16)), (S0('k11'), hm12(21, 30)), (CS[8] - .002, hm12(23, 40)),
       (CS[8], hm12(6, 12)), (S0('m2'), hm12(6, 40)), (S0('m4'), hm12(7, 5)), (S0('m7') - .12, hm12(7, 30)), (S0('m7'), hm12(9, 0)), (TOTAL, hm12(9, 4))]
 def minute12(t):
     """Minutes of the day. It only runs softly inside a scene; between two scenes it jumps with the cut."""

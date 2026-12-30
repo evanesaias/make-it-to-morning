@@ -18,7 +18,7 @@ def layout12(key, rows=None):
         x = X012 + (0 if n > 1 else 430); y = y0 + r * ROWH
         for txt, stays in parts(row):
             w = hw(txt); k = len(seg); seg.append((r, x, x + w, txt, stays, y)); i = 0
-            for m in __import__('re').finditer(r'\S+', txt): a, b = x + hw(txt[:m.start()]), x + hw(txt[:m.end()]); glue = m.start() == 0 and wd and wd[-1][1] > a - 2 and wd[-1][2] == y; (wd.append((wd.pop()[0], b, y, 0, k)) if False else wd.append((a, b, y, m[0], k, glue)))
+            for m in __import__('re').finditer(r'\S+', txt): a, b = x + hw(txt[:m.start()]), x + hw(txt[:m.end()]); glue = bool(m.start() == 0 and wd and wd[-1][1] > a - 2 and wd[-1][2] == y); (wd.append((wd.pop()[0], b, y, 0, k)) if False else wd.append((a, b, y, m[0], k, glue)))
             x += w
     _lay[key] = (seg, wd); return _lay[key]
 def _hand(c, s, x, y, col, a=1.0, size=FS12): c.select_font_face(HAND); c.set_font_size(size); c.set_source_rgba(*col, a); c.move_to(x, y); c.show_text(s); c.new_path()
@@ -99,7 +99,7 @@ def page12(c, key, x=960, y=540, z=1.0, rot=0.0, ink=None, rub=0.0, thumb=None, 
     if hot:
         for i, (a, b, yy, w, k, glue) in enumerate(wd):
             q = hot(i)
-            if q > .01: hc = hotcol or INKW; c.save(); c.translate((a + b) / 2, yy - 20); kk = 1 + .10 * q; c.scale(kk, kk); c.translate(-(a + b) / 2, -(yy - 20)); glow(c, (a + b) / 2, yy - 22, (b - a) * .62 + 60, SUN_L, .50 * q); _hand(c, w, a, yy, mix(INKW, hc, q)); c.select_font_face(HAND); c.set_font_size(FS12); c.move_to(a, yy); c.text_path(w); c.set_source_rgba(*mix(INKW, hc, q), q); c.set_line_width(3.4); c.stroke(); c.restore()
+            if q > .01: hc = hotcol or INKW; c.save(); c.translate((a + b) / 2, yy - 20); kk = 1 + .035 * q; c.scale(kk, kk); c.translate(-(a + b) / 2, -(yy - 20)); glow(c, (a + b) / 2, yy - 22, (b - a) * .62 + 60, SUN_L, .50 * q); _hand(c, w, a, yy, mix(INKW, hc, q)); c.select_font_face(HAND); c.set_font_size(FS12); c.move_to(a, yy); c.text_path(w); c.set_source_rgba(*mix(INKW, hc, q), q); c.set_line_width(2.8); c.stroke(); c.restore()
     c.restore()
 def onpage12(x, y, z, rot, px, py):
     """Where a point of the sheet is on the screen."""
@@ -124,7 +124,7 @@ def mitten12(c, x, y, s, rot=0.0, col=EMBER, sl=TEAL, thumb=1, fist=False, cuff=
 def hand12(c, x, y, s, t=0.0, wob=1.0, flip=1):
     """His mitten with the pen, the tip of the pen at (x, y)."""
     j = wob * 5 * math.sin(t * 21); pen12(c, x + j * .4, y + j * .5, s * 1.55, -.82); hx, hy = x + s * .62 + j, y - s * .02 + s * .16
-    line(c, [(hx + s * .10, hy + s * .18), (hx + s * .72, hy + s * 1.05), (hx + s * 1.5, hy + s * 2.6)], s * .62, inkk()); line(c, [(hx + s * .10, hy + s * .18), (hx + s * .72, hy + s * 1.05), (hx + s * 1.5, hy + s * 2.6)], s * .46, Q(TEAL)); line(c, [(hx + s * .16, hy + s * .24), (hx + s * .30, hy + s * .46)], s * .74, inkk()); line(c, [(hx + s * .16, hy + s * .24), (hx + s * .30, hy + s * .46)], s * .60, Q(PAPER))
+    line(c, [(hx + s * .10, hy + s * .18), (hx + s * .72, hy + s * 1.05), (hx + s * 1.5, hy + s * 2.6), (hx + s * 3.6, hy + s * 7.4)], s * .62, inkk()); line(c, [(hx + s * .10, hy + s * .18), (hx + s * .72, hy + s * 1.05), (hx + s * 1.5, hy + s * 2.6), (hx + s * 3.6, hy + s * 7.4)], s * .46, Q(TEAL)); line(c, [(hx + s * .16, hy + s * .24), (hx + s * .30, hy + s * .46)], s * .74, inkk()); line(c, [(hx + s * .16, hy + s * .24), (hx + s * .30, hy + s * .46)], s * .60, Q(PAPER))
     oval(c, hx, hy, s * .42, s * .34, .5); fs(c, EMBER, s * .075); oval(c, hx - s * .22, hy - s * .20, s * .24, s * .13, -.75); fs(c, EMBER, s * .07)
 SKI, SKID, HRI = '9A6240', '7A4A30', '3A2A3A'
 def thumb12(c, x, y, s, rot=0.0, blue=1.0, sleeve=None, wet=1.0):

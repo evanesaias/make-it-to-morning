@@ -56,7 +56,14 @@ def outbeam12(c, t, hz, a=.5, th=None, x0=960):
     """The beam of the lighthouse behind us, out over the sea."""
     th = th12(t) if th is None else th; dx, dz = math.cos(th), -math.sin(th)      # it points away from us when dz > 0
     if dz < .06: return
-    xh = x0 + 760 * dx / max(.16, dz); q = a * min(1, dz * 2.2); g = cairo.LinearGradient(0, -80, 0, hz + 260); [g.add_color_stop_rgba(p, 1, .95, .76, v * q) for p, v in ((0, .75), (.62, .42), (1, 0))]; poly(c, [(x0 - 30, -120), (x0 + 30, -120), (xh + 190, hz + 6), (xh + 330, hz + 270), (xh - 330, hz + 270), (xh - 190, hz + 6)]); c.set_source(g); c.fill()
+    xh = x0 + 760 * dx / max(.16, dz); q = a * min(1, dz * 2.2); g = cairo.LinearGradient(0, -80, 0, hz + 260); [g.add_color_stop_rgba(p, 1, .95, .76, v * q * .42) for p, v in ((0, .75), (.62, .42), (1, 0))]
+    for m in (1.25, .85, .45): poly(c, [(x0 - 30 * m, -120), (x0 + 30 * m, -120), (xh + 190 * m, hz + 6), (xh - 190 * m, hz + 6)]); c.set_source(g); c.fill()
+def seabeam12(c, t, hz, a=.5, th=None, x0=960):
+    """The same light on the water: a bright patch that runs along under the beam. Draw it after the sea."""
+    th = th12(t) if th is None else th; dx, dz = math.cos(th), -math.sin(th)
+    if dz < .06: return
+    xh = x0 + 760 * dx / max(.16, dz); q = a * min(1, dz * 2.2); soft(c, xh, hz + 26, 560, 40, rgb('FFF3C6'), .75 * q); soft(c, lerp(xh, x0, .10), hz + 120, 470, 120, rgb('FFF0C0'), .42 * q); soft(c, lerp(xh, x0, .24), hz + 270, 420, 190, rgb('FFF0C0'), .20 * q); R = random.Random(12)
+    for i in range(34): y = hz + 10 + 330 * R.random() ** 1.7; v = (y - hz) / 340; x = lerp(xh, x0, .25 * v) + R.uniform(-1, 1) * (330 + 90 * v); w = (18 + 70 * v) * R.uniform(.6, 1.3); line(c, [(x - w, y), (x + w, y)], 2.5 + 4 * v, (1, .97, .82), q * R.uniform(.25, .8) * (.5 + .5 * math.sin(t * 5 + i * 2)) * (1 - .5 * v))
 def sand12(c, t, tod, y0=690, amp=20.0, x0=-200, x1=2120, bottom=1300, seed=1, wet=70, run=1.0, footline=True):
     """Sand from the foam line down to us. Returns fn(x): where the edge of the water is now."""
     P = OC[tod]; e = lambda x: y0 + amp * run * math.sin(t * 1.05 + x / 900) + 15 * math.sin(x / 210 + .4 * math.sin(t * .6)) + 6 * math.sin(x / 74 + t * .5); X = range(int(x0), int(x1) + 40, 40); s0, s1 = rgb(P['sand'][0]), rgb(P['sand'][1])
@@ -80,8 +87,8 @@ from islekit import _leaf
 def shore12(c, t, tod, cam=(960, 540, 1.0), front=None, on=0.0, th=None, win=0.0, hz=520, clouds=4, seed=3, s=1.45, ix=820, iy=640, wind=1.0, beam=True, a=.5, tower_him=None, sign=True, water=True, house=True, door=0.0, flash=1.0):
     """We stand in the shallow water and look at the island: palms, the house, the tower. front(c): people on the sand at about y 900. Returns where the lamp is (in the pixels of the world)."""
     r = [None]
-    with Look(c, *cam, box=(-300, -380, 2220, 1180)):
-        c.save(); c.translate(0, 0); vgrad(c, [(0, OC[tod]['sky'][0]), (1, OC[tod]['sky'][0])], -400, 0, 2600, 2400) if False else None; c.rectangle(-400, -500, 2800, 520); fillc(c, OC[tod]['sky'][0]); sky12(c, tod, hz, t, clouds, seed); Sea12(tod, hz, x0=-400, x1=2400, bottom=760, rows=6).draw(c, t); r[0] = isle12(c, ix, iy, s, t, tod, on, th, win, wind, sign=sign, beam=beam, a=a, tower_him=tower_him, house=house, flash=flash, door=door)
+    with Look(c, *cam, box=(-300, -700, 2220, 1180)):
+        c.save(); c.translate(0, 0); vgrad(c, [(0, OC[tod]['sky'][0]), (1, OC[tod]['sky'][0])], -400, 0, 2600, 2400) if False else None; c.rectangle(-400, -500, 2800, 520); fillc(c, OC[tod]['sky'][0]); sky12(c, tod, hz, t, clouds, seed); c.rectangle(-400, -760, 2800, 764); fillc(c, OC[tod]['sky'][0]); R0 = random.Random(6); [(disc(c, R0.uniform(-300, 2200), R0.uniform(-700, 0), R0.uniform(1.4, 3.6)), fillc(c, (1, 1, 1), R0.uniform(.25, .8))) for _ in range(90) if OC[tod]['st'] > .3]; Sea12(tod, hz, x0=-400, x1=2400, bottom=760, rows=6).draw(c, t); r[0] = isle12(c, ix, iy, s, t, tod, on, th, win, wind, sign=sign, beam=beam, a=a, tower_him=tower_him, house=house, flash=flash, door=door)
         P = OC[tod]; s0, s1 = rgb(P['sand'][0]), rgb(P['sand'][1]); sv(c, 'M-400 668 C-100 636 300 622 960 622 C1500 622 1900 634 2300 664 L2300 1400 L-400 1400 Z'); g = cairo.LinearGradient(0, 620, 0, 1060); g.add_color_stop_rgb(0, *s0); g.add_color_stop_rgb(1, *mix(s0, s1, .8)); c.set_source(g); c.fill(); R = random.Random(8); [(disc(c, R.uniform(-300, 2200), R.uniform(650, 1160), R.uniform(2, 6)), fillc(c, s1, .5)) for _ in range(130)]; [curve(c, f'M{x} {y} C{x + 60} {y - 14} {x + 140} {y - 14} {x + 210} {y}', 5, P['sand'][1], .6, 1.0) for x, y in ((R.uniform(-300, 2100), R.uniform(690, 1040)) for _ in range(10))]
         with light12(tod):
             if front: front(c)
@@ -102,6 +109,39 @@ def hot12(line_, words, t):
     """Lets the words of a letter glow while line_ reads them out: words are their numbers on the page, in the order in which they are said."""
     T = [(w[1], w[2]) for w in L[line_].words]; assert len(T) == len(words), (line_, len(T), words); m = dict(zip(words, T)); return lambda i: (ease((t - m[i][0] + .04) / .10) * (1 - .72 * ease((t - m[i][1] - .05) / .35))) if i in m else 0.0
 def kept12(key): seg, ws = layout12(key); return [i for i, w in enumerate(ws) if seg[w[4]][4]]
+# ---------------- without his cap, wind and rain, the gallery ----------------
+import rig
+class nohat12:
+    """with nohat12(): everybody who is drawn by rig.head has no cap on."""
+    def __enter__(s): s.k = rig.cap; rig.cap = lambda *a, **k: None
+    def __exit__(s, *e): rig.cap = s.k
+def cap12(c, x, y, r, rot=0.0, face=True, facing=1):
+    """Only his cap, as it sits on a head of radius r at (x, y)."""
+    with At(c, x, y, 1, rot, facing): rig.cap(c, r, r * .115, face)
+def rain12(c, t, a=.5, n=130, slant=-.34, seed=3, y1=1100):
+    R = random.Random(seed)
+    for i in range(n): v = (t * R.uniform(1.6, 2.3) + R.random()) % 1; x = R.uniform(-60, W + 460); y = -80 + (y1 + 80) * v; k = R.uniform(.6, 1.2); line(c, [(x + slant * y, y), (x + slant * (y + 62 * k), y + 62 * k)], 2.5 + 2 * k, (.80, .90, 1), a * R.uniform(.4, 1))
+def wind12(c, t, a=.6, n=7, seed=5, face=-1):
+    R = random.Random(seed)
+    for i in range(n): v = (t * R.uniform(.9, 1.5) + R.random()) % 1; x = lerp(W + 400, -500, v) if face < 0 else lerp(-500, W + 400, v); y = R.uniform(140, 860); L_ = R.uniform(180, 420); curve(c, f'M{x} {y} C{x + L_ * .35} {y - 26} {x + L_ * .65} {y + 26} {x + L_} {y}', 6, (1, 1, 1), a * math.sin(math.pi * v))
+def bolt12(c, x, y, s, u, seed=1):
+    """A flash of lightning that comes down from (x, y); u: seconds since it struck."""
+    if u < 0 or u > .34: return
+    R = random.Random(seed); P = [(x, y)]; [P.append((P[-1][0] + R.uniform(-.13, .13) * s, P[-1][1] + s / 7)) for _ in range(7)]; a = 1 if u < .22 else 1 - (u - .22) / .12
+    for w, col in ((26, rgb('9DB4FF')), (11, (1, 1, 1))): line(c, P, w, col, a); line(c, [P[3], (P[3][0] + .16 * s, P[3][1] + .13 * s), (P[3][0] + .13 * s, P[3][1] + .27 * s)], w * .6, col, a)
+def gallery12(c, t, tod='night12', cam=(960, 540, 1.0), on=1.0, th=None, actors=None, front=None, storm=0.0, hz=520, far=None):
+    """High up, on the balcony around the lamp. The lamp is on the left, the sea is far below; people stand on y 742."""
+    th = th12(t) if th is None else th
+    with Look(c, *cam, box=(-160, -80, 2080, 1160)):
+        c.save(); c.rectangle(-200, -120, 2320, 1340); c.clip(); sky12(c, tod, hz, t, 5 if not storm else 0, 7); [cloudbank(c, -100 + 330 * i + 26 * math.sin(t * .5 + i), 150 + 50 * (i % 2), 420, 190, rgb('1A2438'), .92, i) for i in range(8) if storm]; w = Sea12(tod, hz, x0=-300, x1=2300, bottom=1180, **(dict(amp=.9, sharp=.9, foam=.8) if storm else {})); w.draw(c, t); (far(c) if far else None); c.restore()
+        if on > .02: beam12(c, 420, 300, th, 2600, .55 * on, .12, flash=.6)
+        with light12(tod, k=lerp(OC[tod]['k'], .86, on)):
+            rr(c, 90, 742, 1330, 66, 12); fs(c, '6A749A', 11); [poly(c, [(180 + 230 * i, 808), (250 + 230 * i, 808), (180 + 230 * i, 880)]) or fs(c, '4A5276', 8) for i in range(5)]; c.rectangle(170, 808, 520, 400); fs(c, CREAM, 11); c.rectangle(560, 813, 124, 400); fl8(c, 'C9CBE0')
+            rr(c, 160, -30, 520, 772, 18); fill_stroke(c, mix(Q('2B3A5E'), rgb('FFF1C0'), .85 * on), 13, inkk())
+            c.save(); rr(c, 166, -24, 508, 760, 14); c.clip(); lens12(c, 420, 330, 620, t, on, th, lw=.014); c.restore(); [(line(c, [(q, -30), (q, 742)], 26, inkk()), line(c, [(q, -30), (q, 742)], 12, Q('35406E'))) for q in (160, 330, 510, 680)]; c.rectangle(140, 610, 560, 132); fs(c, '35406E', 11); c.rectangle(120, -90, 600, 74); fs(c, ROOF, 12)
+            if actors: actors(c)
+            [(line(c, [(x, 742), (x, 560)], 20, inkk()), line(c, [(x, 742), (x, 560)], 8, Q('4A5276'))) for x in range(770, 1420, 128)]; [(line(c, [(690, y), (1412, y)], 24, inkk()), line(c, [(690, y), (1412, y)], 11, Q('4A5276'))) for y in (560, 650)]
+            if front: front(c)
 # ---------------- small poses ----------------
 def him12(c, x, y, s, t=0.0, vest=False, glow_=0.0, **k):
     if glow_ > .01: glow(c, x, y - s * .80, s * .9, rgb('DDE4FF'), .45 * glow_)

@@ -1,9 +1,10 @@
 """Long 12, shots of the cold open, night one and night two."""
 from L12_set import *
+from pagekit import _hand, hw
 FACTS = []; NOHUD = {'o_title'}
 # ================ the cold open ================
 def o_isle(c, t, u, d):
-    k = ease(u / d); sky12(c, 'night12', 600, t, 4, 2); w = Sea12('night12', 600); s = lerp(.36, .50, k); w.draw(c, t, ins=((3, lambda c: isle12(c, 960, 690 + 10 * k, s, t, 'night12', 1, th12(t, 3.2), 0, him=lambda c: him12(c, -330, -26, 74, t, mood='sad'))),)); vignette(c, .45); fade_in(c, u, .4)
+    k = ease(u / d); sky12(c, 'night12', 600, t, 4, 2); w = Sea12('night12', 600); s = lerp(.36, .50, k); w.draw(c, t, ins=((3, lambda c: isle12(c, 960, 690 + 10 * k, s, t, 'night12', 1, th12(t, 3.2), 0, him=lambda c: him12(c, -330, -26, 74, t, mood='sad'))),)); vignette(c, .45); fade_in(c, u, .12)
 def o_door(c, t, u, d):      # nobody has lived here for forty years
     with light12('night12', k=.66), Cam(c, lerp(1.0, 1.06, u / d), 1000, 560):
         c.rectangle(-60, -60, 2040, 1200); fl8(c, CREAM); [line(c, [(-60, y), (1980, y)], 4, inkk(), .12) for y in range(40, 900, 92)]; c.rectangle(-60, 900, 2040, 300); fl8(c, 'F2CB92'); line(c, [(-60, 900), (1980, 900)], 10, inkk()); rr(c, 760, 210, 440, 700, 16); fs(c, '1E7E7C', 14); [(rr(c, 810, y, 340, 260, 10), fs(c, '2FA7A2', 9)) for y in (260, 590)]; disc(c, 1130, 570, 24); fs(c, 'FFD34E', 8); rr(c, 720, 176, 520, 44, 10); fs(c, WOODD, 9)
@@ -31,7 +32,7 @@ def o_tonight(c, t, u, d):
 def o_please(c, t, u, d):
     k = u / d; letter12(c, 'w4', 'dark', lerp(1.10, 1.17, k), 960, 520, .012, rub=1.0, dark=.16, hot=hot12('g0', kept12('w4'), t)); vignette(c, .7); q = clamp((t - Z('g0', 4) - .10) / .5); wash(c, (.02, .02, .06), .35 * q)
 def o_title(c, t, u, d):
-    k = ease(u / d); sky12(c, 'night12', 760, t, 4, 2); w = Sea12('night12', 760); w.draw(c, t, ins=((3, lambda c: isle12(c, 960, 860, lerp(.66, .70, k), t, 'night12', 1, th12(t, 2.0), 1, him=lambda c: him12(c, -330, -30, 90, t, mood='worry' if False else 'sad', look=(.5, -1)), a=.42)),)); wash(c, (.02, .03, .10), .24); vignette(c, .4); title12(c, t - S0('title') + .05, 300, .92)
+    k = ease(u / d); sky12(c, 'night12', 760, t, 4, 2); w = Sea12('night12', 760); w.draw(c, t, ins=((3, lambda c: isle12(c, 960, 880, lerp(.52, .55, k), t, 'night12', 1, th12(t, 2.0), 1, him=lambda c: him12(c, -330, -30, 100, t, mood='sad', look=(.5, -1)), a=.42)),)); wash(c, (.02, .03, .10), .24); vignette(c, .4); title12(c, t - S0('title') + .05, 300, .92)
 # ================ night one ================
 def n1_card(c, t, u, d): card12(c, u, t, 1)
 def fog12(c, t, y, a, n=9, seed=1, col=(.92, .82, .90)):
@@ -57,25 +58,31 @@ def a_home(c, t, u, d):
     vignette(c, .3)
 def a_ask(c, t, u, d):
     k = ease(u / d); sky12(c, 'dusk12', 520, t, 4, 8); w = Sea12('dusk12', 520, amp=.6); isle12(c, 1440, 566, .62, t, 'dusk12', 1, th12(t, 1.1), 0, a=.5)
-    def f(c): x = lerp(330, 860, k); y = w.at(5, x, t); dinghy12(c, x, y - 8, 520, t, w.tilt(5, x, t) * .6, lambda c: rower12(c, t, 'happy', (.8, 0), wave=True, row=False), oars=0); bubble12(c, x + 40, y - 440, 330, 120, (x + 20, y - 300), popt(t, S0('a1') + 7.9 - .0, .22)); (text(c, 'HELLO?', x + 40, y - 418, 66, INK) if t > S0('a1') + 8.0 else None)
+    def f(c): x = lerp(300, 790, k); y = w.at(5, x, t); dinghy12(c, x, y - 8, 520, t, w.tilt(5, x, t) * .6, lambda c: rower12(c, t, 'happy', (.8, 0), wave=True, row=False), oars=0); bubble12(c, x + 40, y - 440, 330, 120, (x + 20, y - 300), popt(t, S0('a1') + 7.9 - .0, .22)); (text(c, 'HELLO?', x + 40, y - 418, 66, INK) if t > S0('a1') + 8.0 else None)
     w.draw(c, t, ins=((5, f),))
-    for i, (x, h) in enumerate(((1010, 60), (1080, 84), (1170, 52), (1260, 70))): y = 742 + 8 * (i % 2); sv(c, f'M{x - 44} {y + 26} L{x - 20} {y - h * .3} L{x} {y - h * .62} L{x + 22} {y - h * .2} L{x + 46} {y + 26} Z'); c.set_source_rgba(*rgb('2A2348'), .72); c.fill(); line(c, [(x - 60, y + 6), (x + 60, y + 6)], 5, rgb('F2CFD0'), .5)      # what he does not see
+    for i, (x, h) in enumerate(((1180, 74), (1300, 112), (1420, 66), (1530, 92))): y = 742 + 10 * (i % 2); sv(c, f'M{x - 56} {y + 22} L{x - 26} {y - h * .45} L{x - 4} {y - h} L{x + 24} {y - h * .35} L{x + 56} {y + 22} Z'); fs(c, '4A4674', 9); poly(c, [(x - 26, y - h * .45), (x - 4, y - h), (x + 2, y - h * .3), (x - 12, y + 8)]); fillc(c, '7B74A8'); oval(c, x, y + 22, 78 + 6 * math.sin(t * 3 + i), 12); fillc(c, rgb('F6D9DC'), .85)      # what he does not see
     vignette(c, .3)
 def a_crunch(c, t, u, d):
     c.set_source_rgb(*rgb('FF7A5A')); c.paint(); [(poly(c, [(1000, 640), (1000 + 1600 * math.cos(a), 640 + 1600 * math.sin(a)), (1000 + 1600 * math.cos(a + .13), 640 + 1600 * math.sin(a + .13))]), fillc(c, 'FFB06A')) for a in (i * math.pi / 12 + .1 for i in range(24))]; sh = 14 * math.exp(-u * 7) * math.sin(u * 90)
     with Cam(c, 1.02 + .05 * math.exp(-u * 6), 960, 600, sh, sh * .6):
-        [(sv(c, f'M{x - 120} 1100 L{x - 60} {y + 60} L{x} {y} L{x + 56} {y + 90} L{x + 130} 1100 Z'), fs(c, '5A5E7C', 12)) for x, y in ((760, 760), (1040, 660), (1330, 800))]; dinghy12(c, 980, 640, 900, t, -.20 - .03 * math.sin(u * 30) * math.exp(-u * 4), lambda c: rower12(c, t, 'shock', (.2, .4), row=False), broken=1, oars=0); R = random.Random(3)
+        [(sv(c, f'M{x - 120} 1100 L{x - 60} {y + 60} L{x} {y} L{x + 56} {y + 90} L{x + 130} 1100 Z'), fs(c, '5A5E7C', 12)) for x, y in ((760, 800), (1040, 705), (1330, 840))]; dinghy12(c, 980, 690, 900, t, -.20 - .03 * math.sin(u * 30) * math.exp(-u * 4), lambda c: rower12(c, t, 'shock', (.2, .4), row=False), broken=1, oars=0); R = random.Random(3)
         for i in range(11): a = R.uniform(-2.9, -.2); v = R.uniform(500, 1200); x, y = 1000 + math.cos(a) * v * u, 720 + math.sin(a) * v * u + 700 * u * u; c.save(); c.translate(x, y); c.rotate(u * R.uniform(-9, 9)); rr(c, -46, -12, 92, 24, 5); fs(c, ('4FB6C4', 'F6E2B8')[i % 2], 7); c.restore()
         c.rectangle(-100, 960, 2200, 300); fillc(c, '3E4A8E'); [(oval(c, 200 + 190 * i, 962, 120, 22), fillc(c, (1, 1, 1), .85)) for i in range(10)]
-    boom12(c, 'CRUNCH!', 960, 250, 250, u, PAPER, -.05, 1.6)
+    boom12(c, 'CRUNCH!', 960, 178, 210, u, PAPER, -.05, 1.6)
 def _lhsay(c, x, w1, w2, t, k, col, on=1.0):
     """A lighthouse that says something."""
     if k < .02: return
     with Cam(c, k, x, 760): tower12(c, x, 900, 470, t, on, beam=False, num=None); beam12(c, x, 430, .32 if x < 960 else math.pi - .32, 520, .55 * on, .16, flash=0); bubble12(c, x, 218, 560, 190, (x, 380), 1); text(c, w1, x, 206, 72, INK); text(c, w2, x, 280, 72, rgb(col))
 def a_two(c, t, u, d):
-    vgrad(c, [(0, '1A2A66'), (.7, '3A5AA8'), (1, '2A3E80')]); c.rectangle(0, 900, W, 200); fillc(c, '1C2656'); _lhsay(c, 520, 'COME', 'THIS WAY!', t, popt(t, A('a2', 7) - .12), '1F9A6E'); _lhsay(c, 1400, 'STAY', 'AWAY!', t, popt(t, A('a2', 11) - .10), 'E8404A')
-    if t < A('a2', 7) - .1: text(c, '2 THINGS', 960, 560, 190 * popt(t, A('a2', 4) - .1, .25) + 1, SUN, stroke=24) if t > A('a2', 4) - .1 else None
-    fact_tag(c, t, A('a2', 7) + .2, S0('a2') + d + 9, 'NOAA', y=850)
+    vgrad(c, [(0, '1A2A66'), (.7, '3A5AA8'), (1, '2A3E80')]); c.rectangle(0, 900, W, 200); fillc(c, '1C2656'); a, b = A('a2', 7), A('a2', 11); k1, k2 = ease((t - a + .34) / .34), ease((t - b + .34) / .34)
+    for x, k, q, w1, w2, col, th in ((lerp(960, 1400, k2), k2, popt(t, b - .08), 'STAY', 'AWAY!', 'E8404A', math.pi - .32), (lerp(960, 520, k1), k1, popt(t, a - .08), 'COME', 'THIS WAY!', '1F9A6E', .32)):
+        tower12(c, x, 900, 470, t, 1, beam=False, num=None); beam12(c, x, 430, th if k > .5 else th12(t, 1.0), 520, .55, .16, flash=0)
+        if q > .02:
+            with Cam(c, q, x, 380): bubble12(c, x, 218, 560, 190, (x, 380), 1); text(c, w1, x, 206, 72, INK); text(c, w2, x, 280, 72, rgb(col))
+    r = popt(t, A('a2', 4) - .1, .25) * (1 - ease((t - a + .34) / .15))
+    if r > .02:
+        with Cam(c, r, 960, 380): bubble12(c, 960, 218, 560, 170, (960, 380), 1); text(c, '2 THINGS', 960, 252, 104, INK)
+    fact_tag(c, t, a + .2, S0('a2') + d + 9, 'NOAA', y=850)
 def a_same(c, t, u, d):
     k = ease(u / .45); vgrad(c, [(0, '1A2A66'), (.7, '3A5AA8'), (1, '2A3E80')]); c.rectangle(0, 900, W, 200); fillc(c, '1C2656'); q = t > A('a2', 17) - .06; x0 = lerp(520, 960, k); x1 = lerp(1400, 960, k); tower12(c, x0, 900, 470, t, 1, beam=False, num=None); tower12(c, x1, 900, 470, t, 1, beam=False, num=None); beam12(c, 960, 430, .3 + u * 1.1, 1300, .5 * k, .12, flash=.6)
     for x, w1, w2, col, dead in ((lerp(520, 420, k), 'COME', 'THIS WAY!', '1F9A6E', 1), (lerp(1400, 1500, k), 'STAY', 'AWAY!', 'E8404A', 0)):
@@ -88,7 +95,7 @@ def a_sink(c, t, u, d):
         y0 = w.at(5, 900, t); c.save(); c.rectangle(0, 0, W, y0 + 14); c.clip()
         if v < 1: dinghy12(c, 900, y0 + 20 + 380 * v ** 1.3, 640, t, -.25 - .95 * v, None, broken=1, oars=0)
         c.restore()
-        if up > .01: c.save(); c.rectangle(0, 0, W, y0 + 34 + 10); c.clip(); yy = y0 + 360 - 250 * min(1.06, up) + 8 * math.sin(t * 2.2); bv12(c, 900, yy - 150, 118, t, mood='tired', look=(0, 0), blink=bl(t, 1), hands=((-1.7, 1.75), (1.7, 1.75))); c.restore(); [(oval(c, 900 + k * 6, y0 + 40, 230 + 26 * k + 14 * math.sin(t * 2), 24 + 5 * k), c.set_source_rgba(1, 1, 1, .5 - .2 * k), c.set_line_width(5), c.stroke()) for k in (0, 1)]
+        if up > .01: c.save(); c.rectangle(0, 0, W, y0 + 34 + 10); c.clip(); yy = y0 + 360 - 415 * min(1.06, up) + 8 * math.sin(t * 2.2); bv12(c, 900, yy - 150, 118, t, mood='tired', look=(0, 0), blink=bl(t, 1), hands=((-1.7, 1.75), (1.7, 1.75))); c.restore(); [(oval(c, 900 + k * 6, y0 + 40, 230 + 26 * k + 14 * math.sin(t * 2), 24 + 5 * k), c.set_source_rgba(1, 1, 1, .5 - .2 * k), c.set_line_width(5), c.stroke()) for k in (0, 1)]
     w.draw(c, t, ins=((6, f),)); R = random.Random(4); [(disc(c, 900 + R.uniform(-120, 120), 780 - 60 * ((u * .9 + i / 14) % 1), R.uniform(5, 15)), c.set_source_rgba(1, 1, 1, .7 * (1 - (u * .9 + i / 14) % 1)), c.set_line_width(4), c.stroke()) for i in range(14) if u > .5]; vignette(c, .3)
 def a_isle(c, t, u, d):
     k = u / d; sky12(c, 'dusk12', 600, t, 5, 6); w = Sea12('dusk12', 600); s = lerp(1.0, 1.06, k); y0 = 740; n = int(clamp((t - A('a4', 11) + .1) / .9) * 19 + .001) if t > A('a4', 11) - .1 else 0
@@ -112,8 +119,8 @@ def a_nobody(c, t, u, d):      # a crab opens
 def a_auto(c, t, u, d):
     k = ease(u / d)
     def over(c):
-        rr(c, 700, 936, 520, 128, 14); fill_stroke(c, rgb('FFF6E0'), 9); text(c, 'AUTOMATIC', 960, 994, 58, INK); text(c, 'SINCE 1986', 960, 1044, 44, rgb('E8404A'))
-    lamp12(c, t, 'dusk12', (960, lerp(640, 600, k), lerp(1.10, 1.02, k)), over=over)
+        rr(c, 700, 838, 520, 128, 14); fill_stroke(c, rgb('FFF6E0'), 9); text(c, 'AUTOMATIC', 960, 896, 58, INK); text(c, 'SINCE 1986', 960, 946, 44, rgb('E8404A'))
+    lamp12(c, t, 'dusk12', (960, lerp(690, 660, k), lerp(1.02, .96, k)), over=over)
 def a_room(c, t, u, d):
     k = ease(clamp((u - .7) / 1.0)); home12(c, t, 'dusk12', (lerp(560, 470, k), lerp(620, 420, k), lerp(1.15, 1.5, k)), lamp_=1, actors=lambda c: him12(c, 800, 1010, 460, t, vest=True, mood='calm', look=(-.8, -.2 - .6 * k), facing=-1)); vignette(c, .35)
 def a_map(c, t, u, d):
@@ -127,16 +134,16 @@ def a_ship(c, t, u, d):
     j = abs(math.sin(u * 7.2)) if t > A('a7', 4) - .1 else 0; w = [0]
     sea_side(c, t, 'night12', (960, 540, 1.02), beam=1, th=th12(t, 4.4), mid=None, far=lambda c: None, front=lambda c, e: (ship12(c, lerp(1180, 1080, u / d), 520, 360, t, -1), him12(c, 560, 1015 - 90 * j, 520, t, mood='shock' if u < 1.0 else 'laugh', talk=.6 + .4 * math.sin(t * 20), look=(.8, -.2), hands=((-.24, -.26 + .06 * math.sin(t * 17)), (.26, -.28 + .06 * math.cos(t * 16))) if t > A('a7', 4) - .1 else ((-.16, .16), (.28, .02))), boom12(c, 'HEY!', 860, 420, 130, t - A('a7', 7), PAPER, -.08, .8)))
 def a_under(c, t, u, d):
-    k = ease(u / d); shore12(c, t, 'night12', (lerp(1180, 1200, k), lerp(560, 90, k), lerp(1.12, .92, k)), on=1, th=th12(t, 2.4), win=1, a=.62, front=lambda c: him12(c, 900, 960, 400, t, mood='shock', look=(.5, .4), hands=((-.26, -.24 + .05 * math.sin(t * 15)), (.26, -.24 + .05 * math.cos(t * 15)))))
-def bridge12(c, t, wheel=0.0, mood='calm', look=(0, 0), lx=960, th=None, blink=0.0, hold=False):
+    k = ease(clamp((u - .5) / (d - .7))); shore12(c, t, 'night12', (lerp(1120, 1200, k), lerp(560, 20, k), lerp(1.12, .92, k)), on=1, th=th12(t, 2.4), win=1, a=.62, front=lambda c: him12(c, 900, 960, 400, t, mood='shock', look=(.5, .4), hands=((-.26, -.24 + .05 * math.sin(t * 15)), (.26, -.24 + .05 * math.cos(t * 15)))))
+def bridge12(c, t, wheel=0.0, mood='calm', look=(0, 0), lx=960, th=None, blink=0.0, hold=False, on=1.0):
     """The bridge of the freighter: the captain behind the wheel, the light far away in the window."""
-    sky12(c, 'night12', 470, t, 3, 5); Sea12('night12', 470, amp=.5, bottom=800).draw(c, t); far12(c, lx, 472, 1.0, t, 1, th, 'night12', .8)
+    sky12(c, 'night12', 470, t, 3, 5); Sea12('night12', 470, amp=.5, bottom=800).draw(c, t); far12(c, lx, 472, 1.0, t, on, th, 'night12', .8)
     with light12('night12', k=.72):
         [(line(c, [(x, -20), (x, 640)], 40, inkk()), line(c, [(x, -20), (x, 640)], 20, Q('E9EDF6'))) for x in (330, 1590)]; c.rectangle(-20, -40, W + 40, 130); fs(c, 'E9EDF6', 12); c.rectangle(-20, 640, W + 40, 500); fs(c, '4A5684', 12); [(rr(c, x, 690, 220, 130, 14), fill_stroke(c, mix(Q('1E2A48'), q, .6), 9, inkk())) for x, q in ((70, rgb('5AF0A0')), (330, rgb('5AC8F0')), (1370, rgb('FFC23D')), (1630, rgb('5AF0A0')))]; captain12(c, 960, 470, 165, t, mood, look, hands=None, blink=blink)
         with At(c, 960, 860, 210, wheel): [(line(c, [(0, 0), (1.22 * math.cos(a), 1.22 * math.sin(a))], .15, inkk()), line(c, [(0, 0), (1.22 * math.cos(a), 1.22 * math.sin(a))], .08, Q('B4743E'))) for a in (i * math.pi / 4 for i in range(8))]; disc(c, 0, 0, .92); c.set_source_rgb(*inkk()); c.set_line_width(.24); c.stroke_preserve(); c.set_source_rgb(*Q('C98A4E')); c.set_line_width(.15); c.stroke(); disc(c, 0, 0, .22); fs(c, 'FFC93A', .05)
-        [(disc(c, 960 + s * 180, 780 + s * wheel * 60, 46), fs(c, 'E9B994', 12)) for s in (-1, 1)]
-def a_see(c, t, u, d): q = math.pi / 2 + (u - .5) * 1.6; bridge12(c, t, 0, 'calm', (.35, -.4), 1290, q); screen(c, 1300, 430, 900, rgb('FFF0C0'), .5 * max(0, math.cos((u - .5) * 1.6)) ** 6); vignette(c, .4)
-def a_turn(c, t, u, d): k = ease(u / (d * .9)); bridge12(c, t, 5.2 * k, 'strict' if False else 'calm', (.35 - .6 * k, 0), lerp(1290, 330, k), .3 + u, blink=1.0 if .9 < u < 1.05 else 0); fact_tag(c, t, S0('a7'), S1('a7') + 1, 'NOAA', y=850) if False else None; vignette(c, .4)
+        [(disc(c, 960 + s * 178, 800 + s * 54 * math.sin(wheel * 1.7), 46), fs(c, 'E9B994', 12)) for s in (-1, 1)]
+def a_turn(c, t, u, d):
+    v = u - (A('a7', 21) - A('a7', 18)); k = ease(clamp(v / ((d - .95) * .9))); q = math.pi / 2 + (u - .5) * 1.6; bridge12(c, t, 5.2 * k, 'calm', (.35 - .6 * k, -.4 * (1 - k)), lerp(1290, 330, k), q if v < 0 else math.pi / 2 + .72 + v, blink=1.0 if 1.85 < u < 2.0 else 0); screen(c, 1300, 430, 900, rgb('FFF0C0'), .5 * max(0, math.cos((u - .5) * 1.6)) ** 6 if u < 1.4 else 0); vignette(c, .4)
 def a_away(c, t, u, d):
     s = ease(u / .9); sea_side(c, t, 'night12', (960, 540, 1.02), beam=1, th=th12(t, 1.6), front=lambda c, e: (ship12(c, 1120 + 130 * u, 516, lerp(330, 210, clamp(u / d)), t, 1), him12(c, 560, 1015, 520, t, mood='sad', look=(.8, -.1), hands=((-.24 + .08 * s, -.26 + .45 * s), (.26 - .09 * s, -.28 + .47 * s)))))
 def a_lemon(c, t, u, d):
@@ -156,8 +163,8 @@ def a_write2(c, t, u, d):
 def a_write3(c, t, u, d): writing12(c, t, 'w1', 'w1', z=1.06, y=500); vignette(c, .35)
 def out12(c, t, u, d, tod='night12', ph=0.0, storm=0.0, seed=2, fat=0.0):
     """The tide takes it out: the bottle on its way through the light."""
-    sky12(c, tod, 430, t, 4, seed); w = Sea12(tod, 430, amp=.7 + 1.0 * storm, sharp=.8 * storm, foam=.7 * storm); th = th12(t, ph); k = u / d; x, y = lerp(860, 1060, k), lerp(760, 640, k); s = lerp(250, 150, k); outbeam12(c, t, 430, .8, th, 900)
-    w.draw(c, t, ins=((7, lambda c: bottle12(c, x, w.at(7, x, t) - s * .22 - 60 * k, s, .55 + .16 * math.sin(t * 2.1), fat=fat)),)); vignette(c, .4)
+    sky12(c, tod, 430, t, 4, seed); w = Sea12(tod, 430, amp=.7 + 1.0 * storm, sharp=.8 * storm, foam=.7 * storm); th = th12(t, ph); k = u / d; x = lerp(820, 1080, k); s = lerp(400, 250, k); outbeam12(c, t, 430, .8, th, 900)
+    w.draw(c, t, ins=((6, lambda c: (seabeam12(c, t, 430, .8, th, 900), bottle12(c, x, w.at(6, x, t) - s * .20 - 34 * k, s, .55 + .16 * math.sin(t * 2.1), fat=fat))),)); vignette(c, .4)
 def a_tide(c, t, u, d): out12(c, t, u, d, ph=.6)
 # ================ night two ================
 def n2_card(c, t, u, d): card12(c, u, t, 2)
@@ -191,7 +198,7 @@ def glass12(c, x, y, s, fill, col='7FE0EE'):
     with At(c, x, y, s): sv(c, 'M-.42 -.60 L.42 -.60 L.32 .52 L-.32 .52 Z'); c.set_source_rgba(1, 1, 1, .35); c.fill(); c.save(); sv(c, 'M-.42 -.60 L.42 -.60 L.32 .52 L-.32 .52 Z'); c.clip(); c.rectangle(-.5, .52 - 1.06 * fill, 1, 1.2); fillc(c, col); c.restore(); sv(c, 'M-.42 -.60 L.42 -.60 L.32 .52 L-.32 .52 Z'); c.set_source_rgb(*INK); c.set_line_width(.05); c.stroke(); line(c, [(-.30, -.44), (-.24, .30)], .05, (1, 1, 1), .8)
 def b_sea(c, t, u, d):
     vgrad(c, [(0, '2FB4C4'), (1, '0D6A98')]); k0, k1, k2 = popt(t, A('b5', 15) - .05, .25), popt(t, A('b5', 21) - .1, .25), popt(t, A('b5', 26) - .1, .25)
-    if k0 > .02 and t < A('b5', 21) - .15: glass12(c, 960, 470, 430 * k0, .85, '3FA8C8'); [line(c, P, w, col) for w, col in ((58, INK), (34, EMBER)) for P in ([(960 - 170 * k, 470 - 170 * k), (960 + 170 * k, 470 + 170 * k)], [(960 + 170 * k, 470 - 170 * k), (960 - 170 * k, 470 + 170 * k)]) for k in (popt(t, A('b5', 17) - .05, .2, 2.2),) if k > .03]
+    if k0 > .02 and t < A('b5', 21) - .15: glass12(c, 960, 470, 430 * k0, .85, '3FA8C8'); [line(c, P, w, col) for k in (popt(t, A('b5', 17) - .05, .2, 2.2),) if k > .03 for w, col in ((58, INK), (34, EMBER)) for P in ([(960 - 170 * k, 470 - 170 * k), (960 + 170 * k, 470 + 170 * k)], [(960 + 170 * k, 470 - 170 * k), (960 - 170 * k, 470 + 170 * k)])]
     if k1 > .02:
         for i, (w, x, k, n) in enumerate((('IN', 560, k2, 1), ('OUT', 1340, k1, 1.45))):
             if k < .03: continue
@@ -213,5 +220,5 @@ def b_write2(c, t, u, d): writing12(c, t, 'w2', 'w2', 'eve', z=1.05, y=500); vig
 def b_tide(c, t, u, d): out12(c, t, u, d, ph=3.4, seed=4)
 SHOTS_A = [(0, o_isle), (A('h1', 6) - .10, o_door), (S0('h2') - .08, o_throw), (A('h2', 8) - .12, o_back), (S0('h3') - .10, o_knows), (S0('h4') - .10, o_tonight), (S0('g0') - .12, o_please), (S0('title') - .12, o_title),
            (CS[1], n1_card), (S0('a1') - .10, a_boat), (A('a1', 13) - .10, a_light), (A('a1', 18) - .12, a_home), (A('a1', 21) - .10, a_ask), (T_CRUNCH - .02, a_crunch), (S0('a2') - .10, a_two), (A('a2', 13) - .10, a_same), (S0('a3') - .10, a_sink), (S0('a4') - .10, a_isle), (A('a4', 14) - .10, a_knock), (A('a4', 16) - .12, a_nobody), (A('a4', 19) - .10, a_auto),
-           (S0('a5') - .10, a_room), (A('a5', 6) - .08, a_map), (A('a5', 20) - .08, a_pen), (S0('a6') - .10, a_switch), (S0('a7') - .12, a_ship), (A('a7', 8) - .08, a_under), (A('a7', 18) - .10, a_see), (A('a7', 21) - .08, a_turn), (wd('a7', 'they', 2) - .10, a_away), (S0('a8') - .10, a_lemon), (S0('w1') - .12, a_write1), (A('w1', 16) - .08, a_write2), (A('w1', 24) - .08, a_write3), (S0('a9') - .12, a_tide),
+           (S0('a5') - .10, a_room), (A('a5', 6) - .08, a_map), (A('a5', 20) - .08, a_pen), (S0('a6') - .10, a_switch), (S0('a7') - .12, a_ship), (A('a7', 8) - .08, a_under), (A('a7', 18) - .10, a_turn), (wd('a7', 'they', 2) - .10, a_away), (S0('a8') - .10, a_lemon), (S0('w1') - .12, a_write1), (A('w1', 16) - .08, a_write2), (A('w1', 24) - .08, a_write3), (S0('a9') - .12, a_tide),
            (CS[2], n2_card), (S0('b1') - .10, b_bottle), (A('b1', 9) - .10, b_lemon), (S0('b2') - .10, b_page), (S0('g1') - .10, b_ans), (S0('b3') - .12, b_doodle), (A('b3', 10) - .10, b_hand), (S0('b4') - .12, b_map), (S0('b5') - .12, b_dry), (A('b5', 15) - .10, b_sea), (S0('w2') - .12, b_write1), (A('w2', 15) - .08, b_look), (A('w2', 25) - .08, b_write2), (S0('b6') - .12, b_tide)]
