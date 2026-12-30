@@ -7,8 +7,8 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - Long videos stay as they are: one each Sunday, 3:00 PM Pacific, YouTube only.
 - A new Short takes the next free slot after the last queued one. So the column "Goes out" is out of date for Shorts: what counts is the queue at vidIQ, and for nights that are not made yet only the weekday (Tuesday, Friday).
 - Before scheduling any Short: `vidiq_social_post_list` for all three accounts. If any future day still has two Shorts of this channel on the same platform, the queue is still being respaced: schedule no Shorts in this run, leave them `ready`, a later run does it.
-- **The queue, read on Dec 30, 2026, 18:40 UTC: the respacing was begun in another chat at 08:59 UTC and stopped at 09:01 UTC.** Evan was told on Dec 30 at 18:43 UTC (one notification, do not send it again). Whoever goes on with it, this is what is done and what is not (all times UTC, one Short a day at 01:00):
-  - YouTube: Nights 15 to 26 are moved (Dec 31 to Jan 11, one a day). Nights 27 to 45 still have their old times, so Jan 6 to Jan 11 have two or three. L10, L11 and Nights 46 to 49 see "Open uploads".
+- **The queue, read on Dec 30, 2026, 18:40 UTC and again, unchanged, at 20:00 UTC: the respacing was begun in another chat at 08:59 UTC and stopped at 09:01 UTC.** Evan was told on Dec 30 at 18:43 UTC (one notification, do not send it again). Whoever goes on with it, this is what is done and what is not (all times UTC, one Short a day at 01:00):
+  - YouTube: Nights 15 to 26 are moved (Dec 31 to Jan 11, one a day). Nights 27 to 45 still have their old times (01:00 and 08:00 UTC), so on Chicago's calendar Jan 5 to Jan 14 have two or three each. Nights 46 to 49 are up, private, without a time, see "Open uploads".
   - TikTok: Nights 16 to 19 are moved (Jan 1, 2, 3, 4). Nights 20 to 49 still have their old times, so Jan 2 and Jan 3 have three each (Nights 18 and 21 at the same minute, 19 and 23 as well). The new posts of Nights 16 and 17 have the YouTube description as their TikTok text instead of the TikTok one.
   - Instagram: Nights 16 to 19 are cancelled and have no new time. Night 3 now goes out on Jan 31, Night 5 on Feb 1, Night 6 on Feb 2 (the same minute as Night 7). Nights 20 to 49 still have their old times.
 - Counted on Dec 30, if the queue keeps the order of the numbers (Night 15 on Dec 30, Night 47 on Jan 31, Night 7 on Feb 1, Nights 48 and 49 on Feb 2 and 5): Night 50 goes out on Feb 9, Night 51 on Feb 12, and the last slot, July 2, belongs to about Night 91. Nights 92 to 123 have no slot any more. So everything from Night 48 on goes out AFTER L6 (Jan 31), see "Which part a night belongs to" in story.md, and the promise in the description is "New nights every Tuesday and Friday, and a big one every Sunday."
@@ -43,22 +43,22 @@ Evan's choice (Dec 24, 2026): 2 Shorts a day plus 1 long video every Sunday, mad
 - Decided: Shorts from Night 32 on and long videos from L6 on carry the four things in GUIDE.md, "Follow him" (night number, more of the one with the light, asking once, a promise that is true). Where a task text says nothing about it, this counts.
 - By hand in YouTube Studio, told to him: "Related video" on Nights 1 and 3 to the first long video, end screens on the long videos, phone verification.
 
-## Open uploads (first thing in every run after Dec 30, 2026, 19:50 UTC, 11:50 AM Pacific)
-YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), on Dec 29 ten more between 19:29 and 19:48 UTC (Nights 38 to 45, L8, L9). All twenty have their times and tags, read back on Dec 29 at 19:50 UTC. The ones below wait at vidIQ (status `submitted`). They go up by themselves after Dec 30, about 19:50 UTC, one every two minutes, in the order they came in (L10, Night 46, Night 47, Night 48, Night 49, then whatever is handed in later), as private, and nobody can see them until they get a time. So do NOT publish them again. TikTok and Instagram are done for all of them. What is left:
+## Open uploads (nothing is waiting at vidIQ any more; Nights 46 to 49 only need a time)
+YouTube takes 10 uploads in 24 hours from a channel that is not verified by phone. On Dec 28 ten went up between 19:14 and 19:33 UTC (Nights 31 to 37, L5, L6, L7), on Dec 29 ten more between 19:29 and 19:48 UTC (Nights 38 to 45, L8, L9). All twenty have their times and tags, read back on Dec 29 at 19:50 UTC. How it goes with later ones: they wait at vidIQ (status `submitted`) and go up by themselves as soon as the limit allows it, one every two minutes, in the order they came in, as private, and nobody can see them until they get a time. Then:
+**Dec 30, 2026, 20:00 UTC: L10, Nights 46 to 49 and L11 went up between 19:44 and 19:55 UTC.** L10 and L11 have their times and tags. Nights 46 to 49 are private and have NO time on purpose: the old times below are two a day, and the queue is still being respaced. Whoever finishes the respacing gives them their new 01:00 UTC slots with `vidiq_update_video` (video IDs in the table; tags are already right, read back). Four more uploads are free on Dec 30, and ten again from Dec 31, 19:44 UTC on.
+
 1. `vidiq_social_post_list` (free; from 2026-12-25, limit 50, only the YouTube account): is the YouTube one `completed`? Then `platformPostId` is the video ID.
-2. `vidiq_update_video` with private plus the time below as `publishAt` (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
+2. `vidiq_update_video` with private plus its time as `publishAt` (Shorts: the next free 01:00 UTC slot by the rule at the top, never one of the old times) (5 credits each), and the tags from the post file in the same call (`python3 studio/post_texts.py night-031` prints them). The earliest first.
 3. One `vidiq_user_videos` at the end: are all times and tags there? (This is the daily check, too: write the views into "Results" in log.md.) Then set the status in the tables to `scheduled` and delete the row here.
-   Dec 29 is full. Whatever is handed in from here on goes up on Dec 30 after about 19:50 UTC, the first ten of it (never cancel one because it waits; vidIQ may show an earlier `waitingUntil` and then wait again).
+   Never cancel one because it waits; vidIQ may show an earlier `waitingUntil` and then wait again.
 4. If one still waits, leave it. If one says `failed` with `limitReached`: send that destination again with all its settings and `allowDeferral` true (see "Posting" in log.md). Never a new draft.
 
 | Video | YouTube time (UTC) | postId | publicationId (YouTube) |
 |---|---|---|---|
-| L10 | 2027-02-28T23:00:00Z | 6a4db7d4-a671-4ff0-aaa5-5ac8cf6d704a | ae1d49ed-2e74-4eee-8b28-e0c74d67d284 |
-| L11 | 2027-03-07T23:00:00Z | d5e7eec8-747f-42df-9c61-a41798fec982 | c64b1d0a-b1bd-48fa-ace2-19f193608590 |
-| Night 46 | 2027-01-15T08:00:00Z | 19dad300-5247-414b-9228-6dd867cae746 | 86ce1882-7d92-4c35-a105-0dbd3f811f58 |
-| Night 47 | 2027-01-16T01:00:00Z | 7cd077bb-8fc0-4003-8026-1935c42d3c28 | 0f5c5a81-1218-4b25-bdc6-f18a5a383404 |
-| Night 48 | 2027-01-16T08:00:00Z | 566bde6a-23a8-44ae-9370-c0e90cf9e1f5 | bfa7accd-c641-4b6c-836d-60096101c15d |
-| Night 49 | 2027-01-17T01:00:00Z | 2025ca57-d27d-43b4-bb0c-71adb37bbde1 | 8071c757-7099-4f42-90ec-aa88e8cceb5d |
+| Night 46, video ID `6m6LlDGlE7E` | none yet (was 2027-01-15T08:00:00Z) | 19dad300-5247-414b-9228-6dd867cae746 | 86ce1882-7d92-4c35-a105-0dbd3f811f58 |
+| Night 47, video ID `L8ebZPGpxHk` | none yet (was 2027-01-16T01:00:00Z) | 7cd077bb-8fc0-4003-8026-1935c42d3c28 | 0f5c5a81-1218-4b25-bdc6-f18a5a383404 |
+| Night 48, video ID `T97oEIR-oAo` | none yet (was 2027-01-16T08:00:00Z) | 566bde6a-23a8-44ae-9370-c0e90cf9e1f5 | bfa7accd-c641-4b6c-836d-60096101c15d |
+| Night 49, video ID `V1sJRAzz6EU` | none yet (was 2027-01-17T01:00:00Z) | 2025ca57-d27d-43b4-bb0c-71adb37bbde1 | 8071c757-7099-4f42-90ec-aa88e8cceb5d |
 
 **The line is open again (Dec 26, 19:10 UTC).** L1, L2, Extra 1 and Nights 16 to 22 are up, with their times and tags, read back. So a finished video is handed in right away again, YouTube and TikTok together (YouTube with `allowDeferral` true), and gets a row here. Nothing is kept back as a draft any more. Only if a video is due in less than two days: count how many are waiting, because number eleven goes up a day later. Ten a day are enough for everything (about 130 uploads until January 17).
 
@@ -154,10 +154,10 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 
 | Night | Goes out (Pacific) | Setting | Status |
 |---|---|---|---|
-| 46 | Jan 15, 12:00 AM (TikTok and Instagram 5:00 AM) | Wildfire crossing the only road out (told by a tortoise with a hole of fifteen feet) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 47 | Jan 15, 5:00 PM | Mudslide after the rain stops (a picture that will not hang straight) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 48 | Jan 16, 12:00 AM (TikTok and Instagram 5:00 AM) | A bat in your bedroom, and who bit whom (came from Night 51; "Life raft, first night" is gone, because L3 is a life raft) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
-| 49 | Jan 16, 5:00 PM | Frostbite on the walk home: twelve streetlights, three doors, and the last two are broken (a real ending) | TikTok and Instagram scheduled, YouTube waits in vidIQ (see "Open uploads") |
+| 46 | Jan 15, 12:00 AM (TikTok and Instagram 5:00 AM) | Wildfire crossing the only road out (told by a tortoise with a hole of fifteen feet) | TikTok and Instagram scheduled, on YouTube as private without a time until the queue is respaced (see "Open uploads") |
+| 47 | Jan 15, 5:00 PM | Mudslide after the rain stops (a picture that will not hang straight) | TikTok and Instagram scheduled, on YouTube as private without a time until the queue is respaced (see "Open uploads") |
+| 48 | Jan 16, 12:00 AM (TikTok and Instagram 5:00 AM) | A bat in your bedroom, and who bit whom (came from Night 51; "Life raft, first night" is gone, because L3 is a life raft) | TikTok and Instagram scheduled, on YouTube as private without a time until the queue is respaced (see "Open uploads") |
+| 49 | Jan 16, 5:00 PM | Frostbite on the walk home: twelve streetlights, three doors, and the last two are broken (a real ending) | TikTok and Instagram scheduled, on YouTube as private without a time until the queue is respaced (see "Open uploads") |
 | 50 | next free slot after Night 49 | Lost on the highest mountain in Colorado at night, and a number he does not know keeps calling (a true story, October 2021). Swapped on Dec 30 for "Black ice on a bridge": 50 is a true-story night, and the bridge went to Night 51 | ready since Dec 30 (vidIQ uploadId ea6d6dea-e610-4017-b0a3-c34feb0c2994, texts in posts/night-050.md). Not scheduled: the queue was still being respaced, see the rule at the top |
 | 51 | next free slot after Night 50 | Black ice on a bridge, and somebody is sweeping in front of his car (came from Night 50. "Heat wave with the power out" is free again: it belongs into June, see log.md; also free: small boat in thick fog, tsunami siren at a beach motel) | ready since Dec 30 (vidIQ uploadId 1fe9a4ea-d8e5-4734-b528-bf51c0877b8a, texts in posts/night-051.md). Not scheduled: the queue was still being respaced, see the rule at the top |
 | 52 | Jan 18, 12:00 AM (TikTok 5:00 AM) | Your friend stops shivering | todo |
@@ -235,7 +235,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 86 | Feb 23, 5:00 PM | Farmhouse, dust devils and a missing barn roof | todo |
 | 87 | Feb 26, 5:00 PM | Subway car stopped under the river | todo |
-| L10 | Feb 28, 3:00 PM | The night train to Morning gets in on February 29, and it is 2027, so it rolls into the empty boxes at the end of the calendar page ("The 29th"; was "The night train that never arrives") | YouTube waits in vidIQ (see "Open uploads") |
+| L10 | Feb 28, 3:00 PM | The night train to Morning gets in on February 29, and it is 2027, so it rolls into the empty boxes at the end of the calendar page ("The 29th"; was "The night train that never arrives") | scheduled |
 
 ## Week 11: Mar 1 to Mar 7
 
@@ -243,7 +243,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 88 | Mar 2, 5:00 PM | A hiking hut with one bunk too many | todo |
 | 89 | Mar 5, 5:00 PM | Greenhouse in a hailstorm | todo |
-| L11 | Mar 7, 3:00 PM | Five nights in a flooded cave, told by sound: his lights go out one by one, and he does not tell her ("How's Your Head") | YouTube waits in vidIQ (see "Open uploads") |
+| L11 | Mar 7, 3:00 PM | Five nights in a flooded cave, told by sound: his lights go out one by one, and he does not tell her ("How's Your Head") | scheduled |
 
 ## Week 12: Mar 8 to Mar 14
 
