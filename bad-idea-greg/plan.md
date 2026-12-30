@@ -99,8 +99,8 @@
 | GG50 | Sat, Jan 23, 7:00 PM | The Queue: you join a line without knowing what it is for. You are doing well in it. You are promoted to near the front | todo |
 | GG51 | Sun, Jan 24, 2:00 AM | The Thank-You Note: you get a thank-you note and send a thank-you note for it. The post office has to hire | todo |
 | GG52 | Sun, Jan 24, 7:00 PM | The Mirror: your reflection is half a second late. You report him. He is on time at work, so they keep him instead | todo |
-| GG53 | Mon, Jan 25, 2:00 AM | The Last Slice: nobody wants to take the last slice. It is still there. There is a rope around it and a guard, and he is hungry | todo |
-| GG54 | Mon, Jan 25, 7:00 PM | (write a new seed from what did best) | todo |
+| GG53 | next free slot (one a day, 7 PM) | The Last Meatball (was: The Last Slice): nobody wants to take the last one, so they are polite and cut it in half, and that in half, until they split the atom | building Dec 30, 19:05 UTC |
+| GG54 | next free slot (one a day, 7 PM) | The Goodbye: he says goodbye to Dave, and then Dave walks the same way. He would rather move to Norway than say it twice | building Dec 30, 19:05 UTC |
 | GG55 | Tue, Jan 26, 2:00 AM | (write a new seed from what did best) | todo |
 | GG56 | Tue, Jan 26, 7:00 PM | (write a new seed from what did best) | todo |
 | GG57 | Wed, Jan 27, 2:00 AM | (write a new seed from what did best) | todo |
