@@ -160,7 +160,7 @@ def s_nowget(t, u, d): put('box', T(0, 1.5, -2.2) @ S(9, 5, .1), WALL); you(T(0,
 def s_holy(t, u, d): flat(t); x = .9 * math.sin(t * 5); you(T(x, 0, .2) @ RY(1.4 * math.cos(t * 5)), t, mouth='yell', eye=1.3, brow=.9, by=10, hands=((.40, 1.6 + .1 * math.sin(t * 30), .1), (-.40, 1.6 - .1 * math.sin(t * 30), .1)), feet=FEET(t * 18, .28, .16)); return shot((0, 1.5, 3.2), (0, 1.2, -.2), 42, t, DAYL, .02, hh=.1)
 @cut('b19', 'you')
 def s_justr(t, u, d): put('box', T(0, 1.5, -2.2) @ S(9, 5, .1), WALL); you(T(0, 0, 0), t, mouth=yell(t), eye=1.3, brow=.8, by=8, hands=((.24, 1.42, .30), (-.24, 1.42, .30)), sweat=True); return shot((.1, 1.5, 1.6 - .1 * u), (0, 1.38, 0), 38, t, DAYL, .01, hh=.1)
-@cut('b19', 'and')
+@cut('b19', 'and', 2)
 def s_hand(t, u, d):
     w = A('b19', 'hand'); h = max(.001, out(ramp(t, w - .1, w + .5))); flat(t, rk=dict(amp=.35, w=2.0)); you(T(-1.05, 0, -1.0) @ RY(1.75), t, mouth='open', eye=1.2, brow=.7, hands=((.3, .8, .1), (-.16, 1.20, .38)))
     glowing(lambda: (put('cyl', along((.35, 1.55, -2.9), (.20, 1.50, lerp(-2.85, -1.75, h)), .060), rgb('9CCBEC')), put('ball', T(.20, 1.50, lerp(-2.85, -1.70, h)) @ S(.085), rgb('DCEFFA'))), .45); h > .5 and [coin(T(.13 + .13 * i, 1.63 + .02 * i, -1.66), 1.0) for i in range(2)]; return shot((.45, 1.7, .55), (-.18, 1.45, -1.8), 38, t, CALM, hh=.1)
@@ -214,7 +214,7 @@ def s_steve(t, u, d): return paperb(t, 0, gk=dict(mouth='smile', brow=.4, eye=.9
 def s_refs(t, u, d): put('box', T(0, 0, -.3) @ S(6, 4, .1), rgb('B9794A')); q = back(ramp(u, .0, .2)); put('box', T(0, 0, 0) @ RZ(-.04) @ S(1.1 * q, 1.35 * q, .01), WHITE); K.pic('refs', lambda c: (ctext(c, 'REFERENCES', 384, 130, 104, INK), ctext(c, '"Very quiet."', 384, 290, 74, rgb('3A6AC0')), ctext(c, '- A CAVE', 480, 370, 60, INK), ctext(c, '"Did not eat me."', 384, 540, 74, rgb('3A6AC0')), ctext(c, '- A HIKER', 480, 620, 60, INK), ctext(c, '"Great hugs."', 384, 780, 74, rgb('3A6AC0')), ctext(c, '- HIS MOM', 480, 860, 60, INK)), T(0, 0, .012) @ RZ(-.04) @ S(1.06 * q, 1.30 * q, 1), 768, 942, .2); return shot((.0, 0, 2.1 - .06 * u), (0, 0, 0), 38, t, IN, hh=.1)
 @cut('c7', 'he', 1)
 def s_honey(t, u, d): flat(t); [(put('cyl20', T(-.75 + .5 * i, .97, .45) @ S(.17, .32, .17), rgb('FFB52E')), put('cyl20', T(-.75 + .5 * i, 1.15, .45) @ S(.18, .06, .18), WHITE)) for i in range(4)]; table(T(0, .06, .45)); you(T(-.95, 0, -.35) @ RY(.4), t, mouth='smile', eye=.9, brow=.5, nod=.2, look_=(.4, .5)); q = back(ramp(u, .1, .4)); put('ball', T(.77, 1.36 - .02 * q, .43) @ S(.14), BRN_D); put('cyl', along((.77, 1.36, .43), (1.6, 1.7, .0), .13), BRN); return shot((.1, 1.5, 2.5), (0, 1.08, .2), 40, t, DAYL, hh=.1)
-@cut('c7', 'and', 3)
+@cut('c7', 'november', -.45)
 def s_calen(t, u, d): put('box', T(0, 0, -.3) @ S(6, 4, .1), WALL); [(put('box', T(-1.25 + .62 * i, 0, 0) @ S(.56, .70, .02), WHITE), put('box', T(-1.25 + .62 * i, .27, .012) @ S(.56, .16, .01), RED), K.pic(('mo', m), lambda c, m=m: (ctext(c, m, 128, 58, 56, WHITE), ctext(c, 'Zzz', 128, 210, 86, rgb('5B78C8'))), T(-1.25 + .62 * i, 0, .02) @ S(.56 * on(t, w), .70 * on(t, w), 1), 256, 320)) for i, m in enumerate(('NOV', 'DEC', 'JAN', 'FEB', 'MAR')) for w in (A('c7', 'november') - .1 + .16 * i,) if t > w - .06]; return shot((0, 0, 3.1 - .1 * u), (0, 0, 0), 36, t, IN, hh=.05)
 @cut('c8')
 def s_expert(t, u, d): return iv(t, lambda C_: None, dict(mouth='flat', eye=.8 if u < 1.2 else 1.1, brow=.1, look_=(.4, -.2)), ce=(-.45, 1.42, 1.1 - .12 * u), ct=(-1.08, 1.18, -.5), fov=36)
