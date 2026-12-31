@@ -89,9 +89,9 @@ def across(t, night=0, door=0.0, win=None, curt=0):
     """The house across the street, seen from his yard. win: f() draws what is behind the big window."""
     lawn(GRASS if not night else mix(GRASS, rgb('3A6A9A'), .25)); put('box', T(0, .004, 5.8) @ S(90, .02, 3.4), rgb('555B6B')); [put('box', T(-20 + 3 * i, .02, 5.8) @ S(1.4, .02, .14), WHITE) for i in range(16)]; put('box', T(0, .03, 3.8) @ S(90, .08, .6), rgb('D9D4C8')); put('box', T(-1.6, .012, .4) @ S(1.1, .03, 6.4), rgb('D9D4C8'))
     c = WHOUSE; w = -3.0; [put('box', T(x, 1.5, w) @ S(sx, 3.0, .2), c) for x, sx in ((-3.55, 2.9), (-.56, 1.0), (3.6, 2.2))]; put('box', T(1.25, .45, w) @ S(2.7, .90, .2), c); put('box', T(1.25, 2.72, w) @ S(2.7, .56, .2), c); put('box', T(-1.6, 2.65, w) @ S(1.2, .7, .2), c); [put('box', T(0, .25 + .40 * i, w + .105) @ S(9.9, .018, .01), mix(c, INK, .12)) for i in (0, 1, 6)]
-    [put('box', T(x, 1.67, w + .06) @ S(.10, 1.66, .16), WHITE) for x in (-.10, 1.25, 2.6)]; [put('box', T(1.25, y, w + .06) @ S(2.8, .10, .16), WHITE) for y in (.88, 2.46)]; put('soft', T(1.25, .60, w + .25) @ S(2.5, .28, .34), WOOD_D); [put('ball', T(.2 + .30 * i, .82, w + .28) @ S(.12), rgb(('EE6A8A', 'FFC533', 'FFFFFF')[i % 3])) for i in range(8)]
-    put('box', T(0, 2.95, w - .1) @ S(10.6, .22, 1.0), WHITE); M = T(0, 3.0, w - 2.3); put('roof', M @ S(10.8, 2.1, 5.4), rgb('4B5A7A')); D_ = T(-2.12, 0, w) @ RY(1.4 * door) @ T(.52, 0, 0); put('box', T(-1.6, 1.12, w - .7) @ S(1.1, 2.3, .05), rgb('5A4038')); put('box', D_ @ T(0, 1.10, .02) @ S(1.04, 2.18, .07), rgb('3FA36A')); put('ball', D_ @ T(.40, 1.02, .09) @ S(.05), GOLD); [put('box', T(x, 1.12, w + .06) @ S(.10, 2.34, .18), WHITE) for x in (-2.18, -1.02)]; put('soft', T(-1.6, .08, w + .55) @ S(1.6, .16, .9), rgb('D9D0C0'))
-    put('box', T(1.25, 1.6, w - 3.2) @ S(7.4, 3.2, .1), rgb('E8C98A')); put('box', T(1.25, .02, w - 1.6) @ S(7.4, .04, 3.2), rgb('A8703E')); win and win()
+    [put('box', T(x, 1.67, w + .06) @ S(.10, 1.66, .16), WHITE) for x in (-.10, 2.6)]; [put('box', T(x, 1.67, w + .06) @ S(.05, 1.66, .10), WHITE) for x in (.55, 1.95)]; [put('box', T(1.25, y, w + .06) @ S(2.8, .10, .16), WHITE) for y in (.88, 2.46)]; put('soft', T(1.25, .60, w + .25) @ S(2.5, .28, .34), WOOD_D); [put('ball', T(.2 + .30 * i, .82, w + .28) @ S(.12), rgb(('EE6A8A', 'FFC533', 'FFFFFF')[i % 3])) for i in range(8)]
+    put('box', T(0, 2.95, w - .1) @ S(10.6, .22, 1.0), WHITE); M = T(0, 3.0, w - 2.3); put('roof', M @ S(10.8, 2.1, 5.4), rgb('4B5A7A')); D_ = T(-2.12, 0, w) @ RY(1.4 * door) @ T(.52, 0, 0); put('box', T(-1.6, 1.4, w - .7) @ S(1.6, 2.9, .05), rgb('5A4038')); put('box', D_ @ T(0, 1.10, .02) @ S(1.04, 2.18, .07), rgb('3FA36A')); put('ball', D_ @ T(.40, 1.02, .09) @ S(.05), GOLD); [put('box', T(x, 1.12, w + .06) @ S(.10, 2.34, .18), WHITE) for x in (-2.18, -1.02)]; put('soft', T(-1.6, .08, w + .55) @ S(1.6, .16, .9), rgb('D9D0C0'))
+    put('box', T(1.25, 1.6, w - 3.2) @ S(7.4, 3.2, .1), rgb('E8C98A')); put('box', T(1.25, .02, w - 1.6) @ S(7.4, .04, 3.2), rgb('A8703E')); win and ([put('box', T(q, 1.6, w - 1.7) @ S(.1, 3.2, 3.2), rgb('D8B878')) for q in (-2.35, 4.6)], win())
     if curt: [put('soft', T(1.25 + s * lerp(1.2, .66, curt), 1.67, w - .16) @ S(lerp(.25, 1.36, curt), 1.6, .08), rgb('D8604E')) for s in (1, -1)]
     house(T(12.4, 0, -6), rgb('F2D08A'), rgb('B5533F')); house(T(-12.4, 0, -6), rgb('E8B0C0'), rgb('5A7A5A')); tree(T(-5.6, 0, -1.2)); tree(T(6.2, 0, -.8), .95, kind=1)
     if night: put('ball2', T(-9, 13, -40) @ S(2.0), rgb('FFF6D0'), 1.0); stars(50, y=(9, 34))
@@ -143,10 +143,10 @@ def aroom(t, fr=1, ham=None, price=None, guards=1):
     room(rgb('7A2A3C'), rgb('5A3428'), -3.4); [put('soft', T(x, 2.4, -3.2) @ S(.62, 5.0, .22), rgb('A83A4E') if i % 2 else rgb('94304A')) for i, x in enumerate(np.arange(-6, 6.1, .60))]; put('soft', T(0, .16, -1.9) @ S(6.4, .32, 2.2), WOOD_D); put('box', T(0, .33, -1.9) @ S(6.2, .02, 2.1), rgb('B8242F')); put('taper', T(1.75, .86, -1.7) @ S(.90, 1.06, .62), WOOD); put('soft', T(1.75, 1.40, -1.7) @ S(.98, .07, .72), WOOD_D); hammerm(T(1.75, .33, -2.25), t, **(ham or {}))
     put('cyl20', T(-.55, .80, -1.75) @ S(.36, .94, .36), WHITE); put('soft', T(-.55, 1.33, -1.75) @ S(.72, .15, .62), rgb('6A2A8A')); fr and frog(T(-.55, 1.40, -1.75), t, 0, .95)
     if guards: [guard13(T(-.55 + x, .33, -1.75 + z) @ RY(r_), t, i) for i, (x, z, r_) in enumerate(((-1.05, .25, .3), (1.05, .25, -.3), (-.8, -.65, .1), (.8, -.65, -.1)))]
-    if price: board13(T(-2.75, 2.35, -3.0), price)
+    if price: board13(T(-.55, 2.78, -3.0), price)
 def board13(M, n): put('soft', M @ S(1.9, .74, .08), INK); K.pic(('brd', n), lambda c: ctext(c, n, 512, 270, min(250, 1500 / max(4, len(n)) * 1.05), rgb('FFD23F')), M @ T(0, 0, .05) @ S(1.8, .66, 1), 1024, 375, .8)
 GRD = dict(skin='8A5638', hair='1D1512', top='27335C', legs='27335C', tie='EE3B3B', style='bald', wide=1.12)
-def guard13(M, t, i=0, **k): H_ = person(M, t, **{**GRD, **(dict(skin='EBB58E', hair='8A5A34') if i % 2 else {}), **dict(eye=.6, brow=-.4, hands=((.16, .84, .20), (-.16, .84, .20))), **k}); [put('soft', H_ @ T(s_ * .085, .015, .215) @ S(.14, .085, .03), INK) for s_ in (1, -1)]; return H_
+def guard13(M, t, i=0, **k): H_ = person(M, t, **{**GRD, **(dict(skin='EBB58E', hair='8A5A34') if i in (1, 2) else {}), **dict(eye=.6, brow=-.4, hands=((.16, .84, .20), (-.16, .84, .20))), **k}); [put('soft', H_ @ T(s_ * .085, .015, .215) @ S(.14, .085, .03), INK) for s_ in (1, -1)]; return H_
 def rowsb(t, z0=.6, n=9, rows=3, seed=0, skip=()):
     """The audience from behind (they look to -z)."""
     for j in range(rows):
@@ -161,6 +161,15 @@ def rowsf(t, z0=-.8, n=9, rows=3, eye=1.0, mouth='flat', skip=(), brow=0.0):
             if (j, i) not in skip: put('soft', T(x, .62, z0 - .24 - j * .95) @ S(.50, 1.10, .06), rgb('C8963A')); mini(T(x, -.24 + .10 * j, z0 - j * .95), i * 3 + j * 2, 1.0, eye, mouth, 0, brow)
 def afront(t, who=None, zoomx=0, **k): room(rgb('6A3444'), rgb('5A3428'), -4.4); [put('cyl20', T(x, 2.4, -4.2) @ S(.24, 5, .24), rgb('E8D8B8')) for x in (-3.6, 3.6)]; put('box', T(0, 1.0, -4.33) @ S(18, .06, .04), GOLD); rowsf(t, **k); who and who()
 def paddle(M, n='7'): put('cyl', M @ T(0, .10, 0) @ S(.016, .24, .016), WOOD); put('cyl20', M @ T(0, .33, 0) @ RX(math.pi / 2) @ S(.15, .025, .15), WHITE); K.pic(('pad', n), lambda c: ctext(c, n, 128, 178, 140, RED), M @ T(0, .33, .016) @ S(.24, .24, 1), 256, 256)
+# from gl03_base.py
+def boat(M, t=0.0, prop=0.0, flag=0.0, name=1):
+    """A small motorboat along z, the bow at +z. People sit in it at hip .62."""
+    w, r = WHITE, rgb('E8503A'); put('box', M @ T(0, .24, -.2) @ S(1.26, .10, 2.9), WOOD_D); [put('soft', M @ T(s * .64, .42, -.2) @ RZ(-s * .14) @ S(.10, .56, 3.0), w) for s in (1, -1)]; [put('soft', M @ T(s * .67, .52, -.2) @ RZ(-s * .14) @ S(.11, .14, 3.02), r) for s in (1, -1)]; put('soft', M @ T(0, .42, -1.68) @ S(1.36, .56, .10), w)
+    for s in (1, -1): put('soft', M @ T(s * .36, .44, 1.72) @ RY(-s * .62) @ S(.10, .54, 1.24), w); put('soft', M @ T(s * .365, .54, 1.73) @ RY(-s * .62) @ S(.11, .14, 1.26), r)
+    put('box', M @ T(0, .66, 1.42) @ S(1.0, .05, .7), w); put('box', M @ T(0, .92, 1.05) @ RX(-.5) @ S(1.1, .42, .03), rgb('BFE6F7'), .2); [put('soft', M @ T(0, .46, z) @ S(1.15, .07, .32), WOOD) for z in (-.95, .05)]; put('soft', M @ T(0, .10, -.1) @ S(.5, .2, 2.6), mix(w, INK, .2))
+    E = M @ T(0, .72, -1.88); put('soft', E @ S(.34, .40, .30), rgb('3A4A7A')); put('soft', E @ T(0, -.45, -.02) @ S(.10, .60, .14), INK); P = E @ T(0, -.70, -.14) @ RZ(t * 40 * prop); [put('soft', P @ RZ(a) @ T(0, .13, 0) @ S(.09, .24, .02), GOLD) for a in (0, 2.09, 4.19)]
+    put('cyl', M @ T(.5, 1.15, -1.6) @ S(.018, 1.0, .018), METAL); [put('box', M @ T(.5, 1.50, -1.68 - .13 * i) @ RY(.35 * math.sin(t * 14 * flag - i * 1.2)) @ S(.012, .26, .14), RED if i % 2 else WHITE) for i in range(4)]
+    if name: K.pic('bname', lambda c: ctext(c, 'SHE FAST', 300, 74, 80, NAVY), M @ T(-.735, .37, -.3) @ RY(-math.pi / 2) @ RX(-.14) @ S(1.3, .21, 1), 600, 100)
 # ---------- the steps ----------
 def steps13(t):
     """The front steps of the auction house, in the evening."""
