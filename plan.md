@@ -259,7 +259,7 @@ From Feb 1 the pace is 2 Shorts and 1 long video a week. All weeks are open (Eva
 |---|---|---|---|
 | 92 | Mar 16, 5:00 PM | A quarry at dusk with the pumps off | todo |
 | 93 | Mar 19, 5:00 PM | Houseboat that has come untied | todo |
-| L13 | Mar 21, 3:00 PM | A closed ski resort in a storm: 5 nights (Night 53 already has a ski hill: `assets_gary.py` has the slope in four lights, a hut, a sled, skiers and Gary the dummy, who may come back; not the tree well, the three whistles or the dummy joke again) | todo |
+| L13 | Mar 21, 3:00 PM | A closed ski resort in a storm: 5 nights (Night 53 already has a ski hill: `assets_gary.py` has the slope in four lights, a hut, a sled, skiers and Gary the dummy, who may come back; not the tree well, the three whistles or the dummy joke again) | building since Dec 31, 04:26 UTC |
 
 ## Week 14: Mar 22 to Mar 28
 
