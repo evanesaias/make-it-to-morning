@@ -160,8 +160,8 @@ Nights 5 to 15 are scheduled on YouTube and TikTok, times read back on Dec 25, 1
 | 49 | Jan 16, 5:00 PM | Frostbite on the walk home: twelve streetlights, three doors, and the last two are broken (a real ending) | TikTok and Instagram scheduled, on YouTube as private without a time until the queue is respaced (see "Open uploads") |
 | 50 | next free slot after Night 49 | Lost on the highest mountain in Colorado at night, and a number he does not know keeps calling (a true story, October 2021). Swapped on Dec 30 for "Black ice on a bridge": 50 is a true-story night, and the bridge went to Night 51 | ready since Dec 30 (vidIQ uploadId ea6d6dea-e610-4017-b0a3-c34feb0c2994, texts in posts/night-050.md). Not scheduled: the queue was still being respaced, see the rule at the top |
 | 51 | next free slot after Night 50 | Black ice on a bridge, and somebody is sweeping in front of his car (came from Night 50. "Heat wave with the power out" is free again: it belongs into June, see log.md; also free: small boat in thick fog, tsunami siren at a beach motel) | ready since Dec 30 (vidIQ uploadId 1fe9a4ea-d8e5-4734-b528-bf51c0877b8a, texts in posts/night-051.md). Not scheduled: the queue was still being respaced, see the rule at the top |
-| 52 | Jan 18, 12:00 AM (TikTok 5:00 AM) | Your friend stops shivering | todo |
-| 53 | Jan 18, 5:00 PM | Upside down in a tree well | todo |
+| 52 | Jan 18, 12:00 AM (TikTok 5:00 AM) | Your friend stops shivering | building 2026-12-31T01:22Z |
+| 53 | Jan 18, 5:00 PM | Upside down in a tree well | building 2026-12-31T01:22Z |
 | 54 | Jan 19, 12:00 AM (TikTok 5:00 AM) | Night swim among jellyfish | todo |
 | 55 | Jan 19, 5:00 PM | Trapped in a parking garage | todo |
 | 56 | Jan 20, 12:00 AM (TikTok 5:00 AM) | Plane evacuation slide in the dark | todo |
